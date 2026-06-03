@@ -1,4 +1,4 @@
-module example.com/cheart/muxsecuritypolymorphism
+module charte.rs/muxsecuritypolymorphism
 
 go 1.22
 

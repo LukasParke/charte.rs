@@ -1,4 +1,4 @@
-module example.com/cheart/muxfixture
+module charte.rs/muxfixture
 
 go 1.22
 

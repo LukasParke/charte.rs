@@ -1,7 +1,7 @@
 [
   {
     "schema_version": 1,
-    "code": "CHEART_GO_MUX_HOST_MATCHER",
+    "code": "CHARTE_RS_GO_MUX_HOST_MATCHER",
     "severity": "warning",
     "message": "host matchers are retained as route diagnostics and extensions when possible",
     "adapter_id": "go/mux",

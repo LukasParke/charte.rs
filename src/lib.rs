@@ -24,7 +24,7 @@ use thiserror::Error;
 use workspace::discover_workspace;
 
 #[derive(Debug, Error)]
-pub enum CheartError {
+pub enum CharteRsError {
     #[error("workspace discovery failed: {0}")]
     Workspace(#[from] workspace::WorkspaceError),
     #[error("go parsing failed: {0}")]
@@ -45,14 +45,14 @@ pub struct GenerationResult {
     pub openapi: Value,
 }
 
-pub fn generate(repo_root: impl AsRef<Path>) -> Result<GenerationResult, CheartError> {
+pub fn generate(repo_root: impl AsRef<Path>) -> Result<GenerationResult, CharteRsError> {
     generate_with_options(repo_root, GenerateOptions::default())
 }
 
 pub fn generate_with_options(
     repo_root: impl AsRef<Path>,
     options: GenerateOptions,
-) -> Result<GenerationResult, CheartError> {
+) -> Result<GenerationResult, CharteRsError> {
     let workspace = discover_workspace(repo_root.as_ref(), &options)?;
     let adapter = MuxAdapter::default();
     let mut facts = Vec::new();
@@ -107,7 +107,7 @@ pub fn generate_with_options(
     })
 }
 
-pub fn to_pretty_json(value: &impl serde::Serialize) -> Result<String, CheartError> {
+pub fn to_pretty_json(value: &impl serde::Serialize) -> Result<String, CharteRsError> {
     let mut json = serde_json::to_string_pretty(value)?;
     json.push('\n');
     Ok(json)

@@ -1,4 +1,4 @@
-module github.com/cheart/cheart/tools/cheart-go
+module charte.rs/tools/charte-go
 
 go 1.23.0
 

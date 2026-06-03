@@ -39,7 +39,7 @@ impl GoModuleGraph {
             match run_go_list(root) {
                 Ok(packages) => graph.go_list_packages = packages,
                 Err(message) => diagnostics.push(Diagnostic::warning(
-                    "CHEART_GO_LIST_FAILED",
+                    "CHARTE_RS_GO_LIST_FAILED",
                     message,
                     None,
                     None,

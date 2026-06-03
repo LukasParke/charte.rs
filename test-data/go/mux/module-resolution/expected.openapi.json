@@ -5,10 +5,10 @@
         "properties": {
           "email": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
-                "byte_end": 340,
-                "byte_start": 259,
+                "byte_end": 331,
+                "byte_start": 250,
                 "end_column": 2,
                 "end_line": 14,
                 "extraction_reason": "go_struct_field",
@@ -21,10 +21,10 @@
           },
           "id": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
-                "byte_end": 340,
-                "byte_start": 259,
+                "byte_end": 331,
+                "byte_start": 250,
                 "end_column": 2,
                 "end_line": 14,
                 "extraction_reason": "go_struct_field",
@@ -41,11 +41,11 @@
           "email"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
-            "byte_end": 340,
-            "byte_start": 259,
+            "byte_end": 331,
+            "byte_start": 250,
             "end_column": 2,
             "end_line": 14,
             "extraction_reason": "go_type_declaration",
@@ -60,10 +60,10 @@
         "properties": {
           "appConfig": {
             "$ref": "#/components/schemas/ModelsConfig",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
-                "byte_end": 252,
-                "byte_start": 88,
+                "byte_end": 243,
+                "byte_start": 79,
                 "end_column": 2,
                 "end_line": 9,
                 "extraction_reason": "go_struct_field",
@@ -76,10 +76,10 @@
           },
           "dbConfig": {
             "$ref": "#/components/schemas/DatabaseConfig",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
-                "byte_end": 252,
-                "byte_start": 88,
+                "byte_end": 243,
+                "byte_start": 79,
                 "end_column": 2,
                 "end_line": 9,
                 "extraction_reason": "go_struct_field",
@@ -92,10 +92,10 @@
           },
           "email": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
-                "byte_end": 252,
-                "byte_start": 88,
+                "byte_end": 243,
+                "byte_start": 79,
                 "end_column": 2,
                 "end_line": 9,
                 "extraction_reason": "go_struct_field",
@@ -113,11 +113,11 @@
           "dbConfig"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
-            "byte_end": 252,
-            "byte_start": 88,
+            "byte_end": 243,
+            "byte_start": 79,
             "end_column": 2,
             "end_line": 9,
             "extraction_reason": "go_type_declaration",
@@ -132,7 +132,7 @@
         "properties": {
           "tableName": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 77,
                 "byte_start": 23,
@@ -151,8 +151,8 @@
           "tableName"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 77,
             "byte_start": 23,
@@ -170,10 +170,10 @@
         "properties": {
           "mode": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
-                "byte_end": 391,
-                "byte_start": 347,
+                "byte_end": 382,
+                "byte_start": 338,
                 "end_column": 2,
                 "end_line": 18,
                 "extraction_reason": "go_struct_field",
@@ -189,11 +189,11 @@
           "mode"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
-            "byte_end": 391,
-            "byte_start": 347,
+            "byte_end": 382,
+            "byte_start": 338,
             "end_column": 2,
             "end_line": 18,
             "extraction_reason": "go_type_declaration",
@@ -224,11 +224,11 @@
             }
           },
           "required": true,
-          "x-cheart-confidence": "inferred",
-          "x-cheart-provenance": [
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
             {
-              "byte_end": 533,
-              "byte_start": 270,
+              "byte_end": 524,
+              "byte_start": 261,
               "end_column": 2,
               "end_line": 22,
               "extraction_reason": "go_json_decode_request_body",
@@ -251,12 +251,12 @@
             "description": "Created"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "createAccount",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "createAccount",
+        "x-charte.rs-provenance": [
           {
-            "byte_end": 233,
-            "byte_start": 177,
+            "byte_end": 224,
+            "byte_start": 168,
             "end_column": 58,
             "end_line": 13,
             "extraction_reason": "mux_handle_func_route",

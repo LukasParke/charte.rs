@@ -6,7 +6,7 @@ import (
 )
 
 type ResourceBase struct {
-	ID        string `json:"id"`
+	ID       string `json:"id"`
 	Revision int64  `json:"revision"`
 }
 
@@ -41,7 +41,7 @@ func (WirePayment) PaymentType() string {
 }
 
 type PaymentEnvelope struct {
-	ID      string        `json:"id"`
+	ID     string        `json:"id"`
 	Method PaymentMethod `json:"method"`
 }
 

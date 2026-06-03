@@ -1,4 +1,4 @@
-module example.com/cheart/chifixture
+module charte.rs/chifixture
 
 go 1.22
 

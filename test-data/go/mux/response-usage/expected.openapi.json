@@ -5,7 +5,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 139,
                 "byte_start": 94,
@@ -24,8 +24,8 @@
           "id"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 139,
             "byte_start": 94,
@@ -58,7 +58,7 @@
                   "properties": {
                     "status": {
                       "type": "string",
-                      "x-cheart-provenance": [
+                      "x-charte.rs-provenance": [
                         {
                           "byte_end": 0,
                           "byte_start": 0,
@@ -87,7 +87,7 @@
                   "const": "fixture",
                   "type": "string"
                 },
-                "x-cheart-provenance": [
+                "x-charte.rs-provenance": [
                   {
                     "byte_end": 604,
                     "byte_start": 427,
@@ -104,9 +104,9 @@
             }
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "createJob",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "createJob",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 226,
             "byte_start": 178,
@@ -132,8 +132,8 @@
             "schema": {
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 334,
                 "byte_start": 279,
@@ -164,9 +164,9 @@
             "description": "No Content"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "deleteJob",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "deleteJob",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 334,
             "byte_start": 279,
@@ -190,8 +190,8 @@
             "schema": {
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 277,
                 "byte_start": 228,
@@ -250,9 +250,9 @@
             "description": "Bad Request"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "getJob",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "getJob",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 277,
             "byte_start": 228,
@@ -289,7 +289,7 @@
                   "const": "/login",
                   "type": "string"
                 },
-                "x-cheart-provenance": [
+                "x-charte.rs-provenance": [
                   {
                     "byte_end": 1054,
                     "byte_start": 913,
@@ -306,9 +306,9 @@
             }
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "redirectToLogin",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "redirectToLogin",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 390,
             "byte_start": 336,

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"example.com/cheart/workmodels"
+	"charte.rs/workmodels"
 	"github.com/gorilla/mux"
 )
 

@@ -182,7 +182,7 @@ impl GoSemanticIndex {
             .iter()
             .map(|diagnostic| {
                 Diagnostic::warning(
-                    "CHEART_GO_SEMANTIC_DIAGNOSTIC",
+                    "CHARTE_RS_GO_SEMANTIC_DIAGNOSTIC",
                     diagnostic.message.clone(),
                     Some(ADAPTER_ID.to_string()),
                     diagnostic

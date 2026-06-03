@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"example.com/cheart/helperdep"
+	"charte.rs/helperdep"
 	"github.com/gorilla/mux"
 )
 

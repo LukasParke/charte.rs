@@ -34,7 +34,7 @@ wheels = [
 ]
 
 [[package]]
-name = "cheart-fastapi-fixture"
+name = "charte-rs-fastapi-fixture"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

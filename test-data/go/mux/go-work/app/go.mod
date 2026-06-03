@@ -1,10 +1,10 @@
-module example.com/cheart/workapp
+module charte.rs/workapp
 
 go 1.22
 
 require (
-	example.com/cheart/workmodels v0.0.0
+	charte.rs/workmodels v0.0.0
 	github.com/gorilla/mux v1.8.1
 )
 
-replace example.com/cheart/workmodels => ../models
+replace charte.rs/workmodels => ../models

@@ -5,7 +5,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 261,
                 "byte_start": 213,
@@ -24,8 +24,8 @@
           "id"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 261,
             "byte_start": 213,
@@ -62,9 +62,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "inline_b9b7b6f3c96b8468",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "inline_b9b7b6f3c96b8468",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 569,
             "byte_start": 338,
@@ -91,8 +91,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -139,9 +139,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -154,15 +154,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -189,8 +189,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -237,9 +237,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -252,15 +252,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -287,8 +287,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -335,9 +335,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -350,15 +350,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -385,8 +385,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -433,9 +433,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -448,15 +448,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -483,8 +483,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -531,9 +531,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -546,15 +546,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -581,8 +581,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -629,9 +629,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -644,15 +644,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -679,8 +679,8 @@
               "pattern": ".*",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -727,9 +727,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "__static_file_server_02b7d59a161628f7",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 754,
             "byte_start": 655,
@@ -742,15 +742,15 @@
             "start_line": 32
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "path_pattern",
               "name": "filePath",
               "pattern": ".*"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 754,
                 "byte_start": 655,
@@ -786,7 +786,7 @@
                   "const": "application/json",
                   "type": "string"
                 },
-                "x-cheart-provenance": [
+                "x-charte.rs-provenance": [
                   {
                     "byte_end": 1086,
                     "byte_start": 909,
@@ -803,9 +803,9 @@
             }
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "wrappedHandler",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "wrappedHandler",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 653,
             "byte_start": 571,
@@ -821,11 +821,11 @@
       }
     }
   },
-  "x-cheart-diagnostics": [
+  "x-charte.rs-diagnostics": [
     {
       "adapter_id": "go/mux",
       "affects_output_validity": false,
-      "code": "CHEART_GO_MUX_UNRESOLVED_REQUEST_BODY_TARGET",
+      "code": "CHARTE_RS_GO_MUX_UNRESOLVED_REQUEST_BODY_TARGET",
       "message": "request body decode target `request` could not be resolved",
       "schema_version": 1,
       "severity": "warning",

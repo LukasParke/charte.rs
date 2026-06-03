@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"example.com/cheart/muxdocqualitygaps/internal/model"
+	"charte.rs/muxdocqualitygaps/internal/model"
 )
 
 type WebHandlerTestCase struct {

@@ -23,4 +23,4 @@ run:
 
 .PHONY: clean
 clean:
-	rm -f target/debug/cheart
+	rm -f target/debug/charte-rs

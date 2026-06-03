@@ -1,3 +1,3 @@
-module example.com/cheart/helperdep
+module charte.rs/helperdep
 
 go 1.22

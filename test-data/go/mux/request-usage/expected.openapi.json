@@ -5,7 +5,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 144,
                 "byte_start": 87,
@@ -24,8 +24,8 @@
           "name"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 144,
             "byte_start": 87,
@@ -43,7 +43,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 199,
                 "byte_start": 151,
@@ -62,8 +62,8 @@
           "id"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 199,
             "byte_start": 151,
@@ -97,8 +97,8 @@
             }
           },
           "required": true,
-          "x-cheart-confidence": "inferred",
-          "x-cheart-provenance": [
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
             {
               "byte_end": 891,
               "byte_start": 665,
@@ -124,9 +124,9 @@
             "description": "Created"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "createWidget",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "createWidget",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 349,
             "byte_start": 295,
@@ -152,8 +152,8 @@
             "schema": {
               "type": "string"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 663,
                 "byte_start": 386,
@@ -174,8 +174,8 @@
             "schema": {
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 293,
                 "byte_start": 238,
@@ -218,8 +218,8 @@
             "schema": {
               "type": "string"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 663,
                 "byte_start": 386,
@@ -240,8 +240,8 @@
             "schema": {
               "type": "string"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 663,
                 "byte_start": 386,
@@ -268,9 +268,9 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "getWidget",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "getWidget",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 293,
             "byte_start": 238,

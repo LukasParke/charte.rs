@@ -1,4 +1,4 @@
-module example.com/cheart/muxinlineprefixdynamic
+module charte.rs/muxinlineprefixdynamic
 
 go 1.22
 

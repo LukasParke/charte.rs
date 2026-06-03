@@ -1,6 +1,6 @@
 package models
 
-import "example.com/cheart/muxmoduleresolution/internal/database"
+import "charte.rs/muxmoduleresolution/internal/database"
 
 type CreateAccountRequest struct {
 	Email     string          `json:"email"`

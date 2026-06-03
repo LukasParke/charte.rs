@@ -26,7 +26,7 @@ These fixtures define the current supported surface for the `go/mux` adapter.
 - Text responses from `fmt.Fprint` and `fmt.Fprintf`.
 - Response headers and static header values from `w.Header().Set` and `w.Header().Add`.
 - Go model schemas from local module source, including structs, exported field filtering, JSON tags, nullable pointers, slices, maps, primitive aliases, enum aliases from typed string constants, embedded field promotion, validation/binding tags, well-known `time`, `json.RawMessage`, and UUID-shaped types, and same-package cross-file references.
-- Router middleware from `Use(...)`, including helper-call middleware such as `RequireRights(...)`, subrouter inheritance, and rendering as `x-cheart-middleware`.
+- Router middleware from `Use(...)`, including helper-call middleware such as `RequireRights(...)`, subrouter inheritance, and rendering as `x-charte.rs-middleware`.
 - Resolvable middleware short-circuit response/header effects before `next.ServeHTTP`, CORS/common header inference, and high-confidence or name-inferred auth promotion to OpenAPI `security`.
 - Bearer auth middleware, anonymous middleware, OAuth-style claim/scope middleware, token parser/claim population hints, and request signature validation from generic Go middleware shapes.
 - OpenAPI schema composition for embedded structs (`allOf`), safe interface variants (`oneOf` with discriminator), and permissive dynamic values (`anyOf`) when the source type supports a stable interpretation.
@@ -37,13 +37,13 @@ These fixtures define the current supported surface for the `go/mux` adapter.
 - Host and scheme matchers rendered as operation-level OpenAPI `servers` when unambiguous, with server variables for mux host templates.
 - Query and header matcher values rendered as parameter `const` constraints; key-only matchers still become required parameters.
 - Route `Name(...)` values used as preferred `operationId` inputs when unique; method-value handler operation IDs are normalized to omit receiver variables.
-- Host, scheme, query, header, route-name, path-pattern, and custom matcher facts retained as `x-cheart-route-constraints`.
+- Host, scheme, query, header, route-name, path-pattern, and custom matcher facts retained as `x-charte.rs-route-constraints`.
 - Package-level string constants, simple local string variables, and simple string concatenations for route paths.
 - Package-qualified DTO resolution through local imports, including `internal/...` packages.
 - Multi-module workspace resolution through `go.work` use entries.
 - Local `replace` and explicit `vendored-source` resolver mode for DTO packages stored under `vendor/`.
 - GOOS, GOARCH, `//go:build`, legacy `// +build`, and optional generated-source filtering during workspace discovery.
-- `tools/cheart-go` helper integration in `resolved` mode for package graph type facts, struct fields, tags, embeds, aliases, generics-visible underlying types, and dependency DTOs.
+- `tools/charte-go` helper integration in `resolved` mode for package graph type facts, struct fields, tags, embeds, aliases, generics-visible underlying types, and dependency DTOs.
 - Component schema and schema-property provenance in rendered OpenAPI, with public OpenAPI components pruned to schemas transitively reachable from operations.
 
 ## Known Unsupported Or Partial Cases
@@ -55,5 +55,5 @@ These fixtures define the current supported surface for the `go/mux` adapter.
 - The `security-polymorphism` fixture captures anonymized auth/JWT/request-signature and schema composition patterns using native Go mux middleware and DTOs. It also intentionally includes stacked auth middleware, constant-based required claims, and structured error-envelope helpers so remaining documentation-quality gaps are visible in goldens.
 - Build tags are handled conservatively; full cgo and complex conditional compilation are not modeled.
 - Middleware analysis only scans behavior before an obvious `ServeHTTP` handoff.
-- Complex dynamic routes such as `fmt.Sprintf`, environment-driven paths, and function-call-derived paths emit `CHEART_GO_MUX_DYNAMIC_PATH`; stable literal prefixes are only partially represented.
+- Complex dynamic routes such as `fmt.Sprintf`, environment-driven paths, and function-call-derived paths emit `CHARTE_RS_GO_MUX_DYNAMIC_PATH`; stable literal prefixes are only partially represented.
 - Deep Go semantics such as cgo-conditional files, build constraints beyond common tags, and highly dynamic generic/helper patterns remain partial.

@@ -1,4 +1,4 @@
-module example.com/cheart/muxmoduleresolution
+module charte.rs/muxmoduleresolution
 
 go 1.22
 

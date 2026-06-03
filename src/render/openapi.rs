@@ -16,7 +16,10 @@ struct OpenApiDocument {
     paths: BTreeMap<String, BTreeMap<String, OpenApiOperation>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     components: Option<OpenApiComponents>,
-    #[serde(rename = "x-cheart-diagnostics", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        rename = "x-charte.rs-diagnostics",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     diagnostics: Vec<Value>,
 }
 
@@ -35,16 +38,19 @@ struct OpenApiOperation {
     #[serde(rename = "requestBody", skip_serializing_if = "Option::is_none")]
     request_body: Option<Value>,
     responses: BTreeMap<String, OpenApiResponse>,
-    #[serde(rename = "x-cheart-handler")]
+    #[serde(rename = "x-charte.rs-handler")]
     handler: String,
-    #[serde(rename = "x-cheart-confidence")]
+    #[serde(rename = "x-charte.rs-confidence")]
     confidence: String,
-    #[serde(rename = "x-cheart-provenance")]
+    #[serde(rename = "x-charte.rs-provenance")]
     provenance: Vec<Value>,
-    #[serde(rename = "x-cheart-middleware", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        rename = "x-charte.rs-middleware",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     middleware: Vec<Value>,
     #[serde(
-        rename = "x-cheart-route-constraints",
+        rename = "x-charte.rs-route-constraints",
         skip_serializing_if = "Vec::is_empty"
     )]
     route_constraints: Vec<Value>,
@@ -52,7 +58,7 @@ struct OpenApiOperation {
     servers: Vec<Value>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     security: Vec<Value>,
-    #[serde(rename = "x-cheart-security", skip_serializing_if = "Vec::is_empty")]
+    #[serde(rename = "x-charte.rs-security", skip_serializing_if = "Vec::is_empty")]
     security_metadata: Vec<Value>,
 }
 
@@ -85,7 +91,7 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                     header.name.clone(),
                     json!({
                         "schema": render_header_schema(&header.name, header.value.as_deref()),
-                        "x-cheart-provenance": header.source_spans,
+                        "x-charte.rs-provenance": header.source_spans,
                     }),
                 );
             }
@@ -126,8 +132,8 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                             "in": parameter_location(parameter.location.clone()),
                             "required": parameter.required,
                             "schema": render_schema_ref(&parameter.schema),
-                            "x-cheart-confidence": format!("{:?}", parameter.confidence).to_ascii_lowercase(),
-                            "x-cheart-provenance": parameter.source_spans,
+                            "x-charte.rs-confidence": format!("{:?}", parameter.confidence).to_ascii_lowercase(),
+                            "x-charte.rs-provenance": parameter.source_spans,
                         })
                     })
                     .collect(),
@@ -139,8 +145,8 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                                 "schema": render_schema_ref(&request_body.schema)
                             }
                         },
-                        "x-cheart-confidence": format!("{:?}", request_body.confidence).to_ascii_lowercase(),
-                        "x-cheart-provenance": request_body.source_spans,
+                        "x-charte.rs-confidence": format!("{:?}", request_body.confidence).to_ascii_lowercase(),
+                        "x-charte.rs-provenance": request_body.source_spans,
                     })
                 }),
                 responses,
@@ -159,8 +165,8 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                             "name": middleware.name,
                             "router": middleware.router,
                             "order": middleware.order,
-                            "x-cheart-confidence": format!("{:?}", middleware.confidence).to_ascii_lowercase(),
-                            "x-cheart-provenance": middleware.source_spans,
+                            "x-charte.rs-confidence": format!("{:?}", middleware.confidence).to_ascii_lowercase(),
+                            "x-charte.rs-provenance": middleware.source_spans,
                         })
                     })
                     .collect(),
@@ -170,8 +176,8 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                     .map(|constraint| {
                         json!({
                             "constraint": constraint.constraint,
-                            "x-cheart-confidence": format!("{:?}", constraint.confidence).to_ascii_lowercase(),
-                            "x-cheart-provenance": constraint.source_spans,
+                            "x-charte.rs-confidence": format!("{:?}", constraint.confidence).to_ascii_lowercase(),
+                            "x-charte.rs-provenance": constraint.source_spans,
                         })
                     })
                     .collect(),
@@ -181,8 +187,8 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                     .map(|server| {
                         let mut value = json!({
                             "url": server.url,
-                            "x-cheart-confidence": format!("{:?}", server.confidence).to_ascii_lowercase(),
-                            "x-cheart-provenance": server.source_spans,
+                            "x-charte.rs-confidence": format!("{:?}", server.confidence).to_ascii_lowercase(),
+                            "x-charte.rs-provenance": server.source_spans,
                         });
                         if !server.variables.is_empty() {
                             value["variables"] = to_value(&server.variables).unwrap_or(Value::Null);
@@ -215,13 +221,13 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                     let mut schema = render_schema(&component.schema);
                     if let Value::Object(ref mut object) = schema {
                         object.insert(
-                            "x-cheart-confidence".to_string(),
+                            "x-charte.rs-confidence".to_string(),
                             Value::String(
                                 format!("{:?}", component.confidence).to_ascii_lowercase(),
                             ),
                         );
                         object.insert(
-                            "x-cheart-provenance".to_string(),
+                            "x-charte.rs-provenance".to_string(),
                             to_value(&component.source_spans).unwrap_or(Value::Null),
                         );
                     }
@@ -400,7 +406,7 @@ fn render_schema_property(property: &SchemaProperty) -> Value {
     let mut value = render_schema_ref(&property.schema);
     if let Value::Object(ref mut object) = value {
         object.insert(
-            "x-cheart-provenance".to_string(),
+            "x-charte.rs-provenance".to_string(),
             to_value(&property.source_spans).unwrap_or(Value::Null),
         );
     }

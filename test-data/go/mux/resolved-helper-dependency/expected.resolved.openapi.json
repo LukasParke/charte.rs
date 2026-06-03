@@ -5,7 +5,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 77,
                 "byte_start": 24,
@@ -24,8 +24,8 @@
           "name"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 77,
             "byte_start": 24,
@@ -43,7 +43,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 134,
                 "byte_start": 84,
@@ -62,8 +62,8 @@
           "id"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 134,
             "byte_start": 84,
@@ -97,11 +97,11 @@
             }
           },
           "required": true,
-          "x-cheart-confidence": "inferred",
-          "x-cheart-provenance": [
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
             {
-              "byte_end": 462,
-              "byte_start": 245,
+              "byte_end": 453,
+              "byte_start": 236,
               "end_column": 2,
               "end_line": 21,
               "extraction_reason": "go_json_decode_request_body",
@@ -124,12 +124,12 @@
             "description": "OK"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "createExternal",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "createExternal",
+        "x-charte.rs-provenance": [
           {
-            "byte_end": 208,
-            "byte_start": 151,
+            "byte_end": 199,
+            "byte_start": 142,
             "end_column": 59,
             "end_line": 13,
             "extraction_reason": "mux_handle_func_route",

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"example.com/cheart/sharedmodels"
+	"charte.rs/sharedmodels"
 	"github.com/gorilla/mux"
 )
 

@@ -7,8 +7,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"example.com/cheart/muxsecuritypolymorphism/internal/authmw"
-	"example.com/cheart/muxsecuritypolymorphism/internal/model"
+	"charte.rs/muxsecuritypolymorphism/internal/authmw"
+	"charte.rs/muxsecuritypolymorphism/internal/model"
 )
 
 type staticValidator struct{}

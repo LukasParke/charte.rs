@@ -1,4 +1,4 @@
-module example.com/cheart/muxresponseusage
+module charte.rs/muxresponseusage
 
 go 1.22
 

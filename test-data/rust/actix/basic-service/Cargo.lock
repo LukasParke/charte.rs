@@ -308,7 +308,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "cheart-actix-fixture"
+name = "charte-rs-actix-fixture"
 version = "0.1.0"
 dependencies = [
  "actix-web",

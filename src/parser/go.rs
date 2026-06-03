@@ -63,7 +63,7 @@ fn collect_parse_errors(
 ) {
     if node.is_error() || node.is_missing() {
         diagnostics.push(Diagnostic::warning(
-            "CHEART_GO_PARSE_ERROR",
+            "CHARTE_RS_GO_PARSE_ERROR",
             "tree-sitter reported a parse error or missing node",
             None,
             Some(SourceSpan::from_node(

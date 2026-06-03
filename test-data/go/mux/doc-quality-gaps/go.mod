@@ -1,4 +1,4 @@
-module example.com/cheart/muxdocqualitygaps
+module charte.rs/muxdocqualitygaps
 
 go 1.22
 

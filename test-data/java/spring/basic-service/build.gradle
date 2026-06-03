@@ -3,7 +3,7 @@ plugins {
     id 'org.springframework.boot' version '3.3.5'
 }
 
-group = 'com.example.cheart'
+group = 'rs.charte.example'
 version = '0.1.0'
 
 java {

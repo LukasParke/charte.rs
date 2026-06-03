@@ -1020,7 +1020,7 @@ Adapter development should start from these fixtures. The workflow should be: ad
 
 ## Open Questions
 
-- Should configuration live in `cheart.toml`, command-line flags, or both?
+- Should configuration live in `charte.rs.toml`, command-line flags, or both?
 - Should the first renderer target OpenAPI 3.1 only, or support 3.0 from the start?
 - How should the tool expose low-confidence findings: comments, diagnostics file, OpenAPI extensions, or all three?
 - Should adapters attempt limited cross-file symbol resolution in the first version, or stay file-local until route extraction is stable?

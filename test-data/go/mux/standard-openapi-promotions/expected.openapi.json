@@ -26,8 +26,8 @@
               "const": "debug",
               "type": "string"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -49,8 +49,8 @@
               "pattern": "[0-9]+",
               "type": "string"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -94,8 +94,8 @@
               "const": "v1",
               "type": "string"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -118,7 +118,7 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "x-cheart-provenance": [
+                      "x-charte.rs-provenance": [
                         {
                           "byte_end": 0,
                           "byte_start": 0,
@@ -147,7 +147,7 @@
                   "const": "application/json",
                   "type": "string"
                 },
-                "x-cheart-provenance": [
+                "x-charte.rs-provenance": [
                   {
                     "byte_end": 1065,
                     "byte_start": 924,
@@ -181,7 +181,7 @@
                   "const": "https://example.com",
                   "type": "string"
                 },
-                "x-cheart-provenance": [
+                "x-charte.rs-provenance": [
                   {
                     "byte_end": 922,
                     "byte_start": 646,
@@ -201,7 +201,7 @@
                   "format": "int64",
                   "type": "integer"
                 },
-                "x-cheart-provenance": [
+                "x-charte.rs-provenance": [
                   {
                     "byte_end": 922,
                     "byte_start": 646,
@@ -231,8 +231,8 @@
                 "default": "example"
               }
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -258,15 +258,15 @@
             ]
           }
         ],
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "getUser",
-        "x-cheart-middleware": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "getUser",
+        "x-charte.rs-middleware": [
           {
             "name": "authMiddleware",
             "order": 0,
             "router": "r",
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 139,
                 "byte_start": 102,
@@ -284,8 +284,8 @@
             "name": "corsMiddleware",
             "order": 1,
             "router": "r",
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 139,
                 "byte_start": 102,
@@ -300,7 +300,7 @@
             ]
           }
         ],
-        "x-cheart-provenance": [
+        "x-charte.rs-provenance": [
           {
             "byte_end": 330,
             "byte_start": 141,
@@ -313,14 +313,14 @@
             "start_line": 12
           }
         ],
-        "x-cheart-route-constraints": [
+        "x-charte.rs-route-constraints": [
           {
             "constraint": {
               "kind": "host",
               "value": "{tenant}.api.example.com"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -339,8 +339,8 @@
               "kind": "scheme",
               "value": "https"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -360,8 +360,8 @@
               "name": "version",
               "value": "v1"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -381,8 +381,8 @@
               "name": "X-Mode",
               "value": "debug"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -402,8 +402,8 @@
               "name": "id",
               "pattern": "[0-9]+"
             },
-            "x-cheart-confidence": "exact",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -422,8 +422,8 @@
               "kind": "name",
               "value": "get-user-by-id"
             },
-            "x-cheart-confidence": "inferred",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 330,
                 "byte_start": 141,
@@ -442,8 +442,8 @@
               "kind": "custom_matcher",
               "name": "middleware_auth:authMiddleware"
             },
-            "x-cheart-confidence": "partial",
-            "x-cheart-provenance": [
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 139,
                 "byte_start": 102,
@@ -458,7 +458,7 @@
             ]
           }
         ],
-        "x-cheart-security": [
+        "x-charte.rs-security": [
           {
             "claim_mappings": [
               {
@@ -529,11 +529,11 @@
       }
     }
   },
-  "x-cheart-diagnostics": [
+  "x-charte.rs-diagnostics": [
     {
       "adapter_id": "go/mux",
       "affects_output_validity": false,
-      "code": "CHEART_GO_MUX_HOST_MATCHER",
+      "code": "CHARTE_RS_GO_MUX_HOST_MATCHER",
       "message": "host matchers are retained as route diagnostics and extensions when possible",
       "schema_version": 1,
       "severity": "warning",

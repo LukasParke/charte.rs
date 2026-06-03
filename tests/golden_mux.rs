@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use cheart::{
+use charte_rs::{
     config::{GenerateOptions, ResolverMode},
     generate, generate_with_options, to_pretty_json,
 };

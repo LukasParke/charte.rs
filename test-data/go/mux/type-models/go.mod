@@ -1,4 +1,4 @@
-module example.com/cheart/muxtypemodels
+module charte.rs/muxtypemodels
 
 go 1.22
 

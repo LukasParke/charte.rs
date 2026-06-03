@@ -8,10 +8,10 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"example.com/cheart/muxdocqualitygaps/internal/model"
-	"example.com/cheart/muxdocqualitygaps/internal/platformweb"
-	"example.com/cheart/muxdocqualitygaps/internal/storage"
-	"example.com/cheart/muxdocqualitygaps/internal/warehouse"
+	"charte.rs/muxdocqualitygaps/internal/model"
+	"charte.rs/muxdocqualitygaps/internal/platformweb"
+	"charte.rs/muxdocqualitygaps/internal/storage"
+	"charte.rs/muxdocqualitygaps/internal/warehouse"
 )
 
 type Application struct {

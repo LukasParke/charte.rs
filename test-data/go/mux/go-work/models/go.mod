@@ -1,3 +1,3 @@
-module example.com/cheart/workmodels
+module charte.rs/workmodels
 
 go 1.22

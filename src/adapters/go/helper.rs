@@ -7,7 +7,7 @@ use std::{
 };
 
 pub fn run_go_helper(input: &[u8]) -> Option<Vec<u8>> {
-    let helper_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tools/cheart-go");
+    let helper_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tools/charte-go");
     let executable = helper_executable_path();
     if needs_rebuild(&helper_dir, &executable) && !build_helper(&helper_dir, &executable) {
         return run_helper_with_go_run(&helper_dir, input);
@@ -19,7 +19,7 @@ fn helper_executable_path() -> PathBuf {
     let suffix = std::env::consts::EXE_SUFFIX;
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("target")
-        .join(format!("cheart-go-helper{suffix}"))
+        .join(format!("charte-go-helper{suffix}"))
 }
 
 fn needs_rebuild(helper_dir: &Path, executable: &Path) -> bool {

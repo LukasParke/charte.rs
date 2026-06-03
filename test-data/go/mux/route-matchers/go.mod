@@ -1,4 +1,4 @@
-module example.com/cheart/muxroutematchers
+module charte.rs/muxroutematchers
 
 go 1.22
 

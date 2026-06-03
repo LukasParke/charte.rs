@@ -1,4 +1,4 @@
-module example.com/cheart/muxrequestusage
+module charte.rs/muxrequestusage
 
 go 1.22
 

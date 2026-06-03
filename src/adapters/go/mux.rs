@@ -241,7 +241,7 @@ fn handle_expression_statement(
 
     if chain.has_call("Host") {
         context.warn(
-            "CHEART_GO_MUX_HOST_MATCHER",
+            "CHARTE_RS_GO_MUX_HOST_MATCHER",
             "host matchers are retained as route diagnostics and extensions when possible",
             node,
             "host_matcher",
@@ -280,7 +280,7 @@ fn handle_expression_statement(
         || chain.has_call("PathPrefix")
     {
         context.warn(
-            "CHEART_GO_MUX_DYNAMIC_PATH",
+            "CHARTE_RS_GO_MUX_DYNAMIC_PATH",
             "route path expression could not be resolved to a stable literal path",
             node,
             "go_mux_dynamic_path",
@@ -342,7 +342,7 @@ fn extract_handler_facts(context: &mut ExtractionContext<'_>, go_index: &GoIndex
             SymbolResolution::Resolved(function) => function,
             SymbolResolution::Ambiguous => {
                 context.diagnostics.push(Diagnostic::warning(
-                    "CHEART_GO_SYMBOL_AMBIGUOUS_HANDLER",
+                    "CHARTE_RS_GO_SYMBOL_AMBIGUOUS_HANDLER",
                     format!(
                         "handler `{}` matched multiple indexed Go functions",
                         route.handler
@@ -394,7 +394,7 @@ fn extract_handler_facts(context: &mut ExtractionContext<'_>, go_index: &GoIndex
                     continue;
                 }
                 context.diagnostics.push(Diagnostic::warning(
-                    "CHEART_GO_MUX_UNRESOLVED_HANDLER",
+                    "CHARTE_RS_GO_MUX_UNRESOLVED_HANDLER",
                     format!(
                         "handler `{}` could not be resolved in indexed Go source",
                         route.handler
@@ -471,7 +471,7 @@ fn extract_middleware_effects(context: &mut ExtractionContext<'_>, go_index: &Go
                     );
                 } else {
                     context.diagnostics.push(Diagnostic::warning(
-                        "CHEART_GO_MUX_UNRESOLVED_MIDDLEWARE_EFFECTS",
+                        "CHARTE_RS_GO_MUX_UNRESOLVED_MIDDLEWARE_EFFECTS",
                         format!(
                             "middleware `{}` may affect responses, auth, or headers but could not be analyzed",
                             middleware.middleware
@@ -1511,7 +1511,7 @@ fn extract_request_body(
     {
         let Some(go_type) = variable_types.get(&target) else {
             context.diagnostics.push(Diagnostic::warning(
-                "CHEART_GO_MUX_UNRESOLVED_REQUEST_BODY_TARGET",
+                "CHARTE_RS_GO_MUX_UNRESOLVED_REQUEST_BODY_TARGET",
                 format!("request body decode target `{target}` could not be resolved"),
                 Some(ADAPTER_ID.to_string()),
                 Some(function.source_span.clone()),
@@ -1576,7 +1576,7 @@ fn extract_request_body(
         && !function.source.contains("json.Unmarshal(")
     {
         context.diagnostics.push(Diagnostic::warning(
-            "CHEART_GO_MUX_AMBIGUOUS_BODY_READER",
+            "CHARTE_RS_GO_MUX_AMBIGUOUS_BODY_READER",
             "handler reads request body bytes but does not unmarshal into a resolvable type",
             Some(ADAPTER_ID.to_string()),
             Some(function.source_span.clone()),
@@ -2055,7 +2055,7 @@ fn push_route_constraints(
                     "mux_custom_matcher",
                 );
                 context.warn(
-                    "CHEART_GO_MUX_CUSTOM_MATCHER",
+                    "CHARTE_RS_GO_MUX_CUSTOM_MATCHER",
                     "custom mux matcher was retained as an extension but cannot be statically evaluated",
                     node,
                     "mux_custom_matcher",

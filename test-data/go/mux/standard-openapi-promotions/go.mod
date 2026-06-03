@@ -1,4 +1,4 @@
-module example.com/cheart/muxstandardopenapi
+module charte.rs/muxstandardopenapi
 
 go 1.22
 

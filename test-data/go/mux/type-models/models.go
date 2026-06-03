@@ -8,10 +8,10 @@ type Owner struct {
 }
 
 type ProjectRequest struct {
-	Name   string   `json:"name"`
-	Labels []Label  `json:"labels,omitempty"`
-	Owner  *Owner   `json:"owner"`
-	Secret string   `json:"-"`
+	Name    string  `json:"name"`
+	Labels  []Label `json:"labels,omitempty"`
+	Owner   *Owner  `json:"owner"`
+	Secret  string  `json:"-"`
 	private string
 }
 

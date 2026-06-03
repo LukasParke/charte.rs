@@ -3,13 +3,13 @@ use std::{fs, path::PathBuf};
 use clap::{Parser, Subcommand};
 
 use crate::{
-    CheartError,
+    CharteRsError,
     config::{GenerateOptions, GeneratedSourcePolicy, GoAnalyzerMode, ResolverMode},
     generate_with_options, to_pretty_json,
 };
 
 #[derive(Debug, Parser)]
-#[command(name = "cheart")]
+#[command(name = "charte.rs", bin_name = "charte.rs")]
 #[command(about = "Generate OpenAPI from source code")]
 pub struct Cli {
     #[command(subcommand)]
@@ -44,7 +44,7 @@ struct GenerateArgs {
     generated_source_policy: GeneratedSourcePolicy,
 }
 
-pub fn run() -> Result<(), CheartError> {
+pub fn run() -> Result<(), CharteRsError> {
     let cli = Cli::parse();
 
     match cli.command {
@@ -52,7 +52,7 @@ pub fn run() -> Result<(), CheartError> {
     }
 }
 
-fn generate_command(args: GenerateArgs) -> Result<(), CheartError> {
+fn generate_command(args: GenerateArgs) -> Result<(), CharteRsError> {
     let result = generate_with_options(
         &args.repo,
         GenerateOptions {

@@ -1,4 +1,4 @@
-module example.com/cheart/muxmiddleware
+module charte.rs/muxmiddleware
 
 go 1.22
 

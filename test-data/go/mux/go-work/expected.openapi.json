@@ -5,7 +5,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 80,
                 "byte_start": 25,
@@ -24,8 +24,8 @@
           "name"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 80,
             "byte_start": 25,
@@ -43,7 +43,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 162,
                 "byte_start": 87,
@@ -59,7 +59,7 @@
           },
           "name": {
             "type": "string",
-            "x-cheart-provenance": [
+            "x-charte.rs-provenance": [
               {
                 "byte_end": 162,
                 "byte_start": 87,
@@ -79,8 +79,8 @@
           "name"
         ],
         "type": "object",
-        "x-cheart-confidence": "inferred",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
           {
             "byte_end": 162,
             "byte_start": 87,
@@ -114,11 +114,11 @@
             }
           },
           "required": true,
-          "x-cheart-confidence": "inferred",
-          "x-cheart-provenance": [
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
             {
-              "byte_end": 499,
-              "byte_start": 239,
+              "byte_end": 490,
+              "byte_start": 230,
               "end_column": 2,
               "end_line": 22,
               "extraction_reason": "go_json_decode_request_body",
@@ -141,12 +141,12 @@
             "description": "Created"
           }
         },
-        "x-cheart-confidence": "exact",
-        "x-cheart-handler": "createTeam",
-        "x-cheart-provenance": [
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "createTeam",
+        "x-charte.rs-provenance": [
           {
-            "byte_end": 202,
-            "byte_start": 152,
+            "byte_end": 193,
+            "byte_start": 143,
             "end_column": 52,
             "end_line": 13,
             "extraction_reason": "mux_handle_func_route",
