@@ -1,0 +1,381 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "go/mux",
+    "method": "POST",
+    "path": "/invoices",
+    "handler": "createInvoice",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 154,
+      "byte_end": 210,
+      "start_line": 13,
+      "start_column": 2,
+      "end_line": 13,
+      "end_column": 58,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0004",
+    "adapter_id": "go/mux",
+    "handler": "createInvoice",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 247,
+      "byte_end": 523,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0005",
+    "adapter_id": "go/mux",
+    "route_id": "route-0001",
+    "handler": "createInvoice",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateInvoiceRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 247,
+      "byte_end": 523,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_decode_request_body"
+    },
+    "extraction_reason": "go_json_decode_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0006",
+    "adapter_id": "go/mux",
+    "route_id": "route-0001",
+    "handler": "createInvoice",
+    "status": "201",
+    "description": "Created",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 247,
+      "byte_end": 523,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_write_header_response"
+    },
+    "extraction_reason": "go_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0007",
+    "adapter_id": "go/mux",
+    "route_id": "route-0001",
+    "handler": "createInvoice",
+    "status": "201",
+    "description": "Created",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "InvoiceResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 247,
+      "byte_end": 523,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_encode_response"
+    },
+    "extraction_reason": "go_json_encode_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0002",
+    "adapter_id": "go/mux",
+    "name": "CreateInvoiceRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "vendor/example.com/cheart/sharedmodels/models.go",
+            "byte_start": 27,
+            "byte_end": 88,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "amount"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "vendor/example.com/cheart/sharedmodels/models.go",
+      "byte_start": 27,
+      "byte_end": 88,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0003",
+    "adapter_id": "go/mux",
+    "name": "InvoiceResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "vendor/example.com/cheart/sharedmodels/models.go",
+            "byte_start": 95,
+            "byte_end": 179,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 10,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "vendor/example.com/cheart/sharedmodels/models.go",
+            "byte_start": 95,
+            "byte_end": 179,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 10,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "amount"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "vendor/example.com/cheart/sharedmodels/models.go",
+      "byte_start": 95,
+      "byte_end": 179,
+      "start_line": 7,
+      "start_column": 6,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0008",
+    "adapter_id": "go/mux",
+    "name": "CreateInvoiceRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "vendor/example.com/cheart/sharedmodels/models.go",
+            "byte_start": 27,
+            "byte_end": 88,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "amount"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "vendor/example.com/cheart/sharedmodels/models.go",
+      "byte_start": 27,
+      "byte_end": 88,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0009",
+    "adapter_id": "go/mux",
+    "name": "InvoiceResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "vendor/example.com/cheart/sharedmodels/models.go",
+            "byte_start": 95,
+            "byte_end": 179,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 10,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "vendor/example.com/cheart/sharedmodels/models.go",
+            "byte_start": 95,
+            "byte_end": 179,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 10,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "amount"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "vendor/example.com/cheart/sharedmodels/models.go",
+      "byte_start": 95,
+      "byte_end": 179,
+      "start_line": 7,
+      "start_column": 6,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  }
+]

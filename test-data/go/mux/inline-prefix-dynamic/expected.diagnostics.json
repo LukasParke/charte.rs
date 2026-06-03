@@ -1,0 +1,21 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHEART_GO_MUX_UNRESOLVED_REQUEST_BODY_TARGET",
+    "severity": "warning",
+    "message": "request body decode target `request` could not be resolved",
+    "adapter_id": "go/mux",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 338,
+      "byte_end": 569,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 30,
+      "end_column": 20,
+      "node_kind": "expression_statement",
+      "extraction_reason": "go_inline_handler_literal"
+    },
+    "affects_output_validity": false
+  }
+]

@@ -1,0 +1,224 @@
+{
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/profile": {
+      "get": {
+        "operationId": "profile",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "profile",
+        "x-cheart-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 1,
+            "router": "api",
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 216,
+                "end_column": 25,
+                "end_line": 15,
+                "extraction_reason": "mux_router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 15
+              }
+            ]
+          },
+          {
+            "name": "traceMiddleware",
+            "order": 0,
+            "router": "api",
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 124,
+                "byte_start": 102,
+                "end_column": 24,
+                "end_line": 11,
+                "extraction_reason": "mux_router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              }
+            ]
+          }
+        ],
+        "x-cheart-provenance": [
+          {
+            "byte_end": 291,
+            "byte_start": 241,
+            "end_column": 52,
+            "end_line": 16,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 16
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "middleware_auth:authMiddleware"
+            },
+            "x-cheart-confidence": "partial",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 216,
+                "end_column": 25,
+                "end_line": 15,
+                "extraction_reason": "mux_router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 15
+              }
+            ]
+          }
+        ],
+        "x-cheart-security": [
+          {
+            "claim_mappings": [
+              {
+                "claim": "tenantId",
+                "required": true,
+                "target": "tenant_id",
+                "value_type": "string"
+              },
+              {
+                "claim": "organization",
+                "required": false,
+                "target": "organization",
+                "value_type": "string"
+              },
+              {
+                "claim": "region",
+                "required": false,
+                "target": "region",
+                "value_type": "string"
+              },
+              {
+                "claim": "subject",
+                "required": true,
+                "target": "subject",
+                "value_type": "string"
+              },
+              {
+                "claim": "scopes",
+                "required": false,
+                "target": "scopes",
+                "value_type": "array:string"
+              },
+              {
+                "claim": "authorities",
+                "required": false,
+                "target": "authorities",
+                "value_type": "array:string"
+              },
+              {
+                "claim": "clientId",
+                "required": false,
+                "target": "client_id",
+                "value_type": "string"
+              },
+              {
+                "claim": "expiresAt",
+                "required": false,
+                "target": "expires_at",
+                "value_type": "string:date-time"
+              },
+              {
+                "claim": "jwtId",
+                "required": false,
+                "target": "jwt_id",
+                "value_type": "string"
+              }
+            ],
+            "token_source": {
+              "location": "header",
+              "name": "Authorization",
+              "prefix": "Bearer"
+            },
+            "token_validation": {
+              "validates_expiration": false
+            }
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "health",
+        "x-cheart-middleware": [
+          {
+            "name": "traceMiddleware",
+            "order": 0,
+            "router": "r",
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 124,
+                "byte_start": 102,
+                "end_column": 24,
+                "end_line": 11,
+                "extraction_reason": "mux_router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              }
+            ]
+          }
+        ],
+        "x-cheart-provenance": [
+          {
+            "byte_end": 172,
+            "byte_start": 126,
+            "end_column": 48,
+            "end_line": 12,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ]
+      }
+    }
+  }
+}

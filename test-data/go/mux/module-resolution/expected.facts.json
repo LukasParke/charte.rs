@@ -1,0 +1,933 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0009",
+    "adapter_id": "go/mux",
+    "method": "POST",
+    "path": "/accounts",
+    "handler": "createAccount",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 177,
+      "byte_end": 233,
+      "start_line": 13,
+      "start_column": 2,
+      "end_line": 13,
+      "end_column": 58,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0014",
+    "adapter_id": "go/mux",
+    "handler": "createAccount",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 270,
+      "byte_end": 533,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0015",
+    "adapter_id": "go/mux",
+    "route_id": "route-0009",
+    "handler": "createAccount",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateAccountRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 270,
+      "byte_end": 533,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_decode_request_body"
+    },
+    "extraction_reason": "go_json_decode_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0016",
+    "adapter_id": "go/mux",
+    "route_id": "route-0009",
+    "handler": "createAccount",
+    "status": "201",
+    "description": "Created",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 270,
+      "byte_end": 533,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_write_header_response"
+    },
+    "extraction_reason": "go_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0017",
+    "adapter_id": "go/mux",
+    "route_id": "route-0009",
+    "handler": "createAccount",
+    "status": "201",
+    "description": "Created",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "AccountResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 270,
+      "byte_end": 533,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 22,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_encode_response"
+    },
+    "extraction_reason": "go_json_encode_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0001",
+    "adapter_id": "go/mux",
+    "name": "DatabaseConfig",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "tableName": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/database/database.go",
+            "byte_start": 23,
+            "byte_end": 77,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "tableName"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/database/database.go",
+      "byte_start": 23,
+      "byte_end": 77,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0002",
+    "adapter_id": "go/mux",
+    "name": "AccountResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 259,
+            "byte_end": 340,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 259,
+            "byte_end": 340,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 259,
+      "byte_end": 340,
+      "start_line": 11,
+      "start_column": 6,
+      "end_line": 14,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0003",
+    "adapter_id": "go/mux",
+    "name": "ModelsConfig",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 347,
+            "byte_end": 391,
+            "start_line": 16,
+            "start_column": 6,
+            "end_line": 18,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 347,
+      "byte_end": 391,
+      "start_line": 16,
+      "start_column": 6,
+      "end_line": 18,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0004",
+    "adapter_id": "go/mux",
+    "name": "CreateAccountRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "appConfig": {
+          "schema": {
+            "ref": {
+              "name": "ModelsConfig"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "dbConfig": {
+          "schema": {
+            "ref": {
+              "name": "DatabaseConfig"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "email",
+        "appConfig",
+        "dbConfig"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 88,
+      "byte_end": 252,
+      "start_line": 5,
+      "start_column": 6,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0005",
+    "adapter_id": "go/mux",
+    "name": "DatabaseConfig",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "tableName": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/database/database.go",
+            "byte_start": 23,
+            "byte_end": 77,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "tableName"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/database/database.go",
+      "byte_start": 23,
+      "byte_end": 77,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0006",
+    "adapter_id": "go/mux",
+    "name": "AccountResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 259,
+            "byte_end": 340,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 259,
+            "byte_end": 340,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 259,
+      "byte_end": 340,
+      "start_line": 11,
+      "start_column": 6,
+      "end_line": 14,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0007",
+    "adapter_id": "go/mux",
+    "name": "ModelsConfig",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 347,
+            "byte_end": 391,
+            "start_line": 16,
+            "start_column": 6,
+            "end_line": 18,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 347,
+      "byte_end": 391,
+      "start_line": 16,
+      "start_column": 6,
+      "end_line": 18,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0008",
+    "adapter_id": "go/mux",
+    "name": "CreateAccountRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "appConfig": {
+          "schema": {
+            "ref": {
+              "name": "ModelsConfig"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "dbConfig": {
+          "schema": {
+            "ref": {
+              "name": "DatabaseConfig"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "email",
+        "appConfig",
+        "dbConfig"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 88,
+      "byte_end": 252,
+      "start_line": 5,
+      "start_column": 6,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0010",
+    "adapter_id": "go/mux",
+    "name": "DatabaseConfig",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "tableName": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/database/database.go",
+            "byte_start": 23,
+            "byte_end": 77,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "tableName"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/database/database.go",
+      "byte_start": 23,
+      "byte_end": 77,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0011",
+    "adapter_id": "go/mux",
+    "name": "AccountResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 259,
+            "byte_end": 340,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 259,
+            "byte_end": 340,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 259,
+      "byte_end": 340,
+      "start_line": 11,
+      "start_column": 6,
+      "end_line": 14,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0012",
+    "adapter_id": "go/mux",
+    "name": "ModelsConfig",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 347,
+            "byte_end": 391,
+            "start_line": 16,
+            "start_column": 6,
+            "end_line": 18,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 347,
+      "byte_end": 391,
+      "start_line": 16,
+      "start_column": 6,
+      "end_line": 18,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0013",
+    "adapter_id": "go/mux",
+    "name": "CreateAccountRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "appConfig": {
+          "schema": {
+            "ref": {
+              "name": "ModelsConfig"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "dbConfig": {
+          "schema": {
+            "ref": {
+              "name": "DatabaseConfig"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "internal/models/models.go",
+            "byte_start": 88,
+            "byte_end": 252,
+            "start_line": 5,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "email",
+        "appConfig",
+        "dbConfig"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "internal/models/models.go",
+      "byte_start": 88,
+      "byte_end": 252,
+      "start_line": 5,
+      "start_column": 6,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  }
+]

@@ -1,0 +1,650 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "go/mux",
+    "method": "POST",
+    "path": "/jobs",
+    "handler": "createJob",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 178,
+      "byte_end": 226,
+      "start_line": 17,
+      "start_column": 2,
+      "end_line": 17,
+      "end_column": 50,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0002",
+    "adapter_id": "go/mux",
+    "method": "GET",
+    "path": "/jobs/{id}",
+    "handler": "getJob",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 228,
+      "byte_end": 277,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 51,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/mux",
+    "method": "DELETE",
+    "path": "/jobs/{id}",
+    "handler": "deleteJob",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 334,
+      "start_line": 19,
+      "start_column": 2,
+      "end_line": 19,
+      "end_column": 57,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0004",
+    "adapter_id": "go/mux",
+    "method": "GET",
+    "path": "/login",
+    "handler": "redirectToLogin",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 336,
+      "byte_end": 390,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 56,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0006",
+    "adapter_id": "go/mux",
+    "handler": "createJob",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 427,
+      "byte_end": 604,
+      "start_line": 24,
+      "start_column": 1,
+      "end_line": 28,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0010",
+    "adapter_id": "go/mux",
+    "handler": "getJob",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 606,
+      "byte_end": 814,
+      "start_line": 30,
+      "start_column": 1,
+      "end_line": 37,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0015",
+    "adapter_id": "go/mux",
+    "handler": "deleteJob",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 816,
+      "byte_end": 911,
+      "start_line": 39,
+      "start_column": 1,
+      "end_line": 41,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0018",
+    "adapter_id": "go/mux",
+    "handler": "redirectToLogin",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 913,
+      "byte_end": 1054,
+      "start_line": 43,
+      "start_column": 1,
+      "end_line": 46,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0011",
+    "adapter_id": "go/mux",
+    "route_id": "route-0002",
+    "handler": "getJob",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 228,
+      "byte_end": 277,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 51,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_path_template_parameter"
+    },
+    "extraction_reason": "mux_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0012",
+    "adapter_id": "go/mux",
+    "route_id": "route-0002",
+    "handler": "getJob",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 606,
+      "byte_end": 814,
+      "start_line": 30,
+      "start_column": 1,
+      "end_line": 37,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_mux_vars_parameter_usage"
+    },
+    "extraction_reason": "go_mux_vars_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0016",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
+    "handler": "deleteJob",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 334,
+      "start_line": 19,
+      "start_column": 2,
+      "end_line": 19,
+      "end_column": 57,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_path_template_parameter"
+    },
+    "extraction_reason": "mux_path_template_parameter"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0007",
+    "adapter_id": "go/mux",
+    "route_id": "route-0001",
+    "handler": "createJob",
+    "status": "202",
+    "description": "Accepted",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [
+      {
+        "name": "X-Job-System",
+        "value": "fixture",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 427,
+          "byte_end": 604,
+          "start_line": 24,
+          "start_column": 1,
+          "end_line": 28,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "go_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 427,
+      "byte_end": 604,
+      "start_line": 24,
+      "start_column": 1,
+      "end_line": 28,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_write_header_response"
+    },
+    "extraction_reason": "go_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0008",
+    "adapter_id": "go/mux",
+    "route_id": "route-0001",
+    "handler": "createJob",
+    "status": "202",
+    "description": "Accepted",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "",
+                "byte_start": 0,
+                "byte_end": 0,
+                "start_line": 0,
+                "start_column": 0,
+                "end_line": 0,
+                "end_column": 0,
+                "node_kind": "json_literal",
+                "extraction_reason": "go_raw_json_write_response"
+              }
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      }
+    },
+    "headers": [
+      {
+        "name": "X-Job-System",
+        "value": "fixture",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 427,
+          "byte_end": 604,
+          "start_line": 24,
+          "start_column": 1,
+          "end_line": 28,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "go_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 427,
+      "byte_end": 604,
+      "start_line": 24,
+      "start_column": 1,
+      "end_line": 28,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_raw_json_write_response"
+    },
+    "extraction_reason": "go_raw_json_write_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0009",
+    "adapter_id": "go/mux",
+    "route_id": "route-0001",
+    "handler": "createJob",
+    "status": "202",
+    "description": "Accepted",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [
+      {
+        "name": "X-Job-System",
+        "value": "fixture",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 427,
+          "byte_end": 604,
+          "start_line": 24,
+          "start_column": 1,
+          "end_line": 28,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "go_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 427,
+      "byte_end": 604,
+      "start_line": 24,
+      "start_column": 1,
+      "end_line": 28,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_raw_write_response"
+    },
+    "extraction_reason": "go_raw_write_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0013",
+    "adapter_id": "go/mux",
+    "route_id": "route-0002",
+    "handler": "getJob",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 606,
+      "byte_end": 814,
+      "start_line": 30,
+      "start_column": 1,
+      "end_line": 37,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_http_error_response"
+    },
+    "extraction_reason": "go_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0014",
+    "adapter_id": "go/mux",
+    "route_id": "route-0002",
+    "handler": "getJob",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "JobResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 606,
+      "byte_end": 814,
+      "start_line": 30,
+      "start_column": 1,
+      "end_line": 37,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_encode_response"
+    },
+    "extraction_reason": "go_json_encode_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0017",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
+    "handler": "deleteJob",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 816,
+      "byte_end": 911,
+      "start_line": 39,
+      "start_column": 1,
+      "end_line": 41,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_write_header_response"
+    },
+    "extraction_reason": "go_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0019",
+    "adapter_id": "go/mux",
+    "route_id": "route-0004",
+    "handler": "redirectToLogin",
+    "status": "302",
+    "description": "Found",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [
+      {
+        "name": "Location",
+        "value": "/login",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 913,
+          "byte_end": 1054,
+          "start_line": 43,
+          "start_column": 1,
+          "end_line": 46,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "go_http_redirect_location_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 913,
+      "byte_end": 1054,
+      "start_line": 43,
+      "start_column": 1,
+      "end_line": 46,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_http_redirect_response"
+    },
+    "extraction_reason": "go_http_redirect_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0020",
+    "adapter_id": "go/mux",
+    "route_id": "route-0004",
+    "handler": "redirectToLogin",
+    "status": "200",
+    "description": "OK",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 913,
+      "byte_end": 1054,
+      "start_line": 43,
+      "start_column": 1,
+      "end_line": 46,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_fmt_text_response"
+    },
+    "extraction_reason": "go_fmt_text_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0005",
+    "adapter_id": "go/mux",
+    "name": "JobResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 94,
+            "byte_end": 139,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 13,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 94,
+      "byte_end": 139,
+      "start_line": 11,
+      "start_column": 6,
+      "end_line": 13,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  }
+]

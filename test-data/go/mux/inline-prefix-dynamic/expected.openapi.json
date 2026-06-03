@@ -1,0 +1,845 @@
+{
+  "components": {
+    "schemas": {
+      "WidgetResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 261,
+                "byte_start": 213,
+                "end_column": 2,
+                "end_line": 21,
+                "extraction_reason": "go_struct_field",
+                "file": "main.go",
+                "node_kind": "type_spec",
+                "start_column": 6,
+                "start_line": 19
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "x-cheart-confidence": "inferred",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 261,
+            "byte_start": 213,
+            "end_column": 2,
+            "end_line": 21,
+            "extraction_reason": "go_type_declaration",
+            "file": "main.go",
+            "node_kind": "type_spec",
+            "start_column": 6,
+            "start_line": 19
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/widgets": {
+      "post": {
+        "operationId": "inline_b9b7b6f3c96b8468",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "inline_b9b7b6f3c96b8468",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 569,
+            "byte_start": 338,
+            "end_column": 20,
+            "end_line": 30,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 26
+          }
+        ]
+      }
+    },
+    "/assets/{filePath}": {
+      "delete": {
+        "operationId": "__static_file_server_02b7d59a161628f7_delete_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0011:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      },
+      "get": {
+        "operationId": "__static_file_server_02b7d59a161628f7_get_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0003:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      },
+      "head": {
+        "operationId": "__static_file_server_02b7d59a161628f7_head_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0013:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "operationId": "__static_file_server_02b7d59a161628f7_options_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0015:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "__static_file_server_02b7d59a161628f7_patch_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0009:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      },
+      "post": {
+        "operationId": "__static_file_server_02b7d59a161628f7_post_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0005:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      },
+      "put": {
+        "operationId": "__static_file_server_02b7d59a161628f7_put_assets_filePath",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filePath",
+            "required": true,
+            "schema": {
+              "pattern": ".*",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              },
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0007:__static_file_server_02b7d59a161628f7",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "__static_file_server_02b7d59a161628f7",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 655,
+            "end_column": 101,
+            "end_line": 32,
+            "extraction_reason": "mux_path_prefix_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 32
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "filePath",
+              "pattern": ".*"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 655,
+                "end_column": 101,
+                "end_line": 32,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/wrapped": {
+      "get": {
+        "operationId": "wrappedHandler",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Content-Type": {
+                "schema": {
+                  "const": "application/json",
+                  "type": "string"
+                },
+                "x-cheart-provenance": [
+                  {
+                    "byte_end": 1086,
+                    "byte_start": 909,
+                    "end_column": 2,
+                    "end_line": 45,
+                    "extraction_reason": "go_response_header",
+                    "file": "main.go",
+                    "node_kind": "function_declaration",
+                    "start_column": 1,
+                    "start_line": 42
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "wrappedHandler",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 653,
+            "byte_start": 571,
+            "end_column": 84,
+            "end_line": 31,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 31
+          }
+        ]
+      }
+    }
+  },
+  "x-cheart-diagnostics": [
+    {
+      "adapter_id": "go/mux",
+      "affects_output_validity": false,
+      "code": "CHEART_GO_MUX_UNRESOLVED_REQUEST_BODY_TARGET",
+      "message": "request body decode target `request` could not be resolved",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 569,
+        "byte_start": 338,
+        "end_column": 20,
+        "end_line": 30,
+        "extraction_reason": "go_inline_handler_literal",
+        "file": "main.go",
+        "node_kind": "expression_statement",
+        "start_column": 2,
+        "start_line": 26
+      }
+    }
+  ]
+}

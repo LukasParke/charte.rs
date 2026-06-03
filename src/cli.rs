@@ -1,0 +1,79 @@
+use std::{fs, path::PathBuf};
+
+use clap::{Parser, Subcommand};
+
+use crate::{
+    CheartError,
+    config::{GenerateOptions, GeneratedSourcePolicy, GoAnalyzerMode, ResolverMode},
+    generate_with_options, to_pretty_json,
+};
+
+#[derive(Debug, Parser)]
+#[command(name = "cheart")]
+#[command(about = "Generate OpenAPI from source code")]
+pub struct Cli {
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Debug, Subcommand)]
+enum Command {
+    Generate(GenerateArgs),
+}
+
+#[derive(Debug, Parser)]
+struct GenerateArgs {
+    repo: PathBuf,
+    #[arg(short, long)]
+    output: PathBuf,
+    #[arg(long)]
+    facts_output: Option<PathBuf>,
+    #[arg(long)]
+    diagnostics_output: Option<PathBuf>,
+    #[arg(long, value_enum, default_value_t = ResolverMode::ManifestAware)]
+    resolver_mode: ResolverMode,
+    #[arg(long, value_enum, default_value_t = GoAnalyzerMode::Semantic)]
+    go_analyzer_mode: GoAnalyzerMode,
+    #[arg(long)]
+    goos: Option<String>,
+    #[arg(long)]
+    goarch: Option<String>,
+    #[arg(long = "go-build-tag")]
+    go_build_tags: Vec<String>,
+    #[arg(long, value_enum, default_value_t = GeneratedSourcePolicy::Include)]
+    generated_source_policy: GeneratedSourcePolicy,
+}
+
+pub fn run() -> Result<(), CheartError> {
+    let cli = Cli::parse();
+
+    match cli.command {
+        Command::Generate(args) => generate_command(args),
+    }
+}
+
+fn generate_command(args: GenerateArgs) -> Result<(), CheartError> {
+    let result = generate_with_options(
+        &args.repo,
+        GenerateOptions {
+            resolver_mode: args.resolver_mode,
+            go_analyzer_mode: args.go_analyzer_mode,
+            goos: args.goos,
+            goarch: args.goarch,
+            go_build_tags: args.go_build_tags,
+            generated_source_policy: args.generated_source_policy,
+        },
+    )?;
+
+    fs::write(args.output, to_pretty_json(&result.openapi)?)?;
+
+    if let Some(path) = args.facts_output {
+        fs::write(path, to_pretty_json(&result.facts)?)?;
+    }
+
+    if let Some(path) = args.diagnostics_output {
+        fs::write(path, to_pretty_json(&result.diagnostics)?)?;
+    }
+
+    Ok(())
+}

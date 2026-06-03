@@ -1,0 +1,21 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHEART_GO_MUX_HOST_MATCHER",
+    "severity": "warning",
+    "message": "host matchers are retained as route diagnostics and extensions when possible",
+    "adapter_id": "go/mux",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 141,
+      "byte_end": 330,
+      "start_line": 12,
+      "start_column": 2,
+      "end_line": 12,
+      "end_column": 191,
+      "node_kind": "expression_statement",
+      "extraction_reason": "host_matcher"
+    },
+    "affects_output_validity": false
+  }
+]

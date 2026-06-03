@@ -1,0 +1,884 @@
+{
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/articles/{id}": {
+      "get": {
+        "operationId": "article_get_articles_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "pattern": "[0-9]+",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              },
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              },
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "path_template_parameter:route-0001:article",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              },
+              {
+                "byte_end": 443,
+                "byte_start": 341,
+                "end_column": 2,
+                "end_line": 20,
+                "extraction_reason": "go_mux_vars_parameter_usage",
+                "file": "main.go",
+                "node_kind": "function_declaration",
+                "start_column": 1,
+                "start_line": 17
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "article",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 171,
+            "byte_start": 102,
+            "end_column": 71,
+            "end_line": 11,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 11
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "id",
+              "pattern": "[0-9]+"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              }
+            ]
+          }
+        ]
+      },
+      "head": {
+        "operationId": "article_head_articles_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "pattern": "[0-9]+",
+              "type": "string"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              },
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "mux_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              },
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "path_template_parameter:route-0003:article",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              },
+              {
+                "byte_end": 443,
+                "byte_start": 341,
+                "end_column": 2,
+                "end_line": 20,
+                "extraction_reason": "go_mux_vars_parameter_usage",
+                "file": "main.go",
+                "node_kind": "function_declaration",
+                "start_column": 1,
+                "start_line": 17
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "article",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 171,
+            "byte_start": 102,
+            "end_column": 71,
+            "end_line": 11,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 11
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "id",
+              "pattern": "[0-9]+"
+            },
+            "x-cheart-confidence": "exact",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 171,
+                "byte_start": 102,
+                "end_column": 71,
+                "end_line": 11,
+                "extraction_reason": "mux_path_pattern",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 11
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/secure": {
+      "get": {
+        "operationId": "secure",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{host}",
+            "variables": {
+              "host": {
+                "default": "localhost"
+              }
+            },
+            "x-cheart-confidence": "partial",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 304,
+                "byte_start": 241,
+                "end_column": 65,
+                "end_line": 13,
+                "extraction_reason": "mux_scheme_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 13
+              },
+              {
+                "byte_end": 304,
+                "byte_start": 241,
+                "end_column": 65,
+                "end_line": 13,
+                "extraction_reason": "mux_scheme_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 13
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "secure",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 304,
+            "byte_start": 241,
+            "end_column": 65,
+            "end_line": 13,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 13
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "scheme",
+              "value": "https"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 304,
+                "byte_start": 241,
+                "end_column": 65,
+                "end_line": 13,
+                "extraction_reason": "mux_scheme_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 13
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/tenant": {
+      "delete": {
+        "operationId": "tenant_delete_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      },
+      "get": {
+        "operationId": "tenant_get_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      },
+      "head": {
+        "operationId": "tenant_head_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "operationId": "tenant_options_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "tenant_patch_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      },
+      "post": {
+        "operationId": "tenant_post_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      },
+      "put": {
+        "operationId": "tenant_put_tenant",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://{tenant}.example.com",
+            "variables": {
+              "tenant": {
+                "default": "example"
+              }
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              },
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "tenant",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 239,
+            "byte_start": 173,
+            "end_column": 68,
+            "end_line": 12,
+            "extraction_reason": "mux_chained_handler_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 12
+          }
+        ],
+        "x-cheart-route-constraints": [
+          {
+            "constraint": {
+              "kind": "host",
+              "value": "{tenant}.example.com"
+            },
+            "x-cheart-confidence": "inferred",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 239,
+                "byte_start": 173,
+                "end_column": 68,
+                "end_line": 12,
+                "extraction_reason": "mux_host_matcher",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 12
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "x-cheart-diagnostics": [
+    {
+      "adapter_id": "go/mux",
+      "affects_output_validity": false,
+      "code": "CHEART_GO_MUX_HOST_MATCHER",
+      "message": "host matchers are retained as route diagnostics and extensions when possible",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 239,
+        "byte_start": 173,
+        "end_column": 68,
+        "end_line": 12,
+        "extraction_reason": "host_matcher",
+        "file": "main.go",
+        "node_kind": "expression_statement",
+        "start_column": 2,
+        "start_line": 12
+      }
+    }
+  ]
+}

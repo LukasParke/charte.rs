@@ -1,0 +1,307 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/mux",
+    "method": "POST",
+    "path": "/external",
+    "handler": "createExternal",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 151,
+      "byte_end": 208,
+      "start_line": 13,
+      "start_column": 2,
+      "end_line": 13,
+      "end_column": 59,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0006",
+    "adapter_id": "go/mux",
+    "handler": "createExternal",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 245,
+      "byte_end": 462,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 21,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0007",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
+    "handler": "createExternal",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ExternalRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 245,
+      "byte_end": 462,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 21,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_decode_request_body"
+    },
+    "extraction_reason": "go_json_decode_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0008",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
+    "handler": "createExternal",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ExternalResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 245,
+      "byte_end": 462,
+      "start_line": 17,
+      "start_column": 1,
+      "end_line": 21,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_encode_response"
+    },
+    "extraction_reason": "go_json_encode_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0001",
+    "adapter_id": "go/mux",
+    "name": "ExternalRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "dependency/models.go",
+            "byte_start": 24,
+            "byte_end": 77,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "dependency/models.go",
+      "byte_start": 24,
+      "byte_end": 77,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0002",
+    "adapter_id": "go/mux",
+    "name": "ExternalResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "dependency/models.go",
+            "byte_start": 84,
+            "byte_end": 134,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "dependency/models.go",
+      "byte_start": 84,
+      "byte_end": 134,
+      "start_line": 7,
+      "start_column": 6,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0004",
+    "adapter_id": "go/mux",
+    "name": "ExternalRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "dependency/models.go",
+            "byte_start": 24,
+            "byte_end": 77,
+            "start_line": 3,
+            "start_column": 6,
+            "end_line": 5,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "dependency/models.go",
+      "byte_start": 24,
+      "byte_end": 77,
+      "start_line": 3,
+      "start_column": 6,
+      "end_line": 5,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0005",
+    "adapter_id": "go/mux",
+    "name": "ExternalResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "dependency/models.go",
+            "byte_start": 84,
+            "byte_end": 134,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "dependency/models.go",
+      "byte_start": 84,
+      "byte_end": 134,
+      "start_line": 7,
+      "start_column": 6,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "go_type_schema"
+  }
+]

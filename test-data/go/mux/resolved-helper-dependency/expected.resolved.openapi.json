@@ -1,0 +1,145 @@
+{
+  "components": {
+    "schemas": {
+      "ExternalRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 77,
+                "byte_start": 24,
+                "end_column": 2,
+                "end_line": 5,
+                "extraction_reason": "go_struct_field",
+                "file": "dependency/models.go",
+                "node_kind": "type_spec",
+                "start_column": 6,
+                "start_line": 3
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "x-cheart-confidence": "inferred",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 77,
+            "byte_start": 24,
+            "end_column": 2,
+            "end_line": 5,
+            "extraction_reason": "go_type_declaration",
+            "file": "dependency/models.go",
+            "node_kind": "type_spec",
+            "start_column": 6,
+            "start_line": 3
+          }
+        ]
+      },
+      "ExternalResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-cheart-provenance": [
+              {
+                "byte_end": 134,
+                "byte_start": 84,
+                "end_column": 2,
+                "end_line": 9,
+                "extraction_reason": "go_struct_field",
+                "file": "dependency/models.go",
+                "node_kind": "type_spec",
+                "start_column": 6,
+                "start_line": 7
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "x-cheart-confidence": "inferred",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 134,
+            "byte_start": 84,
+            "end_column": 2,
+            "end_line": 9,
+            "extraction_reason": "go_type_declaration",
+            "file": "dependency/models.go",
+            "node_kind": "type_spec",
+            "start_column": 6,
+            "start_line": 7
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/external": {
+      "post": {
+        "operationId": "createExternal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExternalRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-cheart-confidence": "inferred",
+          "x-cheart-provenance": [
+            {
+              "byte_end": 462,
+              "byte_start": 245,
+              "end_column": 2,
+              "end_line": 21,
+              "extraction_reason": "go_json_decode_request_body",
+              "file": "main.go",
+              "node_kind": "function_declaration",
+              "start_column": 1,
+              "start_line": 17
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-cheart-confidence": "exact",
+        "x-cheart-handler": "createExternal",
+        "x-cheart-provenance": [
+          {
+            "byte_end": 208,
+            "byte_start": 151,
+            "end_column": 59,
+            "end_line": 13,
+            "extraction_reason": "mux_handle_func_route",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 13
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cheart-fastify-fixture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest"
+  }
+}
