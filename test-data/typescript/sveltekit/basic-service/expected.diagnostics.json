@@ -20,17 +20,55 @@
   },
   {
     "schema_version": 1,
+    "code": "CHARTE_RS_SVELTEKIT_UNKNOWN_TYPE_REF",
+    "severity": "warning",
+    "message": "SvelteKit payload type `RemoteResult` is not declared in this module; the RequestHandler annotation was ignored and response shapes were inferred instead.",
+    "adapter_id": "typescript/sveltekit",
+    "source_span": {
+      "file": "src/routes/api/search/+server.ts",
+      "byte_start": 281,
+      "byte_end": 395,
+      "start_line": 7,
+      "start_column": 8,
+      "end_line": 9,
+      "end_column": 3,
+      "node_kind": "lexical_declaration",
+      "extraction_reason": "sveltekit_type_reference"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SVELTEKIT_UNKNOWN_TYPE_REF",
+    "severity": "warning",
+    "message": "SvelteKit payload type `RemoteResult` is not declared in this module; the type reference was ignored and the shape was inferred instead.",
+    "adapter_id": "typescript/sveltekit",
+    "source_span": {
+      "file": "src/routes/api/search/+server.ts",
+      "byte_start": 378,
+      "byte_end": 390,
+      "start_line": 8,
+      "start_column": 31,
+      "end_line": 8,
+      "end_column": 43,
+      "node_kind": "type_identifier",
+      "extraction_reason": "sveltekit_type_reference"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
     "code": "CHARTE_RS_SVELTEKIT_DYNAMIC_RESPONSE",
     "severity": "warning",
     "message": "SvelteKit response construction is partially unsupported: response status could not be resolved to a literal; the response was skipped.",
     "adapter_id": "typescript/sveltekit",
     "source_span": {
       "file": "src/routes/api/status/+server.ts",
-      "byte_start": 278,
-      "byte_end": 314,
-      "start_line": 12,
+      "byte_start": 351,
+      "byte_end": 387,
+      "start_line": 13,
       "start_column": 10,
-      "end_line": 12,
+      "end_line": 13,
       "end_column": 46,
       "node_kind": "call_expression",
       "extraction_reason": "sveltekit_dynamic_response"

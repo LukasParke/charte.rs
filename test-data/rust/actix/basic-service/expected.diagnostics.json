@@ -1,17 +1,36 @@
 [
   {
     "schema_version": 1,
+    "code": "CHARTE_RS_ACTIX_UNKNOWN_METHOD",
+    "severity": "warning",
+    "message": "Actix `#[route]` HTTP method `CONNECT` is not supported; the expansion was skipped.",
+    "adapter_id": "rust/actix",
+    "source_span": {
+      "file": "src/main.rs",
+      "byte_start": 3038,
+      "byte_end": 3047,
+      "start_line": 117,
+      "start_column": 52,
+      "end_line": 117,
+      "end_column": 61,
+      "node_kind": "string_literal",
+      "extraction_reason": "actix_unknown_method"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
     "code": "CHARTE_RS_ACTIX_DYNAMIC_PATH",
     "severity": "warning",
     "message": "Actix dynamic (non-literal) path expression is not supported; the route was skipped.",
     "adapter_id": "rust/actix",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 2994,
-      "byte_end": 3017,
-      "start_line": 114,
+      "byte_start": 4267,
+      "byte_end": 4290,
+      "start_line": 155,
       "start_column": 36,
-      "end_line": 114,
+      "end_line": 155,
       "end_column": 59,
       "node_kind": "call_expression",
       "extraction_reason": "actix_dynamic_path"
@@ -26,11 +45,11 @@
     "adapter_id": "rust/actix",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 3076,
-      "byte_end": 3091,
-      "start_line": 115,
+      "byte_start": 4349,
+      "byte_end": 4364,
+      "start_line": 156,
       "start_column": 22,
-      "end_line": 115,
+      "end_line": 156,
       "end_column": 37,
       "node_kind": "identifier",
       "extraction_reason": "actix_unresolved_scope"

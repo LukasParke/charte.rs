@@ -6,9 +6,10 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, MiddlewareFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteConstraintFact,
+        RouteConstraintKind, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
+        SchemaRefFact, SecurityFact, SecuritySchemeFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -20,6 +21,21 @@ const ADAPTER_ID: &str = "rust/axum";
 /// `any` is recognized but intentionally not expanded; it emits a diagnostic.
 const METHOD_FUNCTIONS: &[&str] = &[
     "get", "post", "put", "patch", "delete", "options", "head", "any",
+];
+
+/// Extractors that never carry custom authorization semantics; tuple-pattern
+/// parameters typed with anything else surface as `extractor:<Type>` route
+/// constraints.
+const KNOWN_EXTRACTORS: &[&str] = &[
+    "Path",
+    "Query",
+    "Json",
+    "Form",
+    "State",
+    "HeaderMap",
+    "TypedHeader",
+    "Multipart",
+    "Option",
 ];
 
 pub struct AxumAdapter;
@@ -312,22 +328,22 @@ fn extract_file<'a>(
             emit_handler_facts(&route, &id, handler_for_route, structs, allocator, facts);
         }
 
-        if let Some(var) = &route.router_var {
-            if let Some(evidence) = layers.get(var) {
-                for (order, entry) in evidence.iter().enumerate() {
-                    facts.push(ExtractionFact::Middleware(MiddlewareFact {
-                        schema_version: 1,
-                        id: allocator.next_id("middleware"),
-                        adapter_id: ADAPTER_ID.to_string(),
-                        route_id: id.clone(),
-                        router: var.clone(),
-                        middleware: entry.name.clone(),
-                        order,
-                        confidence: Confidence::Inferred,
-                        source_span: entry.span.clone(),
-                        extraction_reason: "axum_router_layer".to_string(),
-                    }));
-                }
+        if let Some(var) = &route.router_var
+            && let Some(evidence) = layers.get(var)
+        {
+            for (order, entry) in evidence.iter().enumerate() {
+                facts.push(ExtractionFact::Middleware(MiddlewareFact {
+                    schema_version: 1,
+                    id: allocator.next_id("middleware"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: id.clone(),
+                    router: var.clone(),
+                    middleware: entry.name.clone(),
+                    order,
+                    confidence: Confidence::Inferred,
+                    source_span: entry.span.clone(),
+                    extraction_reason: "axum_router_layer".to_string(),
+                }));
             }
         }
     }
@@ -597,6 +613,7 @@ enum MethodRouterEntry<'a> {
 fn parse_method_router<'a>(node: Node<'a>, source: &'a str) -> Vec<MethodRouterEntry<'a>> {
     let mut entries = Vec::new();
     let mut current = node;
+    #[allow(clippy::while_let_loop)]
     loop {
         match current.kind() {
             "call_expression" => {
@@ -606,6 +623,22 @@ fn parse_method_router<'a>(node: Node<'a>, source: &'a str) -> Vec<MethodRouterE
                 match function.kind() {
                     "identifier" => {
                         let name = node_text(source, function);
+                        if METHOD_FUNCTIONS.contains(&name) {
+                            entries.push(match name {
+                                "any" => MethodRouterEntry::Any(current),
+                                _ => MethodRouterEntry::Method(name, current),
+                            });
+                        }
+                        break;
+                    }
+                    "scoped_identifier" => {
+                        // Fully-qualified constructors such as
+                        // `axum::routing::post(handler)`; only the last path
+                        // segment decides whether this is a method router.
+                        let name = node_text(source, function)
+                            .rsplit("::")
+                            .next()
+                            .unwrap_or_default();
                         if METHOD_FUNCTIONS.contains(&name) {
                             entries.push(match name {
                                 "any" => MethodRouterEntry::Any(current),
@@ -649,7 +682,13 @@ fn method_router_handler<'a>(call: Node<'a>, source: &'a str) -> Option<String> 
     let first = named_children(arguments).into_iter().next()?;
     match first.kind() {
         "identifier" => Some(node_text(source, first).to_string()),
-        "scoped_identifier" | "field_expression" => Some(node_text(source, first).to_string()),
+        "scoped_identifier" | "field_expression" => Some(
+            node_text(source, first)
+                .rsplit("::")
+                .next()
+                .unwrap_or_default()
+                .to_string(),
+        ),
         _ => None,
     }
 }
@@ -665,6 +704,7 @@ enum ExtractorKind {
     Form,
     HeaderMap,
     TypedHeader,
+    Multipart,
     State,
     Other,
 }
@@ -672,6 +712,7 @@ enum ExtractorKind {
 struct Extractor<'a> {
     kind: ExtractorKind,
     binding: Option<String>,
+    tuple_pattern: bool,
     ty: Node<'a>,
     param_node: Node<'a>,
 }
@@ -690,6 +731,7 @@ fn parse_extractors<'a>(function_node: Node<'a>, source: &'a str) -> Vec<Extract
         let (Some(pattern), Some(ty)) = (named.first().copied(), named.last().copied()) else {
             continue;
         };
+        let tuple_pattern = pattern.kind() == "tuple_struct_pattern";
         let (kind, binding) = match pattern.kind() {
             "tuple_struct_pattern" => {
                 let children = named_children(pattern);
@@ -710,10 +752,10 @@ fn parse_extractors<'a>(function_node: Node<'a>, source: &'a str) -> Vec<Extract
             "identifier" => {
                 let type_name = type_head_name(ty, source).unwrap_or_default();
                 (
-                    if type_name == "HeaderMap" {
-                        ExtractorKind::HeaderMap
-                    } else {
-                        ExtractorKind::Other
+                    match type_name {
+                        "HeaderMap" => ExtractorKind::HeaderMap,
+                        "Multipart" => ExtractorKind::Multipart,
+                        _ => ExtractorKind::Other,
                     },
                     Some(node_text(source, pattern).to_string()),
                 )
@@ -723,6 +765,7 @@ fn parse_extractors<'a>(function_node: Node<'a>, source: &'a str) -> Vec<Extract
         extractors.push(Extractor {
             kind,
             binding,
+            tuple_pattern,
             ty,
             param_node: parameter,
         });
@@ -742,6 +785,22 @@ fn extractor_kind_from_name(name: &str) -> ExtractorKind {
     }
 }
 
+/// True for `Authorization<Bearer>` / `headers::Authorization<Bearer>` inner
+/// types of a `TypedHeader<T>` extractor.
+fn is_bearer_authorization(inner: Node<'_>, source: &str) -> bool {
+    if type_head_name(inner, source) != Some("Authorization") {
+        return false;
+    }
+    generic_type_argument(inner).and_then(|argument| type_head_name(argument, source))
+        == Some("Bearer")
+}
+
+/// `RequestId` -> `request-id`; also normalizes snake_case field names so
+/// `trace_id` becomes the HTTP-style `trace-id`.
+fn header_name_from_field(field: &str) -> String {
+    kebab_case(&field.replace('_', "-"))
+}
+
 fn emit_handler_facts<'a>(
     route: &DetectedRoute<'a>,
     route_id: &str,
@@ -755,8 +814,52 @@ fn emit_handler_facts<'a>(
     let handler_rel = file.source_file.relative_path.clone();
     let function_node = handler.node;
 
+    // Handler doc comments become the operation description.
+    if let Some((text, doc_node)) = doc_comment_text(function_node, source) {
+        facts.push(ExtractionFact::Description(DescriptionFact {
+            schema_version: 1,
+            id: allocator.next_id("description"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            text,
+            source_span: SourceSpan::from_node(handler_rel.clone(), doc_node, "axum_doc_comment"),
+            extraction_reason: "axum_doc_comment".to_string(),
+        }));
+    }
+
     let extractors = parse_extractors(function_node, source);
     let tokens = path_tokens(&route.path);
+
+    // Custom tuple extractors (e.g. `Admin(user): Admin`) surface as
+    // machine-readable matcher constraints so RBAC signals survive into the
+    // rendered route constraints.
+    for extractor in extractors.iter().filter(|entry| entry.tuple_pattern) {
+        if !matches!(extractor.kind, ExtractorKind::Other) {
+            continue;
+        }
+        let Some(type_name) = type_head_name(extractor.ty, source) else {
+            continue;
+        };
+        if KNOWN_EXTRACTORS.contains(&type_name) {
+            continue;
+        }
+        facts.push(ExtractionFact::RouteConstraint(RouteConstraintFact {
+            schema_version: 1,
+            id: allocator.next_id("route-constraint"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            constraint: RouteConstraintKind::CustomMatcher {
+                name: format!("extractor:{type_name}"),
+            },
+            confidence: Confidence::Partial,
+            source_span: SourceSpan::from_node(
+                handler_rel.clone(),
+                extractor.param_node,
+                "axum_custom_extractor",
+            ),
+            extraction_reason: "axum_custom_extractor".to_string(),
+        }));
+    }
 
     // Path parameters typed through `Path<T>` / `Path<(A, B)>` extractors.
     if let Some(path_extractor) = extractors
@@ -804,13 +907,21 @@ fn emit_handler_facts<'a>(
                 let def_source = &def.file.source;
                 let def_rel = def.file.source_file.relative_path.clone();
                 for field in &def.fields {
+                    if is_serde_skipped(field.decl_node, def_source) {
+                        continue;
+                    }
                     facts.push(ExtractionFact::Parameter(ParameterFact {
                         schema_version: 1,
                         id: allocator.next_id("parameter"),
                         adapter_id: ADAPTER_ID.to_string(),
                         route_id: route_id.to_string(),
                         handler: route.handler.clone(),
-                        name: field.name.clone(),
+                        name: serialized_field_name(
+                            field.decl_node,
+                            def.decl_node,
+                            def_source,
+                            &field.name,
+                        ),
                         location: ParameterLocation::Query,
                         required: !is_option_type(field.ty, def_source),
                         schema: schema_ref_for_type(field.ty, structs, def_source),
@@ -864,9 +975,56 @@ fn emit_handler_facts<'a>(
                 let Some(inner) = generic_type_argument(extractor.ty) else {
                     continue;
                 };
+                if is_bearer_authorization(inner, source) {
+                    facts.push(ExtractionFact::Security(SecurityFact {
+                        schema_version: 1,
+                        id: allocator.next_id("security"),
+                        adapter_id: ADAPTER_ID.to_string(),
+                        route_id: route_id.to_string(),
+                        scheme_name: "bearerAuth".to_string(),
+                        scheme: SecuritySchemeFact::Http {
+                            scheme: "bearer".to_string(),
+                            bearer_format: None,
+                        },
+                        metadata: None,
+                        confidence: Confidence::Exact,
+                        source_span: SourceSpan::from_node(
+                            handler_rel.clone(),
+                            extractor.param_node,
+                            "axum_typed_header_bearer",
+                        ),
+                        extraction_reason: "axum_typed_header_bearer".to_string(),
+                    }));
+                    continue;
+                }
                 let Some(name) = type_head_name(inner, source) else {
                     continue;
                 };
+                if let Some(def) = structs.get(name) {
+                    let def_source = &def.file.source;
+                    let def_rel = def.file.source_file.relative_path.clone();
+                    for field in &def.fields {
+                        facts.push(ExtractionFact::Parameter(ParameterFact {
+                            schema_version: 1,
+                            id: allocator.next_id("parameter"),
+                            adapter_id: ADAPTER_ID.to_string(),
+                            route_id: route_id.to_string(),
+                            handler: route.handler.clone(),
+                            name: header_name_from_field(&field.name),
+                            location: ParameterLocation::Header,
+                            required: !is_option_type(field.ty, def_source),
+                            schema: schema_ref_for_type(field.ty, structs, def_source),
+                            confidence: Confidence::Exact,
+                            source_span: SourceSpan::from_node(
+                                def_rel.clone(),
+                                field.decl_node,
+                                "axum_typed_header_field",
+                            ),
+                            extraction_reason: "axum_typed_header_field".to_string(),
+                        }));
+                    }
+                    continue;
+                }
                 facts.push(ExtractionFact::Parameter(ParameterFact {
                     schema_version: 1,
                     id: allocator.next_id("parameter"),
@@ -912,24 +1070,43 @@ fn emit_handler_facts<'a>(
                 }
             }
             ExtractorKind::Path | ExtractorKind::State | ExtractorKind::Other => {}
+            ExtractorKind::Multipart => {
+                facts.push(ExtractionFact::RequestBody(RequestBodyFact {
+                    schema_version: 1,
+                    id: allocator.next_id("request-body"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: route_id.to_string(),
+                    handler: route.handler.clone(),
+                    media_type: "multipart/form-data".to_string(),
+                    schema: SchemaRefFact::Unknown,
+                    required: true,
+                    confidence: Confidence::Exact,
+                    source_span: SourceSpan::from_node(
+                        handler_rel.clone(),
+                        extractor.param_node,
+                        "axum_multipart_extractor",
+                    ),
+                    extraction_reason: "axum_multipart_extractor".to_string(),
+                }));
+            }
         }
     }
 
     // Response inferred from the return type.
     if let Some(return_type) = function_node.child_by_field_name("return_type") {
-        if let Some(analysis) = analyze_return_type(return_type, structs, source, function_node) {
-            let headers = response_header_inserts(function_node, source)
-                .into_iter()
-                .map(|(name, node)| ResponseHeaderFact {
-                    name,
-                    value: None,
-                    source_span: SourceSpan::from_node(
-                        handler_rel.clone(),
-                        node,
-                        "axum_response_header_insert",
-                    ),
-                })
-                .collect();
+        let headers = response_header_inserts(function_node, source)
+            .into_iter()
+            .map(|(name, node)| ResponseHeaderFact {
+                name,
+                value: None,
+                source_span: SourceSpan::from_node(
+                    handler_rel.clone(),
+                    node,
+                    "axum_response_header_insert",
+                ),
+            })
+            .collect::<Vec<_>>();
+        for analysis in analyze_return_type(return_type, structs, source, function_node) {
             facts.push(ExtractionFact::Response(ResponseFact {
                 schema_version: 1,
                 id: allocator.next_id("response"),
@@ -940,7 +1117,7 @@ fn emit_handler_facts<'a>(
                 description: String::new(),
                 media_type: analysis.media_type,
                 schema: analysis.schema,
-                headers,
+                headers: headers.clone(),
                 confidence: Confidence::Exact,
                 source_span: SourceSpan::from_node(
                     handler_rel.clone(),
@@ -961,6 +1138,8 @@ struct ResponseAnalysis {
 
 /// Interprets a handler return type:
 /// - `Json<T>` -> 200 with an application/json body.
+/// - `Result<Ok, E>` -> the responses of `Ok` (recursively) plus a `default`
+///   response typed by `E` when it resolves to a local schema component.
 /// - `StatusCode` -> status-only response; the concrete constant is recovered
 ///   from the handler body when unambiguous.
 /// - `(StatusCode, Json<T>)` and `(StatusCode, HeaderMap, Json<T>)` tuples.
@@ -971,29 +1150,68 @@ fn analyze_return_type<'a>(
     structs: &StructRegistry<'_>,
     source: &'a str,
     function_node: Node<'a>,
-) -> Option<ResponseAnalysis> {
+) -> Vec<ResponseAnalysis> {
     match return_type.kind() {
         "generic_type" => {
-            let head = type_head_name(return_type, source)?;
-            if head != "Json" {
-                return None;
+            let head = match type_head_name(return_type, source) {
+                Some(head) => head,
+                None => return Vec::new(),
+            };
+            if head == "Result" {
+                let arguments = return_type
+                    .child_by_field_name("type_arguments")
+                    .map(named_children)
+                    .unwrap_or_default();
+                let mut analyses = Vec::new();
+                if let Some(ok_type) = arguments.first() {
+                    analyses.extend(analyze_return_type(
+                        *ok_type,
+                        structs,
+                        source,
+                        function_node,
+                    ));
+                }
+                if let Some(err_type) = arguments.get(1) {
+                    let schema = type_head_name(*err_type, source)
+                        .map(|name| {
+                            if structs.contains_key(name) {
+                                SchemaRefFact::Ref {
+                                    name: name.to_string(),
+                                }
+                            } else {
+                                SchemaRefFact::Unknown
+                            }
+                        })
+                        .unwrap_or(SchemaRefFact::Unknown);
+                    analyses.push(ResponseAnalysis {
+                        status: "default".to_string(),
+                        media_type: None,
+                        schema,
+                    });
+                }
+                return analyses;
             }
-            let inner = generic_type_argument(return_type)?;
-            Some(ResponseAnalysis {
+            if head != "Json" {
+                return Vec::new();
+            }
+            let Some(inner) = generic_type_argument(return_type) else {
+                return Vec::new();
+            };
+            vec![ResponseAnalysis {
                 status: "200".to_string(),
                 media_type: Some("application/json".to_string()),
                 schema: json_body_schema(inner, structs, source),
-            })
+            }]
         }
         "type_identifier" => {
             if node_text(source, return_type) != "StatusCode" {
-                return None;
+                return Vec::new();
             }
-            Some(ResponseAnalysis {
+            vec![ResponseAnalysis {
                 status: status_from_body(function_node, source),
                 media_type: None,
                 schema: SchemaRefFact::Unknown,
-            })
+            }]
         }
         "tuple_type" => {
             let mut status: Option<String> = None;
@@ -1012,15 +1230,15 @@ fn analyze_return_type<'a>(
                             status = Some(status_from_body(function_node, source));
                         }
                     }
-                    "generic_type" => {
-                        if type_head_name(element, source) == Some("Json") {
-                            json_inner = generic_type_argument(element);
-                        }
+                    "generic_type" if type_head_name(element, source) == Some("Json") => {
+                        json_inner = generic_type_argument(element);
                     }
                     _ => {}
                 }
             }
-            let status = status?;
+            let Some(status) = status else {
+                return Vec::new();
+            };
             let (media_type, schema) = match json_inner {
                 Some(inner) => (
                     Some("application/json".to_string()),
@@ -1028,17 +1246,28 @@ fn analyze_return_type<'a>(
                 ),
                 None => (None, SchemaRefFact::Unknown),
             };
-            Some(ResponseAnalysis {
+            vec![ResponseAnalysis {
                 status,
                 media_type,
                 schema,
-            })
+            }]
         }
-        _ => None,
+        _ => Vec::new(),
     }
 }
 
 fn json_body_schema(inner: Node<'_>, structs: &StructRegistry<'_>, source: &str) -> SchemaRefFact {
+    // `Json<Vec<T>>` renders an array whose items reference `T`.
+    if inner.kind() == "generic_type"
+        && type_head_name(inner, source) == Some("Vec")
+        && let Some(element) = generic_type_argument(inner)
+    {
+        return SchemaRefFact::Inline {
+            schema: SchemaFactShape::Array {
+                items: Box::new(schema_ref_for_type(element, structs, source)),
+            },
+        };
+    }
     match type_head_name(inner, source) {
         Some(name) if structs.contains_key(name) => SchemaRefFact::Ref {
             name: name.to_string(),
@@ -1053,10 +1282,10 @@ fn status_from_body(function_node: Node<'_>, source: &str) -> String {
     for_each_node_from(function_node, |node| {
         if node.kind() == "scoped_identifier" {
             let text = node_text(source, node);
-            if let Some(constant) = text.strip_prefix("StatusCode::") {
-                if found.is_none() {
-                    found = Some(constant);
-                }
+            if let Some(constant) = text.strip_prefix("StatusCode::")
+                && found.is_none()
+            {
+                found = Some(constant);
             }
         }
     });
@@ -1111,10 +1340,10 @@ fn header_map_reads<'a>(
         let Some(first) = named_children(arguments).into_iter().next() else {
             return;
         };
-        if first.kind() == "string_literal" {
-            if let Some(name) = string_content(first, source) {
-                reads.push((name, node));
-            }
+        if first.kind() == "string_literal"
+            && let Some(name) = string_content(first, source)
+        {
+            reads.push((name, node));
         }
     });
     reads.sort_by_key(|(_, node)| node.start_byte());
@@ -1139,12 +1368,11 @@ fn response_header_inserts<'a>(
                         f.kind() == "scoped_identifier" && node_text(source, f) == "HeaderMap::new"
                     })
             });
-            if is_header_map {
-                if let Some(pattern) = pattern {
-                    if pattern.kind() == "identifier" {
-                        header_locals.insert(node_text(source, pattern).to_string());
-                    }
-                }
+            if is_header_map
+                && let Some(pattern) = pattern
+                && pattern.kind() == "identifier"
+            {
+                header_locals.insert(node_text(source, pattern).to_string());
             }
             return;
         }
@@ -1175,10 +1403,10 @@ fn response_header_inserts<'a>(
         let Some(first) = named_children(arguments).into_iter().next() else {
             return;
         };
-        if first.kind() == "string_literal" {
-            if let Some(name) = string_content(first, source) {
-                inserts.push((name, node));
-            }
+        if first.kind() == "string_literal"
+            && let Some(name) = string_content(first, source)
+        {
+            inserts.push((name, node));
         }
     });
     inserts.sort_by_key(|(_, node)| node.start_byte());
@@ -1189,6 +1417,183 @@ fn response_header_inserts<'a>(
 // ---------------------------------------------------------------------------
 // Schema inference
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Doc comments + serde attributes
+// ---------------------------------------------------------------------------
+
+/// Lifts the `///` / `/** */` doc comments attached directly above a node
+/// (attributes may interleave) into plain description text. Returns the text
+/// and the first contributing doc-comment node.
+fn doc_comment_text<'a>(node: Node<'a>, source: &'a str) -> Option<(String, Node<'a>)> {
+    let parent = node.parent()?;
+    let mut comments: Vec<Node<'_>> = Vec::new();
+    let mut cursor = parent.walk();
+    for child in parent.children(&mut cursor) {
+        if child.id() == node.id() {
+            break;
+        }
+        match child.kind() {
+            // Grammar names differ across tree-sitter versions: newer
+            // grammars emit `line_comment` / `block_comment`.
+            "comment" | "line_comment" | "block_comment" => comments.push(child),
+            "attribute_item" => {}
+            _ => comments.clear(),
+        }
+    }
+    let mut lines: Vec<String> = Vec::new();
+    for comment in &comments {
+        let text = node_text(source, *comment);
+        if let Some(rest) = text.strip_prefix("///") {
+            lines.push(rest.trim().to_string());
+        } else if text.starts_with("/**") {
+            let inner = text.trim_start_matches("/**").trim_end_matches("*/");
+            for line in inner.lines() {
+                let line = line.trim().trim_start_matches('*').trim();
+                if !line.is_empty() {
+                    lines.push(line.to_string());
+                }
+            }
+        }
+    }
+    let joined = lines
+        .into_iter()
+        .filter(|line| !line.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n");
+    if joined.is_empty() {
+        None
+    } else {
+        comments
+            .into_iter()
+            .next()
+            .map(|doc_node| (joined, doc_node))
+    }
+}
+
+/// Reads every `key = "value"` pair out of the `#[serde(...)]` attributes on
+/// a node (struct item or field declaration); bare flags are recorded with an
+/// empty value. Other attributes are ignored.
+fn serde_attr_pairs(node: Node<'_>, source: &str) -> Vec<(String, String)> {
+    // Attributes live as sibling `attribute_item`s directly before their
+    // item, so gather the run of them that immediately precedes `node`.
+    let Some(parent) = node.parent() else {
+        return Vec::new();
+    };
+    let mut attribute_items: Vec<Node> = Vec::new();
+    let mut cursor = parent.walk();
+    for child in parent.children(&mut cursor) {
+        if child.id() == node.id() {
+            break;
+        }
+        if child.kind() == "attribute_item" {
+            attribute_items.push(child);
+        } else if child.is_named() && !child.kind().ends_with("_comment") {
+            attribute_items.clear();
+        }
+    }
+
+    let mut pairs = Vec::new();
+    for item in attribute_items {
+        let Some(attribute) = named_children(item).into_iter().next() else {
+            continue;
+        };
+        if attribute.kind() != "attribute" {
+            continue;
+        }
+        let Some(name) = named_children(attribute).into_iter().next() else {
+            continue;
+        };
+        if !matches!(name.kind(), "identifier" | "scoped_identifier") {
+            continue;
+        }
+        let attr_name = node_text(source, name);
+        if attr_name != "serde" && !attr_name.ends_with("::serde") {
+            continue;
+        }
+        let Some(arguments) = attribute.child_by_field_name("arguments") else {
+            continue;
+        };
+        let mut args = named_children(arguments).into_iter().peekable();
+        while let Some(key) = args.next() {
+            if key.kind() != "identifier" {
+                continue;
+            }
+            match args.peek().copied() {
+                Some(value) if value.kind() == "string_literal" => {
+                    if let Some(text) = string_content(value, source) {
+                        pairs.push((node_text(source, key).to_string(), text));
+                        args.next();
+                    }
+                }
+                _ => pairs.push((node_text(source, key).to_string(), String::new())),
+            }
+        }
+    }
+    pairs
+}
+
+/// True when serde omits the field entirely (`#[serde(skip)]` or
+/// `#[serde(skip_serializing)]`).
+fn is_serde_skipped(field: Node<'_>, source: &str) -> bool {
+    serde_attr_pairs(field, source)
+        .iter()
+        .any(|(key, _)| key == "skip" || key == "skip_serializing")
+}
+
+/// Final serialized name for a struct field: an explicit
+/// `#[serde(rename = "...")]` wins over the container's
+/// `#[serde(rename_all = "...")]` casing, which wins over the Rust name.
+fn serialized_field_name(field: Node<'_>, item: Node<'_>, source: &str, rust_name: &str) -> String {
+    for (key, value) in serde_attr_pairs(field, source) {
+        if key == "rename" {
+            return value;
+        }
+    }
+    match serde_attr_pairs(item, source)
+        .into_iter()
+        .find(|(key, _)| key == "rename_all")
+    {
+        Some((_, convention)) => apply_rename_case(&convention, rust_name),
+        None => rust_name.to_string(),
+    }
+}
+
+/// Applies a serde `rename_all` casing convention to a snake_case field.
+fn apply_rename_case(convention: &str, field: &str) -> String {
+    let words: Vec<&str> = field.split('_').filter(|word| !word.is_empty()).collect();
+    let joined = |first_lower: bool| -> String {
+        words
+            .iter()
+            .enumerate()
+            .map(|(index, word)| {
+                let mut chars = word.chars();
+                match chars.next() {
+                    Some(first) => {
+                        let head = if first_lower && index == 0 {
+                            first.to_ascii_lowercase()
+                        } else {
+                            first.to_ascii_uppercase()
+                        };
+                        head.to_string() + &chars.as_str().to_ascii_lowercase()
+                    }
+                    None => String::new(),
+                }
+            })
+            .collect()
+    };
+    match convention {
+        "lowercase" => field.to_ascii_lowercase(),
+        "UPPERCASE" => field.to_ascii_uppercase(),
+        "PascalCase" => joined(false),
+        "camelCase" => joined(true),
+        "snake_case" => field.to_string(),
+        "SCREAMING_SNAKE_CASE" => field.to_ascii_uppercase(),
+        "kebab-case" => field.to_ascii_lowercase().replace('_', "-"),
+        "SCREAMING-KEBAB-CASE" => field.to_ascii_uppercase().replace('_', "-"),
+        _ => field.to_string(),
+    }
+}
 
 fn emit_struct_schemas(
     ordered: &[&StructDef<'_>],
@@ -1202,8 +1607,13 @@ fn emit_struct_schemas(
         let mut properties = BTreeMap::new();
         let mut required = Vec::new();
         for field in &def.fields {
+            if is_serde_skipped(field.decl_node, source) {
+                continue;
+            }
+            let wire_name =
+                serialized_field_name(field.decl_node, def.decl_node, source, &field.name);
             properties.insert(
-                field.name.clone(),
+                wire_name.clone(),
                 SchemaPropertyFact {
                     schema: schema_ref_for_type(field.ty, structs, source),
                     required: !is_option_type(field.ty, source),
@@ -1215,7 +1625,7 @@ fn emit_struct_schemas(
                 },
             );
             if !is_option_type(field.ty, source) {
-                required.push(field.name.clone());
+                required.push(wire_name);
             }
         }
         facts.push(ExtractionFact::Schema(SchemaFact {
@@ -1303,7 +1713,7 @@ fn schema_ref_for_type<'a>(
                 .map(named_children)
                 .unwrap_or_default();
             let args: Vec<Node> = arguments;
-            match (head.as_str(), args.get(0).copied(), args.get(1).copied()) {
+            match (head.as_str(), args.first().copied(), args.get(1).copied()) {
                 ("Option", Some(inner), _) => SchemaRefFact::Inline {
                     schema: SchemaFactShape::Nullable {
                         schema: Box::new(schema_ref_for_type(inner, structs, source)),

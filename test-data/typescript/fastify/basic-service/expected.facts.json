@@ -5,17 +5,17 @@
     "id": "route-0001",
     "adapter_id": "typescript/fastify",
     "method": "get",
-    "path": "/health",
-    "handler": "get_health",
+    "path": "/admin/ping",
+    "handler": "get_ping",
     "confidence": "exact",
     "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 366,
-      "byte_end": 568,
-      "start_line": 16,
-      "start_column": 1,
-      "end_line": 27,
-      "end_column": 3,
+      "file": "src/plugins/admin.ts",
+      "byte_start": 340,
+      "byte_end": 390,
+      "start_line": 7,
+      "start_column": 3,
+      "end_line": 7,
+      "end_column": 53,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
     },
@@ -27,16 +27,38 @@
     "id": "route-0003",
     "adapter_id": "typescript/fastify",
     "method": "get",
+    "path": "/health",
+    "handler": "get_health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 227,
+      "byte_end": 429,
+      "start_line": 10,
+      "start_column": 1,
+      "end_line": 21,
+      "end_column": 3,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_route"
+    },
+    "extraction_reason": "fastify_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0005",
+    "adapter_id": "typescript/fastify",
+    "method": "get",
     "path": "/users/{id}",
     "handler": "get_users_id",
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 718,
-      "byte_end": 1547,
-      "start_line": 31,
+      "byte_start": 579,
+      "byte_end": 1408,
+      "start_line": 25,
       "start_column": 1,
-      "end_line": 66,
+      "end_line": 60,
       "end_column": 2,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
@@ -46,7 +68,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0009",
+    "id": "route-0011",
     "adapter_id": "typescript/fastify",
     "method": "post",
     "path": "/users",
@@ -54,11 +76,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 1621,
-      "byte_end": 1934,
-      "start_line": 69,
+      "byte_start": 1494,
+      "byte_end": 1807,
+      "start_line": 63,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 77,
       "end_column": 2,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
@@ -68,7 +90,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0012",
+    "id": "route-0014",
     "adapter_id": "typescript/fastify",
     "method": "patch",
     "path": "/users/{id}",
@@ -76,34 +98,12 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 2034,
-      "byte_end": 2551,
-      "start_line": 87,
+      "byte_start": 1907,
+      "byte_end": 2424,
+      "start_line": 81,
       "start_column": 1,
-      "end_line": 108,
+      "end_line": 102,
       "end_column": 2,
-      "node_kind": "call_expression",
-      "extraction_reason": "fastify_route"
-    },
-    "extraction_reason": "fastify_route"
-  },
-  {
-    "kind": "route",
-    "schema_version": 1,
-    "id": "route-0016",
-    "adapter_id": "typescript/fastify",
-    "method": "delete",
-    "path": "/api/v1/users/{id}",
-    "handler": "delete_users_id",
-    "confidence": "exact",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 2646,
-      "byte_end": 2758,
-      "start_line": 112,
-      "start_column": 3,
-      "end_line": 115,
-      "end_column": 5,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
     },
@@ -114,18 +114,18 @@
     "schema_version": 1,
     "id": "route-0018",
     "adapter_id": "typescript/fastify",
-    "method": "get",
-    "path": "/admin/ping",
-    "handler": "get_ping",
+    "method": "delete",
+    "path": "/api/v1/users/{id}",
+    "handler": "delete_users_id",
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 2893,
-      "byte_end": 2943,
-      "start_line": 120,
+      "byte_start": 2519,
+      "byte_end": 2631,
+      "start_line": 106,
       "start_column": 3,
-      "end_line": 120,
-      "end_column": 53,
+      "end_line": 109,
+      "end_column": 5,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
     },
@@ -142,11 +142,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 3238,
-      "byte_end": 3362,
-      "start_line": 134,
+      "byte_start": 3028,
+      "byte_end": 3152,
+      "start_line": 125,
       "start_column": 1,
-      "end_line": 140,
+      "end_line": 131,
       "end_column": 32,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
@@ -164,12 +164,122 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 3437,
-      "byte_end": 3558,
-      "start_line": 143,
+      "byte_start": 3227,
+      "byte_end": 3348,
+      "start_line": 134,
       "start_column": 1,
-      "end_line": 147,
+      "end_line": 138,
       "end_column": 34,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_route"
+    },
+    "extraction_reason": "fastify_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0025",
+    "adapter_id": "typescript/fastify",
+    "method": "post",
+    "path": "/teams",
+    "handler": "post_teams",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3427,
+      "byte_end": 3713,
+      "start_line": 141,
+      "start_column": 1,
+      "end_line": 155,
+      "end_column": 2,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_route"
+    },
+    "extraction_reason": "fastify_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0029",
+    "adapter_id": "typescript/fastify",
+    "method": "get",
+    "path": "/ghost",
+    "handler": "get_ghost",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3856,
+      "byte_end": 3977,
+      "start_line": 159,
+      "start_column": 1,
+      "end_line": 165,
+      "end_column": 34,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_route"
+    },
+    "extraction_reason": "fastify_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0031",
+    "adapter_id": "typescript/fastify",
+    "method": "get",
+    "path": "/wildcard",
+    "handler": "get_wildcard",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4122,
+      "byte_end": 4322,
+      "start_line": 169,
+      "start_column": 1,
+      "end_line": 176,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_route"
+    },
+    "extraction_reason": "fastify_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0034",
+    "adapter_id": "typescript/fastify",
+    "method": "get",
+    "path": "/live",
+    "handler": "get_live",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4573,
+      "byte_end": 4665,
+      "start_line": 187,
+      "start_column": 1,
+      "end_line": 191,
+      "end_column": 3,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_route"
+    },
+    "extraction_reason": "fastify_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0037",
+    "adapter_id": "typescript/fastify",
+    "method": "get",
+    "path": "/users-list",
+    "handler": "listUsersHandler",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4785,
+      "byte_end": 4829,
+      "start_line": 195,
+      "start_column": 1,
+      "end_line": 195,
+      "end_column": 45,
       "node_kind": "call_expression",
       "extraction_reason": "fastify_route"
     },
@@ -178,9 +288,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0004",
+    "id": "parameter-0006",
     "adapter_id": "typescript/fastify",
-    "route_id": "route-0003",
+    "route_id": "route-0005",
     "handler": "get_users_id",
     "name": "id",
     "location": "path",
@@ -203,11 +313,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 841,
-      "byte_end": 873,
-      "start_line": 38,
+      "byte_start": 702,
+      "byte_end": 734,
+      "start_line": 32,
       "start_column": 15,
-      "end_line": 38,
+      "end_line": 32,
       "end_column": 47,
       "node_kind": "object",
       "extraction_reason": "fastify_schema_params"
@@ -217,9 +327,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0005",
+    "id": "parameter-0007",
     "adapter_id": "typescript/fastify",
-    "route_id": "route-0003",
+    "route_id": "route-0005",
     "handler": "get_users_id",
     "name": "include",
     "location": "query",
@@ -243,11 +353,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 1007,
-      "byte_end": 1053,
-      "start_line": 45,
+      "byte_start": 868,
+      "byte_end": 914,
+      "start_line": 39,
       "start_column": 20,
-      "end_line": 45,
+      "end_line": 39,
       "end_column": 66,
       "node_kind": "object",
       "extraction_reason": "fastify_schema_parameter"
@@ -257,9 +367,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0006",
+    "id": "parameter-0008",
     "adapter_id": "typescript/fastify",
-    "route_id": "route-0003",
+    "route_id": "route-0005",
     "handler": "get_users_id",
     "name": "x-trace-id",
     "location": "header",
@@ -276,11 +386,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 1162,
-      "byte_end": 1180,
-      "start_line": 51,
+      "byte_start": 1023,
+      "byte_end": 1041,
+      "start_line": 45,
       "start_column": 25,
-      "end_line": 51,
+      "end_line": 45,
       "end_column": 43,
       "node_kind": "object",
       "extraction_reason": "fastify_schema_parameter"
@@ -290,9 +400,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0010",
+    "id": "request-body-0012",
     "adapter_id": "typescript/fastify",
-    "route_id": "route-0009",
+    "route_id": "route-0011",
     "handler": "post_users",
     "media_type": "application/json",
     "schema": {
@@ -304,11 +414,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 1677,
-      "byte_end": 1687,
-      "start_line": 73,
+      "byte_start": 1550,
+      "byte_end": 1560,
+      "start_line": 67,
       "start_column": 13,
-      "end_line": 73,
+      "end_line": 67,
       "end_column": 23,
       "node_kind": "identifier",
       "extraction_reason": "fastify_schema_body"
@@ -318,9 +428,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0013",
+    "id": "request-body-0015",
     "adapter_id": "typescript/fastify",
-    "route_id": "route-0012",
+    "route_id": "route-0014",
     "handler": "patch_users_id",
     "media_type": "application/json",
     "schema": {
@@ -341,11 +451,11 @@
               "required": true,
               "source_span": {
                 "file": "",
-                "byte_start": 2160,
-                "byte_end": 2195,
-                "start_line": 94,
+                "byte_start": 2033,
+                "byte_end": 2068,
+                "start_line": 88,
                 "start_column": 18,
-                "end_line": 94,
+                "end_line": 88,
                 "end_column": 53,
                 "node_kind": "object",
                 "extraction_reason": "fastify_json_schema_property"
@@ -362,11 +472,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 2095,
-      "byte_end": 2244,
-      "start_line": 91,
+      "byte_start": 1968,
+      "byte_end": 2117,
+      "start_line": 85,
       "start_column": 13,
-      "end_line": 97,
+      "end_line": 91,
       "end_column": 8,
       "node_kind": "object",
       "extraction_reason": "fastify_schema_body"
@@ -386,13 +496,41 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 3483,
-      "byte_end": 3518,
-      "start_line": 145,
+      "byte_start": 3273,
+      "byte_end": 3308,
+      "start_line": 136,
       "start_column": 11,
-      "end_line": 145,
+      "end_line": 136,
       "end_column": 46,
       "node_kind": "call_expression",
+      "extraction_reason": "fastify_schema_body"
+    },
+    "extraction_reason": "fastify_schema_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0027",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0025",
+    "handler": "post_teams",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "teamSchema"
+      }
+    },
+    "required": false,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3483,
+      "byte_end": 3493,
+      "start_line": 145,
+      "start_column": 13,
+      "end_line": 145,
+      "end_column": 23,
+      "node_kind": "identifier",
       "extraction_reason": "fastify_schema_body"
     },
     "extraction_reason": "fastify_schema_body"
@@ -403,270 +541,6 @@
     "id": "response-0002",
     "adapter_id": "typescript/fastify",
     "route_id": "route-0001",
-    "handler": "get_health",
-    "status": "204",
-    "description": "",
-    "media_type": null,
-    "schema": "unknown",
-    "headers": [],
-    "confidence": "exact",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 456,
-      "byte_end": 472,
-      "start_line": 21,
-      "start_column": 12,
-      "end_line": 21,
-      "end_column": 28,
-      "node_kind": "object",
-      "extraction_reason": "fastify_schema_response"
-    },
-    "extraction_reason": "fastify_schema_response"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0008",
-    "adapter_id": "typescript/fastify",
-    "route_id": "route-0003",
-    "handler": "get_users_id",
-    "status": "200",
-    "description": "",
-    "media_type": "application/json",
-    "schema": {
-      "ref": {
-        "name": "userSchema"
-      }
-    },
-    "headers": [
-      {
-        "name": "X-Trace-ID",
-        "value": null,
-        "source_span": {
-          "file": "",
-          "byte_start": 1439,
-          "byte_end": 1495,
-          "start_line": 63,
-          "start_column": 5,
-          "end_line": 63,
-          "end_column": 61,
-          "node_kind": "call_expression",
-          "extraction_reason": "fastify_reply_header"
-        }
-      }
-    ],
-    "confidence": "exact",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 1267,
-      "byte_end": 1277,
-      "start_line": 56,
-      "start_column": 14,
-      "end_line": 56,
-      "end_column": 24,
-      "node_kind": "identifier",
-      "extraction_reason": "fastify_schema_response"
-    },
-    "extraction_reason": "fastify_schema_response"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0011",
-    "adapter_id": "typescript/fastify",
-    "route_id": "route-0009",
-    "handler": "post_users",
-    "status": "201",
-    "description": "",
-    "media_type": "application/json",
-    "schema": {
-      "ref": {
-        "name": "userSchema"
-      }
-    },
-    "headers": [],
-    "confidence": "exact",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 1720,
-      "byte_end": 1730,
-      "start_line": 75,
-      "start_column": 14,
-      "end_line": 75,
-      "end_column": 24,
-      "node_kind": "identifier",
-      "extraction_reason": "fastify_schema_response"
-    },
-    "extraction_reason": "fastify_schema_response"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0014",
-    "adapter_id": "typescript/fastify",
-    "route_id": "route-0012",
-    "handler": "patch_users_id",
-    "status": "422",
-    "description": "",
-    "media_type": "application/json",
-    "schema": {
-      "inline": {
-        "schema": {
-          "type": "object",
-          "properties": {
-            "error": {
-              "schema": {
-                "inline": {
-                  "schema": {
-                    "type": "primitive",
-                    "name": "string",
-                    "format": null
-                  }
-                }
-              },
-              "required": true,
-              "source_span": {
-                "file": "",
-                "byte_start": 2406,
-                "byte_end": 2429,
-                "start_line": 103,
-                "start_column": 37,
-                "end_line": 103,
-                "end_column": 60,
-                "node_kind": "pair",
-                "extraction_reason": "fastify_reply_payload_property"
-              }
-            }
-          },
-          "required": [
-            "error"
-          ]
-        }
-      }
-    },
-    "headers": [],
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 2383,
-      "byte_end": 2432,
-      "start_line": 103,
-      "start_column": 14,
-      "end_line": 103,
-      "end_column": 63,
-      "node_kind": "call_expression",
-      "extraction_reason": "fastify_reply_send"
-    },
-    "extraction_reason": "fastify_reply_send"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0015",
-    "adapter_id": "typescript/fastify",
-    "route_id": "route-0012",
-    "handler": "patch_users_id",
-    "status": "200",
-    "description": "",
-    "media_type": "application/json",
-    "schema": {
-      "inline": {
-        "schema": {
-          "type": "object",
-          "properties": {
-            "email": {
-              "schema": "unknown",
-              "required": true,
-              "source_span": {
-                "file": "",
-                "byte_start": 2521,
-                "byte_end": 2541,
-                "start_line": 106,
-                "start_column": 27,
-                "end_line": 106,
-                "end_column": 47,
-                "node_kind": "pair",
-                "extraction_reason": "fastify_reply_payload_property"
-              }
-            },
-            "id": {
-              "schema": {
-                "inline": {
-                  "schema": {
-                    "type": "primitive",
-                    "name": "string",
-                    "format": null
-                  }
-                }
-              },
-              "required": true,
-              "source_span": {
-                "file": "",
-                "byte_start": 2508,
-                "byte_end": 2519,
-                "start_line": 106,
-                "start_column": 14,
-                "end_line": 106,
-                "end_column": 25,
-                "node_kind": "pair",
-                "extraction_reason": "fastify_reply_payload_property"
-              }
-            }
-          },
-          "required": [
-            "id",
-            "email"
-          ]
-        }
-      }
-    },
-    "headers": [],
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 2499,
-      "byte_end": 2544,
-      "start_line": 106,
-      "start_column": 5,
-      "end_line": 106,
-      "end_column": 50,
-      "node_kind": "return_statement",
-      "extraction_reason": "fastify_async_return"
-    },
-    "extraction_reason": "fastify_async_return"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0017",
-    "adapter_id": "typescript/fastify",
-    "route_id": "route-0016",
-    "handler": "delete_users_id",
-    "status": "204",
-    "description": "",
-    "media_type": null,
-    "schema": "unknown",
-    "headers": [],
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 2730,
-      "byte_end": 2752,
-      "start_line": 114,
-      "start_column": 12,
-      "end_line": 114,
-      "end_column": 34,
-      "node_kind": "call_expression",
-      "extraction_reason": "fastify_reply_send"
-    },
-    "extraction_reason": "fastify_reply_send"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0019",
-    "adapter_id": "typescript/fastify",
-    "route_id": "route-0018",
     "handler": "get_ping",
     "status": "200",
     "description": "",
@@ -689,11 +563,11 @@
               "required": true,
               "source_span": {
                 "file": "",
-                "byte_start": 2927,
-                "byte_end": 2939,
-                "start_line": 120,
+                "byte_start": 374,
+                "byte_end": 386,
+                "start_line": 7,
                 "start_column": 37,
-                "end_line": 120,
+                "end_line": 7,
                 "end_column": 49,
                 "node_kind": "pair",
                 "extraction_reason": "fastify_reply_payload_property"
@@ -709,17 +583,281 @@
     "headers": [],
     "confidence": "inferred",
     "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 2912,
-      "byte_end": 2942,
-      "start_line": 120,
+      "file": "src/plugins/admin.ts",
+      "byte_start": 359,
+      "byte_end": 389,
+      "start_line": 7,
       "start_column": 22,
-      "end_line": 120,
+      "end_line": 7,
       "end_column": 52,
       "node_kind": "arrow_function",
       "extraction_reason": "fastify_async_return"
     },
     "extraction_reason": "fastify_async_return"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0004",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0003",
+    "handler": "get_health",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 317,
+      "byte_end": 333,
+      "start_line": 15,
+      "start_column": 12,
+      "end_line": 15,
+      "end_column": 28,
+      "node_kind": "object",
+      "extraction_reason": "fastify_schema_response"
+    },
+    "extraction_reason": "fastify_schema_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0010",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0005",
+    "handler": "get_users_id",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "userSchema"
+      }
+    },
+    "headers": [
+      {
+        "name": "X-Trace-ID",
+        "value": null,
+        "source_span": {
+          "file": "",
+          "byte_start": 1300,
+          "byte_end": 1356,
+          "start_line": 57,
+          "start_column": 5,
+          "end_line": 57,
+          "end_column": 61,
+          "node_kind": "call_expression",
+          "extraction_reason": "fastify_reply_header"
+        }
+      }
+    ],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 1128,
+      "byte_end": 1138,
+      "start_line": 50,
+      "start_column": 14,
+      "end_line": 50,
+      "end_column": 24,
+      "node_kind": "identifier",
+      "extraction_reason": "fastify_schema_response"
+    },
+    "extraction_reason": "fastify_schema_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0013",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0011",
+    "handler": "post_users",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "userSchema"
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 1593,
+      "byte_end": 1603,
+      "start_line": 69,
+      "start_column": 14,
+      "end_line": 69,
+      "end_column": 24,
+      "node_kind": "identifier",
+      "extraction_reason": "fastify_schema_response"
+    },
+    "extraction_reason": "fastify_schema_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0016",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0014",
+    "handler": "patch_users_id",
+    "status": "422",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "error": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "",
+                "byte_start": 2279,
+                "byte_end": 2302,
+                "start_line": 97,
+                "start_column": 37,
+                "end_line": 97,
+                "end_column": 60,
+                "node_kind": "pair",
+                "extraction_reason": "fastify_reply_payload_property"
+              }
+            }
+          },
+          "required": [
+            "error"
+          ]
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 2256,
+      "byte_end": 2305,
+      "start_line": 97,
+      "start_column": 14,
+      "end_line": 97,
+      "end_column": 63,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_reply_send"
+    },
+    "extraction_reason": "fastify_reply_send"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0017",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0014",
+    "handler": "patch_users_id",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "schema": "unknown",
+              "required": true,
+              "source_span": {
+                "file": "",
+                "byte_start": 2394,
+                "byte_end": 2414,
+                "start_line": 100,
+                "start_column": 27,
+                "end_line": 100,
+                "end_column": 47,
+                "node_kind": "pair",
+                "extraction_reason": "fastify_reply_payload_property"
+              }
+            },
+            "id": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "",
+                "byte_start": 2381,
+                "byte_end": 2392,
+                "start_line": 100,
+                "start_column": 14,
+                "end_line": 100,
+                "end_column": 25,
+                "node_kind": "pair",
+                "extraction_reason": "fastify_reply_payload_property"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "email"
+          ]
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 2372,
+      "byte_end": 2417,
+      "start_line": 100,
+      "start_column": 5,
+      "end_line": 100,
+      "end_column": 50,
+      "node_kind": "return_statement",
+      "extraction_reason": "fastify_async_return"
+    },
+    "extraction_reason": "fastify_async_return"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0019",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0018",
+    "handler": "delete_users_id",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 2603,
+      "byte_end": 2625,
+      "start_line": 108,
+      "start_column": 12,
+      "end_line": 108,
+      "end_column": 34,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_reply_send"
+    },
+    "extraction_reason": "fastify_reply_send"
   },
   {
     "kind": "response",
@@ -736,11 +874,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 3300,
-      "byte_end": 3317,
-      "start_line": 137,
+      "byte_start": 3090,
+      "byte_end": 3107,
+      "start_line": 128,
       "start_column": 12,
-      "end_line": 137,
+      "end_line": 128,
       "end_column": 29,
       "node_kind": "object",
       "extraction_reason": "fastify_schema_response"
@@ -775,11 +913,11 @@
               "required": true,
               "source_span": {
                 "file": "",
-                "byte_start": 3543,
-                "byte_end": 3554,
-                "start_line": 147,
+                "byte_start": 3333,
+                "byte_end": 3344,
+                "start_line": 138,
                 "start_column": 19,
-                "end_line": 147,
+                "end_line": 138,
                 "end_column": 30,
                 "node_kind": "pair",
                 "extraction_reason": "fastify_reply_payload_property"
@@ -796,12 +934,214 @@
     "confidence": "inferred",
     "source_span": {
       "file": "src/server.ts",
-      "byte_start": 3528,
-      "byte_end": 3557,
-      "start_line": 147,
+      "byte_start": 3318,
+      "byte_end": 3347,
+      "start_line": 138,
       "start_column": 4,
-      "end_line": 147,
+      "end_line": 138,
       "end_column": 33,
+      "node_kind": "arrow_function",
+      "extraction_reason": "fastify_async_return"
+    },
+    "extraction_reason": "fastify_async_return"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0028",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0025",
+    "handler": "post_teams",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "teamSchema"
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3526,
+      "byte_end": 3536,
+      "start_line": 147,
+      "start_column": 14,
+      "end_line": 147,
+      "end_column": 24,
+      "node_kind": "identifier",
+      "extraction_reason": "fastify_schema_response"
+    },
+    "extraction_reason": "fastify_schema_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0030",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0029",
+    "handler": "get_ghost",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3919,
+      "byte_end": 3930,
+      "start_line": 162,
+      "start_column": 12,
+      "end_line": 162,
+      "end_column": 23,
+      "node_kind": "identifier",
+      "extraction_reason": "fastify_schema_response"
+    },
+    "extraction_reason": "fastify_schema_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0032",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0031",
+    "handler": "get_wildcard",
+    "status": "404",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4262,
+      "byte_end": 4278,
+      "start_line": 173,
+      "start_column": 12,
+      "end_line": 173,
+      "end_column": 28,
+      "node_kind": "object",
+      "extraction_reason": "fastify_schema_response"
+    },
+    "extraction_reason": "fastify_schema_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0033",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0031",
+    "handler": "get_wildcard",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "boolean",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "",
+                "byte_start": 4310,
+                "byte_end": 4318,
+                "start_line": 176,
+                "start_column": 19,
+                "end_line": 176,
+                "end_column": 27,
+                "node_kind": "pair",
+                "extraction_reason": "fastify_reply_payload_property"
+              }
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4295,
+      "byte_end": 4321,
+      "start_line": 176,
+      "start_column": 4,
+      "end_line": 176,
+      "end_column": 30,
+      "node_kind": "arrow_function",
+      "extraction_reason": "fastify_async_return"
+    },
+    "extraction_reason": "fastify_async_return"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0036",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0034",
+    "handler": "get_live",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "live": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "boolean",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "",
+                "byte_start": 4648,
+                "byte_end": 4658,
+                "start_line": 190,
+                "start_column": 27,
+                "end_line": 190,
+                "end_column": 37,
+                "node_kind": "pair",
+                "extraction_reason": "fastify_reply_payload_property"
+              }
+            }
+          },
+          "required": [
+            "live"
+          ]
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4633,
+      "byte_end": 4661,
+      "start_line": 190,
+      "start_column": 12,
+      "end_line": 190,
+      "end_column": 40,
       "node_kind": "arrow_function",
       "extraction_reason": "fastify_async_return"
     },
@@ -810,7 +1150,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0007",
+    "id": "schema-0009",
     "adapter_id": "typescript/fastify",
     "name": "userSchema",
     "schema": {
@@ -829,11 +1169,11 @@
           "required": false,
           "source_span": {
             "file": "",
-            "byte_start": 254,
-            "byte_end": 289,
-            "start_line": 11,
+            "byte_start": 331,
+            "byte_end": 366,
+            "start_line": 10,
             "start_column": 12,
-            "end_line": 11,
+            "end_line": 10,
             "end_column": 47,
             "node_kind": "object",
             "extraction_reason": "fastify_json_schema_property"
@@ -852,11 +1192,11 @@
           "required": true,
           "source_span": {
             "file": "",
-            "byte_start": 223,
-            "byte_end": 241,
-            "start_line": 10,
+            "byte_start": 300,
+            "byte_end": 318,
+            "start_line": 9,
             "start_column": 11,
-            "end_line": 10,
+            "end_line": 9,
             "end_column": 29,
             "node_kind": "object",
             "extraction_reason": "fastify_json_schema_property"
@@ -869,16 +1209,134 @@
     },
     "confidence": "exact",
     "source_span": {
-      "file": "src/server.ts",
-      "byte_start": 155,
-      "byte_end": 297,
-      "start_line": 6,
-      "start_column": 20,
-      "end_line": 13,
+      "file": "src/schemas.ts",
+      "byte_start": 232,
+      "byte_end": 374,
+      "start_line": 5,
+      "start_column": 27,
+      "end_line": 12,
       "end_column": 2,
       "node_kind": "object",
       "extraction_reason": "fastify_schema_constant"
     },
     "extraction_reason": "fastify_schema_constant"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0026",
+    "adapter_id": "typescript/fastify",
+    "name": "teamSchema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "members": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "ref": {
+                    "name": "userSchema"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 645,
+            "byte_end": 681,
+            "start_line": 21,
+            "start_column": 14,
+            "end_line": 21,
+            "end_column": 50,
+            "node_kind": "object",
+            "extraction_reason": "fastify_json_schema_property"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 612,
+            "byte_end": 630,
+            "start_line": 20,
+            "start_column": 11,
+            "end_line": 20,
+            "end_column": 29,
+            "node_kind": "object",
+            "extraction_reason": "fastify_json_schema_property"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "members"
+      ]
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/schemas.ts",
+      "byte_start": 533,
+      "byte_end": 689,
+      "start_line": 16,
+      "start_column": 27,
+      "end_line": 23,
+      "end_column": 2,
+      "node_kind": "object",
+      "extraction_reason": "fastify_schema_constant"
+    },
+    "extraction_reason": "fastify_schema_constant"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0035",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0034",
+    "text": "docs-route-object: a comment attached to a fastify.route registration is lifted into the operation description.",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4455,
+      "byte_end": 4530,
+      "start_line": 185,
+      "start_column": 1,
+      "end_line": 185,
+      "end_column": 76,
+      "node_kind": "comment",
+      "extraction_reason": "fastify_doc_comment"
+    },
+    "extraction_reason": "fastify_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0038",
+    "adapter_id": "typescript/fastify",
+    "route_id": "route-0037",
+    "text": "List every known user with their display name.",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 4325,
+      "byte_end": 4382,
+      "start_line": 178,
+      "start_column": 1,
+      "end_line": 180,
+      "end_column": 4,
+      "node_kind": "comment",
+      "extraction_reason": "fastify_doc_comment"
+    },
+    "extraction_reason": "fastify_doc_comment"
   }
 ]

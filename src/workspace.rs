@@ -294,7 +294,7 @@ fn language_for_path(path: &Path) -> Option<Language> {
     }
     match path.extension().and_then(|ext| ext.to_str())? {
         "go" => Some(Language::Go),
-        "ts" => Some(Language::TypeScript),
+        "ts" | "tsx" => Some(Language::TypeScript),
         "py" => Some(Language::Python),
         "java" => Some(Language::Java),
         "rs" => Some(Language::Rust),
@@ -325,4 +325,119 @@ pub fn relative_path(root: &Path, path: &Path) -> String {
         .unwrap_or(path)
         .to_string_lossy()
         .replace('\\', "/")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::path::PathBuf;
+
+    fn temp_root(name: &str) -> PathBuf {
+        let root =
+            std::env::temp_dir().join(format!("charte-ws-test-{}-{name}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        root
+    }
+
+    fn write(root: &Path, relative: &str, contents: &str) {
+        let path = root.join(relative);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, contents).unwrap();
+    }
+
+    #[test]
+    fn language_for_path_covers_all_grammars() {
+        let cases = [
+            ("main.go", Some(Language::Go)),
+            ("App.ts", Some(Language::TypeScript)),
+            ("server.tsx", Some(Language::TypeScript)),
+            ("app.py", Some(Language::Python)),
+            ("Resource.java", Some(Language::Java)),
+            ("lib.rs", Some(Language::Rust)),
+            ("app.tsx", Some(Language::TypeScript)),
+            ("types.d.ts", None),
+            ("readme.md", None),
+        ];
+        for (file, expected) in cases {
+            assert_eq!(language_for_path(Path::new(file)), expected, "{file}");
+        }
+    }
+
+    #[test]
+    fn manifest_kind_recognizes_ecosystem_files() {
+        assert_eq!(
+            manifest_kind(Path::new("go.mod")),
+            Some(ManifestKind::GoMod)
+        );
+        assert_eq!(
+            manifest_kind(Path::new("package-lock.json")),
+            Some(ManifestKind::NpmPackageLock)
+        );
+        assert_eq!(
+            manifest_kind(Path::new("uv.lock")),
+            Some(ManifestKind::PythonUvLock)
+        );
+        assert_eq!(manifest_kind(Path::new("Makefile")), None);
+    }
+
+    #[test]
+    fn discovery_finds_sources_and_manifests_and_skips_generated_trees() {
+        let root = temp_root("discovery");
+        write(&root, "main.go", "package main");
+        write(&root, "internal/store/store.go", "package store");
+        write(&root, "go.mod", "module example\n");
+        write(&root, "src/app.ts", "export {};");
+        write(&root, "src/lib.rs", "fn main() {}");
+        write(&root, "Cargo.lock", "");
+        write(&root, "app/main.py", "app = 1");
+        write(&root, "src/Resource.java", "class Resource {}");
+        write(&root, "pyproject.toml", "");
+        // Generated / dependency trees must be excluded by default.
+        write(&root, "node_modules/dep.ts", "export {};");
+        write(&root, "vendor/example.com/x/x.go", "package x");
+        write(&root, "target/debug/artifact.rs", "");
+
+        let workspace = discover_workspace(&root, &GenerateOptions::default()).unwrap();
+        let relatives: Vec<&str> = workspace
+            .source_files
+            .iter()
+            .map(|source| source.relative_path.as_str())
+            .collect();
+
+        for expected in [
+            "main.go",
+            "internal/store/store.go",
+            "src/app.ts",
+            "src/lib.rs",
+            "app/main.py",
+        ] {
+            assert!(
+                relatives.contains(&expected),
+                "missing {expected} in {relatives:?}"
+            );
+        }
+        for excluded in [
+            "node_modules/dep.ts",
+            "vendor/example.com/x/x.go",
+            "target/debug/artifact.rs",
+        ] {
+            assert!(
+                !relatives.contains(&excluded),
+                "unexpected {excluded} in {relatives:?}"
+            );
+        }
+
+        let kinds: Vec<ManifestKind> = workspace
+            .dependency_manifests
+            .iter()
+            .map(|manifest| manifest.kind.clone())
+            .collect();
+        assert!(kinds.contains(&ManifestKind::GoMod));
+        assert!(kinds.contains(&ManifestKind::CargoLock));
+        assert!(kinds.contains(&ManifestKind::PythonPyproject));
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }

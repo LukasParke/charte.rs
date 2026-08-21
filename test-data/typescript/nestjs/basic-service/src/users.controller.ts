@@ -1,5 +1,6 @@
 import {
   All,
+  ApiTags,
   Body,
   Controller,
   Delete,
@@ -17,6 +18,7 @@ import {
   Redirect,
   Res,
   UploadedFile,
+  Version,
 } from '@nestjs/common';
 
 class AddressDto {
@@ -38,8 +40,14 @@ class UserDto {
   address?: AddressDto;
 }
 
+@ApiTags('users', 'portal')
+@Version('1')
 @Controller('users')
 export class UsersController {
+  /**
+   * List users, optionally limited by `limit`.
+   * Supports trace propagation via `x-trace-id`.
+   */
   @Get()
   @Header('X-Fixture', 'nestjs')
   listUsers(
@@ -49,6 +57,7 @@ export class UsersController {
     return [{ id: traceId, name: `limit=${limit}` }];
   }
 
+  @ApiTags('admin')
   @Post()
   @HttpCode(201)
   createUser(@Body() body: CreateUserDto): UserDto {
@@ -60,6 +69,7 @@ export class UsersController {
     return { id, name };
   }
 
+  @Version('v2')
   @Get(':id')
   getUser(@Param('id') id: string): UserDto {
     return { id, name: 'Ada' };
@@ -105,4 +115,7 @@ export class UsersController {
 
   @Get(`v${1}/dyn`)
   dynamicVersion(): void {}
+
+  @Get('*splat')
+  wildcardRoute(): void {}
 }

@@ -16,8 +16,9 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, ParameterFact, ParameterLocation, RequestBodyFact, RouteFact,
-        SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
+        RequestBodyFact, ResponseFact, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
+        SchemaRefFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -157,19 +158,34 @@ struct AnnotationAttrs<'a> {
 }
 
 impl<'a> AnnotationAttrs<'a> {
+    /// Named pair, falling back to the positional value (the positional
+    /// argument IS the `value` attribute in Java annotations).
     fn first(&self, name: &str) -> Option<Node<'a>> {
+        self.named(name).or(self.positional)
+    }
+
+    fn all(&self, name: &str) -> Vec<Node<'a>> {
+        let named = self.all_named(name);
+        if named.is_empty() {
+            self.positional.map(|node| vec![node]).unwrap_or_default()
+        } else {
+            named
+        }
+    }
+
+    /// Named pair only; never falls back to the positional value. Use for
+    /// attributes whose names differ from `value` (`produces`, `required`,
+    /// `path`, ...), where a positional fallback would misattribute the
+    /// mapping path.
+    fn named(&self, name: &str) -> Option<Node<'a>> {
         self.pairs
             .get(name)
             .and_then(|values| values.first())
             .copied()
-            .or(self.positional)
     }
 
-    fn all(&self, name: &str) -> Vec<Node<'a>> {
-        match self.pairs.get(name) {
-            Some(values) => values.clone(),
-            None => self.positional.map(|node| vec![node]).unwrap_or_default(),
-        }
+    fn all_named(&self, name: &str) -> Vec<Node<'a>> {
+        self.pairs.get(name).cloned().unwrap_or_default()
     }
 }
 
@@ -307,6 +323,123 @@ fn dynamic_path_diagnostic(rel: &str, node: Node<'_>) -> Diagnostic {
         Some(ADAPTER_ID.to_string()),
         Some(SourceSpan::from_node(rel, node, "spring_dynamic_path")),
     )
+}
+
+fn unsupported_param_target_diagnostic(rel: &str, node: Node<'_>, target: &str) -> Diagnostic {
+    Diagnostic::warning(
+        "CHARTE_RS_SPRING_UNSUPPORTED_PARAM_TARGET",
+        format!(
+            "@{target} resolves a server-side value with no OpenAPI location; the parameter was skipped."
+        ),
+        Some(ADAPTER_ID.to_string()),
+        Some(SourceSpan::from_node(
+            rel,
+            node,
+            "spring_unsupported_param_target",
+        )),
+    )
+}
+
+// ---------------------------------------------------------------------------
+// Response envelopes (@ResponseStatus, ResponseEntity, reactive wrappers)
+// ---------------------------------------------------------------------------
+
+/// Common `HttpStatus` constants resolvable to status codes.
+const RESPONSE_STATUS_CODES: &[(&str, &str)] = &[
+    ("OK", "200"),
+    ("CREATED", "201"),
+    ("ACCEPTED", "202"),
+    ("NO_CONTENT", "204"),
+    ("RESET_CONTENT", "205"),
+    ("PARTIAL_CONTENT", "206"),
+    ("MOVED_PERMANENTLY", "301"),
+    ("FOUND", "302"),
+    ("SEE_OTHER", "303"),
+    ("NOT_MODIFIED", "304"),
+    ("BAD_REQUEST", "400"),
+    ("UNAUTHORIZED", "401"),
+    ("FORBIDDEN", "403"),
+    ("NOT_FOUND", "404"),
+    ("METHOD_NOT_ALLOWED", "405"),
+    ("CONFLICT", "409"),
+    ("GONE", "410"),
+    ("UNSUPPORTED_MEDIA_TYPE", "415"),
+    ("TOO_MANY_REQUESTS", "429"),
+    ("INTERNAL_SERVER_ERROR", "500"),
+    ("NOT_IMPLEMENTED", "501"),
+    ("BAD_GATEWAY", "502"),
+    ("SERVICE_UNAVAILABLE", "503"),
+];
+
+/// Resolves the status declared by `@ResponseStatus(HttpStatus.X)` on a
+/// handler method. Unknown constants yield `None`; the caller falls back to
+/// the return-type default.
+fn status_from_response_status<'a>(
+    annotations: &[AnnotationRef<'a>],
+    source: &str,
+) -> Option<(String, Node<'a>)> {
+    let annotation = find_annotation(annotations, "ResponseStatus")?;
+    let attrs = annotation_attrs(annotation.node, source);
+    let value = attrs.first("value").or_else(|| attrs.first("code"))?;
+    let constant = enum_constant(value, source)?;
+    let (_, code) = RESPONSE_STATUS_CODES
+        .iter()
+        .find(|(name, _)| *name == constant)?;
+    Some(((*code).to_string(), annotation.node))
+}
+
+/// Unwraps Spring response envelopes for body rendering: `Mono<T>` renders
+/// `T`'s schema, `Flux<T>` renders an array of `T`, and `ResponseEntity<T>`
+/// renders `T` (so `ResponseEntity<Map<String, Object>>` becomes an open
+/// object via the regular Map mapping, with `additionalProperties` unknown
+/// when the value type is `Object`). Returns the schema plus deterministic
+/// provenance notes describing the unwrap chain (innermost first).
+fn response_body_schema(
+    type_text: &str,
+    dto_names: &BTreeSet<String>,
+    referenced: &mut BTreeSet<String>,
+) -> (SchemaRefFact, Vec<&'static str>) {
+    let (head, args) = split_type(type_text);
+    match head.rsplit('.').next().unwrap_or(&head) {
+        "Mono" => {
+            let (schema, mut notes) = args
+                .first()
+                .map(|arg| response_body_schema(arg, dto_names, referenced))
+                .unwrap_or((SchemaRefFact::Unknown, Vec::new()));
+            notes.push("Mono<T> unwrapped to T's schema");
+            (schema, notes)
+        }
+        "Flux" => {
+            let (items, mut notes) = args
+                .first()
+                .map(|arg| response_body_schema(arg, dto_names, referenced))
+                .unwrap_or((SchemaRefFact::Unknown, Vec::new()));
+            notes.push("Flux<T> rendered as array of T");
+            (
+                SchemaRefFact::Inline {
+                    schema: SchemaFactShape::Array {
+                        items: Box::new(items),
+                    },
+                },
+                notes,
+            )
+        }
+        "ResponseEntity" => {
+            let Some(inner) = args.first() else {
+                return (SchemaRefFact::Unknown, Vec::new());
+            };
+            if inner.rsplit('.').next().unwrap_or(inner) == "Void" {
+                return (SchemaRefFact::Unknown, Vec::new());
+            }
+            let (schema, mut notes) = response_body_schema(inner, dto_names, referenced);
+            notes.push("ResponseEntity envelope unwrapped");
+            (schema, notes)
+        }
+        _ => (
+            java_type_schema(type_text, dto_names, referenced),
+            Vec::new(),
+        ),
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -828,9 +961,9 @@ struct MethodMapping<'a> {
 
 fn media_from_attrs(attrs: &AnnotationAttrs<'_>, source: &str, key: &str) -> Option<String> {
     attrs
-        .all(key)
+        .all_named(key)
         .iter()
-        .flat_map(|node| string_values(*node, source))
+        .filter_map(|value_node| string_content(*value_node, source))
         .next()
 }
 
@@ -843,15 +976,23 @@ fn path_values_from<'a>(
     diagnostics: &mut Vec<Diagnostic>,
 ) -> Vec<(String, Node<'a>)> {
     let mut values: Vec<(String, Node<'a>)> = Vec::new();
+    let mut nodes: Vec<Node<'a>> = Vec::new();
     for key in ["path", "value"] {
-        for value_node in attrs.all(key) {
-            let strings = string_values(value_node, source);
-            if strings.is_empty() {
-                diagnostics.push(dynamic_path_diagnostic(rel, value_node));
-            } else {
-                for value in strings {
-                    values.push((value, value_node));
-                }
+        nodes.extend(attrs.all_named(key));
+    }
+    if nodes.is_empty() {
+        // The positional argument IS the `value` attribute.
+        if let Some(positional) = attrs.positional {
+            nodes.push(positional);
+        }
+    }
+    for value_node in nodes {
+        let strings = string_values(value_node, source);
+        if strings.is_empty() {
+            diagnostics.push(dynamic_path_diagnostic(rel, value_node));
+        } else {
+            for value in strings {
+                values.push((value, value_node));
             }
         }
     }
@@ -896,16 +1037,24 @@ fn find_controllers<'a>(file: &'a ParsedFile) -> (Vec<ControllerInfo<'a>>, Vec<D
         let mut skip = false;
         if let Some(mapping) = find_annotation(&annotations, "RequestMapping") {
             let attrs = annotation_attrs(mapping.node, source);
-            let mut paths = Vec::new();
+            let mut nodes: Vec<Node<'a>> = Vec::new();
             for key in ["path", "value"] {
-                for value_node in attrs.all(key) {
-                    let strings = string_values(value_node, source);
-                    if strings.is_empty() {
-                        diagnostics.push(dynamic_path_diagnostic(&rel, value_node));
-                        skip = true;
-                    } else {
-                        paths.extend(strings);
-                    }
+                nodes.extend(attrs.all_named(key));
+            }
+            if nodes.is_empty() {
+                // The positional argument IS the `value` attribute.
+                if let Some(positional) = attrs.positional {
+                    nodes.push(positional);
+                }
+            }
+            let mut paths = Vec::new();
+            for value_node in nodes {
+                let strings = string_values(value_node, source);
+                if strings.is_empty() {
+                    diagnostics.push(dynamic_path_diagnostic(&rel, value_node));
+                    skip = true;
+                } else {
+                    paths.extend(strings);
                 }
             }
             if let Some(first) = paths.first() {
@@ -1052,16 +1201,26 @@ fn extract_file(
         let Some(class_body) = controller.class_node.child_by_field_name("body") else {
             continue;
         };
-        let mut methods: Vec<Node<'_>> = Vec::new();
+        // Collect each handler together with any doc comment run attached
+        // directly above it; any other member clears the pending run so
+        // stray comments never leak onto later methods.
+        let mut methods: Vec<(Node<'_>, Option<(Node<'_>, String)>)> = Vec::new();
+        let mut pending_comments: Vec<Node<'_>> = Vec::new();
         let mut cursor = class_body.walk();
         for child in class_body.children(&mut cursor) {
-            if child.kind() == "method_declaration" {
-                methods.push(child);
+            match child.kind() {
+                "line_comment" | "block_comment" => pending_comments.push(child),
+                "method_declaration" => {
+                    let doc = doc_comment_text(&pending_comments, source)
+                        .map(|text| (pending_comments[0], text));
+                    methods.push((child, doc));
+                    pending_comments.clear();
+                }
+                _ => pending_comments.clear(),
             }
         }
-        methods.sort_by_key(|method| method.start_byte());
-
-        for method in methods {
+        methods.sort_by_key(|(method, _)| method.start_byte());
+        for (method, doc) in methods {
             let Some(modifiers) = modifiers_of(method) else {
                 continue;
             };
@@ -1077,8 +1236,10 @@ fn extract_file(
                 &mapping,
                 dto_names,
                 referenced,
+                doc.as_ref(),
                 allocator,
                 facts,
+                diagnostics,
             );
         }
     }
@@ -1093,16 +1254,19 @@ struct PartEvidence {
     schema: SchemaRefFact,
 }
 
+#[allow(clippy::too_many_arguments)]
 fn extract_method(
     file: &ParsedFile,
     controller: &ControllerInfo<'_>,
     method: Node<'_>,
-    _annotations: &[AnnotationRef<'_>],
+    annotations: &[AnnotationRef<'_>],
     mapping: &MethodMapping<'_>,
     dto_names: &BTreeSet<String>,
     referenced: &mut BTreeSet<String>,
+    doc: Option<&(Node<'_>, String)>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
+    diagnostics: &mut Vec<Diagnostic>,
 ) {
     let source = &file.source;
     let rel = file.source_file.relative_path.clone();
@@ -1111,14 +1275,100 @@ fn extract_method(
     };
     let method_name = node_text(source, method_name_node).to_string();
     let handler = format!("{}.{}", controller.class_name, method_name);
-    let _return_type = method
-        .child_by_field_name("type")
+    let return_type_node = method.child_by_field_name("type");
+    let return_type = return_type_node
         .map(|type_node| node_text(source, type_node).to_string())
         .unwrap_or_else(|| "void".to_string());
     let _body = method.child_by_field_name("body");
 
-    let _produces = mapping.produces.clone().or(controller.produces.clone());
+    let produces = mapping.produces.clone().or(controller.produces.clone());
     let consumes = mapping.consumes.clone().or(controller.consumes.clone());
+
+    // Response evidence: `@ResponseStatus` drives the status; the declared
+    // return type drives the body schema after envelope unwrapping.
+    let response_status = status_from_response_status(annotations, source);
+    let emits_response = return_type != "void";
+    let void_return = type_tokens(&return_type)
+        .iter()
+        .any(|token| token == "Void");
+    let (response_schema, response_notes) = if emits_response {
+        response_body_schema(&return_type, dto_names, referenced)
+    } else {
+        (SchemaRefFact::Unknown, Vec::new())
+    };
+    let mut response_reason_parts: Vec<String> = Vec::new();
+    if emits_response {
+        if response_status.is_some() {
+            response_reason_parts.push("spring_response_status".to_string());
+        }
+        response_reason_parts.push("spring_return_type".to_string());
+        response_reason_parts.extend(response_notes.iter().map(|note| (*note).to_string()));
+    }
+    let response_fact = emits_response.then(|| {
+        let schema_is_unknown = matches!(response_schema, SchemaRefFact::Unknown);
+        ResponseFact {
+            schema_version: 1,
+            id: allocator.next_id("response"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id_placeholder(),
+            handler: handler.clone(),
+            status: response_status
+                .as_ref()
+                .map(|(code, _)| code.clone())
+                .unwrap_or_else(|| if void_return { "204" } else { "200" }.to_string()),
+            description: String::new(),
+            media_type: if schema_is_unknown {
+                None
+            } else {
+                Some(
+                    produces
+                        .clone()
+                        .unwrap_or_else(|| "application/json".to_string()),
+                )
+            },
+            schema: response_schema.clone(),
+            headers: Vec::new(),
+            confidence: Confidence::Exact,
+            source_span: SourceSpan::from_node(
+                rel.clone(),
+                response_status.map(|(_, node)| node).unwrap_or(method),
+                "spring_response_type",
+            ),
+            extraction_reason: response_reason_parts.join("; "),
+        }
+    });
+    // Springdoc `@Operation` summary stays in route-extraction provenance;
+    // the operation description comes from lifted handler documentation,
+    // preferring the Javadoc over the springdoc description.
+    let mut springdoc_route_suffix = String::new();
+    if let Some(operation_annotation) = find_annotation(annotations, "Operation") {
+        let attrs = annotation_attrs(operation_annotation.node, source);
+        if let Some(text) = attrs
+            .first("summary")
+            .and_then(|node| string_content(node, source))
+            .filter(|text| !text.is_empty())
+        {
+            springdoc_route_suffix.push_str("; springdoc summary: ");
+            springdoc_route_suffix.push_str(&text);
+        }
+    }
+
+    let description_fact = if let Some((node, text)) = doc {
+        Some(description_fact(
+            text.clone(),
+            *node,
+            rel.clone(),
+            allocator,
+        ))
+    } else {
+        find_annotation(annotations, "Operation").and_then(|annotation| {
+            annotation_attrs(annotation.node, source)
+                .first("description")
+                .and_then(|node| string_content(node, source))
+                .filter(|text| !text.is_empty())
+                .map(|text| description_fact(text, annotation.node, rel.clone(), allocator))
+        })
+    };
 
     // Parameter annotations.
     let mut request_body: Option<RequestBodyFact> = None;
@@ -1154,12 +1404,45 @@ fn extract_method(
         }
         let constraints = constraints_from_annotations(&param_annotations, source);
 
+        if let Some(target) = ["SessionAttribute", "RequestAttribute"]
+            .into_iter()
+            .find(|target| has_annotation(&param_annotations, target))
+        {
+            diagnostics.push(unsupported_param_target_diagnostic(
+                &rel, *parameter, target,
+            ));
+            continue;
+        }
+
+        // Springdoc `@Parameter` documentation overrides: a documented name
+        // wins over the Java parameter name, `required` overrides the
+        // annotation default, and the description lands in provenance.
+        let springdoc_attrs = find_annotation(&param_annotations, "Parameter")
+            .map(|annotation| annotation_attrs(annotation.node, source));
+        let springdoc_name: Option<String> = springdoc_attrs.as_ref().and_then(|attrs| {
+            attrs
+                .first("value")
+                .or_else(|| attrs.first("name"))
+                .and_then(|node| string_content(node, source))
+                .filter(|name| !name.is_empty())
+        });
+        let springdoc_required = springdoc_attrs.as_ref().and_then(|attrs| {
+            attrs
+                .named("required")
+                .and_then(|node| bool_value(node, source))
+        });
+        let springdoc_description: Option<String> = springdoc_attrs.as_ref().and_then(|attrs| {
+            attrs
+                .named("description")
+                .and_then(|node| string_content(node, source))
+                .filter(|text| !text.is_empty())
+        });
         let required_attr = |default: bool| -> bool {
             find_annotation(&param_annotations, "RequestParam")
                 .or_else(|| find_annotation(&param_annotations, "RequestHeader"))
                 .or_else(|| find_annotation(&param_annotations, "CookieValue"))
                 .or_else(|| find_annotation(&param_annotations, "PathVariable"))
-                .and_then(|annotation| annotation_attrs(annotation.node, source).first("required"))
+                .and_then(|annotation| annotation_attrs(annotation.node, source).named("required"))
                 .and_then(|node| bool_value(node, source))
                 .unwrap_or(default)
         };
@@ -1168,12 +1451,11 @@ fn extract_method(
             for key in keys {
                 if let Some(annotation) = find_annotation(&param_annotations, key) {
                     let attrs = annotation_attrs(annotation.node, source);
-                    if let Some(node) = attrs.first("value").or_else(|| attrs.first("name")) {
-                        if let Some(value) = string_content(node, source) {
-                            if !value.is_empty() {
-                                return Some(value);
-                            }
-                        }
+                    if let Some(node) = attrs.first("value").or_else(|| attrs.first("name"))
+                        && let Some(value) = string_content(node, source)
+                        && !value.is_empty()
+                    {
+                        return Some(value);
                     }
                 }
             }
@@ -1186,7 +1468,13 @@ fn extract_method(
              required: bool,
              reason: &str,
              facts: &mut Vec<ExtractionFact>| {
+                let name = springdoc_name.clone().unwrap_or(name);
+                let required = springdoc_required.unwrap_or(required);
                 let mut extraction_reason = reason.to_string();
+                if let Some(description) = &springdoc_description {
+                    extraction_reason.push_str("; springdoc description: ");
+                    extraction_reason.push_str(description);
+                }
                 if valid_evidence {
                     extraction_reason.push_str("; @Valid constraint evidence");
                 }
@@ -1229,7 +1517,7 @@ fn extract_method(
             let has_default =
                 find_annotation(&param_annotations, "RequestParam").is_some_and(|annotation| {
                     annotation_attrs(annotation.node, source)
-                        .first("defaultValue")
+                        .named("defaultValue")
                         .is_some()
                 });
             let required = if has_default {
@@ -1350,18 +1638,15 @@ fn extract_method(
                     *path_node,
                     "spring_mapping_annotation",
                 ),
-                extraction_reason: "spring_mapping_annotation".to_string(),
+                extraction_reason: format!("spring_mapping_annotation{springdoc_route_suffix}"),
             }));
 
             // Re-emit the collected sub-facts with fresh ids for this route.
             for fact in &pending_parameters {
                 let mut cloned = fact.clone();
-                match &mut cloned {
-                    ExtractionFact::Parameter(parameter) => {
-                        parameter.id = allocator.next_id("parameter");
-                        parameter.route_id = route_id.clone();
-                    }
-                    _ => {}
+                if let ExtractionFact::Parameter(parameter) = &mut cloned {
+                    parameter.id = allocator.next_id("parameter");
+                    parameter.route_id = route_id.clone();
                 }
                 facts.push(cloned);
             }
@@ -1371,14 +1656,76 @@ fn extract_method(
                 cloned.route_id = route_id.clone();
                 facts.push(ExtractionFact::RequestBody(cloned));
             }
+            if let Some(response) = &response_fact {
+                let mut cloned = response.clone();
+                cloned.id = allocator.next_id("response");
+                cloned.route_id = route_id.clone();
+                facts.push(ExtractionFact::Response(cloned));
+            }
+            if let Some(description) = &description_fact {
+                let mut cloned = description.clone();
+                if let ExtractionFact::Description(description) = &mut cloned {
+                    description.id = allocator.next_id("description");
+                    description.route_id = route_id.clone();
+                }
+                facts.push(cloned);
+            }
         }
     }
 }
 
+/// Lifts the documentation text from a contiguous run of comment nodes
+/// attached directly above a handler declaration. Javadoc blocks
+/// (`/** ... */`), plain block comments, and runs of `//` line comments are
+/// supported: markers and per-line leading whitespace (including Javadoc
+/// `*` prefixes) are stripped, empty lines dropped, and remaining lines
+/// joined with single spaces.
+fn doc_comment_text(comments: &[Node<'_>], source: &str) -> Option<String> {
+    let mut parts: Vec<String> = Vec::new();
+    for comment in comments {
+        let raw = node_text(source, *comment).trim();
+        let body = if let Some(body) = raw.strip_prefix("/**").and_then(|b| b.strip_suffix("*/")) {
+            body
+        } else if let Some(body) = raw.strip_prefix("/*").and_then(|b| b.strip_suffix("*/")) {
+            body
+        } else if let Some(body) = raw.strip_prefix("//") {
+            body
+        } else {
+            continue;
+        };
+        for line in body.lines() {
+            let line = line.trim().trim_start_matches('*').trim();
+            if !line.is_empty() {
+                parts.push(line.to_string());
+            }
+        }
+    }
+    (!parts.is_empty()).then(|| parts.join(" "))
+}
+
+fn description_fact(
+    text: String,
+    node: Node<'_>,
+    rel: String,
+    allocator: &mut FactIdAllocator,
+) -> ExtractionFact {
+    ExtractionFact::Description(DescriptionFact {
+        schema_version: 1,
+        id: allocator.next_id("description"),
+        adapter_id: ADAPTER_ID.to_string(),
+        route_id: route_id_placeholder(),
+        text,
+        source_span: SourceSpan::from_node(rel, node, "spring_doc_comment"),
+        extraction_reason: "spring_doc_comment".to_string(),
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
 fn route_id_placeholder() -> String {
     String::new()
 }
 
+#[allow(clippy::too_many_arguments)]
 fn combined_body_fact(
     entries: Vec<PartEvidence>,
     media_type: String,

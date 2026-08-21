@@ -82,12 +82,12 @@ pub fn generate_with_options(
             &options,
             &module_graph,
         );
-        if options.go_analyzer_mode == GoAnalyzerMode::Semantic {
-            if let Some(semantic_index) = GoSemanticIndex::load(repo_root.as_ref(), &options) {
-                semantic_index.merge_schema_types_into(&mut go_index.packages);
-                go_index.refresh_schema_names();
-                diagnostics.extend(semantic_index.diagnostics.clone());
-            }
+        if options.go_analyzer_mode == GoAnalyzerMode::Semantic
+            && let Some(semantic_index) = GoSemanticIndex::load(repo_root.as_ref(), &options)
+        {
+            semantic_index.merge_schema_types_into(&mut go_index.packages);
+            go_index.refresh_schema_names();
+            diagnostics.extend(semantic_index.diagnostics.clone());
         }
 
         let uses_mux = parsed_go_files
@@ -98,13 +98,13 @@ pub fn generate_with_options(
             .any(|f| f.source.contains("go-chi/chi"));
 
         if uses_mux {
-            let adapter = MuxAdapter::default();
+            let adapter = MuxAdapter;
             for parsed in &parsed_go_files {
                 adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
             }
         }
         if uses_chi {
-            let adapter = ChiAdapter::default();
+            let adapter = ChiAdapter;
             for parsed in &parsed_go_files {
                 adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
             }
@@ -140,7 +140,10 @@ pub fn generate_with_options(
     diagnostics.sort();
 
     let document = ApiDocument::from_facts(facts.clone(), diagnostics.clone());
-    let openapi = render_openapi(&document)?;
+    let mut openapi = render_openapi(&document)?;
+    if let Some(base_path) = options.base_path.as_deref() {
+        crate::cli::apply_base_path(&mut openapi, base_path);
+    }
 
     Ok(GenerationResult {
         facts,

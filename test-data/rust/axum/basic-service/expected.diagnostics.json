@@ -7,11 +7,11 @@
     "adapter_id": "rust/axum",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 1798,
-      "byte_end": 1812,
-      "start_line": 86,
+      "byte_start": 4838,
+      "byte_end": 4852,
+      "start_line": 201,
       "start_column": 29,
-      "end_line": 86,
+      "end_line": 201,
       "end_column": 43,
       "node_kind": "call_expression",
       "extraction_reason": "axum_any_method"
@@ -26,33 +26,14 @@
     "adapter_id": "rust/axum",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 1829,
-      "byte_end": 1865,
-      "start_line": 87,
+      "byte_start": 4869,
+      "byte_end": 4905,
+      "start_line": 202,
       "start_column": 16,
-      "end_line": 87,
+      "end_line": 202,
       "end_column": 52,
       "node_kind": "reference_expression",
       "extraction_reason": "axum_dynamic_path"
-    },
-    "affects_output_validity": false
-  },
-  {
-    "schema_version": 1,
-    "code": "CHARTE_RS_AXUM_UNRESOLVED_NEST",
-    "severity": "warning",
-    "message": "Axum nest target `legacy_router` is not a router variable defined in this file; its routes could not be composed.",
-    "adapter_id": "rust/axum",
-    "source_span": {
-      "file": "src/main.rs",
-      "byte_start": 1942,
-      "byte_end": 1955,
-      "start_line": 89,
-      "start_column": 26,
-      "end_line": 89,
-      "end_column": 39,
-      "node_kind": "identifier",
-      "extraction_reason": "axum_unresolved_nest"
     },
     "affects_output_validity": false
   }

@@ -6,9 +6,9 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, ParameterFact, ParameterLocation, RequestBodyFact,
-        ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
+        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
+        SchemaPropertyFact, SchemaRefFact, SourceSpan, TagFact, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -60,10 +60,21 @@ impl FrameworkAdapter for NestjsAdapter {
         facts: &mut Vec<ExtractionFact>,
         diagnostics: &mut Vec<Diagnostic>,
     ) {
-        let ts_files: Vec<&ParsedFile> = context
+        let ts_candidates: Vec<&ParsedFile> = context
             .parsed_files
             .iter()
-            .filter(|f| f.source_file.language == Language::TypeScript && uses_nestjs(&f.source))
+            .filter(|f| f.source_file.language == Language::TypeScript)
+            .collect();
+        // Controllers registered through `@Module({ controllers: [...] })` are
+        // extracted even when their file does not import @nestjs/common
+        // directly (e.g. decorators re-exported from a shared barrel).
+        let module_controller_files = build_module_controller_files(&ts_candidates);
+        let ts_files: Vec<&ParsedFile> = ts_candidates
+            .into_iter()
+            .filter(|f| {
+                uses_nestjs(&f.source)
+                    || module_controller_files.contains(&f.source_file.relative_path)
+            })
             .collect();
 
         let mut allocator = FactIdAllocator::new(facts.len());
@@ -78,6 +89,176 @@ fn uses_nestjs(source: &str) -> bool {
 }
 
 // ---------------------------------------------------------------------------
+// @Module controllers discovery
+// ---------------------------------------------------------------------------
+
+/// Resolves the files defining controllers registered through
+/// `@Module({ controllers: [...] })`, using an import map over all scanned
+/// TypeScript files (the same import/export map approach as express.rs
+/// `build_router_prefixes`).
+fn build_module_controller_files(files: &[&ParsedFile]) -> BTreeSet<String> {
+    let all_paths: BTreeSet<String> = files
+        .iter()
+        .map(|f| f.source_file.relative_path.clone())
+        .collect();
+    // Local import bindings per file: binding name -> module specifier.
+    let mut imports: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
+    // Files declaring `@Controller(...)` classes: file -> class names.
+    let mut controller_classes: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+
+    for file in files {
+        let source = &file.source;
+        let rel = &file.source_file.relative_path;
+        let mut class_names: Vec<String> = Vec::new();
+        for_each_node(file, |node| match node.kind() {
+            "import_statement" => {
+                for (binding, specifier) in import_bindings(node, source) {
+                    imports
+                        .entry(rel.clone())
+                        .or_default()
+                        .insert(binding, specifier);
+                }
+            }
+            "class_declaration" => {
+                if let Some(name) = class_name(node, source) {
+                    let decorators = decorator_calls(node, source);
+                    if decorators.iter().any(|d| d.name == "Controller") {
+                        class_names.push(name);
+                    }
+                }
+            }
+            _ => {}
+        });
+        if !class_names.is_empty() {
+            controller_classes.insert(rel.clone(), class_names.into_iter().collect());
+        }
+    }
+
+    let mut registered: BTreeSet<String> = BTreeSet::new();
+    for file in files {
+        let source = &file.source;
+        let rel = &file.source_file.relative_path;
+        let file_imports = imports.get(rel);
+        for_each_node(file, |node| {
+            if node.kind() != "class_declaration" {
+                return;
+            }
+            let decorators = decorator_calls(node, source);
+            let Some(module_decorator) = decorators.iter().find(|d| d.name == "Module") else {
+                return;
+            };
+            for ident in module_controller_idents(module_decorator.call, source) {
+                // Locally declared controller class.
+                if controller_classes
+                    .get(rel)
+                    .is_some_and(|names| names.contains(&ident))
+                {
+                    registered.insert(rel.clone());
+                    continue;
+                }
+                // Imported symbol: resolve through the import map.
+                if let Some(specifier) = file_imports.and_then(|m| m.get(&ident))
+                    && let Some(target) = resolve_relative_import(specifier, rel, &all_paths)
+                {
+                    registered.insert(target);
+                }
+            }
+        });
+    }
+    registered
+}
+
+/// Extracts `(local binding, module specifier)` pairs from an
+/// `import { A, B as C } from './x'` statement.
+fn import_bindings(statement: Node<'_>, source: &str) -> Vec<(String, String)> {
+    let Some(specifier_node) = statement
+        .child_by_field_name("source")
+        .and_then(|s| string_content(s, source))
+    else {
+        return Vec::new();
+    };
+    let Some(clause) = child_of_kind(statement, "import_clause") else {
+        return Vec::new();
+    };
+    let Some(named) = child_of_kind(clause, "named_imports") else {
+        return Vec::new();
+    };
+    named_children(named)
+        .into_iter()
+        .filter(|c| c.kind() == "import_specifier")
+        .filter_map(|spec| {
+            let name = spec.child_by_field_name("name")?;
+            let alias = spec.child_by_field_name("alias");
+            let binding = alias.unwrap_or(name);
+            Some((
+                node_text(source, binding).to_string(),
+                specifier_node.clone(),
+            ))
+        })
+        .collect()
+}
+
+/// Collects the identifier entries of a `@Module({ controllers: [...] })`
+/// decorator's controllers array.
+fn module_controller_idents(call: Node<'_>, source: &str) -> Vec<String> {
+    let Some(args) = call.child_by_field_name("arguments") else {
+        return Vec::new();
+    };
+    let Some(object) = first_argument(args) else {
+        return Vec::new();
+    };
+    if object.kind() != "object" {
+        return Vec::new();
+    }
+    let Some(controllers_pair) = named_children(object).into_iter().find(|pair| {
+        pair.kind() == "pair"
+            && child_of_kind(*pair, "property_identifier")
+                .is_some_and(|key| node_text(source, key) == "controllers")
+    }) else {
+        return Vec::new();
+    };
+    let Some(array) = child_of_kind(controllers_pair, "array") else {
+        return Vec::new();
+    };
+    named_children(array)
+        .into_iter()
+        .filter(|c| c.kind() == "identifier")
+        .map(|c| node_text(source, c).to_string())
+        .collect()
+}
+
+/// Resolves a relative import specifier against the importing file's
+/// directory, returning the matching scanned file's relative path.
+fn resolve_relative_import(
+    specifier: &str,
+    from_rel: &str,
+    all_paths: &BTreeSet<String>,
+) -> Option<String> {
+    let spec = specifier.strip_prefix('.')?;
+    let dir = std::path::Path::new(from_rel).parent()?;
+    let mut joined = dir.to_path_buf();
+    for part in spec.split('/') {
+        if part.is_empty() || part == "." {
+            continue;
+        }
+        if part == ".." {
+            joined.pop();
+        } else {
+            joined.push(part);
+        }
+    }
+    let base = joined.to_string_lossy().into_owned();
+    [
+        base.clone(),
+        format!("{}.ts", base),
+        format!("{}.tsx", base),
+        format!("{}/index.ts", base),
+    ]
+    .into_iter()
+    .find(|candidate| all_paths.contains(candidate))
+}
+
+// ---------------------------------------------------------------------------
 // Collected declarations
 // ---------------------------------------------------------------------------
 
@@ -86,6 +267,11 @@ struct ControllerDef<'a> {
     class_node: Node<'a>,
     name: String,
     prefix: String,
+    /// `@ApiTags('x', ...)` names declared on the controller class, in
+    /// declaration order, paired with the backing decorator call node.
+    tags: Vec<(String, Node<'a>)>,
+    /// Static `@Version('1')` value normalized to a `vN` segment.
+    version: Option<String>,
 }
 
 /// A plain class with typed fields, emitted as a named component schema.
@@ -101,6 +287,9 @@ struct RouteEntry<'a> {
     handler: String,
     verb_call: Node<'a>,
     method_node: Node<'a>,
+    /// Deduped `@ApiTags` names (class-level then method-level), paired with
+    /// the backing decorator call node.
+    tags: Vec<(String, Node<'a>)>,
 }
 
 /// A parsed decorator: its name plus the call expression backing it.
@@ -172,7 +361,29 @@ fn extract_file(
                 continue;
             };
             let handler = format!("{}.{}", controller.name, base_name);
-            for decorator in decorator_calls(method, source) {
+            let decorators = decorator_calls(method, source);
+            let method_tags = api_tags(&decorators, source);
+            let method_version = match decorator_version(&decorators, source) {
+                Ok(version) => version,
+                Err(offender) => {
+                    diagnostics.push(dynamic_path_diagnostic(
+                        &rel,
+                        offender,
+                        "NestJS method version is not a static string; the route was \
+                         skipped.",
+                    ));
+                    continue;
+                }
+            };
+            // Class-level tags apply to every route; method-level tags are
+            // appended, matching @nestjs/swagger merge semantics.
+            let mut tag_pairs: Vec<(String, Node)> = Vec::new();
+            for (name, node) in controller.tags.iter().chain(method_tags.iter()) {
+                if !tag_pairs.iter().any(|(existing, _)| existing == name) {
+                    tag_pairs.push((name.clone(), *node));
+                }
+            }
+            for decorator in decorators.iter() {
                 let Some(expanded) = verb_methods(&decorator.name) else {
                     continue;
                 };
@@ -188,12 +399,36 @@ fn extract_file(
                         continue;
                     }
                 };
-                let joined = join_paths(&controller.prefix, &path);
+                // A method-level @Version overrides the controller-level one;
+                // the version segment precedes the controller prefix.
+                let version = method_version.clone().or(controller.version.clone());
+                let base = match &version {
+                    Some(v) => join_paths(&format!("/{}", v), &controller.prefix),
+                    None => controller.prefix.clone(),
+                };
+                let joined = join_paths(&base, &path);
                 let joined = if joined.starts_with('/') {
                     joined
                 } else {
                     format!("/{}", joined)
                 };
+                if has_wildcard_segment(&joined) {
+                    diagnostics.push(Diagnostic::warning(
+                        "CHARTE_RS_NESTJS_WILDCARD_ROUTE",
+                        format!(
+                            "NestJS wildcard route path '{}' is not supported; the \
+                             route was skipped.",
+                            joined
+                        ),
+                        Some(ADAPTER_ID.to_string()),
+                        Some(SourceSpan::from_node(
+                            rel.clone(),
+                            decorator.call,
+                            "nestjs_wildcard_route",
+                        )),
+                    ));
+                    continue;
+                }
                 let full = normalize_nestjs_path(&joined);
                 for http_method in expanded {
                     routes.push(RouteEntry {
@@ -202,6 +437,7 @@ fn extract_file(
                         handler: handler.clone(),
                         verb_call: decorator.call,
                         method_node: method,
+                        tags: tag_pairs.clone(),
                     });
                 }
             }
@@ -226,7 +462,31 @@ fn extract_file(
             source_span: SourceSpan::from_node(rel.clone(), route.verb_call, "nestjs_route"),
             extraction_reason: "nestjs_route".to_string(),
         }));
-
+        if let Some(comment) = attached_doc_comment(route.method_node)
+            && let Some(text) = doc_comment_text(comment, source)
+        {
+            facts.push(ExtractionFact::Description(DescriptionFact {
+                schema_version: 1,
+                id: allocator.next_id("description"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.clone(),
+                text,
+                source_span: SourceSpan::from_node(rel.clone(), comment, "nestjs_doc_comment"),
+                extraction_reason: "nestjs_doc_comment".to_string(),
+            }));
+        }
+        for (tag, tag_node) in &route.tags {
+            facts.push(ExtractionFact::Tag(TagFact {
+                schema_version: 1,
+                id: allocator.next_id("tag"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.clone(),
+                name: tag.clone(),
+                confidence: Confidence::Exact,
+                source_span: SourceSpan::from_node(rel.clone(), *tag_node, "nestjs_api_tags"),
+                extraction_reason: "nestjs_api_tags".to_string(),
+            }));
+        }
         let meta = method_metadata(route.method_node, source, &rel, diagnostics);
         let (params, bodies, has_res) =
             analyze_parameters(route.method_node, source, &rel, &dto_names, diagnostics);
@@ -365,11 +625,63 @@ fn as_controller<'a>(
             return None;
         }
     };
+    let version = match decorator_version(decorators, source) {
+        Ok(version) => version,
+        Err(offender) => {
+            diagnostics.push(dynamic_path_diagnostic(
+                rel,
+                offender,
+                "NestJS controller version is not a static string; routes on this \
+                 controller were skipped.",
+            ));
+            return None;
+        }
+    };
     Some(ControllerDef {
         class_node,
         name: name.to_string(),
         prefix,
+        tags: api_tags(decorators, source),
+        version,
     })
+}
+
+/// Collects `@ApiTags('a', 'b', ...)` names in declaration order, each paired
+/// with the backing decorator call node for source spans.
+fn api_tags<'a>(decorators: &[Decorator<'a>], source: &str) -> Vec<(String, Node<'a>)> {
+    let mut out: Vec<(String, Node<'a>)> = Vec::new();
+    for decorator in decorators.iter().filter(|d| d.name == "ApiTags") {
+        let Some(args) = decorator.args else {
+            continue;
+        };
+        for arg in real_arguments(args) {
+            if let Some(name) = string_content(arg, source) {
+                out.push((name, decorator.call));
+            }
+        }
+    }
+    out
+}
+
+/// Resolves a `@Version('1')` / `@Version('v1')` decorator to a normalized
+/// `vN` segment. `Err(offender)` marks a dynamic (unsupported) version.
+fn decorator_version<'a>(
+    decorators: &[Decorator<'a>],
+    source: &str,
+) -> Result<Option<String>, Node<'a>> {
+    let Some(decorator) = decorators.iter().find(|d| d.name == "Version") else {
+        return Ok(None);
+    };
+    match literal_path_arg(decorator.call, source)? {
+        Some(raw) => Ok(Some(normalize_version(&raw))),
+        None => Ok(None),
+    }
+}
+
+/// Normalizes a NestJS version value to a bare `vN` segment: `'1'` and
+/// `'v1'` both become `v1`.
+fn normalize_version(raw: &str) -> String {
+    format!("v{}", raw.trim_start_matches(['v', 'V']))
 }
 
 fn is_dto_candidate(class_node: Node<'_>) -> bool {
@@ -458,10 +770,10 @@ fn decorator_calls<'a>(node: Node<'a>, source: &str) -> Vec<Decorator<'a>> {
     // Parameter decorators are children of the parameter node itself.
     let mut out: Vec<Decorator<'a>> = Vec::new();
     for child in named_children(node) {
-        if child.kind() == "decorator" {
-            if let Some(decorator) = as_decorator(child, source) {
-                out.push(decorator);
-            }
+        if child.kind() == "decorator"
+            && let Some(decorator) = as_decorator(child, source)
+        {
+            out.push(decorator);
         }
     }
     if !out.is_empty() {
@@ -504,6 +816,55 @@ fn as_decorator<'a>(node: Node<'a>, source: &str) -> Option<Decorator<'a>> {
         call: inner,
         args: inner.child_by_field_name("arguments"),
     })
+}
+
+/// Returns the doc comment attached to a declaration: a contiguous run of
+/// comments and decorators directly precedes it among its parent's children.
+fn attached_doc_comment<'a>(node: Node<'a>) -> Option<Node<'a>> {
+    let parent = node.parent()?;
+    let children = named_children(parent);
+    let index = children.iter().position(|c| c.id() == node.id())?;
+    for child in children[..index].iter().rev() {
+        match child.kind() {
+            "decorator" => continue,
+            "comment" => return Some(*child),
+            _ => return None,
+        }
+    }
+    None
+}
+
+/// Strips JSDoc / line-comment markers from a doc comment and collapses the
+/// remaining non-empty lines into a single trimmed line. `None` when nothing
+/// readable remains or the comment is not a `/** ... */` / `//...` doc.
+fn doc_comment_text(comment: Node<'_>, source: &str) -> Option<String> {
+    let raw = node_text(source, comment);
+    let (body, block) = if let Some(rest) = raw.strip_prefix("/**") {
+        (rest.strip_suffix("*/").unwrap_or(rest), true)
+    } else if raw.starts_with("//") {
+        (raw, false)
+    } else {
+        return None;
+    };
+    let mut lines: Vec<&str> = Vec::new();
+    for line in body.lines() {
+        let stripped = if block {
+            line.trim()
+                .strip_prefix('*')
+                .unwrap_or(line.trim())
+                .trim_start()
+        } else {
+            line.trim().trim_start_matches('/').trim_start()
+        };
+        if !stripped.is_empty() {
+            lines.push(stripped);
+        }
+    }
+    if lines.is_empty() {
+        None
+    } else {
+        Some(lines.join(" "))
+    }
 }
 
 fn verb_methods(name: &str) -> Option<&'static [&'static str]> {
@@ -889,12 +1250,12 @@ fn unwrap_promise<'a>(annotation: Node<'a>, source: &str) -> Node<'a> {
     let Some(name) = children.next() else {
         return annotation;
     };
-    if name.kind() == "type_identifier" && node_text(source, name) == "Promise" {
-        if let Some(args) = children.find(|c| c.kind() == "type_arguments") {
-            if let Some(inner) = first_named_child(args) {
-                return inner;
-            }
-        }
+    if name.kind() == "type_identifier"
+        && node_text(source, name) == "Promise"
+        && let Some(args) = children.find(|c| c.kind() == "type_arguments")
+        && let Some(inner) = first_named_child(args)
+    {
+        return inner;
     }
     annotation
 }
@@ -1078,6 +1439,12 @@ fn template_literal(node: Node, source: &str) -> Option<String> {
         }
     }
     Some(out)
+}
+
+/// True when any `/`-separated path segment is a NestJS wildcard (`*splat`,
+/// legacy `*`, or any other `*`-prefixed token).
+fn has_wildcard_segment(path: &str) -> bool {
+    path.split('/').any(|segment| segment.starts_with('*'))
 }
 
 /// Rewrites NestJS `:name` path tokens into OpenAPI `{name}` templates.

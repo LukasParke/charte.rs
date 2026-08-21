@@ -66,6 +66,8 @@ impl ApiDocument {
                         security: Vec::new(),
                         security_metadata: Vec::new(),
                         route_name: None,
+                        tags: Vec::new(),
+                        description: None,
                         confidence: fact.confidence.clone(),
                         source_spans: vec![fact.source_span.clone()],
                     });
@@ -165,6 +167,28 @@ impl ApiDocument {
                                 .security_metadata
                                 .push(convert_security_metadata(metadata));
                         }
+                    }
+                }
+                ExtractionFact::Description(fact) => {
+                    if let Some(operation) = operation_for_route(
+                        &mut operations_by_key,
+                        &route_keys_by_id,
+                        &fact.route_id,
+                    ) {
+                        // First documented text wins; facts are globally
+                        // sorted, so this is deterministic.
+                        operation
+                            .description
+                            .get_or_insert_with(|| fact.text.clone());
+                    }
+                }
+                ExtractionFact::Tag(fact) => {
+                    if let Some(operation) = operation_for_route(
+                        &mut operations_by_key,
+                        &route_keys_by_id,
+                        &fact.route_id,
+                    ) {
+                        operation.tags.push(fact.name);
                     }
                 }
                 ExtractionFact::Middleware(fact) => {
@@ -269,6 +293,8 @@ impl ApiDocument {
             operation.parameters.sort();
             operation.responses.sort();
             operation.middleware.sort();
+            operation.tags.sort();
+            operation.tags.dedup();
             operation.route_constraints.sort();
             operation.servers = servers_from_constraints(&operation.route_constraints);
             operation.servers.sort();
@@ -316,10 +342,11 @@ fn dedupe_operation_ids(operations_by_key: &mut BTreeMap<(String, String), Opera
 }
 
 fn operation_id_from_handler(handler: &str) -> String {
-    let name = handler
-        .rsplit_once('.')
-        .map(|(_, name)| name)
-        .unwrap_or(handler);
+    // Qualified handler paths (`routes::metrics::metrics_handler`,
+    // `Controller.method`) normalize to their final segment so every
+    // document uses one consistent id style; the IR deduplicates
+    // collisions with deterministic numeric suffixes.
+    let name = handler.rsplit([':', '.']).next().unwrap_or(handler);
     sanitize_operation_id(name)
 }
 
@@ -482,6 +509,8 @@ pub struct Operation {
     pub security: Vec<SecurityRequirement>,
     pub security_metadata: Vec<SecurityMetadata>,
     pub route_name: Option<String>,
+    pub tags: Vec<String>,
+    pub description: Option<String>,
     pub confidence: Confidence,
     pub source_spans: Vec<SourceSpan>,
 }
@@ -1099,5 +1128,205 @@ fn convert_schema_property(property: SchemaPropertyFact) -> SchemaProperty {
         schema: convert_schema_ref(property.schema),
         required: property.required,
         source_spans: vec![property.source_span],
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::diagnostics::Diagnostic;
+    use crate::facts::{
+        Confidence, ExtractionFact, RequestBodyFact, RouteFact, SchemaFact, SchemaFactShape,
+        SourceSpan, TagFact,
+    };
+
+    fn span() -> SourceSpan {
+        SourceSpan {
+            file: "a.ts".to_string(),
+            byte_start: 0,
+            byte_end: 1,
+            start_line: 1,
+            start_column: 1,
+            end_line: 1,
+            end_column: 2,
+            node_kind: "test".to_string(),
+            extraction_reason: "unit_test".to_string(),
+        }
+    }
+
+    fn route_fact(id: &str, method: &str, path: &str, handler: &str) -> ExtractionFact {
+        ExtractionFact::Route(RouteFact {
+            schema_version: 1,
+            id: id.to_string(),
+            adapter_id: "test".to_string(),
+            method: method.to_string(),
+            path: path.to_string(),
+            handler: handler.to_string(),
+            confidence: Confidence::Exact,
+            source_span: span(),
+            extraction_reason: "unit_test".to_string(),
+        })
+    }
+
+    fn tag_fact(id: &str, route_id: &str, name: &str) -> ExtractionFact {
+        ExtractionFact::Tag(TagFact {
+            schema_version: 1,
+            id: id.to_string(),
+            adapter_id: "test".to_string(),
+            route_id: route_id.to_string(),
+            name: name.to_string(),
+            confidence: Confidence::Exact,
+            source_span: span(),
+            extraction_reason: "unit_test".to_string(),
+        })
+    }
+
+    #[test]
+    fn conflicting_routes_produce_diagnostic_and_merge() {
+        let facts = vec![
+            route_fact("r1", "get", "/users", "handler_a"),
+            route_fact("r2", "get", "/users", "handler_b"),
+        ];
+        let document = ApiDocument::from_facts(facts, Vec::new());
+        assert_eq!(document.operations.len(), 1);
+        assert!(
+            document
+                .diagnostics
+                .iter()
+                .any(|diagnostic| diagnostic.code == "CHARTE_RS_IR_CONFLICTING_ROUTES")
+        );
+    }
+
+    #[test]
+    fn identical_duplicate_routes_do_not_conflict() {
+        let facts = vec![
+            route_fact("r1", "get", "/users", "handler_a"),
+            route_fact("r2", "get", "/users", "handler_a"),
+        ];
+        let document = ApiDocument::from_facts(facts, Vec::new());
+        assert_eq!(document.operations.len(), 1);
+        assert!(
+            !document
+                .diagnostics
+                .iter()
+                .any(|diagnostic| diagnostic.code == "CHARTE_RS_IR_CONFLICTING_ROUTES")
+        );
+    }
+
+    #[test]
+    fn path_parameters_derived_from_template() {
+        let document = ApiDocument::from_facts(
+            vec![route_fact(
+                "r1",
+                "get",
+                "/users/{userId}/posts/{postId}",
+                "h",
+            )],
+            Vec::new(),
+        );
+        let parameters = &document.operations[0].parameters;
+        let mut names: Vec<&str> = parameters
+            .iter()
+            .map(|parameter| parameter.name.as_str())
+            .collect();
+        names.sort_unstable();
+        assert_eq!(names, ["postId", "userId"]);
+        assert!(parameters.iter().all(|parameter| parameter.required));
+    }
+
+    #[test]
+    fn unknown_response_added_when_route_has_none() {
+        let document =
+            ApiDocument::from_facts(vec![route_fact("r1", "get", "/ping", "h")], Vec::new());
+        let responses = &document.operations[0].responses;
+        assert_eq!(responses.len(), 1);
+        assert_eq!(responses[0].status, "default");
+    }
+
+    #[test]
+    fn tags_collect_sorted_and_deduplicated() {
+        let facts = vec![
+            route_fact("r1", "get", "/tagged", "h"),
+            tag_fact("t1", "r1", "beta"),
+            tag_fact("t2", "r1", "alpha"),
+            tag_fact("t3", "r1", "alpha"),
+        ];
+        let document = ApiDocument::from_facts(facts, Vec::new());
+        assert_eq!(document.operations[0].tags, ["alpha", "beta"]);
+    }
+
+    #[test]
+    fn operation_ids_deduplicated_across_handlers_with_same_name() {
+        let facts = vec![
+            route_fact("r1", "get", "/a", "index"),
+            route_fact("r2", "get", "/b", "index"),
+        ];
+        let document = ApiDocument::from_facts(facts, Vec::new());
+        let mut ids: Vec<&str> = document
+            .operations
+            .iter()
+            .map(|operation| operation.operation_id.as_str())
+            .collect();
+        ids.sort();
+        assert_ne!(ids[0], ids[1], "operation ids must be unique: {ids:?}");
+    }
+
+    #[test]
+    fn unreachable_component_schemas_are_pruned() {
+        let mut facts = vec![route_fact("r1", "post", "/users", "h")];
+        facts.push(ExtractionFact::RequestBody(RequestBodyFact {
+            schema_version: 1,
+            id: "b1".to_string(),
+            adapter_id: "test".to_string(),
+            route_id: "r1".to_string(),
+            handler: "h".to_string(),
+            media_type: "application/json".to_string(),
+            schema: crate::facts::SchemaRefFact::Ref {
+                name: "Used".to_string(),
+            },
+            required: true,
+            confidence: Confidence::Exact,
+            source_span: span(),
+            extraction_reason: "unit_test".to_string(),
+        }));
+        for name in ["Used", "Orphan"] {
+            facts.push(ExtractionFact::Schema(SchemaFact {
+                schema_version: 1,
+                id: format!("s-{name}"),
+                adapter_id: "test".to_string(),
+                name: name.to_string(),
+                schema: SchemaFactShape::Primitive {
+                    name: "string".to_string(),
+                    format: None,
+                },
+                confidence: Confidence::Exact,
+                source_span: span(),
+                extraction_reason: "unit_test".to_string(),
+            }));
+        }
+        let document = ApiDocument::from_facts(facts, Vec::new());
+        assert!(document.schemas.contains_key("Used"));
+        assert!(!document.schemas.contains_key("Orphan"));
+    }
+
+    #[test]
+    fn diagnostics_stay_sorted_after_conflict_push() {
+        let facts = vec![
+            route_fact("r1", "get", "/z", "h1"),
+            route_fact("r2", "get", "/a", "h2"),
+            route_fact("r3", "get", "/z", "h2"),
+        ];
+        let diagnostics = vec![Diagnostic::warning(
+            "CHARTE_RS_TEST_PREEXISTING",
+            "pre-existing",
+            None,
+            None,
+        )];
+        let document = ApiDocument::from_facts(facts, diagnostics);
+        // Diagnostics order by (source_span, code, ...): span-less entries
+        // first, then span-anchored ones.
+        let mut sorted = document.diagnostics.clone();
+        sorted.sort();
+        assert_eq!(document.diagnostics, sorted);
     }
 }

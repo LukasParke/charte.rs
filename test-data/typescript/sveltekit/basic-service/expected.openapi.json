@@ -1,4 +1,337 @@
 {
+  "components": {
+    "schemas": {
+      "OrderCustomer": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 395,
+                "byte_start": 382,
+                "end_column": 16,
+                "end_line": 21,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 21
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 418,
+                "byte_start": 399,
+                "end_column": 22,
+                "end_line": 22,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 22
+              }
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "name"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 421,
+            "byte_start": 354,
+            "end_column": 2,
+            "end_line": 23,
+            "extraction_reason": "sveltekit_payload_type",
+            "file": "src/routes/api/orders/+server.ts",
+            "node_kind": "interface_declaration",
+            "start_column": 1,
+            "start_line": 20
+          }
+        ]
+      },
+      "OrderItem": {
+        "properties": {
+          "giftWrapped": {
+            "type": "boolean",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 174,
+                "byte_start": 153,
+                "end_column": 24,
+                "end_line": 7,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 7
+              }
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 149,
+                "byte_start": 133,
+                "end_column": 19,
+                "end_line": 6,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 6
+              }
+            ]
+          },
+          "sku": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 129,
+                "byte_start": 118,
+                "end_column": 14,
+                "end_line": 5,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 5
+              }
+            ]
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 177,
+            "byte_start": 94,
+            "end_column": 2,
+            "end_line": 8,
+            "extraction_reason": "sveltekit_payload_type",
+            "file": "src/routes/api/orders/+server.ts",
+            "node_kind": "interface_declaration",
+            "start_column": 1,
+            "start_line": 4
+          }
+        ]
+      },
+      "OrderPayload": {
+        "properties": {
+          "customer": {
+            "$ref": "#/components/schemas/OrderCustomer",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 349,
+                "byte_start": 326,
+                "end_column": 26,
+                "end_line": 17,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 17
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 216,
+                "byte_start": 206,
+                "end_column": 13,
+                "end_line": 11,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 11
+              }
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            },
+            "type": "array",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 238,
+                "byte_start": 220,
+                "end_column": 21,
+                "end_line": 12,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 12
+              }
+            ]
+          },
+          "meta": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 322,
+                "byte_start": 294,
+                "end_column": 31,
+                "end_line": 16,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 16
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 290,
+                "byte_start": 277,
+                "end_column": 16,
+                "end_line": 15,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 15
+              }
+            ]
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 273,
+                "byte_start": 259,
+                "end_column": 17,
+                "end_line": 14,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 14
+              }
+            ]
+          },
+          "total": {
+            "type": "number",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 255,
+                "byte_start": 242,
+                "end_column": 16,
+                "end_line": 13,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 13
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "items",
+          "total",
+          "tags",
+          "meta",
+          "customer"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 352,
+            "byte_start": 179,
+            "end_column": 2,
+            "end_line": 18,
+            "extraction_reason": "sveltekit_payload_type",
+            "file": "src/routes/api/orders/+server.ts",
+            "node_kind": "interface_declaration",
+            "start_column": 1,
+            "start_line": 10
+          }
+        ]
+      },
+      "OrderSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 457,
+                "byte_start": 447,
+                "end_column": 13,
+                "end_line": 26,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 26
+              }
+            ]
+          },
+          "itemCount": {
+            "type": "number",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 478,
+                "byte_start": 461,
+                "end_column": 20,
+                "end_line": 27,
+                "extraction_reason": "sveltekit_type_property",
+                "file": "",
+                "node_kind": "property_signature",
+                "start_column": 3,
+                "start_line": 27
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "itemCount"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 482,
+            "byte_start": 423,
+            "end_column": 3,
+            "end_line": 28,
+            "extraction_reason": "sveltekit_payload_type",
+            "file": "src/routes/api/orders/+server.ts",
+            "node_kind": "type_alias_declaration",
+            "start_column": 1,
+            "start_line": 25
+          }
+        ]
+      }
+    }
+  },
   "info": {
     "title": "Generated API",
     "version": "0.1.0"
@@ -23,7 +356,7 @@
                 "byte_start": 46,
                 "end_column": 2,
                 "end_line": 5,
-                "extraction_reason": "path_template_parameter:route-0007:GET /api/docs/[[version]]",
+                "extraction_reason": "path_template_parameter:route-0010:GET /api/docs/[[version]]",
                 "file": "src/routes/api/docs/[[version]]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -46,7 +379,7 @@
         "responses": {
           "200": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "version": {
@@ -130,7 +463,7 @@
                 "byte_start": 141,
                 "end_column": 2,
                 "end_line": 13,
-                "extraction_reason": "path_template_parameter:route-0010:HEAD /api/docs/[[version]]",
+                "extraction_reason": "path_template_parameter:route-0013:HEAD /api/docs/[[version]]",
                 "file": "src/routes/api/docs/[[version]]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -193,7 +526,7 @@
                 "byte_start": 360,
                 "end_column": 2,
                 "end_line": 18,
-                "extraction_reason": "path_template_parameter:route-0019:GET /api/files/[...path]",
+                "extraction_reason": "path_template_parameter:route-0022:GET /api/files/[...path]",
                 "file": "src/routes/api/files/[...path]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -216,7 +549,7 @@
         "responses": {
           "200": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "path": {
@@ -278,7 +611,7 @@
                 "byte_start": 46,
                 "end_column": 2,
                 "end_line": 14,
-                "extraction_reason": "path_template_parameter:route-0015:POST /api/files/[...path]",
+                "extraction_reason": "path_template_parameter:route-0018:POST /api/files/[...path]",
                 "file": "src/routes/api/files/[...path]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -543,7 +876,7 @@
         "responses": {
           "200": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "author": {
@@ -645,6 +978,101 @@
         ]
       }
     },
+    "/api/orders": {
+      "get": {
+        "operationId": "GET_apiorders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderSummary"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/orders",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 606,
+            "byte_start": 491,
+            "end_column": 3,
+            "end_line": 32,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/orders/+server.ts",
+            "node_kind": "lexical_declaration",
+            "start_column": 8,
+            "start_line": 30
+          }
+        ]
+      },
+      "post": {
+        "description": "Creates an order from a validated OrderPayload body.",
+        "operationId": "POST_apiorders",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPayload"
+              }
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 837,
+              "byte_start": 823,
+              "end_column": 37,
+              "end_line": 42,
+              "extraction_reason": "sveltekit_request_json",
+              "file": "src/routes/api/orders/+server.ts",
+              "node_kind": "call_expression",
+              "start_column": 23,
+              "start_line": 42
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPayload"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "id required"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST /api/orders",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 974,
+            "byte_start": 679,
+            "end_column": 3,
+            "end_line": 49,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/orders/+server.ts",
+            "node_kind": "lexical_declaration",
+            "start_column": 8,
+            "start_line": 37
+          }
+        ]
+      }
+    },
     "/api/posts/{page}": {
       "get": {
         "operationId": "GET_apipostspageinteger",
@@ -663,7 +1091,7 @@
                 "byte_start": 94,
                 "end_column": 3,
                 "end_line": 7,
-                "extraction_reason": "path_template_parameter:route-0029:GET /api/posts/[page=integer]",
+                "extraction_reason": "path_template_parameter:route-0043:GET /api/posts/[page=integer]",
                 "file": "src/routes/api/posts/[page=integer]/+server.ts",
                 "node_kind": "lexical_declaration",
                 "start_column": 8,
@@ -708,7 +1136,7 @@
         "responses": {
           "200": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "page": {
@@ -770,8 +1198,62 @@
         ]
       }
     },
+    "/api/search": {
+      "get": {
+        "operationId": "GET_apisearch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 372,
+                          "byte_start": 364,
+                          "end_column": 25,
+                          "end_line": 8,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 8
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/search",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 395,
+            "byte_start": 281,
+            "end_column": 3,
+            "end_line": 9,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/search/+server.ts",
+            "node_kind": "lexical_declaration",
+            "start_column": 8,
+            "start_line": 7
+          }
+        ]
+      }
+    },
     "/api/status": {
       "get": {
+        "description": "Reports the current service mode and honors `?mode=redirect` probes.",
         "operationId": "GET_apistatus",
         "parameters": [
           {
@@ -784,15 +1266,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 258,
-                "byte_start": 226,
+                "byte_end": 331,
+                "byte_start": 299,
                 "end_column": 59,
-                "end_line": 10,
+                "end_line": 11,
                 "extraction_reason": "sveltekit_query_param",
                 "file": "src/routes/api/status/+server.ts",
                 "node_kind": "call_expression",
                 "start_column": 27,
-                "start_line": 10
+                "start_line": 11
               }
             ]
           },
@@ -806,15 +1288,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 129,
-                "byte_start": 101,
+                "byte_end": 202,
+                "byte_start": 174,
                 "end_column": 44,
-                "end_line": 4,
+                "end_line": 5,
                 "extraction_reason": "sveltekit_query_param",
                 "file": "src/routes/api/status/+server.ts",
                 "node_kind": "call_expression",
                 "start_column": 16,
-                "start_line": 4
+                "start_line": 5
               }
             ]
           }
@@ -830,15 +1312,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 193,
-                    "byte_start": 165,
+                    "byte_end": 266,
+                    "byte_start": 238,
                     "end_column": 33,
-                    "end_line": 7,
+                    "end_line": 8,
                     "extraction_reason": "sveltekit_redirect_location",
                     "file": "",
                     "node_kind": "call_expression",
                     "start_column": 5,
-                    "start_line": 7
+                    "start_line": 8
                   }
                 ]
               }
@@ -849,15 +1331,15 @@
         "x-charte.rs-handler": "GET /api/status",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 317,
-            "byte_start": 56,
+            "byte_end": 390,
+            "byte_start": 129,
             "end_column": 2,
-            "end_line": 13,
+            "end_line": 14,
             "extraction_reason": "sveltekit_server_route",
             "file": "src/routes/api/status/+server.ts",
             "node_kind": "function_declaration",
             "start_column": 8,
-            "start_line": 3
+            "start_line": 4
           }
         ]
       }
@@ -880,7 +1362,7 @@
                 "byte_start": 733,
                 "end_column": 2,
                 "end_line": 29,
-                "extraction_reason": "path_template_parameter:route-0049:DELETE /api/users/[id]",
+                "extraction_reason": "path_template_parameter:route-0066:DELETE /api/users/[id]",
                 "file": "src/routes/api/users/[id]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -943,7 +1425,7 @@
                 "byte_start": 117,
                 "end_column": 3,
                 "end_line": 20,
-                "extraction_reason": "path_template_parameter:route-0037:GET /api/users/[id]",
+                "extraction_reason": "path_template_parameter:route-0054:GET /api/users/[id]",
                 "file": "src/routes/api/users/[id]/+server.ts",
                 "node_kind": "lexical_declaration",
                 "start_column": 8,
@@ -1032,7 +1514,7 @@
         "responses": {
           "200": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "id": {
@@ -1142,7 +1624,7 @@
                 "byte_start": 584,
                 "end_column": 2,
                 "end_line": 25,
-                "extraction_reason": "path_template_parameter:route-0045:PUT /api/users/[id]",
+                "extraction_reason": "path_template_parameter:route-0062:PUT /api/users/[id]",
                 "file": "src/routes/api/users/[id]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -1187,7 +1669,7 @@
         "responses": {
           "202": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "id": {
@@ -1233,13 +1715,100 @@
         ]
       }
     },
+    "/blog/{slug}": {
+      "get": {
+        "operationId": "GET_marketingblogslug",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 118,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 5,
+                "extraction_reason": "path_template_parameter:route-0007:GET /(marketing)/blog/[slug]",
+                "file": "src/routes/(marketing)/blog/[slug]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 3
+              },
+              {
+                "byte_end": 118,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 5,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/(marketing)/blog/[slug]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 3
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "slug": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 112,
+                          "byte_start": 95,
+                          "end_column": 34,
+                          "end_line": 4,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 4
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "slug"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /(marketing)/blog/[slug]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 118,
+            "byte_start": 46,
+            "end_column": 2,
+            "end_line": 5,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/(marketing)/blog/[slug]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 3
+          }
+        ]
+      }
+    },
     "/settings": {
       "get": {
         "operationId": "GET_dashboardsettings",
         "responses": {
           "200": {
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
                   "properties": {
                     "settings": {
@@ -1384,20 +1953,58 @@
     {
       "adapter_id": "typescript/sveltekit",
       "affects_output_validity": false,
+      "code": "CHARTE_RS_SVELTEKIT_UNKNOWN_TYPE_REF",
+      "message": "SvelteKit payload type `RemoteResult` is not declared in this module; the RequestHandler annotation was ignored and response shapes were inferred instead.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 395,
+        "byte_start": 281,
+        "end_column": 3,
+        "end_line": 9,
+        "extraction_reason": "sveltekit_type_reference",
+        "file": "src/routes/api/search/+server.ts",
+        "node_kind": "lexical_declaration",
+        "start_column": 8,
+        "start_line": 7
+      }
+    },
+    {
+      "adapter_id": "typescript/sveltekit",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_SVELTEKIT_UNKNOWN_TYPE_REF",
+      "message": "SvelteKit payload type `RemoteResult` is not declared in this module; the type reference was ignored and the shape was inferred instead.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 390,
+        "byte_start": 378,
+        "end_column": 43,
+        "end_line": 8,
+        "extraction_reason": "sveltekit_type_reference",
+        "file": "src/routes/api/search/+server.ts",
+        "node_kind": "type_identifier",
+        "start_column": 31,
+        "start_line": 8
+      }
+    },
+    {
+      "adapter_id": "typescript/sveltekit",
+      "affects_output_validity": false,
       "code": "CHARTE_RS_SVELTEKIT_DYNAMIC_RESPONSE",
       "message": "SvelteKit response construction is partially unsupported: response status could not be resolved to a literal; the response was skipped.",
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 314,
-        "byte_start": 278,
+        "byte_end": 387,
+        "byte_start": 351,
         "end_column": 46,
-        "end_line": 12,
+        "end_line": 13,
         "extraction_reason": "sveltekit_dynamic_response",
         "file": "src/routes/api/status/+server.ts",
         "node_kind": "call_expression",
         "start_column": 10,
-        "start_line": 12
+        "start_line": 13
       }
     }
   ]

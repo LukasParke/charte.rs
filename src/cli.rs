@@ -1,5 +1,7 @@
 use std::{fs, path::PathBuf};
 
+use serde_json::{Value, json};
+
 use clap::{Parser, Subcommand};
 
 use crate::{
@@ -45,6 +47,38 @@ struct GenerateArgs {
     generated_source_policy: GeneratedSourcePolicy,
     #[arg(long, value_enum, default_value_t = OutputFormat::Json)]
     format: OutputFormat,
+    /// Global prefix prepended to every path (also emitted as a server).
+    #[arg(long)]
+    base_path: Option<String>,
+}
+
+/// Applies the --base-path global prefix to rendered paths and emits it as the document server.
+pub fn apply_base_path(openapi: &mut Value, base_path: &str) {
+    let base = base_path.trim_end_matches('/');
+    if base.is_empty() {
+        return;
+    }
+    if let Some(paths) = openapi
+        .get_mut("paths")
+        .and_then(|paths| paths.as_object_mut())
+    {
+        let renamed: Vec<(String, Value)> = paths
+            .iter()
+            .map(|(path, operations)| {
+                let prefixed = if path.starts_with('/') {
+                    format!("{base}{path}")
+                } else {
+                    format!("{base}/{path}")
+                };
+                (prefixed, operations.clone())
+            })
+            .collect();
+        paths.clear();
+        for (path, operations) in renamed {
+            paths.insert(path, operations);
+        }
+    }
+    openapi["servers"] = json!([{ "url": base }]);
 }
 
 pub fn run() -> Result<(), CharteRsError> {
@@ -65,6 +99,7 @@ fn generate_command(args: GenerateArgs) -> Result<(), CharteRsError> {
             goarch: args.goarch,
             go_build_tags: args.go_build_tags,
             generated_source_policy: args.generated_source_policy,
+            base_path: args.base_path,
         },
     )?;
 

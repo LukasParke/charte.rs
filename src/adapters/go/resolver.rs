@@ -26,6 +26,7 @@ pub struct GoModuleGraph {
 }
 
 impl GoModuleGraph {
+    #[allow(clippy::field_reassign_with_default)]
     pub fn build(
         root: &Path,
         options: &GenerateOptions,
@@ -177,10 +178,10 @@ fn parse_go_mod(root: &Path, path: &Path) -> Option<GoModule> {
             parse_require(value, &mut requires);
             continue;
         }
-        if let Some(value) = line.strip_prefix("replace ") {
-            if let Some(replace) = parse_replace(&module_root, value) {
-                replaces.push(replace);
-            }
+        if let Some(value) = line.strip_prefix("replace ")
+            && let Some(replace) = parse_replace(&module_root, value)
+        {
+            replaces.push(replace);
         }
     }
 

@@ -6,9 +6,9 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, MiddlewareFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
-        SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, RouteFact, SchemaFact, SchemaFactShape,
+        SchemaPropertyFact, SchemaRefFact, SourceSpan, TagFact, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -261,10 +261,11 @@ fn build_router_table(files: &[&ParsedFile]) -> BTreeMap<String, EffectiveRouter
                 .get(&mount.source)
                 .map(|e| e.deps.clone())
                 .unwrap_or_default();
-            next_deps.extend(source_eff.deps.iter().cloned());
-            next_deps.extend(mount.deps.iter().cloned());
-            next_deps.extend(
-                effective
+            push_unique_deps(&mut next_deps, &source_eff.deps);
+            push_unique_deps(&mut next_deps, &mount.deps);
+            push_unique_deps(
+                &mut next_deps,
+                &effective
                     .get(&mount.target)
                     .map(|e| e.deps.clone())
                     .unwrap_or_default(),
@@ -274,10 +275,11 @@ fn build_router_table(files: &[&ParsedFile]) -> BTreeMap<String, EffectiveRouter
                 .get(&mount.source)
                 .map(|e| e.responses.clone())
                 .unwrap_or_default();
-            next_responses.extend(source_eff.responses.iter().cloned());
-            next_responses.extend(mount.responses.iter().cloned());
-            next_responses.extend(
-                effective
+            push_unique_responses(&mut next_responses, &source_eff.responses);
+            push_unique_responses(&mut next_responses, &mount.responses);
+            push_unique_responses(
+                &mut next_responses,
+                &effective
                     .get(&mount.target)
                     .map(|e| e.responses.clone())
                     .unwrap_or_default(),
@@ -314,18 +316,21 @@ fn build_router_table(files: &[&ParsedFile]) -> BTreeMap<String, EffectiveRouter
 
 impl RouterInfo {
     fn apply_kwargs(&mut self, call: Node<'_>, source: &str, rel: String) {
+        let Some(args) = call.child_by_field_name("arguments") else {
+            return;
+        };
         if let Some(prefix) =
-            keyword_argument(call, source, "prefix").and_then(|v| plain_string(v, source))
+            keyword_argument(args, source, "prefix").and_then(|v| plain_string(v, source))
         {
             self.prefix = prefix;
         }
-        if let Some(tags) = keyword_argument(call, source, "tags") {
+        if let Some(tags) = keyword_argument(args, source, "tags") {
             self.tags = string_list(tags, source);
         }
-        if let Some(responses) = keyword_argument(call, source, "responses") {
+        if let Some(responses) = keyword_argument(args, source, "responses") {
             self.responses = extra_responses(responses, source);
         }
-        if let Some(deps) = keyword_argument(call, source, "dependencies") {
+        if let Some(deps) = keyword_argument(args, source, "dependencies") {
             self.deps = dependency_entries(deps, source, rel);
         }
     }
@@ -334,6 +339,29 @@ impl RouterInfo {
 fn push_unique(target: &mut Vec<String>, items: &[String]) {
     for item in items {
         if !target.contains(item) {
+            target.push(item.clone());
+        }
+    }
+}
+
+fn push_unique_deps(target: &mut Vec<DepEntry>, items: &[DepEntry]) {
+    for item in items {
+        if !target
+            .iter()
+            .any(|existing| existing.name == item.name && existing.span == item.span)
+        {
+            target.push(item.clone());
+        }
+    }
+}
+
+fn push_unique_responses(target: &mut Vec<ExtraResponse>, items: &[ExtraResponse]) {
+    for item in items {
+        if !target.iter().any(|existing| {
+            existing.status == item.status
+                && existing.description == item.description
+                && existing.model == item.model
+        }) {
             target.push(item.clone());
         }
     }
@@ -357,10 +385,10 @@ fn extra_responses(node: Node<'_>, source: &str) -> Vec<ExtraResponse> {
             for inner in dictionary_pairs(value_dict, source) {
                 match inner.key_text.as_str() {
                     "description" => {
-                        if let Some(value) = inner.value {
-                            if let Some(text) = plain_string(value, source) {
-                                description = text;
-                            }
+                        if let Some(value) = inner.value
+                            && let Some(text) = plain_string(value, source)
+                        {
+                            description = text;
                         }
                     }
                     "model" => {
@@ -508,19 +536,17 @@ fn extract_schemas(
             // Field(...) constraints come either from an Annotated metadata call
             // or from the default-value expression.
             let mut constraints = BTreeMap::new();
-            if let Some((_, meta)) = annotated_metadata(type_node, source) {
-                if let Some(meta_call) = meta {
-                    constraints.extend(constraints_from_call(meta_call, source));
-                }
+            if let Some((_, meta)) = annotated_metadata(type_node, source)
+                && let Some(meta_call) = meta
+            {
+                constraints.extend(constraints_from_call(meta_call, source));
             }
-            if let Some(default) = default {
-                if default.kind() == "call" {
-                    if let Some(default_name) = call_function_name(default, source) {
-                        if default_name == "Field" {
-                            constraints.extend(constraints_from_call(default, source));
-                        }
-                    }
-                }
+            if let Some(default) = default
+                && default.kind() == "call"
+                && let Some(default_name) = call_function_name(default, source)
+                && default_name == "Field"
+            {
+                constraints.extend(constraints_from_call(default, source));
             }
 
             let mut schema = schema_from_type(type_node, source, models);
@@ -829,6 +855,32 @@ fn emit_route(
             extraction_reason: reason.clone(),
         }));
 
+        if route.description.is_none()
+            && let Some((doc, text)) = handler_docstring(route.func, _source)
+        {
+            facts.push(ExtractionFact::Description(DescriptionFact {
+                schema_version: 1,
+                id: allocator.next_id("description"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                text,
+                source_span: SourceSpan::from_node(rel.clone(), doc, "fastapi_doc_comment"),
+                extraction_reason: "fastapi_doc_comment".to_string(),
+            }));
+        }
+
+        for tag in &route.tags {
+            facts.push(ExtractionFact::Tag(TagFact {
+                schema_version: 1,
+                id: allocator.next_id("tag"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                name: tag.clone(),
+                confidence: Confidence::Exact,
+                source_span: SourceSpan::from_node(rel.clone(), route.decl, "fastapi_tags"),
+                extraction_reason: "fastapi_tags".to_string(),
+            }));
+        }
         emit_parameters_and_bodies(file, route, &id, &full_path, models, allocator, facts);
         emit_dependencies(route, &id, allocator, facts);
         emit_responses(file, route, &id, models, allocator, facts);
@@ -905,7 +957,11 @@ fn emit_parameters_and_bodies(
     for param in named_children(parameters) {
         let (name_node, type_node, default_node) = match param.kind() {
             "typed_parameter" | "typed_default_parameter" => {
-                let name = param.child_by_field_name("name");
+                // `typed_parameter` (no default) has no `name` field in
+                // tree-sitter-python; the identifier is its first named child.
+                let name = param
+                    .child_by_field_name("name")
+                    .or_else(|| named_children(param).next());
                 let ty = param.child_by_field_name("type").map(unwrap_type);
                 let default = param.child_by_field_name("value");
                 (name, ty, default)
@@ -934,30 +990,26 @@ fn emit_parameters_and_bodies(
         // Explicit location marker: Annotated[T, Query(...)] or `= Query(...)`.
         let mut marker: Option<(ParamLocation, Node)> = None;
         let mut constraints = BTreeMap::new();
-        if let Some(type_node) = type_node {
-            if let Some((base, metadata)) = annotated_metadata(type_node, source) {
-                let _ = base;
-                if let Some(meta_call) = metadata {
-                    if let Some(meta_name) = call_function_name(meta_call, source) {
-                        if PARAM_MARKERS.contains(&meta_name.as_str()) {
-                            marker = Some((ParamLocation::from_marker(&meta_name), meta_call));
-                            constraints = constraints_from_call(meta_call, source);
-                        }
-                    }
-                }
+        if let Some(type_node) = type_node
+            && let Some((base, metadata)) = annotated_metadata(type_node, source)
+        {
+            let _ = base;
+            if let Some(meta_call) = metadata
+                && let Some(meta_name) = call_function_name(meta_call, source)
+                && PARAM_MARKERS.contains(&meta_name.as_str())
+            {
+                marker = Some((ParamLocation::from_marker(&meta_name), meta_call));
+                constraints = constraints_from_call(meta_call, source);
             }
         }
-        if marker.is_none() {
-            if let Some(default) = default_node {
-                if default.kind() == "call" {
-                    if let Some(default_name) = call_function_name(default, source) {
-                        if PARAM_MARKERS.contains(&default_name.as_str()) {
-                            marker = Some((ParamLocation::from_marker(&default_name), default));
-                            constraints = constraints_from_call(default, source);
-                        }
-                    }
-                }
-            }
+        if marker.is_none()
+            && let Some(default) = default_node
+            && default.kind() == "call"
+            && let Some(default_name) = call_function_name(default, source)
+            && PARAM_MARKERS.contains(&default_name.as_str())
+        {
+            marker = Some((ParamLocation::from_marker(&default_name), default));
+            constraints = constraints_from_call(default, source);
         }
 
         let has_default = default_node.is_some()
@@ -1107,12 +1159,11 @@ fn emit_parameters_and_bodies(
 fn contains_depends(node: Node<'_>, source: &str) -> bool {
     let mut found = false;
     for_each_node_from(node, |inner| {
-        if inner.kind() == "call" {
-            if let Some(name) = call_function_name(inner, source) {
-                if name == "Depends" {
-                    found = true;
-                }
-            }
+        if inner.kind() == "call"
+            && let Some(name) = call_function_name(inner, source)
+            && name == "Depends"
+        {
+            found = true;
         }
     });
     found
@@ -1225,28 +1276,26 @@ fn emit_responses(
                 }));
             });
         }
-        if !emitted {
-            if let Some(media) = route.response_class_media {
-                facts.push(ExtractionFact::Response(ResponseFact {
-                    schema_version: 1,
-                    id: allocator.next_id("response"),
-                    adapter_id: ADAPTER_ID.to_string(),
-                    route_id: route_id.to_string(),
-                    handler: route.handler.clone(),
-                    status: primary_status,
-                    description,
-                    media_type: Some(media.to_string()),
-                    schema: SchemaRefFact::Unknown,
-                    headers: Vec::new(),
-                    confidence: Confidence::Inferred,
-                    source_span: SourceSpan::from_node(
-                        rel.clone(),
-                        route.decl,
-                        "fastapi_response_class",
-                    ),
-                    extraction_reason: "fastapi_response_class".to_string(),
-                }));
-            }
+        if !emitted && let Some(media) = route.response_class_media {
+            facts.push(ExtractionFact::Response(ResponseFact {
+                schema_version: 1,
+                id: allocator.next_id("response"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.to_string(),
+                handler: route.handler.clone(),
+                status: primary_status,
+                description,
+                media_type: Some(media.to_string()),
+                schema: SchemaRefFact::Unknown,
+                headers: Vec::new(),
+                confidence: Confidence::Inferred,
+                source_span: SourceSpan::from_node(
+                    rel.clone(),
+                    route.decl,
+                    "fastapi_response_class",
+                ),
+                extraction_reason: "fastapi_response_class".to_string(),
+            }));
         }
     }
 
@@ -1412,11 +1461,11 @@ fn unwrap_type(node: Node<'_>) -> Node<'_> {
 fn schema_from_type(node: Node<'_>, source: &str, models: &BTreeSet<String>) -> SchemaRefFact {
     let node = unwrap_type(node);
     match node.kind() {
-        "identifier" => primitive_or_model(&node_text(source, node), models),
+        "identifier" => primitive_or_model(node_text(source, node), models),
         "attribute" => {
             let tail = node.named_child(node.named_child_count().saturating_sub(1) as u32);
             match tail {
-                Some(tail) => primitive_or_model(&node_text(source, tail), models),
+                Some(tail) => primitive_or_model(node_text(source, tail), models),
                 None => SchemaRefFact::Unknown,
             }
         }
@@ -1629,7 +1678,12 @@ fn annotated_metadata<'a>(node: Node<'a>, source: &str) -> Option<(Node<'a>, Opt
     if type_name_text(base, source) != "Annotated" {
         return None;
     }
-    let args: Vec<Node> = named_children(node).skip(1).collect();
+    let mut args: Vec<Node> = named_children(node).skip(1).collect();
+    // tree-sitter-python 0.25 wraps generic arguments in a `type_parameter`
+    // node; descend into it to reach the individual argument types.
+    if args.len() == 1 && args[0].kind() == "type_parameter" {
+        args = named_children(args[0]).map(unwrap_type).collect();
+    }
     let base_type = args.first().copied()?;
     let meta_call = args.iter().find(|arg| arg.kind() == "call").copied();
     Some((base_type, meta_call))
@@ -1648,7 +1702,17 @@ fn constraints_from_call(call: Node<'_>, source: &str) -> BTreeMap<String, Strin
             continue;
         }
         if let Some(text) = literal_text(kw.value, source) {
-            out.insert(kw.name, text);
+            let key = match kw.name.as_str() {
+                "gt" => "exclusiveMinimum",
+                "ge" => "minimum",
+                "lt" => "exclusiveMaximum",
+                "le" => "maximum",
+                "min_length" => "minLength",
+                "max_length" => "maxLength",
+                "regex" => "pattern",
+                other => other,
+            };
+            out.insert(key.to_string(), text);
         }
     }
     out
@@ -1876,6 +1940,58 @@ fn statement_as_assignment<'a>(statement: Node<'a>) -> Option<Node<'a>> {
             .find(|child| child.kind() == "assignment");
     }
     None
+}
+
+/// Docstring of a handler function: the first body statement when it is a
+/// plain string expression, dedented. Returns the string node (for the source
+/// span) and the cleaned text.
+fn handler_docstring<'a>(func: Node<'a>, source: &str) -> Option<(Node<'a>, String)> {
+    let body = func.child_by_field_name("body")?;
+    let statement = body.named_child(0)?;
+    if statement.kind() != "expression_statement" {
+        return None;
+    }
+    let expr = statement.named_child(0)?;
+    if expr.kind() != "string" || has_interpolation(expr) {
+        return None;
+    }
+    let text = dedent(plain_string(expr, source)?)?;
+    Some((expr, text))
+}
+
+/// Removes common leading indentation and outer blank lines from a docstring.
+fn dedent(text: String) -> Option<String> {
+    let lines: Vec<&str> = text.lines().collect();
+    // Docstrings usually open on the same line as the quotes, so the first
+    // line carries no indent of its own; the common indent therefore comes
+    // from continuation lines only (`inspect.cleandoc` semantics).
+    let body = lines.get(1..).unwrap_or(&lines);
+    let indent = body
+        .iter()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| line.len() - line.trim_start().len())
+        .min()
+        .unwrap_or(0);
+    let trimmed: Vec<String> = lines
+        .iter()
+        .enumerate()
+        .map(|(i, line)| {
+            let strip = if i == 0 && lines.len() > 1 {
+                0
+            } else {
+                indent.min(line.len())
+            };
+            line[strip..].trim_end().to_string()
+        })
+        .collect();
+    let start = trimmed.iter().position(|line| !line.is_empty())?;
+    let end = trimmed.iter().rposition(|line| !line.is_empty())?;
+    let joined = trimmed[start..=end].join("\n");
+    if joined.is_empty() {
+        None
+    } else {
+        Some(joined)
+    }
 }
 
 fn plain_string(node: Node<'_>, source: &str) -> Option<String> {

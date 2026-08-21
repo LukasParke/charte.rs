@@ -5,92 +5,136 @@
     "id": "route-0003",
     "adapter_id": "python/fastapi",
     "method": "get",
-    "path": "/api/v1/",
+    "path": "/api/v1/users/",
     "handler": "list_users",
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 608,
-      "byte_end": 680,
-      "start_line": 30,
+      "byte_start": 689,
+      "byte_end": 761,
+      "start_line": 31,
       "start_column": 2,
-      "end_line": 30,
+      "end_line": 31,
       "end_column": 74,
       "node_kind": "call",
       "extraction_reason": "fastapi_route"
     },
-    "extraction_reason": "fastapi_route; tags=v1; summary=List users"
-  },
-  {
-    "kind": "route",
-    "schema_version": 1,
-    "id": "route-0007",
-    "adapter_id": "python/fastapi",
-    "method": "post",
-    "path": "/api/v1/",
-    "handler": "create_user",
-    "confidence": "exact",
-    "source_span": {
-      "file": "app/main.py",
-      "byte_start": 887,
-      "byte_end": 949,
-      "start_line": 38,
-      "start_column": 2,
-      "end_line": 38,
-      "end_column": 64,
-      "node_kind": "call",
-      "extraction_reason": "fastapi_route"
-    },
-    "extraction_reason": "fastapi_route; tags=v1"
-  },
-  {
-    "kind": "route",
-    "schema_version": 1,
-    "id": "route-0009",
-    "adapter_id": "python/fastapi",
-    "method": "put",
-    "path": "/api/v1/{user_id}",
-    "handler": "update_user",
-    "confidence": "exact",
-    "source_span": {
-      "file": "app/main.py",
-      "byte_start": 1053,
-      "byte_end": 1106,
-      "start_line": 43,
-      "start_column": 2,
-      "end_line": 43,
-      "end_column": 55,
-      "node_kind": "call",
-      "extraction_reason": "fastapi_route"
-    },
-    "extraction_reason": "fastapi_route; tags=v1"
-  },
-  {
-    "kind": "route",
-    "schema_version": 1,
-    "id": "route-0012",
-    "adapter_id": "python/fastapi",
-    "method": "delete",
-    "path": "/api/v1/{user_id}",
-    "handler": "delete_user",
-    "confidence": "exact",
-    "source_span": {
-      "file": "app/main.py",
-      "byte_start": 1355,
-      "byte_end": 1416,
-      "start_line": 52,
-      "start_column": 2,
-      "end_line": 52,
-      "end_column": 63,
-      "node_kind": "call",
-      "extraction_reason": "fastapi_route"
-    },
-    "extraction_reason": "fastapi_route; tags=v1; deprecated"
+    "extraction_reason": "fastapi_route; tags=users,v1; summary=List users"
   },
   {
     "kind": "route",
     "schema_version": 1,
     "id": "route-0013",
+    "adapter_id": "python/fastapi",
+    "method": "post",
+    "path": "/api/v1/users/",
+    "handler": "create_user",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1043,
+      "byte_end": 1105,
+      "start_line": 43,
+      "start_column": 2,
+      "end_line": 43,
+      "end_column": 64,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_route"
+    },
+    "extraction_reason": "fastapi_route; tags=users,v1"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0022",
+    "adapter_id": "python/fastapi",
+    "method": "put",
+    "path": "/api/v1/users/{user_id}",
+    "handler": "update_user",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1238,
+      "byte_end": 1291,
+      "start_line": 49,
+      "start_column": 2,
+      "end_line": 49,
+      "end_column": 55,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_route"
+    },
+    "extraction_reason": "fastapi_route; tags=users,v1"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0032",
+    "adapter_id": "python/fastapi",
+    "method": "get",
+    "path": "/api/v1/users/search",
+    "handler": "search_users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1540,
+      "byte_end": 1613,
+      "start_line": 58,
+      "start_column": 2,
+      "end_line": 58,
+      "end_column": 75,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_route"
+    },
+    "extraction_reason": "fastapi_route; tags=users,v1,search"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0041",
+    "adapter_id": "python/fastapi",
+    "method": "get",
+    "path": "/maybe-user",
+    "handler": "maybe_user",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1727,
+      "byte_end": 1785,
+      "start_line": 63,
+      "start_column": 2,
+      "end_line": 63,
+      "end_column": 60,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_route"
+    },
+    "extraction_reason": "fastapi_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0045",
+    "adapter_id": "python/fastapi",
+    "method": "delete",
+    "path": "/api/v1/users/{user_id}",
+    "handler": "delete_user",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2020,
+      "byte_end": 2081,
+      "start_line": 75,
+      "start_column": 2,
+      "end_line": 75,
+      "end_column": 63,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_route"
+    },
+    "extraction_reason": "fastapi_route; tags=users,v1; deprecated"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0052",
     "adapter_id": "python/fastapi",
     "method": "get",
     "path": "/health",
@@ -98,11 +142,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1586,
-      "byte_end": 1638,
-      "start_line": 61,
+      "byte_start": 2251,
+      "byte_end": 2303,
+      "start_line": 84,
       "start_column": 2,
-      "end_line": 61,
+      "end_line": 84,
       "end_column": 54,
       "node_kind": "call",
       "extraction_reason": "fastapi_route"
@@ -112,7 +156,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0015",
+    "id": "route-0055",
     "adapter_id": "python/fastapi",
     "method": "get",
     "path": "/raw-response",
@@ -120,11 +164,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1678,
-      "byte_end": 1702,
-      "start_line": 66,
+      "byte_start": 2343,
+      "byte_end": 2367,
+      "start_line": 89,
       "start_column": 2,
-      "end_line": 66,
+      "end_line": 89,
       "end_column": 26,
       "node_kind": "call",
       "extraction_reason": "fastapi_route"
@@ -132,9 +176,308 @@
     "extraction_reason": "fastapi_route"
   },
   {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0009",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0003",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 605,
+      "byte_end": 627,
+      "start_line": 26,
+      "start_column": 19,
+      "end_line": 26,
+      "end_column": 41,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0010",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0003",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 1,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0018",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 605,
+      "byte_end": 627,
+      "start_line": 26,
+      "start_column": 19,
+      "end_line": 26,
+      "end_column": 41,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0019",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 1,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0028",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 605,
+      "byte_end": 627,
+      "start_line": 26,
+      "start_column": 19,
+      "end_line": 26,
+      "end_column": 41,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0029",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 1,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0037",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 605,
+      "byte_end": 627,
+      "start_line": 26,
+      "start_column": 19,
+      "end_line": 26,
+      "end_column": 41,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0038",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 1,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0043",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0041",
+    "router": "app",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0049",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0045",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 605,
+      "byte_end": 627,
+      "start_line": 26,
+      "start_column": 19,
+      "end_line": 26,
+      "end_column": 41,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0050",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0045",
+    "router": "router",
+    "middleware": "require_token",
+    "order": 1,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0053",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0052",
+    "router": "app",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0056",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0055",
+    "router": "app",
+    "middleware": "require_token",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2165,
+      "byte_end": 2187,
+      "start_line": 80,
+      "start_column": 29,
+      "end_line": 80,
+      "end_column": 51,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_dependency"
+    },
+    "extraction_reason": "fastapi_dependency"
+  },
+  {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0004",
+    "id": "parameter-0007",
     "adapter_id": "python/fastapi",
     "route_id": "route-0003",
     "handler": "list_users",
@@ -144,20 +487,27 @@
     "schema": {
       "inline": {
         "schema": {
-          "type": "primitive",
-          "name": "integer",
-          "format": null
+          "type": "constrained",
+          "schema": {
+            "type": "primitive",
+            "name": "integer",
+            "format": null
+          },
+          "constraints": {
+            "maximum": "100",
+            "minimum": "1"
+          }
         }
       }
     },
-    "confidence": "inferred",
+    "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 707,
-      "byte_end": 754,
-      "start_line": 32,
+      "byte_start": 788,
+      "byte_end": 835,
+      "start_line": 33,
       "start_column": 5,
-      "end_line": 32,
+      "end_line": 33,
       "end_column": 52,
       "node_kind": "typed_default_parameter",
       "extraction_reason": "fastapi_query_parameter"
@@ -167,11 +517,90 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0005",
+    "id": "parameter-0008",
     "adapter_id": "python/fastapi",
     "route_id": "route-0003",
     "handler": "list_users",
     "name": "session",
+    "location": "cookie",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "nullable",
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 841,
+      "byte_end": 888,
+      "start_line": 34,
+      "start_column": 5,
+      "end_line": 34,
+      "end_column": 52,
+      "node_kind": "typed_default_parameter",
+      "extraction_reason": "fastapi_cookie_parameter"
+    },
+    "extraction_reason": "fastapi_cookie_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0025",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "handler": "update_user",
+    "name": "user_id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "constrained",
+          "schema": {
+            "type": "primitive",
+            "name": "string",
+            "format": null
+          },
+          "constraints": {
+            "minLength": "3"
+          }
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1319,
+      "byte_end": 1362,
+      "start_line": 51,
+      "start_column": 5,
+      "end_line": 51,
+      "end_column": 48,
+      "node_kind": "typed_parameter",
+      "extraction_reason": "fastapi_path_parameter"
+    },
+    "extraction_reason": "fastapi_path_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0026",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "handler": "update_user",
+    "name": "include",
     "location": "query",
     "required": false,
     "schema": {
@@ -190,15 +619,15 @@
         }
       }
     },
-    "confidence": "inferred",
+    "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 760,
-      "byte_end": 807,
-      "start_line": 33,
+      "byte_start": 1404,
+      "byte_end": 1450,
+      "start_line": 53,
       "start_column": 5,
-      "end_line": 33,
-      "end_column": 52,
+      "end_line": 53,
+      "end_column": 51,
       "node_kind": "typed_default_parameter",
       "extraction_reason": "fastapi_query_parameter"
     },
@@ -207,10 +636,49 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0010",
+    "id": "parameter-0036",
     "adapter_id": "python/fastapi",
-    "route_id": "route-0009",
-    "handler": "update_user",
+    "route_id": "route-0032",
+    "handler": "search_users",
+    "name": "q",
+    "location": "query",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "constrained",
+          "schema": {
+            "type": "primitive",
+            "name": "string",
+            "format": null
+          },
+          "constraints": {
+            "minLength": "2"
+          }
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1637,
+      "byte_end": 1675,
+      "start_line": 59,
+      "start_column": 24,
+      "end_line": 59,
+      "end_column": 62,
+      "node_kind": "typed_parameter",
+      "extraction_reason": "fastapi_query_parameter"
+    },
+    "extraction_reason": "fastapi_query_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0042",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0041",
+    "handler": "maybe_user",
     "name": "include",
     "location": "query",
     "required": false,
@@ -233,21 +701,113 @@
     "confidence": "inferred",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1219,
-      "byte_end": 1265,
-      "start_line": 47,
-      "start_column": 5,
-      "end_line": 47,
-      "end_column": 51,
+      "byte_start": 1807,
+      "byte_end": 1833,
+      "start_line": 64,
+      "start_column": 22,
+      "end_line": 64,
+      "end_column": 48,
       "node_kind": "typed_default_parameter",
       "extraction_reason": "fastapi_query_parameter"
     },
     "extraction_reason": "fastapi_query_parameter"
   },
   {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0048",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0045",
+    "handler": "delete_user",
+    "name": "user_id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2104,
+      "byte_end": 2116,
+      "start_line": 76,
+      "start_column": 23,
+      "end_line": 76,
+      "end_column": 35,
+      "node_kind": "typed_parameter",
+      "extraction_reason": "fastapi_path_parameter"
+    },
+    "extraction_reason": "fastapi_path_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0017",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
+    "handler": "create_user",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateUserRequest"
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1128,
+      "byte_end": 1151,
+      "start_line": 44,
+      "start_column": 23,
+      "end_line": 44,
+      "end_column": 46,
+      "node_kind": "typed_parameter",
+      "extraction_reason": "fastapi_request_body"
+    },
+    "extraction_reason": "fastapi_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0027",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "handler": "update_user",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1368,
+      "byte_end": 1398,
+      "start_line": 52,
+      "start_column": 5,
+      "end_line": 52,
+      "end_column": 35,
+      "node_kind": "typed_parameter",
+      "extraction_reason": "fastapi_request_body"
+    },
+    "extraction_reason": "fastapi_request_body"
+  },
+  {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0006",
+    "id": "response-0011",
     "adapter_id": "python/fastapi",
     "route_id": "route-0003",
     "handler": "list_users",
@@ -270,11 +830,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 639,
-      "byte_end": 657,
-      "start_line": 30,
+      "byte_start": 720,
+      "byte_end": 738,
+      "start_line": 31,
       "start_column": 33,
-      "end_line": 30,
+      "end_line": 31,
       "end_column": 51,
       "node_kind": "subscript",
       "extraction_reason": "fastapi_response_model"
@@ -284,9 +844,35 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0008",
+    "id": "response-0012",
     "adapter_id": "python/fastapi",
-    "route_id": "route-0007",
+    "route_id": "route-0003",
+    "handler": "list_users",
+    "status": "401",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 689,
+      "byte_end": 761,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 74,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_extra_response"
+    },
+    "extraction_reason": "fastapi_extra_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0020",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
     "handler": "create_user",
     "status": "201",
     "description": "",
@@ -300,11 +886,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 919,
-      "byte_end": 931,
-      "start_line": 38,
+      "byte_start": 1075,
+      "byte_end": 1087,
+      "start_line": 43,
       "start_column": 34,
-      "end_line": 38,
+      "end_line": 43,
       "end_column": 46,
       "node_kind": "identifier",
       "extraction_reason": "fastapi_response_model"
@@ -314,9 +900,35 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0011",
+    "id": "response-0021",
     "adapter_id": "python/fastapi",
-    "route_id": "route-0009",
+    "route_id": "route-0013",
+    "handler": "create_user",
+    "status": "401",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1043,
+      "byte_end": 1105,
+      "start_line": 43,
+      "start_column": 2,
+      "end_line": 43,
+      "end_column": 64,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_extra_response"
+    },
+    "extraction_reason": "fastapi_extra_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0030",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
     "handler": "update_user",
     "status": "200",
     "description": "",
@@ -330,11 +942,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1093,
-      "byte_end": 1105,
-      "start_line": 43,
+      "byte_start": 1278,
+      "byte_end": 1290,
+      "start_line": 49,
       "start_column": 42,
-      "end_line": 43,
+      "end_line": 49,
       "end_column": 54,
       "node_kind": "identifier",
       "extraction_reason": "fastapi_response_model"
@@ -344,9 +956,161 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0014",
+    "id": "response-0031",
     "adapter_id": "python/fastapi",
-    "route_id": "route-0013",
+    "route_id": "route-0022",
+    "handler": "update_user",
+    "status": "401",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1238,
+      "byte_end": 1291,
+      "start_line": 49,
+      "start_column": 2,
+      "end_line": 49,
+      "end_column": 55,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_extra_response"
+    },
+    "extraction_reason": "fastapi_extra_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0039",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "handler": "search_users",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1594,
+      "byte_end": 1612,
+      "start_line": 58,
+      "start_column": 56,
+      "end_line": 58,
+      "end_column": 74,
+      "node_kind": "subscript",
+      "extraction_reason": "fastapi_response_model"
+    },
+    "extraction_reason": "fastapi_response_model"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0040",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "handler": "search_users",
+    "status": "401",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1540,
+      "byte_end": 1613,
+      "start_line": 58,
+      "start_column": 2,
+      "end_line": 58,
+      "end_column": 75,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_extra_response"
+    },
+    "extraction_reason": "fastapi_extra_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0044",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0041",
+    "handler": "maybe_user",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "nullable",
+          "schema": {
+            "ref": {
+              "name": "UserResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1765,
+      "byte_end": 1784,
+      "start_line": 63,
+      "start_column": 40,
+      "end_line": 63,
+      "end_column": 59,
+      "node_kind": "binary_operator",
+      "extraction_reason": "fastapi_response_model"
+    },
+    "extraction_reason": "fastapi_response_model"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0051",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0045",
+    "handler": "delete_user",
+    "status": "401",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2020,
+      "byte_end": 2081,
+      "start_line": 75,
+      "start_column": 2,
+      "end_line": 75,
+      "end_column": 63,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_extra_response"
+    },
+    "extraction_reason": "fastapi_extra_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0054",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0052",
     "handler": "health",
     "status": "200",
     "description": "",
@@ -364,11 +1128,11 @@
     "confidence": "partial",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1663,
-      "byte_end": 1674,
-      "start_line": 63,
+      "byte_start": 2328,
+      "byte_end": 2339,
+      "start_line": 86,
       "start_column": 5,
-      "end_line": 63,
+      "end_line": 86,
       "end_column": 16,
       "node_kind": "return_statement",
       "extraction_reason": "fastapi_return_value"
@@ -378,9 +1142,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0016",
+    "id": "response-0057",
     "adapter_id": "python/fastapi",
-    "route_id": "route-0015",
+    "route_id": "route-0055",
     "handler": "raw_response",
     "status": "202",
     "description": "",
@@ -403,11 +1167,11 @@
               "required": true,
               "source_span": {
                 "file": "",
-                "byte_start": 1753,
-                "byte_end": 1765,
-                "start_line": 68,
+                "byte_start": 2418,
+                "byte_end": 2430,
+                "start_line": 91,
                 "start_column": 25,
-                "end_line": 68,
+                "end_line": 91,
                 "end_column": 37,
                 "node_kind": "dictionary",
                 "extraction_reason": "literal_property"
@@ -424,11 +1188,11 @@
     "confidence": "partial",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1733,
-      "byte_end": 1783,
-      "start_line": 68,
+      "byte_start": 2398,
+      "byte_end": 2448,
+      "start_line": 91,
       "start_column": 5,
-      "end_line": 68,
+      "end_line": 91,
       "end_column": 55,
       "node_kind": "return_statement",
       "extraction_reason": "fastapi_return_value"
@@ -444,25 +1208,61 @@
     "schema": {
       "type": "object",
       "properties": {
-        "email": {
+        "age": {
           "schema": {
             "inline": {
               "schema": {
-                "type": "primitive",
-                "name": "string",
-                "format": null
+                "type": "constrained",
+                "schema": {
+                  "type": "primitive",
+                  "name": "integer",
+                  "format": null
+                },
+                "constraints": {
+                  "exclusiveMinimum": "0",
+                  "maximum": "150"
+                }
               }
             }
           },
           "required": true,
           "source_span": {
             "file": "app/main.py",
-            "byte_start": 291,
-            "byte_end": 301,
+            "byte_start": 352,
+            "byte_end": 382,
+            "start_line": 11,
+            "start_column": 5,
+            "end_line": 11,
+            "end_column": 35,
+            "node_kind": "assignment",
+            "extraction_reason": "pydantic_model_field"
+          }
+        },
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "constrained",
+                "schema": {
+                  "type": "primitive",
+                  "name": "string",
+                  "format": null
+                },
+                "constraints": {
+                  "pattern": "^[^@]+@[^@]+$"
+                }
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "app/main.py",
+            "byte_start": 306,
+            "byte_end": 347,
             "start_line": 10,
             "start_column": 5,
             "end_line": 10,
-            "end_column": 15,
+            "end_column": 46,
             "node_kind": "assignment",
             "extraction_reason": "pydantic_model_field"
           }
@@ -478,7 +1278,8 @@
                   "format": null
                 },
                 "constraints": {
-                  "min_length": "1"
+                  "maxLength": "64",
+                  "minLength": "1"
                 }
               }
             }
@@ -487,11 +1288,11 @@
           "source_span": {
             "file": "app/main.py",
             "byte_start": 255,
-            "byte_end": 286,
+            "byte_end": 301,
             "start_line": 9,
             "start_column": 5,
             "end_line": 9,
-            "end_column": 36,
+            "end_column": 51,
             "node_kind": "assignment",
             "extraction_reason": "pydantic_model_field"
           }
@@ -499,18 +1300,19 @@
       },
       "required": [
         "name",
-        "email"
+        "email",
+        "age"
       ]
     },
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
       "byte_start": 215,
-      "byte_end": 301,
+      "byte_end": 382,
       "start_line": 8,
       "start_column": 1,
-      "end_line": 10,
-      "end_column": 15,
+      "end_line": 11,
+      "end_column": 35,
       "node_kind": "class_definition",
       "extraction_reason": "pydantic_base_model"
     },
@@ -538,11 +1340,11 @@
           "required": true,
           "source_span": {
             "file": "app/main.py",
-            "byte_start": 339,
-            "byte_end": 346,
-            "start_line": 14,
+            "byte_start": 420,
+            "byte_end": 427,
+            "start_line": 15,
             "start_column": 5,
-            "end_line": 14,
+            "end_line": 15,
             "end_column": 12,
             "node_kind": "assignment",
             "extraction_reason": "pydantic_model_field"
@@ -561,11 +1363,11 @@
           "required": true,
           "source_span": {
             "file": "app/main.py",
-            "byte_start": 351,
-            "byte_end": 360,
-            "start_line": 15,
+            "byte_start": 432,
+            "byte_end": 441,
+            "start_line": 16,
             "start_column": 5,
-            "end_line": 15,
+            "end_line": 16,
             "end_column": 14,
             "node_kind": "assignment",
             "extraction_reason": "pydantic_model_field"
@@ -580,15 +1382,286 @@
     "confidence": "exact",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 304,
-      "byte_end": 360,
-      "start_line": 13,
+      "byte_start": 385,
+      "byte_end": 441,
+      "start_line": 14,
       "start_column": 1,
-      "end_line": 15,
+      "end_line": 16,
       "end_column": 14,
       "node_kind": "class_definition",
       "extraction_reason": "pydantic_base_model"
     },
     "extraction_reason": "pydantic_base_model"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0005",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0003",
+    "name": "users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 689,
+      "byte_end": 761,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 74,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0006",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0003",
+    "name": "v1",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 689,
+      "byte_end": 761,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 74,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0015",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
+    "name": "users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1043,
+      "byte_end": 1105,
+      "start_line": 43,
+      "start_column": 2,
+      "end_line": 43,
+      "end_column": 64,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0016",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
+    "name": "v1",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1043,
+      "byte_end": 1105,
+      "start_line": 43,
+      "start_column": 2,
+      "end_line": 43,
+      "end_column": 64,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0023",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "name": "users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1238,
+      "byte_end": 1291,
+      "start_line": 49,
+      "start_column": 2,
+      "end_line": 49,
+      "end_column": 55,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0024",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0022",
+    "name": "v1",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1238,
+      "byte_end": 1291,
+      "start_line": 49,
+      "start_column": 2,
+      "end_line": 49,
+      "end_column": 55,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0033",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "name": "users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1540,
+      "byte_end": 1613,
+      "start_line": 58,
+      "start_column": 2,
+      "end_line": 58,
+      "end_column": 75,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0034",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "name": "v1",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1540,
+      "byte_end": 1613,
+      "start_line": 58,
+      "start_column": 2,
+      "end_line": 58,
+      "end_column": 75,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0035",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0032",
+    "name": "search",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1540,
+      "byte_end": 1613,
+      "start_line": 58,
+      "start_column": 2,
+      "end_line": 58,
+      "end_column": 75,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0046",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0045",
+    "name": "users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2020,
+      "byte_end": 2081,
+      "start_line": 75,
+      "start_column": 2,
+      "end_line": 75,
+      "end_column": 63,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0047",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0045",
+    "name": "v1",
+    "confidence": "exact",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 2020,
+      "byte_end": 2081,
+      "start_line": 75,
+      "start_column": 2,
+      "end_line": 75,
+      "end_column": 63,
+      "node_kind": "call",
+      "extraction_reason": "fastapi_tags"
+    },
+    "extraction_reason": "fastapi_tags"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0004",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0003",
+    "text": "List all known users.\n\nThe result is capped by `limit`.",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 897,
+      "byte_end": 967,
+      "start_line": 36,
+      "start_column": 5,
+      "end_line": 39,
+      "end_column": 8,
+      "node_kind": "string",
+      "extraction_reason": "fastapi_doc_comment"
+    },
+    "extraction_reason": "fastapi_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0014",
+    "adapter_id": "python/fastapi",
+    "route_id": "route-0013",
+    "text": "Create a new user.",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1158,
+      "byte_end": 1182,
+      "start_line": 45,
+      "start_column": 5,
+      "end_line": 45,
+      "end_column": 29,
+      "node_kind": "string",
+      "extraction_reason": "fastapi_doc_comment"
+    },
+    "extraction_reason": "fastapi_doc_comment"
   }
 ]

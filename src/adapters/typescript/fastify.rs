@@ -6,8 +6,8 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, ParameterFact, ParameterLocation, RequestBodyFact,
-        ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
+        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
+        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
         SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
@@ -54,28 +54,45 @@ impl FrameworkAdapter for FastifyAdapter {
         facts: &mut Vec<ExtractionFact>,
         diagnostics: &mut Vec<Diagnostic>,
     ) {
-        let ts_files: Vec<&ParsedFile> = context
+        let mut fastify_files = context
             .parsed_files
             .iter()
-            .filter(|f| f.source_file.language == Language::TypeScript && uses_fastify(&f.source))
-            .collect();
-        if ts_files.is_empty() {
+            .filter(|f| f.source_file.language == Language::TypeScript && uses_fastify(&f.source));
+        if fastify_files.next().is_none() {
             return;
         }
 
         let mut allocator = FactIdAllocator::new(facts.len());
         let mut emitted_schemas: BTreeSet<String> = BTreeSet::new();
 
-        let file_contexts: Vec<FileContext> = ts_files
+        // Every TypeScript file participates: plugin and schema modules never
+        // import fastify themselves but contribute routes and schema
+        // constants reachable through the import/export map.
+        let ts_files: Vec<&ParsedFile> = context
+            .parsed_files
+            .iter()
+            .filter(|f| f.source_file.language == Language::TypeScript)
+            .collect();
+        let mut file_contexts: Vec<FileContext> = ts_files
             .iter()
             .map(|file| FileContext::collect(file))
             .collect();
+        for (index, file_context) in file_contexts.iter_mut().enumerate() {
+            for constant in file_context.schema_constants.values_mut() {
+                constant.owner = index;
+            }
+        }
+        resolve_imported_symbols(&mut file_contexts, &ts_files);
+        for file_context in &mut file_contexts {
+            file_context.collect_registrations();
+        }
         let prefixes = build_instance_prefixes(&file_contexts);
 
         for file_context in &file_contexts {
-            emit_add_schema_diagnostics(file_context, diagnostics);
+            emit_add_schema_diagnostics(file_context, &prefixes, diagnostics);
             extract_file(
                 file_context,
+                &file_contexts,
                 &prefixes,
                 &mut allocator,
                 &mut emitted_schemas,
@@ -97,13 +114,60 @@ fn uses_fastify(source: &str) -> bool {
 // Per-file declaration context (schema constants, plugin functions, instances)
 // ---------------------------------------------------------------------------
 
+/// A JSON Schema object-literal constant, possibly defined in another file.
+#[derive(Clone, Copy)]
+struct SchemaConstant<'a> {
+    node: Node<'a>,
+    /// Index of the defining [`FileContext`] in the adapter's context slice;
+    /// identifiers nested inside the constant resolve against that scope.
+    owner: usize,
+}
+
+/// A plugin function (`(instance) => {...}` or `function name(instance) {}`),
+/// possibly defined in another file.
+#[derive(Clone, Copy)]
+struct PluginFunction<'a> {
+    node: Node<'a>,
+    /// File whose tree `node` belongs to.
+    file: &'a ParsedFile,
+}
+
+#[derive(Clone, Copy)]
+enum ExportedSymbolKind {
+    SchemaConstant,
+    PluginFunction,
+}
+
+/// A module-level declaration reached through `export const/function`.
+#[derive(Clone, Copy)]
+struct ExportedSymbol<'a> {
+    node: Node<'a>,
+    file: &'a ParsedFile,
+    kind: ExportedSymbolKind,
+}
+
+/// One local binding introduced by an import declaration, e.g.
+/// `import { userSchema } from './schemas'` binds `userSchema`.
+struct ImportBinding {
+    local_name: String,
+    exported_name: String,
+    /// Raw module specifier text (only relative specifiers are resolved).
+    module: String,
+}
+
 struct FileContext<'a> {
     file: &'a ParsedFile,
-    /// Same-file `const name = { ... }` JSON Schema object literals.
-    schema_constants: BTreeMap<String, Node<'a>>,
-    /// Same-file named plugin candidates: `function name(...) {}` or
-    /// `const name = (...) => ...` / `const name = function (...) {}`.
-    plugin_functions: BTreeMap<String, Node<'a>>,
+    /// JSON Schema constants visible in this file: same-file
+    /// `const name = { ... }` declarations plus constants merged in from
+    /// imported files during cross-file resolution.
+    schema_constants: BTreeMap<String, SchemaConstant<'a>>,
+    /// Plugin functions visible in this file: same-file declarations plus
+    /// functions merged in from imported files during cross-file resolution.
+    plugin_functions: BTreeMap<String, PluginFunction<'a>>,
+    /// Import bindings (`import { x as y } from './m'`, default imports).
+    imports: Vec<ImportBinding>,
+    /// Module-level exports of this file, keyed by exported name.
+    exports: BTreeMap<String, ExportedSymbol<'a>>,
     /// Variables initialized from a Fastify factory call (`Fastify()`).
     root_instances: BTreeSet<String>,
     /// `receiver.register(plugin, { prefix })` registrations in source order.
@@ -123,6 +187,8 @@ impl<'a> FileContext<'a> {
             file,
             schema_constants: BTreeMap::new(),
             plugin_functions: BTreeMap::new(),
+            imports: Vec::new(),
+            exports: BTreeMap::new(),
             root_instances: BTreeSet::new(),
             registrations: Vec::new(),
         };
@@ -136,40 +202,220 @@ impl<'a> FileContext<'a> {
                     return;
                 }
                 let value = node.child_by_field_name("value");
-                if let Some(value) = value {
-                    if is_fastify_factory(value, source) {
-                        context
-                            .root_instances
-                            .insert(node_text(source, name).to_string());
-                    }
+                if let Some(value) = value
+                    && is_fastify_factory(value, source)
+                {
+                    context
+                        .root_instances
+                        .insert(node_text(source, name).to_string());
                 }
                 if let Some(value) = value {
+                    let name = node_text(source, name).to_string();
                     if matches!(
                         value.kind(),
                         "arrow_function" | "function" | "function_expression"
                     ) {
                         context
                             .plugin_functions
-                            .insert(node_text(source, name).to_string(), value);
+                            .insert(name, PluginFunction { node: value, file });
                     } else if value.kind() == "object" {
-                        context
-                            .schema_constants
-                            .insert(node_text(source, name).to_string(), value);
+                        context.schema_constants.insert(
+                            name,
+                            SchemaConstant {
+                                node: value,
+                                owner: 0,
+                            },
+                        );
                     }
                 }
             }
             "function_declaration" => {
-                if let Some(name) = node.child_by_field_name("name") {
-                    if name.kind() == "identifier" {
-                        context
-                            .plugin_functions
-                            .insert(node_text(source, name).to_string(), node);
-                    }
+                if let Some(name) = node.child_by_field_name("name")
+                    && name.kind() == "identifier"
+                {
+                    context.plugin_functions.insert(
+                        node_text(source, name).to_string(),
+                        PluginFunction { node, file },
+                    );
                 }
+            }
+            "import_statement" => collect_import_statement(node, source, &mut context.imports),
+            "export_statement" => {
+                collect_export_statement(node, source, file, &mut context.exports)
             }
             _ => {}
         });
 
+        context
+    }
+}
+
+/// Records the bindings of an `import ... from '...'` declaration. Default
+/// imports bind the exported name `default`; named imports keep their
+/// exported name (honoring `as` aliases); namespace imports are ignored.
+fn collect_import_statement(node: Node, source: &str, imports: &mut Vec<ImportBinding>) {
+    let mut cursor = node.walk();
+    let module = node
+        .children(&mut cursor)
+        .find(|child| child.kind() == "string")
+        .and_then(|specifier| string_content(specifier, source));
+    let Some(module) = module else {
+        return;
+    };
+    let clause = node
+        .children(&mut cursor)
+        .find(|child| child.kind() == "import_clause");
+    let Some(clause) = clause else {
+        return;
+    };
+    let mut clause_cursor = clause.walk();
+    for child in clause.children(&mut clause_cursor) {
+        match child.kind() {
+            "identifier" => imports.push(ImportBinding {
+                local_name: node_text(source, child).to_string(),
+                exported_name: "default".to_string(),
+                module: module.clone(),
+            }),
+            "named_imports" => {
+                let mut specs_cursor = child.walk();
+                for specifier in child.children(&mut specs_cursor) {
+                    if specifier.kind() != "import_specifier" {
+                        continue;
+                    }
+                    let Some(exported) = specifier.child_by_field_name("name") else {
+                        continue;
+                    };
+                    let local = specifier.child_by_field_name("alias").unwrap_or(exported);
+                    imports.push(ImportBinding {
+                        local_name: node_text(source, local).to_string(),
+                        exported_name: node_text(source, exported).to_string(),
+                        module: module.clone(),
+                    });
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Records the top-level declarations of an `export` statement: exported
+/// schema object literals and plugin functions. Other export forms
+/// (`export default`, re-exports, type exports) are ignored.
+fn collect_export_statement<'a>(
+    node: Node<'a>,
+    source: &str,
+    file: &'a ParsedFile,
+    exports: &mut BTreeMap<String, ExportedSymbol<'a>>,
+) {
+    let mut cursor = node.walk();
+    for child in node.children(&mut cursor) {
+        match child.kind() {
+            "lexical_declaration" | "variable_declaration" => {
+                let mut decl_cursor = child.walk();
+                for declarator in child.children(&mut decl_cursor) {
+                    if declarator.kind() != "variable_declarator" {
+                        continue;
+                    }
+                    let Some(name) = declarator.child_by_field_name("name") else {
+                        continue;
+                    };
+                    if name.kind() != "identifier" {
+                        continue;
+                    }
+                    let Some(value) = declarator.child_by_field_name("value") else {
+                        continue;
+                    };
+                    let kind = match value.kind() {
+                        "object" => ExportedSymbolKind::SchemaConstant,
+                        "arrow_function" | "function" | "function_expression" => {
+                            ExportedSymbolKind::PluginFunction
+                        }
+                        _ => continue,
+                    };
+                    exports.insert(
+                        node_text(source, name).to_string(),
+                        ExportedSymbol {
+                            node: value,
+                            file,
+                            kind,
+                        },
+                    );
+                }
+            }
+            "function_declaration" => {
+                let Some(name) = child.child_by_field_name("name") else {
+                    continue;
+                };
+                if name.kind() != "identifier" {
+                    continue;
+                }
+                exports.insert(
+                    node_text(source, name).to_string(),
+                    ExportedSymbol {
+                        node: child,
+                        file,
+                        kind: ExportedSymbolKind::PluginFunction,
+                    },
+                );
+            }
+            _ => {}
+        }
+    }
+}
+
+fn is_fastify_factory(value: Node, source: &str) -> bool {
+    match value.kind() {
+        "call_expression" => {
+            let fn_node = value.child_by_field_name("function");
+            match fn_node {
+                Some(fn_node) => match fn_node.kind() {
+                    "identifier" => node_text(source, fn_node).eq_ignore_ascii_case("fastify"),
+                    "call_expression" => {
+                        // `require("fastify")()` shape.
+                        first_string_arg(fn_node, source)
+                            .is_some_and(|module| module.contains("fastify"))
+                    }
+                    _ => false,
+                },
+                None => false,
+            }
+        }
+        _ => false,
+    }
+}
+
+/// The scoped instance name a registered plugin receives: the first parameter
+/// of an inline plugin function, or of a named plugin resolved by identifier
+/// within the same file or through an import.
+fn plugin_scope_param<'a>(
+    plugin_arg: Node<'a>,
+    source: &str,
+    context: &FileContext<'a>,
+) -> Option<String> {
+    let plugin = match plugin_arg.kind() {
+        "arrow_function" | "function" | "function_expression" => {
+            let file = context.file;
+            PluginFunction {
+                node: plugin_arg,
+                file,
+            }
+        }
+
+        "identifier" => *context
+            .plugin_functions
+            .get(node_text(source, plugin_arg))?,
+        _ => return None,
+    };
+    first_function_param(plugin.node, &plugin.file.source)
+}
+impl<'a> FileContext<'a> {
+    /// Collects `receiver.register(plugin, { prefix })` calls. Runs after
+    /// [`resolve_imported_symbols`] so a plugin referenced by identifier
+    /// through an import resolves to its scoped instance name.
+    fn collect_registrations(&mut self) {
+        let file = self.file;
+        let source = &file.source;
+        let mut found: Vec<Registration> = Vec::new();
         for_each_node(file, |node| {
             if node.kind() != "call_expression" {
                 return;
@@ -204,55 +450,14 @@ impl<'a> FileContext<'a> {
                 .and_then(|options| object_property(options, "prefix", source))
                 .and_then(|prefix| string_content(prefix, source))
                 .unwrap_or_default();
-            context.registrations.push(Registration {
+            found.push(Registration {
                 receiver: node_text(source, object).to_string(),
                 prefix,
-                target_instance: plugin_scope_param(plugin_arg, source, &context),
+                target_instance: plugin_scope_param(plugin_arg, source, self),
             });
         });
-
-        context
+        self.registrations.extend(found);
     }
-}
-
-fn is_fastify_factory(value: Node, source: &str) -> bool {
-    match value.kind() {
-        "call_expression" => {
-            let fn_node = value.child_by_field_name("function");
-            match fn_node {
-                Some(fn_node) => match fn_node.kind() {
-                    "identifier" => node_text(source, fn_node).eq_ignore_ascii_case("fastify"),
-                    "call_expression" => {
-                        // `require("fastify")()` shape.
-                        first_string_arg(fn_node, source)
-                            .is_some_and(|module| module.contains("fastify"))
-                    }
-                    _ => false,
-                },
-                None => false,
-            }
-        }
-        _ => false,
-    }
-}
-
-/// The scoped instance name a registered plugin receives: the first parameter
-/// of an inline plugin function, or of a same-file named plugin resolved by
-/// identifier.
-fn plugin_scope_param<'a>(
-    plugin_arg: Node<'a>,
-    source: &str,
-    context: &FileContext<'a>,
-) -> Option<String> {
-    let fn_node = match plugin_arg.kind() {
-        "arrow_function" | "function" | "function_expression" => plugin_arg,
-        "identifier" => {
-            let name = node_text(source, plugin_arg);
-            *context.plugin_functions.get(name)?
-        }
-        _ => return None,
-    };
-    first_function_param(fn_node, source)
 }
 
 /// Composes instance prefixes through `register` chains until stable. Root
@@ -291,6 +496,104 @@ fn build_instance_prefixes(contexts: &[FileContext]) -> BTreeMap<String, String>
     prefixes
 }
 
+/// Merges imported schema constants and plugin functions into each file's
+/// visible-symbol maps. For every `import { x } from './m'` binding the module
+/// specifier is resolved against the parsed TypeScript files, then the
+/// exporting file's declaration is inserted under the local name. Same-file
+/// declarations win over imports.
+fn resolve_imported_symbols<'a>(contexts: &mut [FileContext<'a>], files: &[&ParsedFile]) {
+    let export_maps: Vec<BTreeMap<String, ExportedSymbol<'a>>> = contexts
+        .iter()
+        .map(|context| context.exports.clone())
+        .collect();
+    #[allow(clippy::needless_range_loop)]
+    for index in 0..contexts.len() {
+        let importer = &contexts[index];
+        let mut constants: Vec<(String, SchemaConstant<'a>)> = Vec::new();
+        let mut plugins: Vec<(String, PluginFunction<'a>)> = Vec::new();
+        for binding in &importer.imports {
+            let Some(module_rel) = resolve_module(
+                &binding.module,
+                &importer.file.source_file.relative_path,
+                files,
+            ) else {
+                continue;
+            };
+            let Some(owner) = files
+                .iter()
+                .position(|file| file.source_file.relative_path == module_rel)
+            else {
+                continue;
+            };
+            if owner == index {
+                continue;
+            }
+            let Some(symbol) = export_maps[owner].get(&binding.exported_name) else {
+                continue;
+            };
+            match symbol.kind {
+                ExportedSymbolKind::SchemaConstant => constants.push((
+                    binding.local_name.clone(),
+                    SchemaConstant {
+                        node: symbol.node,
+                        owner,
+                    },
+                )),
+                ExportedSymbolKind::PluginFunction => plugins.push((
+                    binding.local_name.clone(),
+                    PluginFunction {
+                        node: symbol.node,
+                        file: symbol.file,
+                    },
+                )),
+            }
+        }
+        let context = &mut contexts[index];
+        for (name, constant) in constants {
+            context.schema_constants.entry(name).or_insert(constant);
+        }
+        for (name, plugin) in plugins {
+            context.plugin_functions.entry(name).or_insert(plugin);
+        }
+    }
+}
+
+/// Resolves a relative module specifier to the `relative_path` of a parsed
+/// file. Only `./`/`../` specifiers participate; bare package names are left
+/// unresolved. Candidate targets are the lexically normalized path plus
+/// `.ts` and `/index.ts` extensions.
+fn resolve_module(specifier: &str, importer_rel: &str, files: &[&ParsedFile]) -> Option<String> {
+    if !specifier.starts_with('.') {
+        return None;
+    }
+    let mut segments: Vec<&str> = Vec::new();
+    let base = match importer_rel.rfind('/') {
+        Some(index) => &importer_rel[..index],
+        None => "",
+    };
+    for segment in base.split('/').filter(|segment| !segment.is_empty()) {
+        segments.push(segment);
+    }
+    for segment in specifier.split('/') {
+        match segment {
+            "." | "" => {}
+            ".." => {
+                segments.pop()?;
+            }
+            other => segments.push(other),
+        }
+    }
+    let joined = segments.join("/");
+    ["", ".ts", "/index.ts"].iter().find_map(|suffix| {
+        let candidate = format!("{joined}{suffix}");
+        files
+            .iter()
+            .map(|file| file.source_file.relative_path.as_str())
+            .find(|rel| *rel == candidate)
+            .map(|rel| rel.to_string())
+    })
+}
+
 // ---------------------------------------------------------------------------
 // Route collection + emission
 // ---------------------------------------------------------------------------
@@ -302,10 +605,14 @@ struct DetectedRoute<'a> {
     handler_node: Node<'a>,
     schema_node: Option<Node<'a>>,
     decl_node: Node<'a>,
+    /// True for `fastify.route({...})` registrations, whose attached `//`
+    /// comment participates in description lifting.
+    route_object_form: bool,
 }
 
 fn extract_file(
     context: &FileContext,
+    contexts: &[FileContext],
     prefixes: &BTreeMap<String, String>,
     allocator: &mut FactIdAllocator,
     emitted_schemas: &mut BTreeSet<String>,
@@ -370,8 +677,20 @@ fn extract_file(
             source_span: SourceSpan::from_node(rel.clone(), route.decl_node, "fastify_route"),
             extraction_reason: "fastify_route".to_string(),
         }));
+        if let Some((doc_node, text)) = route_description(context, route) {
+            facts.push(ExtractionFact::Description(DescriptionFact {
+                schema_version: 1,
+                id: allocator.next_id("description"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                text,
+                source_span: SourceSpan::from_node(rel.clone(), doc_node, "fastify_doc_comment"),
+                extraction_reason: "fastify_doc_comment".to_string(),
+            }));
+        }
         extract_sub_facts(
             context,
+            contexts,
             route,
             &id,
             &rel,
@@ -381,6 +700,120 @@ fn extract_file(
             diagnostics,
         );
     }
+}
+
+/// Resolves the documentation lifted into a [`DescriptionFact`] for a route.
+/// A named handler declared in the same file contributes the comment attached
+/// to its declaration; otherwise a `fastify.route({...})` registration
+/// contributes the comment attached to the call itself. Shorthand calls with
+/// inline handlers have no separate handler declaration to lift from.
+fn route_description<'a>(
+    context: &FileContext<'a>,
+    route: &DetectedRoute<'a>,
+) -> Option<(Node<'a>, String)> {
+    let source = &context.file.source;
+    if route.handler_node.kind() == "identifier"
+        && let Some(declaration) =
+            find_local_function_declaration(context.file, source, &route.handler)
+        && let Some(doc) = attached_doc_comment(declaration, source)
+    {
+        return Some(doc);
+    }
+    if route.route_object_form {
+        return attached_doc_comment(route.decl_node, source);
+    }
+    None
+}
+
+/// Finds the top-level `function name(...) {...}` or `const name = (...) =>`
+/// declaration binding `name` in `file`, outermost-first.
+fn find_local_function_declaration<'a>(
+    file: &'a ParsedFile,
+    source: &str,
+    name: &str,
+) -> Option<Node<'a>> {
+    let mut found: Option<Node<'a>> = None;
+    for_each_node(file, |node| {
+        if found.is_some() {
+            return;
+        }
+        let declared = match node.kind() {
+            "function_declaration" => node
+                .child_by_field_name("name")
+                .map(|name_node| node_text(source, name_node)),
+            "lexical_declaration" | "variable_declaration" => node
+                .children(&mut node.walk())
+                .find(|declarator| declarator.kind() == "variable_declarator")
+                .and_then(|declarator| declarator.child_by_field_name("name"))
+                .map(|name_node| node_text(source, name_node)),
+            _ => None,
+        };
+        if declared == Some(name) {
+            found = Some(node);
+        }
+    });
+    found
+}
+
+/// Collects the run of comment lines ending on the row directly above `node`
+/// (no blank line in between), strips their markers, and joins them with
+/// single spaces. Returns the outermost comment node and the cleaned text.
+fn attached_doc_comment<'a>(node: Node<'a>, source: &str) -> Option<(Node<'a>, String)> {
+    // A trailing call expression sits inside an `expression_statement`; the
+    // attached comment is a sibling of that statement, not of the call.
+    let anchor = match node.parent() {
+        Some(parent) if parent.kind() == "expression_statement" => parent,
+        _ => node,
+    };
+    let mut segments: Vec<String> = Vec::new();
+    let mut doc_node: Option<Node<'a>> = None;
+    let mut current = anchor;
+    let mut anchor_row = anchor.start_position().row;
+    while let Some(previous) = current.prev_sibling() {
+        if previous.kind() != "comment" || previous.end_position().row + 1 != anchor_row {
+            break;
+        }
+        let gap = &source[previous.end_byte()..current.start_byte()];
+        if gap.lines().skip(1).any(|line| !line.trim().is_empty()) {
+            break;
+        }
+        segments.push(strip_comment_markers(node_text(source, previous)));
+        doc_node = Some(previous);
+        anchor_row = previous.start_position().row;
+        current = previous;
+    }
+    let doc_node = doc_node?;
+    segments.reverse();
+    let text = segments.join(" ");
+    (!text.is_empty()).then_some((doc_node, text))
+}
+
+/// Removes `//`, `///`, and block-delimiter markers from each comment line,
+/// trims leading whitespace, drops empty lines.
+fn strip_comment_markers(comment: &str) -> String {
+    let mut segments: Vec<&str> = Vec::new();
+    for raw_line in comment.lines() {
+        let mut line = raw_line.trim();
+        while let Some(rest) = line
+            .strip_prefix("///")
+            .or_else(|| line.strip_prefix("//"))
+            .or_else(|| line.strip_prefix("/*"))
+            .or_else(|| line.strip_prefix("*/"))
+            .or_else(|| line.strip_prefix("*"))
+        {
+            line = rest.trim_start();
+            if let Some(rest) = line.strip_suffix("*/") {
+                line = rest.trim_end();
+            }
+        }
+        if let Some(rest) = line.strip_suffix("*/") {
+            line = rest.trim_end();
+        }
+        if !line.is_empty() {
+            segments.push(line);
+        }
+    }
+    segments.join(" ")
 }
 
 /// `fastify.route({ method, url, schema, handler })` — `method` may be a
@@ -443,6 +876,7 @@ fn parse_route_object_call<'a>(
                 schema_node,
                 source,
                 prefixes,
+                true,
             )
         })
         .collect()
@@ -504,9 +938,11 @@ fn parse_shorthand_call<'a>(
         schema_node,
         source,
         prefixes,
+        false,
     )]
 }
 
+#[allow(clippy::too_many_arguments)]
 fn build_detected_route<'a>(
     method: String,
     raw_path: String,
@@ -515,6 +951,7 @@ fn build_detected_route<'a>(
     schema_node: Option<Node<'a>>,
     source: &str,
     prefixes: &BTreeMap<String, String>,
+    route_object_form: bool,
 ) -> DetectedRoute<'a> {
     let handler_name = match handler_node.kind() {
         "identifier" => node_text(source, handler_node).to_string(),
@@ -534,6 +971,7 @@ fn build_detected_route<'a>(
         handler_node,
         schema_node,
         decl_node,
+        route_object_form,
     }
 }
 
@@ -547,10 +985,10 @@ fn collect_method_values(value: Node, source: &str, methods: &mut Vec<String>) {
         "array" => {
             let mut cursor = value.walk();
             for element in value.children(&mut cursor) {
-                if element.kind() == "string" {
-                    if let Some(method) = string_content(element, source) {
-                        methods.push(method.to_ascii_lowercase());
-                    }
+                if element.kind() == "string"
+                    && let Some(method) = string_content(element, source)
+                {
+                    methods.push(method.to_ascii_lowercase());
                 }
             }
         }
@@ -570,8 +1008,10 @@ fn anonymous_handler_name(method: &str, raw_path: &str) -> String {
 // Sub-fact extraction (schema slots + handler signals)
 // ---------------------------------------------------------------------------
 
+#[allow(clippy::too_many_arguments)]
 fn extract_sub_facts(
     context: &FileContext,
+    contexts: &[FileContext],
     route: &DetectedRoute,
     route_id: &str,
     rel: &str,
@@ -601,6 +1041,7 @@ fn extract_sub_facts(
                         object_property(value, "properties", source).unwrap_or(value);
                     for (name, property) in object_properties(properties_node, source) {
                         let schema = convert_json_schema(
+                            contexts,
                             context,
                             property,
                             rel,
@@ -631,6 +1072,7 @@ fn extract_sub_facts(
                 }
                 "querystring" | "query" => {
                     emit_parameter_slot(
+                        contexts,
                         context,
                         value,
                         ParameterLocation::Query,
@@ -645,6 +1087,7 @@ fn extract_sub_facts(
                 }
                 "headers" => {
                     emit_parameter_slot(
+                        contexts,
                         context,
                         value,
                         ParameterLocation::Header,
@@ -659,6 +1102,7 @@ fn extract_sub_facts(
                 }
                 "body" => {
                     let schema = convert_json_schema(
+                        contexts,
                         context,
                         value,
                         rel,
@@ -695,9 +1139,25 @@ fn extract_sub_facts(
                             continue;
                         };
                         let Some(status) = response_status_text(status_key, source) else {
+                            if let Some(wildcard) = wildcard_status_text(status_key, source) {
+                                diagnostics.push(Diagnostic::warning(
+                                    "CHARTE_RS_FASTIFY_WILDCARD_STATUS",
+                                    format!(
+                                        "Wildcard response status `{wildcard}` is not \
+                                         expanded; the status entry was skipped."
+                                    ),
+                                    Some(ADAPTER_ID.to_string()),
+                                    Some(SourceSpan::from_node(
+                                        rel,
+                                        status_key,
+                                        "fastify_wildcard_status",
+                                    )),
+                                ));
+                            }
                             continue;
                         };
                         let schema = convert_json_schema(
+                            contexts,
                             context,
                             status_value,
                             rel,
@@ -761,12 +1221,15 @@ fn extract_sub_facts(
     );
 }
 
+#[allow(clippy::too_many_arguments)]
 fn route_has_schema_slot(schema_node: Option<Node>, source: &str, key: &str) -> bool {
     schema_node.is_some_and(|schema_node| object_property(schema_node, key, source).is_some())
 }
 
 /// Emits typed parameters from a `querystring`/`headers` JSON Schema object.
+#[allow(clippy::too_many_arguments)]
 fn emit_parameter_slot(
+    contexts: &[FileContext],
     context: &FileContext,
     value: Node,
     location: ParameterLocation,
@@ -783,6 +1246,7 @@ fn emit_parameter_slot(
     let properties_node = object_property(value, "properties", source).unwrap_or(value);
     for (name, property) in object_properties(properties_node, source) {
         let schema = convert_json_schema(
+            contexts,
             context,
             property,
             rel,
@@ -817,9 +1281,14 @@ fn emit_parameter_slot(
 /// Supports the `$ref`-free subset: `type`, `properties`, `required`, `items`,
 /// `enum`, `format`, `additionalProperties`, `nullable`, and common numeric and
 /// string constraints. Identifiers resolve against same-file schema constants
-/// and are emitted as named schema facts. `$ref`, `addSchema` references, and
+/// and constants merged in from imported files (`contexts` carries every
+/// file's scope so an identifier defined elsewhere resolves in its own
+/// context) and are emitted as named schema facts. Unresolved identifiers emit
+/// `CHARTE_RS_FASTIFY_UNRESOLVED_SCHEMA`. `$ref`, `addSchema` references, and
 /// builder-call expressions emit `CHARTE_RS_FASTIFY_UNSUPPORTED_SCHEMA_REF`.
+#[allow(clippy::too_many_arguments)]
 fn convert_json_schema(
+    contexts: &[FileContext],
     context: &FileContext,
     node: Node,
     rel: &str,
@@ -832,14 +1301,20 @@ fn convert_json_schema(
     match node.kind() {
         "identifier" => {
             let name = node_text(source, node);
-            let Some(const_node) = context.schema_constants.get(name) else {
+            let Some(constant) = context.schema_constants.get(name) else {
+                diagnostics.push(unresolved_schema_diagnostic(rel, node, name));
                 return SchemaRefFact::Unknown;
             };
+            // The constant may live in an imported file; its body resolves in
+            // the defining file's scope and is reported with that file's span.
+            let def = &contexts[constant.owner];
+            let const_rel = def.file.source_file.relative_path.clone();
             if emitted_schemas.insert(name.to_string()) {
                 let shape = json_schema_shape(
-                    context,
-                    *const_node,
-                    rel,
+                    contexts,
+                    def,
+                    constant.node,
+                    &const_rel,
                     allocator,
                     emitted_schemas,
                     facts,
@@ -852,7 +1327,11 @@ fn convert_json_schema(
                     name: name.to_string(),
                     schema: shape,
                     confidence: Confidence::Exact,
-                    source_span: SourceSpan::from_node(rel, *const_node, "fastify_schema_constant"),
+                    source_span: SourceSpan::from_node(
+                        const_rel,
+                        constant.node,
+                        "fastify_schema_constant",
+                    ),
                     extraction_reason: "fastify_schema_constant".to_string(),
                 }));
             }
@@ -871,6 +1350,7 @@ fn convert_json_schema(
             }
             SchemaRefFact::Inline {
                 schema: json_schema_shape(
+                    contexts,
                     context,
                     node,
                     rel,
@@ -893,6 +1373,22 @@ fn convert_json_schema(
     }
 }
 
+fn unresolved_schema_diagnostic(rel: &str, node: Node, name: &str) -> Diagnostic {
+    Diagnostic::warning(
+        "CHARTE_RS_FASTIFY_UNRESOLVED_SCHEMA",
+        format!(
+            "Schema identifier `{name}` does not resolve to a visible constant; \
+             the schema slot was left unknown."
+        ),
+        Some(ADAPTER_ID.to_string()),
+        Some(SourceSpan::from_node(
+            rel,
+            node,
+            "fastify_unresolved_schema",
+        )),
+    )
+}
+
 fn unsupported_schema_diagnostic(rel: &str, node: Node, message: &str) -> Diagnostic {
     Diagnostic::warning(
         "CHARTE_RS_FASTIFY_UNSUPPORTED_SCHEMA_REF",
@@ -906,8 +1402,13 @@ fn unsupported_schema_diagnostic(rel: &str, node: Node, message: &str) -> Diagno
     )
 }
 
-/// Emits one diagnostic per `instance.addSchema({...})` registration.
-fn emit_add_schema_diagnostics(context: &FileContext, diagnostics: &mut Vec<Diagnostic>) {
+/// Emits one diagnostic per `instance.addSchema({...})` registration on a
+/// known Fastify instance (root factory instance or plugin scope).
+fn emit_add_schema_diagnostics(
+    context: &FileContext,
+    prefixes: &BTreeMap<String, String>,
+    diagnostics: &mut Vec<Diagnostic>,
+) {
     let file = context.file;
     let source = &file.source;
     let rel = file.source_file.relative_path.clone();
@@ -927,6 +1428,12 @@ fn emit_add_schema_diagnostics(context: &FileContext, diagnostics: &mut Vec<Diag
         if property.kind() != "property_identifier" || node_text(source, property) != "addSchema" {
             return;
         }
+        let Some(object) = fn_node.child_by_field_name("object") else {
+            return;
+        };
+        if object.kind() != "identifier" || !prefixes.contains_key(node_text(source, object)) {
+            return;
+        }
         diagnostics.push(unsupported_schema_diagnostic(
             &rel,
             node,
@@ -941,16 +1448,18 @@ fn has_ref_pair(object_node: Node, source: &str) -> bool {
         if pair.kind() != "pair" {
             continue;
         }
-        if let Some(key) = pair.child_by_field_name("key") {
-            if object_key_text(key, source) == "$ref" {
-                return true;
-            }
+        if let Some(key) = pair.child_by_field_name("key")
+            && object_key_text(key, source) == "$ref"
+        {
+            return true;
         }
     }
     false
 }
 
+#[allow(clippy::too_many_arguments)]
 fn json_schema_shape(
+    contexts: &[FileContext],
     context: &FileContext,
     node: Node,
     rel: &str,
@@ -1012,6 +1521,7 @@ fn json_schema_shape(
             if let Some(properties_node) = properties_node {
                 for (name, property) in object_properties(properties_node, source) {
                     let schema = convert_json_schema(
+                        contexts,
                         context,
                         property,
                         rel,
@@ -1043,6 +1553,7 @@ fn json_schema_shape(
             let items = items_node
                 .map(|items| {
                     convert_json_schema(
+                        contexts,
                         context,
                         items,
                         rel,
@@ -1068,6 +1579,7 @@ fn json_schema_shape(
                 let mut props = BTreeMap::new();
                 for (name, property) in object_properties(properties_node, source) {
                     let schema = convert_json_schema(
+                        contexts,
                         context,
                         property,
                         rel,
@@ -1096,6 +1608,7 @@ fn json_schema_shape(
             }
             (None, Some(additional)) => {
                 let additional = convert_json_schema(
+                    contexts,
                     context,
                     additional,
                     rel,
@@ -1356,21 +1869,22 @@ fn extract_handler_facts(
     for (target_status, header) in &analysis.response_headers {
         let mut applied = false;
         for fact in facts.iter_mut().rev() {
-            if let ExtractionFact::Response(response) = fact {
-                if response.route_id == route_id && response.status == *target_status {
-                    response.headers.push(header.clone());
-                    applied = true;
-                    break;
-                }
+            if let ExtractionFact::Response(response) = fact
+                && response.route_id == route_id
+                && response.status == *target_status
+            {
+                response.headers.push(header.clone());
+                applied = true;
+                break;
             }
         }
         if !applied {
             for fact in facts.iter_mut() {
-                if let ExtractionFact::Response(response) = fact {
-                    if response.route_id == route_id {
-                        response.headers.push(header.clone());
-                        break;
-                    }
+                if let ExtractionFact::Response(response) = fact
+                    && response.route_id == route_id
+                {
+                    response.headers.push(header.clone());
+                    break;
                 }
             }
         }
@@ -1399,10 +1913,10 @@ fn handler_param_names(node: Node, source: &str) -> (Option<String>, Option<Stri
     let mut cursor = params.walk();
     for child in params.children(&mut cursor) {
         if child.kind() == "required_parameter" || child.kind() == "optional_parameter" {
-            if let Some(ident) = child.child_by_field_name("pattern") {
-                if ident.kind() == "identifier" {
-                    names.push(node_text(source, ident).to_string());
-                }
+            if let Some(ident) = child.child_by_field_name("pattern")
+                && ident.kind() == "identifier"
+            {
+                names.push(node_text(source, ident).to_string());
             }
         } else if child.kind() == "identifier" {
             names.push(node_text(source, child).to_string());
@@ -1417,10 +1931,10 @@ fn first_function_param(node: Node, source: &str) -> Option<String> {
     for child in params.children(&mut cursor) {
         match child.kind() {
             "required_parameter" | "optional_parameter" => {
-                if let Some(ident) = child.child_by_field_name("pattern") {
-                    if ident.kind() == "identifier" {
-                        return Some(node_text(source, ident).to_string());
-                    }
+                if let Some(ident) = child.child_by_field_name("pattern")
+                    && ident.kind() == "identifier"
+                {
+                    return Some(node_text(source, ident).to_string());
                 }
             }
             "identifier" => return Some(node_text(source, child).to_string()),
@@ -1453,31 +1967,30 @@ fn analyze_handler<'a>(
     let mut content_type: Option<String> = None;
 
     for_each_node_from(handler_node, |node| {
-        if node.kind() == "member_expression" || node.kind() == "subscript_expression" {
-            if let (Some(req), Some(segs)) = (request_var, access_segments(node, source)) {
-                if segs.first().map(String::as_str) == Some(req) && segs.len() >= 3 {
-                    match segs[1].as_str() {
-                        "query" => query_params.push((segs[2].clone(), node)),
-                        "headers" => header_params.push((segs[2].clone(), node)),
-                        "body" => {
-                            body_present = true;
-                            body_fields.insert(segs[2].clone());
-                            if body_node.is_none() {
-                                body_node = Some(node);
-                            }
-                        }
-                        _ => {}
-                    }
-                } else if let Some(req) = request_var {
-                    if segs.first().map(String::as_str) == Some(req)
-                        && segs.len() == 2
-                        && segs[1] == "body"
-                    {
+        if (node.kind() == "member_expression" || node.kind() == "subscript_expression")
+            && let (Some(req), Some(segs)) = (request_var, access_segments(node, source))
+        {
+            if segs.first().map(String::as_str) == Some(req) && segs.len() >= 3 {
+                match segs[1].as_str() {
+                    "query" => query_params.push((segs[2].clone(), node)),
+                    "headers" => header_params.push((segs[2].clone(), node)),
+                    "body" => {
                         body_present = true;
+                        body_fields.insert(segs[2].clone());
                         if body_node.is_none() {
                             body_node = Some(node);
                         }
                     }
+                    _ => {}
+                }
+            } else if let Some(req) = request_var
+                && segs.first().map(String::as_str) == Some(req)
+                && segs.len() == 2
+                && segs[1] == "body"
+            {
+                body_present = true;
+                if body_node.is_none() {
+                    body_node = Some(node);
                 }
             }
         }
@@ -1488,14 +2001,12 @@ fn analyze_handler<'a>(
         let base = call_base(node, source);
         let prop = call_property(node, source);
 
-        if let Some(req) = request_var {
-            if base.as_deref() == Some(req)
-                && matches!(prop.as_deref(), Some("get") | Some("header"))
-            {
-                if let Some(name) = first_string_arg(node, source) {
-                    header_params.push((name, node));
-                }
-            }
+        if let Some(req) = request_var
+            && base.as_deref() == Some(req)
+            && matches!(prop.as_deref(), Some("get") | Some("header"))
+            && let Some(name) = first_string_arg(node, source)
+        {
+            header_params.push((name, node));
         }
         if let Some(reply) = reply_var {
             if base.as_deref() != Some(reply) {
@@ -1549,27 +2060,27 @@ fn analyze_handler<'a>(
                 }
                 Some("headers") => {
                     let args = node.child_by_field_name("arguments");
-                    if let Some(object) = args.and_then(|args| first_arg_value(args)) {
-                        if object.kind() == "object" {
-                            let mut cursor = object.walk();
-                            for pair in object.children(&mut cursor) {
-                                if pair.kind() != "pair" {
-                                    continue;
-                                }
-                                if let Some(key) = pair.child_by_field_name("key") {
-                                    response_headers.push((
-                                        pending_status.clone(),
-                                        ResponseHeaderFact {
-                                            name: object_key_text(key, source),
-                                            value: None,
-                                            source_span: SourceSpan::from_node(
-                                                String::new(),
-                                                pair,
-                                                "fastify_reply_headers",
-                                            ),
-                                        },
-                                    ));
-                                }
+                    if let Some(object) = args.and_then(|args| first_arg_value(args))
+                        && object.kind() == "object"
+                    {
+                        let mut cursor = object.walk();
+                        for pair in object.children(&mut cursor) {
+                            if pair.kind() != "pair" {
+                                continue;
+                            }
+                            if let Some(key) = pair.child_by_field_name("key") {
+                                response_headers.push((
+                                    pending_status.clone(),
+                                    ResponseHeaderFact {
+                                        name: object_key_text(key, source),
+                                        value: None,
+                                        source_span: SourceSpan::from_node(
+                                            String::new(),
+                                            pair,
+                                            "fastify_reply_headers",
+                                        ),
+                                    },
+                                ));
                             }
                         }
                     }
@@ -1603,12 +2114,11 @@ fn chained_reply_status(call: Node, source: &str) -> Option<String> {
         if cur.kind() != "call_expression" {
             return None;
         }
-        if let Some(prop) = call_property(cur, source) {
-            if prop == "code" || prop == "status" {
-                if let Some(status) = first_number_arg(cur, source) {
-                    return Some(status);
-                }
-            }
+        if let Some(prop) = call_property(cur, source)
+            && (prop == "code" || prop == "status")
+            && let Some(status) = first_number_arg(cur, source)
+        {
+            return Some(status);
         }
         cur = cur.child_by_field_name("function")?;
     }
@@ -1658,17 +2168,15 @@ fn collect_return_values<'a>(
     }
 
     // Concise arrow bodies (`async () => ({ ok: true })`).
-    if is_root && node.kind() == "arrow_function" {
-        if let Some(body) = node
+    if is_root
+        && node.kind() == "arrow_function"
+        && let Some(body) = node
             .child_by_field_name("body")
             .and_then(|body| unwrap_parentheses(body))
-        {
-            if body.kind() != "statement_block"
-                && !reply_var.is_some_and(|reply| call_base(body, source).as_deref() == Some(reply))
-            {
-                out.push((Some(body), node));
-            }
-        }
+        && body.kind() != "statement_block"
+        && !reply_var.is_some_and(|reply| call_base(body, source).as_deref() == Some(reply))
+    {
+        out.push((Some(body), node));
     }
 
     let count = node.child_count() as u32;
@@ -1745,7 +2253,7 @@ fn access_segments(node: Node, source: &str) -> Option<Vec<String>> {
                 break;
             }
             "parenthesized_expression" => cur = real_arguments(cur).into_iter().next()?,
-            "as_expression" | "type_cast_expression" => cur = cur.child(0 as u32)?,
+            "as_expression" | "type_cast_expression" => cur = cur.child(0_u32)?,
             _ => return None,
         }
     }
@@ -1794,10 +2302,10 @@ fn object_property<'a>(object_node: Node<'a>, key: &str, source: &str) -> Option
         if pair.kind() != "pair" {
             continue;
         }
-        if let Some(pair_key) = pair.child_by_field_name("key") {
-            if object_key_text(pair_key, source) == key {
-                return pair.child_by_field_name("value");
-            }
+        if let Some(pair_key) = pair.child_by_field_name("key")
+            && object_key_text(pair_key, source) == key
+        {
+            return pair.child_by_field_name("value");
         }
     }
     None
@@ -1834,7 +2342,7 @@ fn object_key_text(key: Node, source: &str) -> String {
 /// Names listed in a JSON Schema `required: [...]` array.
 fn required_names(object_node: Node, source: &str) -> Vec<String> {
     object_property(object_node, "required", source)
-        .map(|required| string_array(required, source))
+        .map(|array_node| string_array(array_node, source))
         .unwrap_or_default()
 }
 
@@ -1842,13 +2350,25 @@ fn string_array(array_node: Node, source: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut cursor = array_node.walk();
     for element in array_node.children(&mut cursor) {
-        if element.kind() == "string" {
-            if let Some(text) = string_content(element, source) {
-                out.push(text);
-            }
+        if element.kind() == "string"
+            && let Some(text) = string_content(element, source)
+        {
+            out.push(text);
         }
     }
     out
+}
+
+/// Wildcard response status class keys (`'1xx'`..`'5xx'`).
+fn wildcard_status_text(key: Node, source: &str) -> Option<String> {
+    let text = string_content(key, source)?;
+    let bytes = text.as_bytes();
+    if bytes.len() == 3 && (b'1'..=b'5').contains(&bytes[0]) && bytes[1] == b'x' && bytes[2] == b'x'
+    {
+        Some(text)
+    } else {
+        None
+    }
 }
 
 /// Raw literal text of a string or number node without quotes.
@@ -1860,7 +2380,8 @@ fn scalar_literal_text(node: Node, source: &str) -> Option<String> {
     }
 }
 
-/// Numeric response status keys only; wildcard keys such as `2xx` are skipped.
+/// Numeric response status keys only; wildcard class keys such as `'2xx'` are
+/// rejected here and reported by the caller as `CHARTE_RS_FASTIFY_WILDCARD_STATUS`.
 fn response_status_text(key: Node, source: &str) -> Option<String> {
     match key.kind() {
         "number" => Some(node_text(source, key).to_string()),

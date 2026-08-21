@@ -6,9 +6,9 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, ParameterFact, ParameterLocation, RequestBodyFact,
-        ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact,
+        SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -145,10 +145,21 @@ struct ActixExtractor<'a> {
     handlers: BTreeMap<String, HandlerInfo<'a>>,
     /// Prefix contributed by each routing root itself (`""` for `App::new()`).
     root_bases: BTreeMap<RootKey, String>,
+    /// Display name for each routing root, used as the middleware `router`.
+    root_names: BTreeMap<RootKey, String>,
     /// Mount edges: routing root -> roots serviced into it.
     mounts: BTreeMap<RootKey, BTreeSet<RootKey>>,
+    /// `.wrap(...)` evidence per routing root, sorted by source byte.
+    wraps: BTreeMap<RootKey, Vec<WrapEvidence>>,
     /// Nodes already reported as `CHARTE_RS_ACTIX_DYNAMIC_PATH`.
     dynamic_reported: BTreeSet<RootKey>,
+}
+
+/// One `.wrap(...)` middleware registration attached to a routing root.
+struct WrapEvidence {
+    name: String,
+    span: SourceSpan,
+    byte: usize,
 }
 
 impl<'a> ActixExtractor<'a> {
@@ -158,7 +169,9 @@ impl<'a> ActixExtractor<'a> {
             structs: BTreeMap::new(),
             handlers: BTreeMap::new(),
             root_bases: BTreeMap::new(),
+            root_names: BTreeMap::new(),
             mounts: BTreeMap::new(),
+            wraps: BTreeMap::new(),
             dynamic_reported: BTreeSet::new(),
         };
         extractor.collect_structs();
@@ -190,7 +203,11 @@ impl<'a> ActixExtractor<'a> {
                         child.child_by_field_name("name"),
                         child.child_by_field_name("type"),
                     ) {
-                        fields.push((node_text(source, field_name).to_string(), field_type));
+                        let rust_name = node_text(source, field_name);
+                        fields.push((
+                            serialized_field_name(child, node, source, rust_name),
+                            field_type,
+                        ));
                     }
                 }
                 structs.insert(node_text(source, name).to_string(), StructDef { fields });
@@ -237,6 +254,13 @@ impl<'a> ActixExtractor<'a> {
             self.collect_routes(&mut scan);
             candidates.append(&mut scan.candidates);
             diagnostics.append(&mut scan.file_diagnostics);
+            for (key, evidence) in scan.take_wraps() {
+                self.wraps.entry(key).or_default().extend(evidence);
+            }
+        }
+
+        for evidence in self.wraps.values_mut() {
+            evidence.sort_by_key(|entry| entry.byte);
         }
 
         let mut memo = BTreeMap::new();
@@ -329,20 +353,26 @@ impl<'a> ActixExtractor<'a> {
                 match func.kind() {
                     "identifier" | "scoped_identifier" => {
                         let text = node_text(scan.source, func);
-                        let last = last_path_segment(&text);
+                        let last = last_path_segment(text);
                         let key = RootKey {
                             file: scan.file_index,
                             byte: node.start_byte(),
                         };
                         if text == "App::new" {
                             self.root_bases.entry(key).or_default();
+                            self.root_names
+                                .entry(key)
+                                .or_insert_with(|| text.to_string());
                             Some(key)
                         } else if last == "resource" || last == "scope" {
                             let args = node.child_by_field_name("arguments")?;
                             let first = first_argument(args)?;
                             match string_literal_text(first, scan.source) {
                                 Some(prefix) => {
-                                    self.root_bases.entry(key).or_insert_with(|| prefix);
+                                    self.root_bases.entry(key).or_insert_with(|| prefix.clone());
+                                    self.root_names
+                                        .entry(key)
+                                        .or_insert_with(|| format!("{last}({prefix:?})"));
                                     Some(key)
                                 }
                                 None => {
@@ -413,12 +443,15 @@ impl<'a> ActixExtractor<'a> {
             match node_text(scan.source, field) {
                 "route" => self.collect_route_call(scan, node, func),
                 "service" => self.collect_service_call(scan, node, func),
+                "wrap" => self.collect_wrap_call(scan, node, func),
                 _ => {}
             }
         });
     }
 
     /// `#[get("/path")]` (and siblings) directly above a handler function.
+    /// `#[route("/path", method = "GET", ...)]` expands to one route per
+    /// listed method.
     fn collect_macro_routes(&mut self, scan: &mut ScanState<'a>, file: &'a ParsedFile) {
         let source = file.source.as_str();
         let mut pending: Vec<Node> = Vec::new();
@@ -432,31 +465,91 @@ impl<'a> ActixExtractor<'a> {
                         .child_by_field_name("name")
                         .map(|n| node_text(source, n).to_string());
                     for attribute in pending.drain(..) {
-                        let Some((method, path_node)) = route_macro_attribute(attribute, source)
+                        let Some((macro_name, arguments)) =
+                            attribute_macro_parts(attribute, source)
                         else {
+                            continue;
+                        };
+                        let mut args = named_children(arguments).into_iter();
+                        let Some(path_node) = args.next() else {
                             continue;
                         };
                         let Some(rel_path) = string_literal_text(path_node, source) else {
                             self.report_dynamic(scan, path_node);
                             continue;
                         };
+                        let methods: Vec<&'static str> = if macro_name == "route" {
+                            self.route_attribute_methods(scan, arguments)
+                        } else {
+                            ROUTE_MACROS
+                                .iter()
+                                .find(|candidate| **candidate == macro_name)
+                                .copied()
+                                .into_iter()
+                                .collect()
+                        };
+                        if methods.is_empty() {
+                            continue;
+                        }
                         let handler = name.clone().unwrap_or_default();
                         let info = self.handlers.get(&handler);
-                        scan.candidates.push(RouteCandidate {
-                            sort_byte: attribute.start_byte(),
-                            method: method.to_string(),
-                            rel_path,
-                            handler,
-                            root_key: None,
-                            path_node,
-                            handler_file: info.map(|info| info.file_index),
-                            handler_node: info.map(|info| info.node),
-                        });
+                        for method in methods {
+                            scan.candidates.push(RouteCandidate {
+                                sort_byte: attribute.start_byte(),
+                                method: method.to_string(),
+                                rel_path: rel_path.clone(),
+                                handler: handler.clone(),
+                                root_key: None,
+                                path_node,
+                                handler_file: info.map(|info| info.file_index),
+                                handler_node: info.map(|info| info.node),
+                                redirect_target: None,
+                            });
+                        }
                     }
                 }
                 _ => pending.clear(),
             }
         }
+    }
+
+    /// Reads the `method = "VERB"` pairs of a `#[route(...)]` argument list
+    /// into supported HTTP methods; unrecognized verbs are reported.
+    fn route_attribute_methods(
+        &mut self,
+        scan: &mut ScanState<'a>,
+        arguments: Node<'_>,
+    ) -> Vec<&'static str> {
+        let mut methods = Vec::new();
+        let mut args = named_children(arguments).into_iter().peekable();
+        while let Some(item) = args.next() {
+            if item.kind() != "identifier" || node_text(scan.source, item) != "method" {
+                continue;
+            }
+            let Some(value) = args.peek().copied() else {
+                break;
+            };
+            let Some(verb) = string_literal_text(value, scan.source) else {
+                continue;
+            };
+            match METHOD_BUILDERS.iter().find(|m| **m == verb.to_ascii_lowercase()) {
+                Some(method) => methods.push(*method),
+                None => scan.file_diagnostics.push(Diagnostic::warning(
+                    "CHARTE_RS_ACTIX_UNKNOWN_METHOD",
+                    format!(
+                        "Actix `#[route]` HTTP method `{verb}` is not supported; the expansion was skipped."
+                    ),
+                    Some(ADAPTER_ID.to_string()),
+                    Some(SourceSpan::from_node(
+                        scan.rel.clone(),
+                        value,
+                        "actix_unknown_method",
+                    )),
+                )),
+            }
+            args.next();
+        }
+        methods
     }
 
     /// `web::<method>().to(handler)` registered through `.route(path, ..)`
@@ -499,12 +592,79 @@ impl<'a> ActixExtractor<'a> {
             root_key: Some(root_key),
             handler_file: info.map(|info| info.file_index),
             handler_node: info.map(|info| info.node),
+            redirect_target: None,
         });
+    }
+
+    /// `.wrap(...)` middleware evidence attached to a routing root.
+    fn collect_wrap_call(&mut self, scan: &mut ScanState<'a>, call: Node<'_>, func: Node<'_>) {
+        let Some(object) = func.child_by_field_name("value") else {
+            return;
+        };
+        let Some(root_key) = self.resolve_root(scan, object) else {
+            return;
+        };
+        let Some(args) = call.child_by_field_name("arguments") else {
+            return;
+        };
+        let Some(arg) = first_argument(args) else {
+            return;
+        };
+        let name = match arg.kind() {
+            "identifier" | "scoped_identifier" => last_path_segment(node_text(scan.source, arg)),
+            "call_expression" => {
+                let Some(inner) = arg.child_by_field_name("function") else {
+                    return;
+                };
+                if !matches!(inner.kind(), "identifier" | "scoped_identifier") {
+                    return;
+                }
+                // Head of the constructor path: `Logger::default` -> `Logger`.
+                let text = node_text(scan.source, inner);
+                text.split("::").next().unwrap_or(text).to_string()
+            }
+            _ => return,
+        };
+        scan.wraps.entry(root_key).or_default().push(WrapEvidence {
+            span: SourceSpan::from_node(scan.rel.clone(), arg, "actix_wrap"),
+            byte: arg.start_byte(),
+            name,
+        });
+    }
+
+    /// Display name for a routing root (`App::new`,
+    /// `web::scope("/api")`, ...), used as the middleware `router`.
+    fn root_name(&self, key: RootKey) -> String {
+        self.root_names.get(&key).cloned().unwrap_or_default()
+    }
+
+    /// `.wrap(...)` evidence for a route's root chain: outermost root first,
+    /// source order within each root.
+    fn wrap_entries(&self, key: RootKey) -> Vec<&WrapEvidence> {
+        let mut chain = Vec::new();
+        let mut current = Some(key);
+        while let Some(step) = current {
+            if chain.contains(&step) {
+                break; // cycle guard; mirrors `total_prefix`'s first-parent rule
+            }
+            chain.push(step);
+            current = self
+                .mounts
+                .get(&step)
+                .and_then(|parents| parents.iter().next())
+                .copied();
+        }
+        chain.reverse();
+        chain
+            .into_iter()
+            .filter_map(|step| self.wraps.get(&step))
+            .flatten()
+            .collect()
     }
 
     /// `.service(x)` mounts compose prefixes; unresolvable identifiers are
     /// reported instead of silently dropped.
-    fn collect_service_call(&mut self, scan: &mut ScanState<'a>, call: Node<'_>, func: Node<'_>) {
+    fn collect_service_call(&mut self, scan: &mut ScanState<'a>, call: Node<'a>, func: Node<'_>) {
         let Some(object) = func.child_by_field_name("value") else {
             return;
         };
@@ -535,6 +695,22 @@ impl<'a> ActixExtractor<'a> {
                 self.report_unresolved_scope(scan, arg, &name);
             }
             "call_expression" => {
+                if let Some(((from_path, from_node), target)) =
+                    redirect_call_parts(arg, scan.source)
+                {
+                    scan.candidates.push(RouteCandidate {
+                        sort_byte: arg.start_byte(),
+                        method: "get".to_string(),
+                        rel_path: from_path,
+                        handler: "web::redirect".to_string(),
+                        path_node: from_node,
+                        root_key: Some(parent_root),
+                        handler_file: None,
+                        handler_node: None,
+                        redirect_target: Some(target),
+                    });
+                    return;
+                }
                 if let Some(child_root) = self.resolve_root(scan, arg) {
                     self.mounts
                         .entry(child_root)
@@ -555,6 +731,7 @@ struct ScanState<'a> {
     bindings: BTreeMap<String, RootKey>,
     candidates: Vec<RouteCandidate<'a>>,
     file_diagnostics: Vec<Diagnostic>,
+    wraps: BTreeMap<RootKey, Vec<WrapEvidence>>,
 }
 
 impl<'a> ScanState<'a> {
@@ -566,10 +743,15 @@ impl<'a> ScanState<'a> {
             bindings: BTreeMap::new(),
             candidates: Vec::new(),
             file_diagnostics: Vec::new(),
+            wraps: BTreeMap::new(),
         }
     }
-}
 
+    /// Moves collected `.wrap(...)` evidence out for merging across files.
+    fn take_wraps(&mut self) -> BTreeMap<RootKey, Vec<WrapEvidence>> {
+        std::mem::take(&mut self.wraps)
+    }
+}
 struct RouteCandidate<'a> {
     sort_byte: usize,
     method: String,
@@ -580,13 +762,16 @@ struct RouteCandidate<'a> {
     path_node: Node<'a>,
     handler_file: Option<usize>,
     handler_node: Option<Node<'a>>,
+    /// `Some(target)` marks a `web::redirect(from, target)` service route.
+    redirect_target: Option<String>,
 }
 
-/// Parses `#[get("/path")]`-style attributes into `(method, path_node)`.
-fn route_macro_attribute<'a>(
+/// Splits a route-declaring attribute item into its macro name and argument
+/// token tree, e.g. `#[get("/x")]` or `#[actix_web::route("/x", method = "GET")]`.
+fn attribute_macro_parts<'a>(
     attribute_item: Node<'a>,
-    source: &str,
-) -> Option<(&'static str, Node<'a>)> {
+    source: &'a str,
+) -> Option<(String, Node<'a>)> {
     let attribute = named_children(attribute_item).into_iter().next()?;
     if attribute.kind() != "attribute" {
         return None;
@@ -596,12 +781,58 @@ fn route_macro_attribute<'a>(
         return None;
     }
     let macro_name = last_path_segment(node_text(source, name));
-    let method = ROUTE_MACROS
-        .iter()
-        .find(|candidate| **candidate == macro_name)?;
     let arguments = attribute.child_by_field_name("arguments")?;
-    let path_node = named_children(arguments).into_iter().next()?;
-    Some((method, path_node))
+    Some((macro_name, arguments))
+}
+
+/// Recognizes a `web::redirect(from, to)` registration and returns its
+/// `((from path, from node), target URL)` parts.
+fn redirect_call_parts<'a>(call: Node<'a>, source: &str) -> Option<((String, Node<'a>), String)> {
+    let func = call.child_by_field_name("function")?;
+    if !matches!(func.kind(), "identifier" | "scoped_identifier") {
+        return None;
+    }
+    if last_path_segment(node_text(source, func)) != "redirect" {
+        return None;
+    }
+    let args = real_arguments(call.child_by_field_name("arguments")?);
+    if args.len() != 2 {
+        return None;
+    }
+    let from = string_literal_text(args[0], source)?;
+    let to = string_literal_text(args[1], source)?;
+    Some(((from, args[0]), to))
+}
+
+/// Converts a SCREAMING_SNAKE_CASE header constant (`LOCATION`,
+/// `X_REQUEST_ID`) to its canonical header casing (`Location`,
+/// `X-Request-Id`); non-constant names are rejected.
+fn header_constant_name(text: &str) -> Option<String> {
+    if text.is_empty()
+        || !text
+            .chars()
+            .all(|c| c.is_ascii_uppercase() || c == '_' || c.is_ascii_digit())
+    {
+        return None;
+    }
+    let parts: Vec<String> = text
+        .split('_')
+        .filter(|part| !part.is_empty())
+        .map(|part| {
+            let mut chars = part.chars();
+            match chars.next() {
+                Some(first) => {
+                    first.to_ascii_uppercase().to_string() + &chars.as_str().to_ascii_lowercase()
+                }
+                None => String::new(),
+            }
+        })
+        .collect();
+    if parts.is_empty() {
+        None
+    } else {
+        Some(parts.join("-"))
+    }
 }
 
 /// Extracts `(method, handler)` from `web::get().to(handler)`.
@@ -629,6 +860,120 @@ fn method_builder_target(call: Node<'_>, source: &str) -> Option<(String, String
         return None;
     }
     Some((builder_name, node_text(source, handler).to_string()))
+}
+
+// ---------------------------------------------------------------------------
+// Serde rename attributes
+// ---------------------------------------------------------------------------
+
+/// Reads every `key = "value"` pair out of the `#[serde(...)]` attributes on
+/// a node (struct item or field declaration); other attributes are ignored.
+fn serde_attr_pairs(node: Node<'_>, source: &str) -> Vec<(String, String)> {
+    // Attributes live as sibling `attribute_item`s directly before their
+    // item, so gather the run of them that immediately precedes `node`.
+    let Some(parent) = node.parent() else {
+        return Vec::new();
+    };
+    let mut attribute_items: Vec<Node> = Vec::new();
+    let mut cursor = parent.walk();
+    for child in parent.children(&mut cursor) {
+        if child.id() == node.id() {
+            break;
+        }
+        if child.kind() == "attribute_item" {
+            attribute_items.push(child);
+        } else if child.is_named() && !child.kind().ends_with("_comment") {
+            attribute_items.clear();
+        }
+    }
+
+    let mut pairs = Vec::new();
+    for item in attribute_items {
+        let Some(attribute) = named_children(item).into_iter().next() else {
+            continue;
+        };
+        if attribute.kind() != "attribute" {
+            continue;
+        }
+        let Some(name) = named_children(attribute).into_iter().next() else {
+            continue;
+        };
+        if !matches!(name.kind(), "identifier" | "scoped_identifier") {
+            continue;
+        }
+        if last_path_segment(node_text(source, name)) != "serde" {
+            continue;
+        }
+        let Some(arguments) = attribute.child_by_field_name("arguments") else {
+            continue;
+        };
+        let mut args = named_children(arguments).into_iter().peekable();
+        while let Some(key) = args.next() {
+            if key.kind() != "identifier" {
+                continue;
+            }
+            let Some(value) = args.peek().copied() else {
+                break;
+            };
+            if let Some(text) = string_literal_text(value, source) {
+                pairs.push((node_text(source, key).to_string(), text));
+            }
+        }
+    }
+    pairs
+}
+/// Final serialized name for a struct field: an explicit
+/// `#[serde(rename = "...")]` wins over the container's
+/// `#[serde(rename_all = "...")]` casing, which wins over the Rust name.
+fn serialized_field_name(field: Node<'_>, item: Node<'_>, source: &str, rust_name: &str) -> String {
+    for (key, value) in serde_attr_pairs(field, source) {
+        if key == "rename" {
+            return value;
+        }
+    }
+    match serde_attr_pairs(item, source)
+        .into_iter()
+        .find(|(key, _)| key == "rename_all")
+    {
+        Some((_, convention)) => apply_rename_case(&convention, rust_name),
+        None => rust_name.to_string(),
+    }
+}
+
+/// Applies a serde `rename_all` casing convention to a snake_case field.
+fn apply_rename_case(convention: &str, field: &str) -> String {
+    let words: Vec<&str> = field.split('_').filter(|word| !word.is_empty()).collect();
+    let joined = |first_lower: bool| -> String {
+        words
+            .iter()
+            .enumerate()
+            .map(|(index, word)| {
+                let mut chars = word.chars();
+                match chars.next() {
+                    Some(first) => {
+                        let head = if first_lower && index == 0 {
+                            first.to_ascii_lowercase()
+                        } else {
+                            first.to_ascii_uppercase()
+                        };
+                        head.to_string() + &chars.as_str().to_ascii_lowercase()
+                    }
+                    None => String::new(),
+                }
+            })
+            .collect()
+    };
+    match convention {
+        "lowercase" => field.to_ascii_lowercase(),
+        "UPPERCASE" => field.to_ascii_uppercase(),
+        "PascalCase" => joined(false),
+        "camelCase" => joined(true),
+        "snake_case" => field.to_string(),
+        "SCREAMING_SNAKE_CASE" => field.to_ascii_uppercase(),
+        "kebab-case" => field.to_ascii_lowercase().replace('_', "-"),
+        "SCREAMING-KEBAB-CASE" => field.to_ascii_uppercase().replace('_', "-"),
+        _ => field.to_string(),
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -671,7 +1016,8 @@ fn emit_struct_schemas(
                 ) else {
                     continue;
                 };
-                let field = node_text(source, field_name).to_string();
+                let field =
+                    serialized_field_name(child, item, source, node_text(source, field_name));
                 let optional = is_option_type_named(field_type, source);
                 properties.insert(
                     field.clone(),
@@ -867,13 +1213,63 @@ fn emit_route(
             candidate.path_node,
             "actix_route",
         ),
-        extraction_reason: if candidate.root_key.is_none() {
+        extraction_reason: if candidate.redirect_target.is_some() {
+            "actix_redirect_service"
+        } else if candidate.root_key.is_none() {
             "actix_route_macro"
         } else {
             "actix_route_call"
         }
         .to_string(),
     }));
+
+    // `.wrap(...)` evidence from the route's root chain, outermost first.
+    if let Some(root_key) = candidate.root_key {
+        for (order, entry) in extractor.wrap_entries(root_key).into_iter().enumerate() {
+            facts.push(ExtractionFact::Middleware(MiddlewareFact {
+                schema_version: 1,
+                id: allocator.next_id("middleware"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.clone(),
+                router: extractor.root_name(root_key),
+                middleware: entry.name.clone(),
+                order,
+                confidence: Confidence::Inferred,
+                source_span: entry.span.clone(),
+                extraction_reason: "actix_wrap".to_string(),
+            }));
+        }
+    }
+
+    // `web::redirect(from, to)`: a fixed `307 Temporary Redirect` whose
+    // Location header carries the target verbatim.
+    if let Some(target) = &candidate.redirect_target {
+        let rel = extractor.files[decl_file].source_file.relative_path.clone();
+        facts.push(ExtractionFact::Response(ResponseFact {
+            schema_version: 1,
+            id: allocator.next_id("response"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.clone(),
+            handler: candidate.handler.clone(),
+            status: "307".to_string(),
+            description: String::new(),
+            media_type: None,
+            schema: SchemaRefFact::Unknown,
+            headers: vec![ResponseHeaderFact {
+                name: "Location".to_string(),
+                value: Some(target.clone()),
+                source_span: SourceSpan::from_node(
+                    rel.clone(),
+                    candidate.path_node,
+                    "actix_redirect_location",
+                ),
+            }],
+            confidence: Confidence::Exact,
+            source_span: SourceSpan::from_node(rel, candidate.path_node, "actix_redirect_service"),
+            extraction_reason: "actix_redirect_service".to_string(),
+        }));
+        return;
+    }
 
     let (Some(handler_node), Some(handler_file)) = (candidate.handler_node, candidate.handler_file)
     else {
@@ -891,6 +1287,7 @@ fn emit_route(
     );
 }
 
+#[allow(clippy::too_many_arguments)]
 fn extract_sub_facts(
     extractor: &ActixExtractor<'_>,
     handler_file: &ParsedFile,
@@ -904,6 +1301,18 @@ fn extract_sub_facts(
     let source = handler_file.source.as_str();
     let rel = handler_file.source_file.relative_path.clone();
 
+    // Handler documentation lifted verbatim into the operation description.
+    if let Some((text, doc_node)) = handler_doc_text(handler_node, source) {
+        facts.push(ExtractionFact::Description(DescriptionFact {
+            schema_version: 1,
+            id: allocator.next_id("description"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            text,
+            source_span: SourceSpan::from_node(rel.clone(), doc_node, "actix_doc_comment"),
+            extraction_reason: "actix_doc_comment".to_string(),
+        }));
+    }
     let signature = handler_node
         .child_by_field_name("parameters")
         .map(|parameters| signature_params(parameters, source))
@@ -1041,6 +1450,56 @@ fn extract_sub_facts(
     }
 }
 
+/// Lifts the Rust doc comment attached to a handler function into
+/// operation-description text. Walks the items directly above the function,
+/// skipping attributes, and collects consecutive `///` lines (or a single
+/// `/** ... */` block). Comment markers are stripped, each line trimmed, and
+/// non-empty lines joined with a single space. Returns `None` when no doc
+/// comment is present or nothing remains after stripping.
+fn handler_doc_text<'a>(handler_node: Node<'a>, source: &'a str) -> Option<(String, Node<'a>)> {
+    let text_at = |node: Node<'_>| node.utf8_text(source.as_bytes()).ok();
+    let mut lines: Vec<&str> = Vec::new();
+    let mut doc_node: Option<Node<'a>> = None;
+    let mut sibling = handler_node.prev_sibling();
+    while let Some(node) = sibling {
+        match node.kind() {
+            // Attributes sit between the function and its docs; walk through.
+            "attribute_item" => sibling = node.prev_sibling(),
+            "line_comment" => {
+                if let Some(doc) = text_at(node)?.strip_prefix("///") {
+                    let line = doc.trim();
+                    if !line.is_empty() {
+                        lines.push(line);
+                    }
+                    doc_node = Some(node);
+                    sibling = node.prev_sibling();
+                } else {
+                    break;
+                }
+            }
+            "block_comment" => {
+                let raw = text_at(node)?;
+                if let Some(block) = raw.strip_prefix("/**") {
+                    let inner = block.strip_suffix("*/").unwrap_or(block);
+                    for line in inner.lines() {
+                        let line = line.trim().trim_start_matches('*').trim();
+                        if !line.is_empty() {
+                            lines.push(line);
+                        }
+                    }
+                    doc_node = Some(node);
+                }
+                break;
+            }
+            _ => break,
+        }
+    }
+
+    let text = lines.iter().rev().copied().collect::<Vec<_>>().join(" ");
+    let doc_node = doc_node?;
+    (!text.is_empty()).then_some((text, doc_node))
+}
+
 struct SignatureParam<'a> {
     node: Node<'a>,
     name: String,
@@ -1082,20 +1541,20 @@ enum ExtractorKind<'a> {
 }
 
 fn extractor_kind<'a>(type_node: Node<'a>, source: &str) -> ExtractorKind<'a> {
-    if type_node.kind() == "generic_type" {
-        if let Some(base) = generic_base_name(type_node, source) {
-            let inner = type_argument_nodes(type_node)
-                .into_iter()
-                .next()
-                .unwrap_or(type_node);
-            return match base.as_str() {
-                "Path" => ExtractorKind::Path(inner),
-                "Query" => ExtractorKind::Query(inner),
-                "Json" => ExtractorKind::Json(inner),
-                "Form" => ExtractorKind::Form(inner),
-                _ => ExtractorKind::Other,
-            };
-        }
+    if type_node.kind() == "generic_type"
+        && let Some(base) = generic_base_name(type_node, source)
+    {
+        let inner = type_argument_nodes(type_node)
+            .into_iter()
+            .next()
+            .unwrap_or(type_node);
+        return match base.as_str() {
+            "Path" => ExtractorKind::Path(inner),
+            "Query" => ExtractorKind::Query(inner),
+            "Json" => ExtractorKind::Json(inner),
+            "Form" => ExtractorKind::Form(inner),
+            _ => ExtractorKind::Other,
+        };
     }
     if type_node.kind() == "type_identifier" && node_text(source, type_node) == "HttpRequest" {
         return ExtractorKind::HttpRequest;
@@ -1259,10 +1718,10 @@ fn return_kind<'a>(return_type: Option<Node<'a>>, source: &str) -> ReturnKind<'a
     };
     match return_type.kind() {
         "abstract_type" => {
-            if let Some(trait_node) = return_type.child_by_field_name("trait") {
-                if last_path_segment(node_text(source, trait_node)) == "Responder" {
-                    return ReturnKind::Responder;
-                }
+            if let Some(trait_node) = return_type.child_by_field_name("trait")
+                && last_path_segment(node_text(source, trait_node)) == "Responder"
+            {
+                return ReturnKind::Responder;
             }
             ReturnKind::Other
         }
@@ -1339,32 +1798,28 @@ fn analyze_handler_body<'a>(
         .into_iter()
         .collect();
     while let Some(node) = stack.pop() {
-        if node.kind() == "call_expression" {
-            if let Some(chain) = call_chain_info(node, source) {
-                if chain.methods.len() >= 2
-                    && chain.methods[0].0 == "get"
-                    && chain.methods[1].0 == "headers"
-                    && request_vars.contains(&chain.terminal)
-                {
-                    if let Some(name) = chain.methods.first().and_then(|(_, call)| {
-                        call.child_by_field_name("arguments")
-                            .and_then(|args| first_argument(args))
-                            .and_then(|arg| string_literal_text(arg, source))
-                    }) {
-                        if !header_params.iter().any(|(existing, _)| existing == &name) {
-                            header_params.push((name, node));
-                        }
-                    }
-                }
-                if let Some(constant) = chain.terminal.strip_prefix("HttpResponse::") {
-                    if is_chain_top(node) {
-                        if let Some(draft) =
-                            build_response_draft(extractor, source, &rel, &chain, node, constant)
-                        {
-                            responses.push(draft);
-                        }
-                    }
-                }
+        if node.kind() == "call_expression"
+            && let Some(chain) = call_chain_info(node, source)
+        {
+            if chain.methods.len() >= 2
+                && chain.methods[0].0 == "get"
+                && chain.methods[1].0 == "headers"
+                && request_vars.contains(&chain.terminal)
+                && let Some(name) = chain.methods.first().and_then(|(_, call)| {
+                    call.child_by_field_name("arguments")
+                        .and_then(|args| first_argument(args))
+                        .and_then(|arg| string_literal_text(arg, source))
+                })
+                && !header_params.iter().any(|(existing, _)| existing == &name)
+            {
+                header_params.push((name, node));
+            }
+            if let Some(constant) = chain.terminal.strip_prefix("HttpResponse::")
+                && is_chain_top(node)
+                && let Some(draft) =
+                    build_response_draft(extractor, source, &rel, &chain, node, constant)
+            {
+                responses.push(draft);
             }
         }
         let count = node.child_count() as u32;
@@ -1480,20 +1935,30 @@ fn build_response_draft<'a>(
                 }
             }
             "append_header" | "insert_header" => {
-                if let Some(name) = first_arg
+                if let Some(head) = first_arg
                     .filter(|arg| arg.kind() == "tuple_expression")
                     .and_then(|tuple| named_children(tuple).into_iter().next())
-                    .and_then(|name| string_literal_text(name, source))
                 {
-                    headers.push(ResponseHeaderFact {
-                        name,
-                        value: None,
-                        source_span: SourceSpan::from_node(
-                            rel.to_string(),
-                            *call,
-                            "actix_response_header",
-                        ),
-                    });
+                    // Header names are string literals or SCREAMING_SNAKE
+                    // constants such as `header::LOCATION`.
+                    let name = match head.kind() {
+                        "string_literal" => string_literal_text(head, source),
+                        "identifier" | "scoped_identifier" => {
+                            header_constant_name(&last_path_segment(node_text(source, head)))
+                        }
+                        _ => None,
+                    };
+                    if let Some(name) = name {
+                        headers.push(ResponseHeaderFact {
+                            name,
+                            value: None,
+                            source_span: SourceSpan::from_node(
+                                rel.to_string(),
+                                *call,
+                                "actix_response_header",
+                            ),
+                        });
+                    }
                 }
             }
             _ => {}

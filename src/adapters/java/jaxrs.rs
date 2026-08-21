@@ -6,8 +6,8 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, ParameterFact, ParameterLocation, RequestBodyFact,
-        ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
+        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
+        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
         SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
@@ -872,6 +872,17 @@ fn extract_method<'a>(
         .unwrap_or("handler");
     let handler = format!("{class_name}.{method_name}");
 
+    // `@Deprecated` has no dedicated renderer field; it is recorded in the
+    // route fact's extraction-reason provenance instead.
+    let route_reason = if find_annotation(modifiers, "Deprecated", source).is_some() {
+        "jaxrs_resource_method+deprecated"
+    } else {
+        "jaxrs_resource_method"
+    };
+    // Javadoc attached directly above the resource method lifts into the
+    // operation description; plain `//` comments are internal notes.
+    let javadoc = attached_javadoc(method, source);
+
     for (verb, _annotation) in verbs {
         let id = allocator.next_id("route");
         facts.push(ExtractionFact::Route(RouteFact {
@@ -882,10 +893,21 @@ fn extract_method<'a>(
             path: path.clone(),
             handler: handler.clone(),
             confidence: Confidence::Exact,
-            source_span: SourceSpan::from_node(rel.clone(), method, "jaxrs_resource_method"),
-            extraction_reason: "jaxrs_resource_method".to_string(),
+            source_span: SourceSpan::from_node(rel.clone(), method, route_reason),
+            extraction_reason: route_reason.to_string(),
         }));
 
+        if let Some((text, comment)) = &javadoc {
+            facts.push(ExtractionFact::Description(DescriptionFact {
+                schema_version: 1,
+                id: allocator.next_id("description"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                text: text.clone(),
+                source_span: SourceSpan::from_node(rel.clone(), *comment, "jaxrs_doc_comment"),
+                extraction_reason: "jaxrs_doc_comment".to_string(),
+            }));
+        }
         emit_parameter_facts(
             file,
             class_modifiers,
@@ -912,6 +934,30 @@ fn extract_method<'a>(
     }
 }
 
+/// Lifts the Javadoc (`/** ... */`) attached directly above a resource method
+/// into operation-description text. Comment markers are stripped, each line is
+/// trimmed, and non-empty lines join with a single space. Returns the comment
+/// node for span provenance, or `None` when no Javadoc is present or nothing
+/// remains after stripping.
+fn attached_javadoc<'a>(method: Node<'a>, source: &str) -> Option<(String, Node<'a>)> {
+    let comment = method.prev_sibling()?;
+    if comment.kind() != "block_comment" {
+        return None;
+    }
+    let raw = node_text(source, comment);
+    let inner = raw.strip_prefix("/**")?;
+    let inner = inner.strip_suffix("*/").unwrap_or(inner);
+    let mut lines: Vec<&str> = Vec::new();
+    for line in inner.lines() {
+        let line = line.trim().trim_start_matches('*').trim();
+        if !line.is_empty() {
+            lines.push(line);
+        }
+    }
+    let text = lines.join(" ");
+    (!text.is_empty()).then_some((text, comment))
+}
+
 // ---------------------------------------------------------------------------
 // Parameter extraction (@PathParam/@QueryParam/@HeaderParam/@CookieParam/
 // @FormParam/@BeanParam/@Context plus unannotated entity parameters)
@@ -930,7 +976,7 @@ struct ParamDraft<'a> {
     required: bool,
     schema: SchemaRefFact,
     node: Node<'a>,
-    reason: &'static str,
+    reason: String,
 }
 
 /// How an annotated member is interpreted: resource-method parameters turn
@@ -980,7 +1026,9 @@ fn emit_parameter_facts<'a>(
             }
             let parts = MemberParts {
                 span_node: parameter,
-                modifiers: parameter.child_by_field_name("modifiers"),
+                // `formal_parameter` does not expose `modifiers` as a named
+                // field in this grammar; look the child up by kind.
+                modifiers: modifiers_of(parameter),
                 type_node: parameter.child_by_field_name("type"),
                 name: parameter
                     .child_by_field_name("name")
@@ -1011,8 +1059,8 @@ fn emit_parameter_facts<'a>(
             required: draft.required,
             schema: draft.schema,
             confidence: Confidence::Exact,
-            source_span: SourceSpan::from_node(rel.clone(), draft.node, draft.reason),
-            extraction_reason: draft.reason.to_string(),
+            source_span: SourceSpan::from_node(rel.clone(), draft.node, draft.reason.clone()),
+            extraction_reason: draft.reason,
         }));
     }
 
@@ -1064,7 +1112,6 @@ fn emit_parameter_facts<'a>(
         }));
     }
 }
-
 #[allow(clippy::too_many_arguments)]
 fn process_member<'a>(
     file: &'a ParsedFile,
@@ -1080,7 +1127,6 @@ fn process_member<'a>(
     let rel = file.source_file.relative_path.clone();
     let type_node = parts.type_node;
     let var_name = parts.name.unwrap_or_default();
-
     if find_annotation(parts.modifiers, "Context", source).is_some() {
         // Injectable runtime context; not part of the API contract.
         return;
@@ -1126,14 +1172,30 @@ fn process_member<'a>(
             "jaxrs_cookie_param",
         ),
     ];
-    for (annotation, location, always_required, reason) in simple_locations {
+    for (annotation, location, always_required, reason_base) in simple_locations {
         let Some(found) = find_annotation(parts.modifiers, annotation, source) else {
             continue;
         };
+        // `@DefaultValue("x")` supplies a fallback: the parameter is optional
+        // and the default is recorded in the extraction reason provenance.
+        let default_value = find_annotation(parts.modifiers, "DefaultValue", source)
+            .and_then(|default| annotation_plain_value(default, source));
+        let mut reason = reason_base.to_string();
+        if let Some(default) = &default_value {
+            reason.push_str(&format!("+default={default}"));
+        }
+        if find_annotation(parts.modifiers, "Encoded", source).is_some() {
+            reason.push_str("+encoded");
+        }
+        let is_path = matches!(location, ParameterLocation::Path);
         sinks.params.push(ParamDraft {
             location,
             name: annotation_plain_value(found, source).unwrap_or_else(|| var_name.clone()),
-            required: always_required || type_node.is_some_and(is_primitive_type),
+            // OpenAPI requires path parameters to be mandatory; a
+            // `@DefaultValue` only relaxes the other locations.
+            required: is_path
+                || (default_value.is_none()
+                    && (always_required || type_node.is_some_and(is_primitive_type))),
             schema: type_node
                 .map(|t| schema_for_type(t, source, types, referenced))
                 .unwrap_or(SchemaRefFact::Unknown),
@@ -1154,13 +1216,14 @@ fn process_member<'a>(
         return;
     }
 
-    if mode == MemberMode::ResourceParam && sinks.body.is_none() {
-        if let Some(t) = type_node {
-            sinks.body = Some((
-                t,
-                SourceSpan::from_node(rel.clone(), parts.span_node, "jaxrs_entity_parameter"),
-            ));
-        }
+    if mode == MemberMode::ResourceParam
+        && sinks.body.is_none()
+        && let Some(t) = type_node
+    {
+        sinks.body = Some((
+            t,
+            SourceSpan::from_node(rel.clone(), parts.span_node, "jaxrs_entity_parameter"),
+        ));
     }
 }
 
@@ -1219,7 +1282,7 @@ fn collect_bean_members<'a>(
                 }
                 let parts = MemberParts {
                     span_node: component,
-                    modifiers: component.child_by_field_name("modifiers"),
+                    modifiers: modifiers_of(component),
                     type_node: component.child_by_field_name("type"),
                     name: component
                         .child_by_field_name("name")
@@ -1254,7 +1317,7 @@ fn collect_bean_members<'a>(
         {
             continue;
         }
-        let member_modifiers = member.child_by_field_name("modifiers");
+        let member_modifiers = modifiers_of(member);
         let member_type = member.child_by_field_name("type");
         for declarator in named_children(member) {
             if declarator.kind() != "variable_declarator" {
@@ -1402,7 +1465,16 @@ fn emit_response_facts<'a>(
                     .clone()
                     .unwrap_or_else(|| default_media.to_string()),
             ),
-            schema: schema_for_type(return_node, source, types, referenced),
+            // An opaque declared return type (`Response`, `Object`) hides the
+            // entity; recover it from the returned expression so
+            // `return new GenericEntity<List<User>>(users){};` renders as the
+            // wrapped element's schema.
+            schema: {
+                match schema_for_type(return_node, source, types, referenced) {
+                    SchemaRefFact::Unknown => entity_schema(expression, source, types, referenced),
+                    declared => declared,
+                }
+            },
             headers: Vec::new(),
             confidence: Confidence::Exact,
             source_span: SourceSpan::from_node(rel.clone(), expression, "jaxrs_entity_return"),

@@ -7,7 +7,9 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "hono": "latest"
+    "@hono/zod-validator": "latest",
+    "hono": "latest",
+    "zod": "latest"
   },
   "devDependencies": {
     "typescript": "latest"

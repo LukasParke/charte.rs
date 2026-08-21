@@ -916,15 +916,15 @@ fn resolve_route_handler_function<'a>(
         .unwrap_or(&route.source_span.file);
 
     if let Some((qualifier, name)) = route.handler.split_once('.') {
-        if let Some(package) = package {
-            if let Some(import_path) = package.imports.get(qualifier) {
-                return go_index
-                    .packages
-                    .get(import_path)
-                    .and_then(|package| package.functions.get(name))
-                    .map(SymbolResolution::Resolved)
-                    .unwrap_or(SymbolResolution::Unresolved);
-            }
+        if let Some(package) = package
+            && let Some(import_path) = package.imports.get(qualifier)
+        {
+            return go_index
+                .packages
+                .get(import_path)
+                .and_then(|package| package.functions.get(name))
+                .map(SymbolResolution::Resolved)
+                .unwrap_or(SymbolResolution::Unresolved);
         }
         return go_index.resolve_function(package_key, name);
     }
@@ -1035,28 +1035,28 @@ fn schema_ref_for_go_type(go_type: &str, go_index: &GoIndex, package: &GoPackage
         };
     }
 
-    if let Some(item) = go_type.strip_prefix("[") {
-        if let Some(end) = item.find(']') {
-            return SchemaRefFact::Inline {
-                schema: SchemaFactShape::Array {
-                    items: Box::new(schema_ref_for_go_type(&item[end + 1..], go_index, package)),
-                },
-            };
-        }
+    if let Some(item) = go_type.strip_prefix("[")
+        && let Some(end) = item.find(']')
+    {
+        return SchemaRefFact::Inline {
+            schema: SchemaFactShape::Array {
+                items: Box::new(schema_ref_for_go_type(&item[end + 1..], go_index, package)),
+            },
+        };
     }
 
-    if let Some(rest) = go_type.strip_prefix("map[") {
-        if let Some(end) = rest.find(']') {
-            return SchemaRefFact::Inline {
-                schema: SchemaFactShape::Map {
-                    additional_properties: Box::new(schema_ref_for_go_type(
-                        &rest[end + 1..],
-                        go_index,
-                        package,
-                    )),
-                },
-            };
-        }
+    if let Some(rest) = go_type.strip_prefix("map[")
+        && let Some(end) = rest.find(']')
+    {
+        return SchemaRefFact::Inline {
+            schema: SchemaFactShape::Map {
+                additional_properties: Box::new(schema_ref_for_go_type(
+                    &rest[end + 1..],
+                    go_index,
+                    package,
+                )),
+            },
+        };
     }
 
     if let Some(schema) = primitive_schema(go_type) {
@@ -1790,6 +1790,7 @@ fn extract_responses(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn push_response(
     context: &mut ExtractionContext<'_>,
     route: &RouteFact,
@@ -2182,10 +2183,11 @@ fn mux_path_patterns(path: &str) -> Vec<(String, String)> {
             break;
         };
         let raw = &after_start[..end];
-        if let Some((name, pattern)) = raw.split_once(':') {
-            if !name.is_empty() && !pattern.is_empty() {
-                patterns.push((name.to_string(), pattern.to_string()));
-            }
+        if let Some((name, pattern)) = raw.split_once(':')
+            && !name.is_empty()
+            && !pattern.is_empty()
+        {
+            patterns.push((name.to_string(), pattern.to_string()));
         }
         rest = &after_start[end + 1..];
     }
@@ -2618,10 +2620,10 @@ fn form_map_accesses(source: &str) -> Vec<(String, String)> {
             ".Form.Get(",
             ".PostForm.Get(",
         ] {
-            if rhs.contains(needle) {
-                if let Some(value) = string_args_after(rhs, needle).first() {
-                    accesses.push((variable.trim().to_string(), value.clone()));
-                }
+            if rhs.contains(needle)
+                && let Some(value) = string_args_after(rhs, needle).first()
+            {
+                accesses.push((variable.trim().to_string(), value.clone()));
             }
         }
     }
@@ -2814,10 +2816,9 @@ fn schema_ref_for_expression(
     if let Some(type_name) = expression
         .split_once('{')
         .map(|(type_name, _)| type_name.trim())
+        && !type_name.is_empty()
     {
-        if !type_name.is_empty() {
-            return Some(schema_ref_for_go_type(type_name, go_index, package));
-        }
+        return Some(schema_ref_for_go_type(type_name, go_index, package));
     }
 
     variable_types
@@ -3288,9 +3289,7 @@ fn qualified_identifier_arg(input: &str) -> Option<&str> {
     let input = input.trim();
     let mut parts = input.split('.');
     let first = parts.next()?;
-    if identifier_arg(first).is_none() {
-        return None;
-    }
+    identifier_arg(first)?;
     let mut saw_dot = false;
     for part in parts {
         saw_dot = true;

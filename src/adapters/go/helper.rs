@@ -38,10 +38,10 @@ fn modified_at(path: &Path) -> std::io::Result<SystemTime> {
 }
 
 fn build_helper(helper_dir: &Path, executable: &Path) -> bool {
-    if let Some(parent) = executable.parent() {
-        if fs::create_dir_all(parent).is_err() {
-            return false;
-        }
+    if let Some(parent) = executable.parent()
+        && fs::create_dir_all(parent).is_err()
+    {
+        return false;
     }
     Command::new("go")
         .arg("build")

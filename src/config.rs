@@ -3,8 +3,10 @@ use serde::Serialize;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, ValueEnum)]
 #[serde(rename_all = "kebab-case")]
+#[derive(Default)]
 pub enum ResolverMode {
     SourceOnly,
+    #[default]
     ManifestAware,
     VendoredSource,
     Resolved,
@@ -12,21 +14,11 @@ pub enum ResolverMode {
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, ValueEnum)]
 #[serde(rename_all = "kebab-case")]
+#[derive(Default)]
 pub enum GoAnalyzerMode {
     Legacy,
+    #[default]
     Semantic,
-}
-
-impl Default for GoAnalyzerMode {
-    fn default() -> Self {
-        Self::Semantic
-    }
-}
-
-impl Default for ResolverMode {
-    fn default() -> Self {
-        Self::ManifestAware
-    }
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -37,8 +29,10 @@ pub struct GenerateOptions {
     pub goarch: Option<String>,
     pub go_build_tags: Vec<String>,
     pub generated_source_policy: GeneratedSourcePolicy,
+    /// Global URL prefix prepended to every rendered path (also emitted as
+    /// the document's `servers` entry), e.g. `/api/v1`.
+    pub base_path: Option<String>,
 }
-
 impl GenerateOptions {
     pub fn include_vendor(&self) -> bool {
         matches!(self.resolver_mode, ResolverMode::VendoredSource)
@@ -47,25 +41,18 @@ impl GenerateOptions {
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, ValueEnum)]
 #[serde(rename_all = "kebab-case")]
+#[derive(Default)]
 pub enum GeneratedSourcePolicy {
+    #[default]
     Include,
     Exclude,
 }
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, ValueEnum)]
 #[serde(rename_all = "kebab-case")]
+#[derive(Default)]
 pub enum OutputFormat {
+    #[default]
     Json,
     Yaml,
-}
-
-impl Default for OutputFormat {
-    fn default() -> Self {
-        Self::Json
-    }
-}
-impl Default for GeneratedSourcePolicy {
-    fn default() -> Self {
-        Self::Include
-    }
 }

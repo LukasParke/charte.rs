@@ -17,8 +17,9 @@ Options:
   --facts-output <file>           Extraction facts dump (JSON)
   --diagnostics-output <file>     Diagnostics dump (JSON)
   --format <json|yaml>            Output format (default: json)
-  --resolver-mode <mode>          source-only | manifest-aware | vendored-source | resolved
-  --go-analyzer-mode <mode>       legacy | semantic (default: semantic)
+  --generated-source-policy       include | exclude generated Go sources
+  --base-path <prefix>            prepend a global URL prefix to every path
+                                  and emit it as the document server
   --goos / --goarch               Go build context
   --go-build-tag <tag>            Enabled Go build tags (repeatable)
   --generated-source-policy       include | exclude generated Go sources
@@ -52,6 +53,9 @@ Core invariants:
   `CHARTE_RS_IR_CONFLICTING_ROUTES` diagnostics before rendering.
 - Framework knowledge lives only inside framework adapters; the core stays
   generic.
+- Handler documentation (`///`, JSDoc, docstrings) and grouping metadata
+  (FastAPI `tags=[...]`, NestJS `@ApiTags`) lift into OpenAPI operation
+  descriptions and `tags` where the adapter supports them.
 
 ## Adapter Status
 
@@ -59,17 +63,17 @@ Core invariants:
 | --- | --- |
 | go/mux | Reference implementation (routes, schemas, middleware/security, constraints, vendor/go.work/resolved modes) |
 | go/chi | Implemented (routes, groups/mounts, request/response, middleware evidence) |
-| typescript/express | Implemented (routes, mounts, params, bodies, responses, middleware evidence) |
-| typescript/fastify | Implemented (route object/shorthand, JSON Schema, plugin prefixes) |
+| typescript/express | Implemented (routes, mounts, params, bodies, responses, middleware evidence, doc comments) |
+| typescript/fastify | Implemented (route object/shorthand, JSON Schema, plugin prefixes, doc comments) |
 | typescript/hono | Implemented (methods, chains, mounts/basePath, constrained params) |
 | typescript/nestjs | Implemented (decorators, DTOs, HttpCode/Header/Redirect) |
-| typescript/sveltekit | Implemented (filesystem routes, event signals, response helpers) |
-| python/fastapi | Implemented (decorators, APIRouter/include_router, Pydantic, Annotated) |
-| python/flask | Implemented (routes/blueprints/add_url_rule, request/response signals) |
-| java/jaxrs | Implemented (annotations, BeanParam, Response builder, entity returns) |
+| typescript/sveltekit | Implemented (filesystem routes, event signals, response helpers, doc comments) |
+| python/fastapi | Implemented (decorators, APIRouter/include_router, Pydantic, Annotated, docstring descriptions) |
+| python/flask | Implemented (routes/blueprints/add_url_rule, request/response signals, docstring descriptions) |
+| java/jaxrs | Implemented (annotations, BeanParam, Response builder, entity returns, javadoc descriptions) |
 | java/spring | Implemented (mappings, parameter annotations, ResponseEntity, DTOs) |
-| rust/axum | Implemented (routers/nest/merge, extractors, tuple responses) |
-| rust/actix | Implemented (macros, resource/scope, HttpResponse builders) |
+| rust/axum | Implemented (routers/nest/merge, extractors, tuple responses, Result returns, serde renames, custom extractor hints, doc comments) |
+| rust/actix | Implemented (macros, resource/scope, HttpResponse builders, doc comments) |
 
 Per-adapter supported patterns and known limitations live in each fixture's
 README under `test-data/<lang>/<framework>/`.

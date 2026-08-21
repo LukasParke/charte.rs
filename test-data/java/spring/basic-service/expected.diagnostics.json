@@ -1,1 +1,78 @@
-[]
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SPRING_CUSTOM_COMPOSED_ANNOTATION",
+    "severity": "warning",
+    "message": "@ApiGetMapping looks like a custom composed route mapping; meta-annotation resolution is not supported and the route was skipped.",
+    "adapter_id": "java/spring",
+    "source_span": {
+      "file": "src/main/java/com/example/api/OrderController.java",
+      "byte_start": 3240,
+      "byte_end": 3265,
+      "start_line": 78,
+      "start_column": 5,
+      "end_line": 78,
+      "end_column": 30,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_custom_composed_annotation"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SPRING_DYNAMIC_PATH",
+    "severity": "warning",
+    "message": "Spring mapping path is not a string literal; dynamic mapping strings are not resolved and the path variant was skipped.",
+    "adapter_id": "java/spring",
+    "source_span": {
+      "file": "src/main/java/com/example/api/OrderController.java",
+      "byte_start": 3435,
+      "byte_end": 3445,
+      "start_line": 85,
+      "start_column": 17,
+      "end_line": 85,
+      "end_column": 27,
+      "node_kind": "identifier",
+      "extraction_reason": "spring_dynamic_path"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SPRING_UNSUPPORTED_PARAM_TARGET",
+    "severity": "warning",
+    "message": "@SessionAttribute resolves a server-side value with no OpenAPI location; the parameter was skipped.",
+    "adapter_id": "java/spring",
+    "source_span": {
+      "file": "src/main/java/com/example/api/OrderController.java",
+      "byte_start": 3619,
+      "byte_end": 3648,
+      "start_line": 92,
+      "start_column": 9,
+      "end_line": 92,
+      "end_column": 38,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "spring_unsupported_param_target"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SPRING_UNSUPPORTED_PARAM_TARGET",
+    "severity": "warning",
+    "message": "@RequestAttribute resolves a server-side value with no OpenAPI location; the parameter was skipped.",
+    "adapter_id": "java/spring",
+    "source_span": {
+      "file": "src/main/java/com/example/api/OrderController.java",
+      "byte_start": 3658,
+      "byte_end": 3689,
+      "start_line": 93,
+      "start_column": 9,
+      "end_line": 93,
+      "end_column": 40,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "spring_unsupported_param_target"
+    },
+    "affects_output_validity": false
+  }
+]

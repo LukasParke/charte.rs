@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Serialize;
 use serde_json::{Map, Value, json, to_value};
@@ -13,6 +13,8 @@ use crate::{
 struct OpenApiDocument {
     openapi: &'static str,
     info: Info,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    tags: Vec<Value>,
     paths: BTreeMap<String, BTreeMap<String, OpenApiOperation>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     components: Option<OpenApiComponents>,
@@ -33,6 +35,10 @@ struct Info {
 struct OpenApiOperation {
     #[serde(rename = "operationId")]
     operation_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    description: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    tags: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     parameters: Vec<Value>,
     #[serde(rename = "requestBody", skip_serializing_if = "Option::is_none")]
@@ -123,6 +129,8 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
             operation.method.to_ascii_lowercase(),
             OpenApiOperation {
                 operation_id: operation.operation_id.clone(),
+                description: operation.description.clone(),
+                tags: operation.tags.clone(),
                 parameters: operation
                     .parameters
                     .iter()
@@ -242,12 +250,21 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
         })
     };
 
+    let mut document_tags: BTreeSet<String> = BTreeSet::new();
+    for operation in &document.operations {
+        document_tags.extend(operation.tags.iter().cloned());
+    }
+
     Ok(to_value(OpenApiDocument {
         openapi: "3.1.0",
         info: Info {
             title: "Generated API",
             version: "0.1.0",
         },
+        tags: document_tags
+            .into_iter()
+            .map(|name| json!({ "name": name }))
+            .collect(),
         paths,
         components,
         diagnostics: document

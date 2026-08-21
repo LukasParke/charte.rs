@@ -1,20 +1,58 @@
 [
   {
     "schema_version": 1,
+    "code": "CHARTE_RS_NESTJS_WILDCARD_ROUTE",
+    "severity": "warning",
+    "message": "NestJS wildcard route path '/reports/*' is not supported; the route was skipped.",
+    "adapter_id": "typescript/nestjs",
+    "source_span": {
+      "file": "src/reports.controller.ts",
+      "byte_start": 547,
+      "byte_end": 555,
+      "start_line": 22,
+      "start_column": 4,
+      "end_line": 22,
+      "end_column": 12,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_wildcard_route"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
     "code": "CHARTE_RS_NESTJS_DYNAMIC_PATH",
     "severity": "warning",
     "message": "NestJS dynamic (non-literal) route path is not supported; the route was skipped.",
     "adapter_id": "typescript/nestjs",
     "source_span": {
       "file": "src/users.controller.ts",
-      "byte_start": 1762,
-      "byte_end": 1773,
-      "start_line": 106,
+      "byte_start": 1973,
+      "byte_end": 1984,
+      "start_line": 116,
       "start_column": 8,
-      "end_line": 106,
+      "end_line": 116,
       "end_column": 19,
       "node_kind": "template_string",
       "extraction_reason": "nestjs_dynamic_path"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_NESTJS_WILDCARD_ROUTE",
+    "severity": "warning",
+    "message": "NestJS wildcard route path '/v1/users/*splat' is not supported; the route was skipped.",
+    "adapter_id": "typescript/nestjs",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 2018,
+      "byte_end": 2031,
+      "start_line": 119,
+      "start_column": 4,
+      "end_line": 119,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_wildcard_route"
     },
     "affects_output_validity": false
   }

@@ -1,21 +1,59 @@
 {
   "components": {
     "schemas": {
+      "ApiError": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1150,
+                "byte_start": 1135,
+                "end_column": 20,
+                "end_line": 50,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 50
+              }
+            ]
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1153,
+            "byte_start": 1113,
+            "end_column": 2,
+            "end_line": 51,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 49
+          }
+        ]
+      },
       "CreateUserRequest": {
         "properties": {
           "email": {
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 469,
-                "byte_start": 456,
+                "byte_end": 681,
+                "byte_start": 668,
                 "end_column": 18,
-                "end_line": 23,
+                "end_line": 27,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 23
+                "start_line": 27
               }
             ]
           },
@@ -23,15 +61,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 450,
-                "byte_start": 438,
+                "byte_end": 662,
+                "byte_start": 650,
                 "end_column": 17,
-                "end_line": 22,
+                "end_line": 26,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 22
+                "start_line": 26
               }
             ]
           }
@@ -44,15 +82,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 472,
-            "byte_start": 407,
+            "byte_end": 684,
+            "byte_start": 619,
             "end_column": 2,
-            "end_line": 24,
+            "end_line": 28,
             "extraction_reason": "rust_struct",
             "file": "src/main.rs",
             "node_kind": "struct_item",
             "start_column": 1,
-            "start_line": 21
+            "start_line": 25
           }
         ]
       },
@@ -62,15 +100,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 716,
-                "byte_start": 706,
+                "byte_end": 2008,
+                "byte_start": 1998,
                 "end_column": 15,
-                "end_line": 40,
+                "end_line": 95,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 40
+                "start_line": 95
               }
             ]
           },
@@ -78,15 +116,15 @@
             "$ref": "#/components/schemas/Money",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 734,
-                "byte_start": 722,
+                "byte_end": 2026,
+                "byte_start": 2014,
                 "end_column": 17,
-                "end_line": 41,
+                "end_line": 96,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 41
+                "start_line": 96
               }
             ]
           }
@@ -99,15 +137,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 737,
-            "byte_start": 685,
+            "byte_end": 2029,
+            "byte_start": 1977,
             "end_column": 2,
-            "end_line": 42,
+            "end_line": 97,
             "extraction_reason": "rust_struct",
             "file": "src/main.rs",
             "node_kind": "struct_item",
             "start_column": 1,
-            "start_line": 39
+            "start_line": 94
           }
         ]
       },
@@ -120,15 +158,15 @@
             "type": "array",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 807,
-                "byte_start": 785,
+                "byte_end": 2099,
+                "byte_start": 2077,
                 "end_column": 27,
-                "end_line": 46,
+                "end_line": 101,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 46
+                "start_line": 101
               }
             ]
           },
@@ -137,15 +175,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 840,
-                "byte_start": 813,
+                "byte_end": 2132,
+                "byte_start": 2105,
                 "end_column": 32,
-                "end_line": 47,
+                "end_line": 102,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 47
+                "start_line": 102
               }
             ]
           }
@@ -157,15 +195,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 843,
-            "byte_start": 760,
+            "byte_end": 2135,
+            "byte_start": 2052,
             "end_column": 2,
-            "end_line": 48,
+            "end_line": 103,
             "extraction_reason": "rust_struct",
             "file": "src/main.rs",
             "node_kind": "struct_item",
             "start_column": 1,
-            "start_line": 45
+            "start_line": 100
           }
         ]
       },
@@ -176,15 +214,15 @@
             "type": "integer",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 659,
-                "byte_start": 642,
+                "byte_end": 1951,
+                "byte_start": 1934,
                 "end_column": 22,
-                "end_line": 35,
+                "end_line": 90,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 35
+                "start_line": 90
               }
             ]
           },
@@ -192,15 +230,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 636,
-                "byte_start": 620,
+                "byte_end": 1928,
+                "byte_start": 1912,
                 "end_column": 21,
-                "end_line": 34,
+                "end_line": 89,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 34
+                "start_line": 89
               }
             ]
           }
@@ -213,15 +251,123 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 662,
-            "byte_start": 601,
+            "byte_end": 1954,
+            "byte_start": 1893,
             "end_column": 2,
-            "end_line": 36,
+            "end_line": 91,
             "extraction_reason": "rust_struct",
             "file": "src/main.rs",
             "node_kind": "struct_item",
             "start_column": 1,
-            "start_line": 33
+            "start_line": 88
+          }
+        ]
+      },
+      "ReportFilter": {
+        "properties": {
+          "status": {
+            "nullable": true,
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2388,
+                "byte_start": 2366,
+                "end_column": 27,
+                "end_line": 119,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 119
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2391,
+            "byte_start": 2340,
+            "end_column": 2,
+            "end_line": 120,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 118
+          }
+        ]
+      },
+      "TeamUser": {
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1014,
+                "byte_start": 994,
+                "end_column": 25,
+                "end_line": 42,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 42
+              }
+            ]
+          },
+          "role": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1032,
+                "byte_start": 1020,
+                "end_column": 17,
+                "end_line": 43,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 43
+              }
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 951,
+                "byte_start": 936,
+                "end_column": 20,
+                "end_line": 40,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 40
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "displayName",
+          "role"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1090,
+            "byte_start": 914,
+            "end_column": 2,
+            "end_line": 46,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 39
           }
         ]
       },
@@ -232,15 +378,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 575,
-                "byte_start": 547,
+                "byte_end": 787,
+                "byte_start": 759,
                 "end_column": 33,
-                "end_line": 29,
+                "end_line": 33,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 29
+                "start_line": 33
               }
             ]
           },
@@ -248,15 +394,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 541,
-                "byte_start": 528,
+                "byte_end": 753,
+                "byte_start": 740,
                 "end_column": 18,
-                "end_line": 28,
+                "end_line": 32,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 28
+                "start_line": 32
               }
             ]
           }
@@ -268,15 +414,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 578,
-            "byte_start": 497,
+            "byte_end": 790,
+            "byte_start": 709,
             "end_column": 2,
-            "end_line": 30,
+            "end_line": 34,
             "extraction_reason": "rust_struct",
             "file": "src/main.rs",
             "node_kind": "struct_item",
             "start_column": 1,
-            "start_line": 27
+            "start_line": 31
           }
         ]
       },
@@ -286,15 +432,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1002,
-                "byte_start": 992,
+                "byte_end": 2294,
+                "byte_start": 2284,
                 "end_column": 15,
-                "end_line": 58,
+                "end_line": 113,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 58
+                "start_line": 113
               }
             ]
           },
@@ -302,15 +448,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1020,
-                "byte_start": 1008,
+                "byte_end": 2312,
+                "byte_start": 2300,
                 "end_column": 17,
-                "end_line": 59,
+                "end_line": 114,
                 "extraction_reason": "rust_struct_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 59
+                "start_line": 114
               }
             ]
           }
@@ -323,17 +469,23 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1023,
-            "byte_start": 966,
+            "byte_end": 2315,
+            "byte_start": 2258,
             "end_column": 2,
-            "end_line": 60,
+            "end_line": 115,
             "extraction_reason": "rust_struct",
             "file": "src/main.rs",
             "node_kind": "struct_item",
             "start_column": 1,
-            "start_line": 57
+            "start_line": 112
           }
         ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -362,36 +514,262 @@
         "x-charte.rs-handler": "metrics",
         "x-charte.rs-middleware": [
           {
-            "name": "require_admin",
+            "name": "axum::middleware::from_fn(require_admin)",
             "order": 0,
             "router": "admin",
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1248,
-                "byte_start": 1235,
-                "end_column": 35,
-                "end_line": 70,
+                "byte_end": 4175,
+                "byte_start": 4135,
+                "end_column": 62,
+                "end_line": 184,
                 "extraction_reason": "axum_router_layer",
                 "file": "",
-                "node_kind": "identifier",
+                "node_kind": "call_expression",
                 "start_column": 22,
-                "start_line": 70
+                "start_line": 184
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1213,
-            "byte_start": 1159,
+            "byte_end": 4113,
+            "byte_start": 4059,
             "end_column": 41,
-            "end_line": 69,
+            "end_line": 183,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 17,
-            "start_line": 68
+            "start_line": 182
+          }
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "description": "Exchange credentials for an operator session token.",
+        "operationId": "login",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "login",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 9578,
+            "byte_start": 9455,
+            "end_column": 58,
+            "end_line": 390,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 15,
+            "start_line": 388
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "extractor:Admin"
+            },
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 8887,
+                "byte_start": 8869,
+                "end_column": 34,
+                "end_line": 369,
+                "extraction_reason": "axum_custom_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 16,
+                "start_line": 369
+              }
+            ]
+          },
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "extractor:Operator"
+            },
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 8912,
+                "byte_start": 8889,
+                "end_column": 59,
+                "end_line": 369,
+                "extraction_reason": "axum_custom_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 36,
+                "start_line": 369
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/bearer-me": {
+      "get": {
+        "operationId": "bearer_me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "bearer_me",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 5041,
+            "byte_start": 4387,
+            "end_column": 45,
+            "end_line": 205,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 189
+          }
+        ]
+      }
+    },
+    "/custom-headers": {
+      "post": {
+        "operationId": "custom_headers",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "request-id-header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 8400,
+                "byte_start": 8347,
+                "end_column": 58,
+                "end_line": 346,
+                "extraction_reason": "axum_typed_header_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 5,
+                "start_line": 346
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "trace-id-header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 8455,
+                "byte_start": 8406,
+                "end_column": 54,
+                "end_line": 347,
+                "extraction_reason": "axum_typed_header_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 5,
+                "start_line": 347
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "custom_headers",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 5143,
+            "byte_start": 4387,
+            "end_column": 56,
+            "end_line": 207,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 189
+          }
+        ]
+      }
+    },
+    "/duplicate": {
+      "get": {
+        "operationId": "duplicate_b",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "duplicate_b",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 5231,
+            "byte_start": 4387,
+            "end_column": 47,
+            "end_line": 209,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 189
+          },
+          {
+            "byte_end": 5278,
+            "byte_start": 4387,
+            "end_column": 47,
+            "end_line": 210,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 189
           }
         ]
       }
@@ -408,15 +786,15 @@
         "x-charte.rs-handler": "health",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1399,
-            "byte_start": 1347,
+            "byte_end": 4439,
+            "byte_start": 4387,
             "end_column": 39,
-            "end_line": 75,
+            "end_line": 190,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       },
@@ -431,15 +809,15 @@
         "x-charte.rs-handler": "health",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1439,
-            "byte_start": 1347,
+            "byte_end": 4479,
+            "byte_start": 4387,
             "end_column": 40,
-            "end_line": 76,
+            "end_line": 191,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       }
@@ -460,15 +838,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 940,
-                "byte_start": 922,
+                "byte_end": 2232,
+                "byte_start": 2214,
                 "end_column": 23,
-                "end_line": 53,
+                "end_line": 108,
                 "extraction_reason": "axum_query_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 53
+                "start_line": 108
               }
             ]
           },
@@ -483,15 +861,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 916,
-                "byte_start": 894,
+                "byte_end": 2208,
+                "byte_start": 2186,
                 "end_column": 27,
-                "end_line": 52,
+                "end_line": 107,
                 "extraction_reason": "axum_query_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 52
+                "start_line": 107
               }
             ]
           }
@@ -512,15 +890,65 @@
         "x-charte.rs-handler": "list_invoices",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1322,
-            "byte_start": 1270,
+            "byte_end": 4363,
+            "byte_start": 4311,
             "end_column": 71,
-            "end_line": 72,
+            "end_line": 188,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 19,
-            "start_line": 72
+            "start_line": 188
+          }
+        ]
+      }
+    },
+    "/legacy/v1/ping": {
+      "get": {
+        "operationId": "not_found",
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "not_found",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 4291,
+            "byte_start": 4211,
+            "end_column": 89,
+            "end_line": 187,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 9,
+            "start_line": 187
+          }
+        ]
+      }
+    },
+    "/legacy/v1/status": {
+      "get": {
+        "operationId": "health_get_legacy_v1_status",
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "health",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 4257,
+            "byte_start": 4211,
+            "end_column": 55,
+            "end_line": 187,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 9,
+            "start_line": 187
           }
         ]
       }
@@ -528,30 +956,6 @@
     "/me": {
       "get": {
         "operationId": "me",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "authorization",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "x-charte.rs-confidence": "exact",
-            "x-charte.rs-provenance": [
-              {
-                "byte_end": 2428,
-                "byte_start": 2374,
-                "end_column": 67,
-                "end_line": 116,
-                "extraction_reason": "axum_typed_header_extractor",
-                "file": "src/main.rs",
-                "node_kind": "parameter",
-                "start_column": 13,
-                "start_line": 116
-              }
-            ]
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -564,19 +968,199 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "me",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1728,
-            "byte_start": 1347,
+            "byte_end": 4768,
+            "byte_start": 4387,
             "end_column": 31,
-            "end_line": 84,
+            "end_line": 199,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
+          }
+        ]
+      }
+    },
+    "/reports": {
+      "get": {
+        "operationId": "list_reports",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ReportFilter",
+              "nullable": true
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2500,
+                "byte_start": 2472,
+                "end_column": 33,
+                "end_line": 125,
+                "extraction_reason": "axum_query_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 125
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "tags",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "nullable": true,
+              "type": "array"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2466,
+                "byte_start": 2441,
+                "end_column": 30,
+                "end_line": 124,
+                "extraction_reason": "axum_query_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 124
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceList"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "list_reports",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 5087,
+            "byte_start": 4387,
+            "end_column": 46,
+            "end_line": 206,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 189
+          }
+        ]
+      }
+    },
+    "/team/users": {
+      "get": {
+        "operationId": "list_team_users",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamUser"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "list_team_users",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 9520,
+            "byte_start": 9455,
+            "end_column": 52,
+            "end_line": 389,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 15,
+            "start_line": 388
+          }
+        ]
+      }
+    },
+    "/uploads": {
+      "post": {
+        "operationId": "upload",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {}
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "exact",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 8605,
+              "byte_start": 8585,
+              "end_column": 37,
+              "end_line": 355,
+              "extraction_reason": "axum_multipart_extractor",
+              "file": "src/main.rs",
+              "node_kind": "parameter",
+              "start_column": 17,
+              "start_line": 355
+            }
+          ]
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "upload",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 5184,
+            "byte_start": 4387,
+            "end_column": 41,
+            "end_line": 208,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 189
           }
         ]
       }
@@ -593,19 +1177,20 @@
         "x-charte.rs-handler": "user_options",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1531,
-            "byte_start": 1347,
+            "byte_end": 4571,
+            "byte_start": 4387,
             "end_column": 48,
-            "end_line": 78,
+            "end_line": 193,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       },
       "post": {
+        "description": "Create a user account.\nReturns 201 with the created representation on success.",
         "operationId": "create_user",
         "requestBody": {
           "content": {
@@ -619,15 +1204,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 3180,
-              "byte_start": 3144,
+              "byte_end": 6826,
+              "byte_start": 6790,
               "end_column": 58,
-              "end_line": 144,
+              "end_line": 276,
               "extraction_reason": "axum_json_extractor",
               "file": "src/main.rs",
               "node_kind": "parameter",
               "start_column": 22,
-              "start_line": 144
+              "start_line": 276
             }
           ]
         },
@@ -647,15 +1232,15 @@
         "x-charte.rs-handler": "create_user",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1483,
-            "byte_start": 1347,
+            "byte_end": 4523,
+            "byte_start": 4387,
             "end_column": 44,
-            "end_line": 77,
+            "end_line": 192,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       }
@@ -674,26 +1259,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1648,
-                "byte_start": 1347,
+                "byte_end": 4688,
+                "byte_start": 4387,
                 "end_column": 10,
-                "end_line": 82,
-                "extraction_reason": "path_template_parameter:route-0016:delete_user",
+                "end_line": 197,
+                "extraction_reason": "path_template_parameter:route-0037:delete_user",
                 "file": "src/main.rs",
                 "node_kind": "call_expression",
                 "start_column": 23,
-                "start_line": 74
+                "start_line": 189
               },
               {
-                "byte_end": 3882,
-                "byte_start": 3859,
+                "byte_end": 7528,
+                "byte_start": 7505,
                 "end_column": 45,
-                "end_line": 177,
+                "end_line": 309,
                 "extraction_reason": "axum_path_extractor",
                 "file": "src/main.rs",
                 "node_kind": "parameter",
                 "start_column": 22,
-                "start_line": 177
+                "start_line": 309
               }
             ]
           }
@@ -707,15 +1292,15 @@
         "x-charte.rs-handler": "delete_user",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1648,
-            "byte_start": 1347,
+            "byte_end": 4688,
+            "byte_start": 4387,
             "end_column": 10,
-            "end_line": 82,
+            "end_line": 197,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       },
@@ -732,26 +1317,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1648,
-                "byte_start": 1347,
+                "byte_end": 4688,
+                "byte_start": 4387,
                 "end_column": 10,
-                "end_line": 82,
-                "extraction_reason": "path_template_parameter:route-0023:get_user",
+                "end_line": 197,
+                "extraction_reason": "path_template_parameter:route-0044:get_user",
                 "file": "src/main.rs",
                 "node_kind": "call_expression",
                 "start_column": 23,
-                "start_line": 74
+                "start_line": 189
               },
               {
-                "byte_end": 2614,
-                "byte_start": 2592,
+                "byte_end": 6169,
+                "byte_start": 6147,
                 "end_column": 27,
-                "end_line": 124,
+                "end_line": 253,
                 "extraction_reason": "axum_path_extractor",
                 "file": "src/main.rs",
                 "node_kind": "parameter",
                 "start_column": 5,
-                "start_line": 124
+                "start_line": 253
               }
             ]
           },
@@ -766,15 +1351,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 379,
-                "byte_start": 356,
+                "byte_end": 591,
+                "byte_start": 568,
                 "end_column": 28,
-                "end_line": 17,
+                "end_line": 21,
                 "extraction_reason": "axum_query_field",
                 "file": "src/main.rs",
                 "node_kind": "field_declaration",
                 "start_column": 5,
-                "start_line": 17
+                "start_line": 21
               }
             ]
           },
@@ -788,15 +1373,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2864,
-                "byte_start": 2839,
+                "byte_end": 6419,
+                "byte_start": 6394,
                 "end_column": 54,
-                "end_line": 130,
+                "end_line": 259,
                 "extraction_reason": "axum_header_map_access",
                 "file": "src/main.rs",
                 "node_kind": "call_expression",
                 "start_column": 29,
-                "start_line": 130
+                "start_line": 259
               }
             ]
           }
@@ -818,15 +1403,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 2930,
-                    "byte_start": 2875,
+                    "byte_end": 6485,
+                    "byte_start": 6430,
                     "end_column": 64,
-                    "end_line": 131,
+                    "end_line": 260,
                     "extraction_reason": "axum_response_header_insert",
                     "file": "src/main.rs",
                     "node_kind": "call_expression",
                     "start_column": 9,
-                    "start_line": 131
+                    "start_line": 260
                   }
                 ]
               }
@@ -837,15 +1422,15 @@
         "x-charte.rs-handler": "get_user",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1648,
-            "byte_start": 1347,
+            "byte_end": 4688,
+            "byte_start": 4387,
             "end_column": 10,
-            "end_line": 82,
+            "end_line": 197,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       },
@@ -862,26 +1447,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1697,
-                "byte_start": 1347,
+                "byte_end": 4737,
+                "byte_start": 4387,
                 "end_column": 49,
-                "end_line": 83,
-                "extraction_reason": "path_template_parameter:route-0012:patch_user",
+                "end_line": 198,
+                "extraction_reason": "path_template_parameter:route-0033:patch_user",
                 "file": "src/main.rs",
                 "node_kind": "call_expression",
                 "start_column": 23,
-                "start_line": 74
+                "start_line": 189
               },
               {
-                "byte_end": 3679,
-                "byte_start": 3660,
+                "byte_end": 7325,
+                "byte_start": 7306,
                 "end_column": 24,
-                "end_line": 168,
+                "end_line": 300,
                 "extraction_reason": "axum_path_extractor",
                 "file": "src/main.rs",
                 "node_kind": "parameter",
                 "start_column": 5,
-                "start_line": 168
+                "start_line": 300
               }
             ]
           }
@@ -898,15 +1483,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 3721,
-              "byte_start": 3685,
+              "byte_end": 7367,
+              "byte_start": 7331,
               "end_column": 41,
-              "end_line": 169,
+              "end_line": 301,
               "extraction_reason": "axum_json_extractor",
               "file": "src/main.rs",
               "node_kind": "parameter",
               "start_column": 5,
-              "start_line": 169
+              "start_line": 301
             }
           ]
         },
@@ -926,15 +1511,15 @@
         "x-charte.rs-handler": "patch_user",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1697,
-            "byte_start": 1347,
+            "byte_end": 4737,
+            "byte_start": 4387,
             "end_column": 49,
-            "end_line": 83,
+            "end_line": 198,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       },
@@ -951,26 +1536,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1648,
-                "byte_start": 1347,
+                "byte_end": 4688,
+                "byte_start": 4387,
                 "end_column": 10,
-                "end_line": 82,
-                "extraction_reason": "path_template_parameter:route-0019:update_user",
+                "end_line": 197,
+                "extraction_reason": "path_template_parameter:route-0040:update_user",
                 "file": "src/main.rs",
                 "node_kind": "call_expression",
                 "start_column": 23,
-                "start_line": 74
+                "start_line": 189
               },
               {
-                "byte_end": 3419,
-                "byte_start": 3397,
+                "byte_end": 7065,
+                "byte_start": 7043,
                 "end_column": 27,
-                "end_line": 155,
+                "end_line": 287,
                 "extraction_reason": "axum_path_extractor",
                 "file": "src/main.rs",
                 "node_kind": "parameter",
                 "start_column": 5,
-                "start_line": 155
+                "start_line": 287
               }
             ]
           }
@@ -987,15 +1572,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 3461,
-              "byte_start": 3425,
+              "byte_end": 7107,
+              "byte_start": 7071,
               "end_column": 41,
-              "end_line": 156,
+              "end_line": 288,
               "extraction_reason": "axum_form_extractor",
               "file": "src/main.rs",
               "node_kind": "parameter",
               "start_column": 5,
-              "start_line": 156
+              "start_line": 288
             }
           ]
         },
@@ -1015,15 +1600,15 @@
         "x-charte.rs-handler": "update_user",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1648,
-            "byte_start": 1347,
+            "byte_end": 4688,
+            "byte_start": 4387,
             "end_column": 10,
-            "end_line": 82,
+            "end_line": 197,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       }
@@ -1040,21 +1625,40 @@
         "x-charte.rs-handler": "version",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1769,
-            "byte_start": 1347,
+            "byte_end": 4809,
+            "byte_start": 4387,
             "end_column": 41,
-            "end_line": 85,
+            "end_line": 200,
             "extraction_reason": "axum_route",
             "file": "src/main.rs",
             "node_kind": "call_expression",
             "start_column": 23,
-            "start_line": 74
+            "start_line": 189
           }
         ]
       }
     }
   },
   "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": null,
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_IR_CONFLICTING_ROUTES",
+      "message": "GET /duplicate is declared by multiple distinct handlers: `duplicate_a`, `duplicate_b`; their sub-facts were merged",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 5278,
+        "byte_start": 4387,
+        "end_column": 47,
+        "end_line": 210,
+        "extraction_reason": "axum_route",
+        "file": "src/main.rs",
+        "node_kind": "call_expression",
+        "start_column": 23,
+        "start_line": 189
+      }
+    },
     {
       "adapter_id": "rust/axum",
       "affects_output_validity": false,
@@ -1063,15 +1667,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 1812,
-        "byte_start": 1798,
+        "byte_end": 4852,
+        "byte_start": 4838,
         "end_column": 43,
-        "end_line": 86,
+        "end_line": 201,
         "extraction_reason": "axum_any_method",
         "file": "src/main.rs",
         "node_kind": "call_expression",
         "start_column": 29,
-        "start_line": 86
+        "start_line": 201
       }
     },
     {
@@ -1082,34 +1686,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 1865,
-        "byte_start": 1829,
+        "byte_end": 4905,
+        "byte_start": 4869,
         "end_column": 52,
-        "end_line": 87,
+        "end_line": 202,
         "extraction_reason": "axum_dynamic_path",
         "file": "src/main.rs",
         "node_kind": "reference_expression",
         "start_column": 16,
-        "start_line": 87
-      }
-    },
-    {
-      "adapter_id": "rust/axum",
-      "affects_output_validity": false,
-      "code": "CHARTE_RS_AXUM_UNRESOLVED_NEST",
-      "message": "Axum nest target `legacy_router` is not a router variable defined in this file; its routes could not be composed.",
-      "schema_version": 1,
-      "severity": "warning",
-      "source_span": {
-        "byte_end": 1955,
-        "byte_start": 1942,
-        "end_column": 39,
-        "end_line": 89,
-        "extraction_reason": "axum_unresolved_nest",
-        "file": "src/main.rs",
-        "node_kind": "identifier",
-        "start_column": 26,
-        "start_line": 89
+        "start_line": 202
       }
     }
   ]

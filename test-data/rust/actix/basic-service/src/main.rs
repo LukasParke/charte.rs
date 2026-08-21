@@ -2,7 +2,8 @@ use actix_web::{
     App, HttpRequest, HttpResponse, HttpServer, Responder, delete, get, post, put,
     web::{self, Json, Path, Query},
 };
-use actix_web::http::StatusCode;
+use actix_web::http::{header::LOCATION, StatusCode};
+use actix_web::middleware::{Compress, DefaultHeaders, Logger};
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
@@ -29,11 +30,21 @@ struct TeamResponse {
     owner: Option<String>,
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct SearchResponse {
+    page_size: u32,
+    query_text: String,
+    #[serde(rename = "matchedIDs")]
+    matched_ids: Vec<String>,
+}
+
 #[get("/health")]
 async fn health() -> impl Responder {
     HttpResponse::NoContent().finish()
 }
 
+/// Fetch a single user by id.
 #[get("/users/{id}")]
 async fn get_user(path: Path<String>, query: Query<UserQuery>, req: HttpRequest) -> impl Responder {
     let trace_id = req
@@ -50,6 +61,8 @@ async fn get_user(path: Path<String>, query: Query<UserQuery>, req: HttpRequest)
         })
 }
 
+/// Create a new user from a JSON body.
+/// Returns the stored record.
 #[post("/users")]
 async fn create_user(body: Json<CreateUserRequest>) -> impl Responder {
     HttpResponse::Created().json(UserResponse {
@@ -92,6 +105,27 @@ async fn admin_stats() -> HttpResponse {
     HttpResponse::build(StatusCode::CONFLICT).finish()
 }
 
+#[actix_web::route("/docs/{page}", method = "GET", method = "HEAD")]
+async fn docs_page(path: Path<String>) -> impl Responder {
+    HttpResponse::Ok().json(SearchResponse {
+        page_size: 1,
+        query_text: path.into_inner(),
+        matched_ids: Vec::new(),
+    })
+}
+
+#[actix_web::route("/unsupported-method", method = "CONNECT")]
+async fn unsupported_method() -> impl Responder {
+    HttpResponse::NotImplemented().finish()
+}
+
+#[get("/legacy-login")]
+async fn legacy_login() -> impl Responder {
+    HttpResponse::Found()
+        .append_header((LOCATION, "/login"))
+        .finish()
+}
+
 fn dynamic_resource_path() -> String {
     "/dynamic".to_string()
 }
@@ -99,18 +133,25 @@ fn dynamic_resource_path() -> String {
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     let api_scope = web::scope("/api")
+        .wrap(DefaultHeaders::new())
         .service(web::resource("/teams").route(web::get().to(list_teams)))
         .route("/teams/{id}", web::delete().to(delete_team))
-        .service(web::scope("/admin").route("/stats", web::get().to(admin_stats)));
+        .service(web::scope("/admin").route("/stats", web::get().to(admin_stats)))
+        .service(web::redirect("/old-admin", "/new-admin"));
 
     HttpServer::new(|| {
         App::new()
+            .wrap(Logger::default())
+            .wrap(Compress::default())
             .service(health)
             .service(create_user)
             .service(get_user)
             .service(update_user)
             .service(delete_user)
+            .service(docs_page)
+            .service(legacy_login)
             .service(api_scope)
+            .service(web::redirect("/old-wiki", "/wiki"))
             .service(web::resource(dynamic_resource_path()).route(web::post().to(create_user)))
             .service(unknown_service)
             .route("/legacy", web::get().to(metrics))

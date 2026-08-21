@@ -6,8 +6,9 @@ from pydantic import BaseModel, Field
 
 
 class CreateUserRequest(BaseModel):
-    name: str = Field(min_length=1)
-    email: str
+    name: str = Field(min_length=1, max_length=64)
+    email: str = Field(regex="^[^@]+@[^@]+$")
+    age: int = Field(gt=0, le=150)
 
 
 class UserResponse(BaseModel):
@@ -32,11 +33,16 @@ async def list_users(
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
     session: Annotated[str | None, Cookie()] = None,
 ):
+    """List all known users.
+
+    The result is capped by `limit`.
+    """
     return [UserResponse(id="u_123", name=session or f"limit={limit}")]
 
 
 @router.post("/", response_model=UserResponse, status_code=201)
 async def create_user(body: CreateUserRequest):
+    """Create a new user."""
     return UserResponse(id="u_456", name=body.name)
 
 
@@ -47,6 +53,23 @@ async def update_user(
     include: Annotated[str | None, Query()] = None,
 ):
     return UserResponse(id=user_id, name=patch.get("name", include or "unknown"))
+
+
+@router.get("/search", tags=["search"], response_model=list[UserResponse])
+async def search_users(q: Annotated[str, Query(min_length=2)]):
+    return [UserResponse(id="u_789", name=q)]
+
+
+@app.get("/maybe-user", response_model=UserResponse | None)
+async def maybe_user(include: str | None = None):
+    if include is None:
+        return None
+    return UserResponse(id="u_789", name=include)
+
+
+@app.get(f"/files/{name}")
+async def read_file(name: str):
+    return {"name": name}
 
 
 @router.delete("/{user_id}", status_code=204, deprecated=True)

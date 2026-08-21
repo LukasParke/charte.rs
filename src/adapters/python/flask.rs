@@ -6,9 +6,9 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, ParameterFact, ParameterLocation, RequestBodyFact,
-        ResponseFact, ResponseHeaderFact, RouteFact, SchemaFactShape, SchemaPropertyFact,
-        SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
+        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
+        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -50,6 +50,7 @@ impl FrameworkAdapter for FlaskAdapter {
 
         let prefixes = build_blueprint_prefixes(&py_files);
         let functions = collect_functions(&py_files);
+        let models = collect_models(&py_files);
         let mut allocator = FactIdAllocator::new(facts.len());
 
         for (index, file) in py_files.iter().enumerate() {
@@ -62,10 +63,17 @@ impl FrameworkAdapter for FlaskAdapter {
                 &py_files,
                 &prefixes,
                 &functions,
+                &models,
                 &mut allocator,
                 facts,
                 diagnostics,
             );
+        }
+
+        // Named component schemas are collected from every Python file of the
+        // workspace, including modules that never import Flask themselves.
+        for file in &py_files {
+            extract_schemas(file, &models, &mut allocator, facts);
         }
     }
 }
@@ -74,12 +82,14 @@ fn uses_flask(source: &str) -> bool {
     source.contains("from flask") || source.contains("import flask")
 }
 
+#[allow(clippy::too_many_arguments)]
 fn extract_file<'a>(
     file_index: usize,
     file: &'a ParsedFile,
     files: &[&'a ParsedFile],
     prefixes: &BTreeMap<String, String>,
     functions: &BTreeMap<String, (usize, Node<'a>)>,
+    models: &BTreeSet<String>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
     diagnostics: &mut Vec<Diagnostic>,
@@ -100,7 +110,7 @@ fn extract_file<'a>(
             source_span: SourceSpan::from_node(rel.clone(), route.decl_node, route.reason),
             extraction_reason: route.reason.to_string(),
         }));
-        emit_sub_facts(files, &route, &id, &rel, allocator, facts);
+        emit_sub_facts(files, &route, &id, &rel, models, allocator, facts);
     }
 }
 
@@ -113,6 +123,7 @@ fn emit_sub_facts<'a>(
     route: &DetectedRoute<'a>,
     route_id: &str,
     rel: &str,
+    models: &BTreeSet<String>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
 ) {
@@ -127,7 +138,7 @@ fn emit_sub_facts<'a>(
         .and_then(|handler| {
             files
                 .get(route.handler_file)
-                .map(|file| analyze_handler(file, handler))
+                .map(|file| analyze_handler(file, handler, models))
         })
         .unwrap_or_default();
 
@@ -296,6 +307,29 @@ fn emit_sub_facts<'a>(
             extraction_reason: plan.reason.to_string(),
         }));
     }
+
+    // Handler docstring lifted into the operation description. Only named,
+    // locally-defined handlers carry `handler_node`; the docstring lives on
+    // the function declaration, which may sit in a different file than the
+    // `add_url_rule` call site.
+    if let Some(handler) = route.handler_node
+        && let Some(handler_file) = files.get(route.handler_file)
+        && let Some((doc, text)) = handler_docstring(handler, &handler_file.source)
+    {
+        facts.push(ExtractionFact::Description(DescriptionFact {
+            schema_version: 1,
+            id: allocator.next_id("description"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            text,
+            source_span: SourceSpan::from_node(
+                handler_file.source_file.relative_path.clone(),
+                doc,
+                "flask_doc_comment",
+            ),
+            extraction_reason: "flask_doc_comment".to_string(),
+        }));
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -373,6 +407,36 @@ enum RuleLiteral {
     Value(String),
     Dynamic,
     NotALiteral,
+}
+
+/// Docstring of a handler function: the first body statement when it is a
+/// plain string literal. Returns the string node (for the source span) and
+/// the trimmed text.
+fn handler_docstring<'a>(func: Node<'a>, source: &str) -> Option<(Node<'a>, String)> {
+    let body = func.child_by_field_name("body")?;
+    let statement = body.named_child(0)?;
+    if statement.kind() != "expression_statement" {
+        return None;
+    }
+    let expr = statement.named_child(0)?;
+    if expr.kind() != "string" {
+        return None;
+    }
+    let text = dedent(plain_string(expr, source)?)?;
+    Some((expr, text))
+}
+
+/// Trims every docstring line and drops outer blank lines.
+fn dedent(text: String) -> Option<String> {
+    let trimmed: Vec<&str> = text.lines().map(|line| line.trim()).collect();
+    let start = trimmed.iter().position(|line| !line.is_empty())?;
+    let end = trimmed.iter().rposition(|line| !line.is_empty())?;
+    let joined = trimmed[start..=end].join("\n");
+    if joined.is_empty() {
+        None
+    } else {
+        Some(joined)
+    }
 }
 
 fn classify_rule_literal(node: Node<'_>, source: &str) -> RuleLiteral {
@@ -495,11 +559,13 @@ fn normalize_flask_path(path: &str) -> String {
 // ---------------------------------------------------------------------------
 
 /// Tracks `name = Blueprint(...)` definitions and
-/// `app.register_blueprint(name, url_prefix=...)` mounts, then composes each
-/// registered blueprint's effective URL prefix.
+/// `<target>.register_blueprint(name, url_prefix=...)` mounts, then composes
+/// each registered blueprint's effective URL prefix. Blueprints mounted onto
+/// other blueprints accumulate their parents' prefixes; the first registration
+/// of a blueprint wins so repeated mounts stay deterministic.
 fn build_blueprint_prefixes(files: &[&ParsedFile]) -> BTreeMap<String, String> {
     let mut own_prefixes: BTreeMap<String, String> = BTreeMap::new();
-    let mut mounts: Vec<(usize, String, String)> = Vec::new();
+    let mut mounts: Vec<(usize, String, String, String)> = Vec::new();
 
     for file in files {
         let source = &file.source;
@@ -526,28 +592,70 @@ fn build_blueprint_prefixes(files: &[&ParsedFile]) -> BTreeMap<String, String> {
                         .or_insert(prefix);
                 }
             }
-            if node.kind() == "call" {
-                if let Some(mount) = as_register_blueprint(node, source) {
-                    mounts.push((node.start_byte(), mount.0, mount.1));
-                }
+            if node.kind() == "call"
+                && let Some(mount) = as_register_blueprint(node, source)
+            {
+                mounts.push((node.start_byte(), mount.0, mount.1, mount.2));
             }
         });
     }
 
-    mounts.sort_by_key(|(byte, _, _)| *byte);
-    let mut prefixes = own_prefixes;
-    let mut mounted: BTreeSet<String> = BTreeSet::new();
-    for (_, blueprint_var, register_prefix) in mounts {
-        // First registration wins so repeated mounts stay deterministic.
-        if mounted.insert(blueprint_var.clone()) {
-            let base = prefixes.get(&blueprint_var).cloned().unwrap_or_default();
-            prefixes.insert(blueprint_var, join_paths(&register_prefix, &base));
-        }
+    mounts.sort_by_key(|(byte, _, _, _)| *byte);
+    // First registration wins: `parent[blueprint] = (mounted-onto, prefix)`.
+    let mut parents: BTreeMap<String, (String, String)> = BTreeMap::new();
+    for (_, target, blueprint_var, register_prefix) in mounts {
+        parents
+            .entry(blueprint_var)
+            .or_insert((target, register_prefix));
     }
-    prefixes
+
+    let mut memo: BTreeMap<String, String> = BTreeMap::new();
+    for name in own_prefixes.keys().cloned().collect::<Vec<_>>() {
+        resolve_blueprint_prefix(
+            &name,
+            &own_prefixes,
+            &parents,
+            &mut memo,
+            &mut BTreeSet::new(),
+        );
+    }
+    memo
 }
 
-fn as_register_blueprint(node: Node<'_>, source: &str) -> Option<(String, String)> {
+/// Effective prefix of one blueprint: registration prefix composed with the
+/// parent blueprint's effective prefix (when mounted onto another blueprint)
+/// and the blueprint's own `url_prefix`. Cycles resolve to the own prefix.
+fn resolve_blueprint_prefix(
+    name: &str,
+    own_prefixes: &BTreeMap<String, String>,
+    parents: &BTreeMap<String, (String, String)>,
+    memo: &mut BTreeMap<String, String>,
+    visiting: &mut BTreeSet<String>,
+) -> String {
+    if let Some(resolved) = memo.get(name) {
+        return resolved.clone();
+    }
+    if !visiting.insert(name.to_string()) {
+        return String::new();
+    }
+    let own = own_prefixes.get(name).cloned().unwrap_or_default();
+    let resolved = match parents.get(name) {
+        Some((target, register_prefix)) => {
+            let base = if own_prefixes.contains_key(target) {
+                resolve_blueprint_prefix(target, own_prefixes, parents, memo, visiting)
+            } else {
+                String::new()
+            };
+            join_paths(&join_paths(&base, register_prefix), &own)
+        }
+        None => own,
+    };
+    visiting.remove(name);
+    memo.insert(name.to_string(), resolved.clone());
+    resolved
+}
+
+fn as_register_blueprint(node: Node<'_>, source: &str) -> Option<(String, String, String)> {
     let function = node.child_by_field_name("function")?;
     if function.kind() != "attribute" {
         return None;
@@ -569,7 +677,11 @@ fn as_register_blueprint(node: Node<'_>, source: &str) -> Option<(String, String
         .and_then(|kw| kw.child_by_field_name("value"))
         .and_then(|value| plain_string(value, source))
         .unwrap_or_default();
-    Some((node_text(source, first).to_string(), prefix))
+    Some((
+        node_text(source, object).to_string(),
+        node_text(source, first).to_string(),
+        prefix,
+    ))
 }
 
 /// Index of every named function definition across the workspace, used to
@@ -750,12 +862,12 @@ fn route_methods(call: Node<'_>, source: &str) -> Vec<String> {
     let mut methods: Vec<String> = Vec::new();
     let mut cursor = list.walk();
     for child in list.children(&mut cursor) {
-        if child.kind() == "string" {
-            if let Some(method) = plain_string(child, source) {
-                let method = method.to_ascii_uppercase();
-                if !methods.contains(&method) {
-                    methods.push(method);
-                }
+        if child.kind() == "string"
+            && let Some(method) = plain_string(child, source)
+        {
+            let method = method.to_ascii_uppercase();
+            if !methods.contains(&method) {
+                methods.push(method);
             }
         }
     }
@@ -879,6 +991,7 @@ struct HandlerAnalysis<'a> {
     files_present: bool,
     json_body: Option<Node<'a>>,
     json_annotation: Option<SchemaRefFact>,
+    return_type: Option<Node<'a>>,
     responses: Vec<ResponsePlan<'a>>,
 }
 
@@ -908,11 +1021,18 @@ struct ResponsePlan<'a> {
     reason: &'static str,
 }
 
-fn analyze_handler<'a>(file: &'a ParsedFile, function: Node<'a>) -> HandlerAnalysis<'a> {
+fn analyze_handler<'a>(
+    file: &'a ParsedFile,
+    function: Node<'a>,
+    models: &BTreeSet<String>,
+) -> HandlerAnalysis<'a> {
     let source = &file.source;
     let rel = file.source_file.relative_path.clone();
     let mut analysis = HandlerAnalysis {
         rel: rel.clone(),
+        return_type: function
+            .child_by_field_name("return_type")
+            .map(|node| unwrap_type(node)),
         ..HandlerAnalysis::default()
     };
     let mut value_vars: ValueVars = BTreeMap::new();
@@ -920,18 +1040,18 @@ fn analyze_handler<'a>(file: &'a ParsedFile, function: Node<'a>) -> HandlerAnaly
 
     for_each_node_from(function, |node| match node.kind() {
         "call" => {
-            if let Some(function_node) = node.child_by_field_name("function") {
-                if let Some(chain) = access_chain(function_node, source) {
-                    let name = first_positional_string_arg(node, source);
-                    note_request_access(&mut analysis, &chain, name, node);
-                }
+            if let Some(function_node) = node.child_by_field_name("function")
+                && let Some(chain) = access_chain(function_node, source)
+            {
+                let name = first_positional_string_arg(node, source);
+                note_request_access(&mut analysis, &chain, name, node);
             }
         }
         "attribute" | "subscript" => {
-            if is_full_access(node) {
-                if let Some(chain) = access_chain(node, source) {
-                    note_request_access(&mut analysis, &chain, None, node);
-                }
+            if is_full_access(node)
+                && let Some(chain) = access_chain(node, source)
+            {
+                note_request_access(&mut analysis, &chain, None, node);
             }
         }
         "assignment" => {
@@ -941,10 +1061,19 @@ fn analyze_handler<'a>(file: &'a ParsedFile, function: Node<'a>) -> HandlerAnaly
                 &mut var_headers,
                 node,
                 source,
+                models,
             );
         }
         "return_statement" => {
-            handle_return(&mut analysis, &value_vars, &var_headers, node, source, &rel);
+            handle_return(
+                &mut analysis,
+                &value_vars,
+                &var_headers,
+                node,
+                source,
+                &rel,
+                models,
+            );
         }
         _ => {}
     });
@@ -1013,6 +1142,7 @@ fn handle_assignment<'a>(
     var_headers: &mut VarHeaders<'a>,
     node: Node<'a>,
     source: &str,
+    models: &BTreeSet<String>,
 ) {
     let (Some(left), Some(right)) = (
         node.child_by_field_name("left"),
@@ -1021,29 +1151,41 @@ fn handle_assignment<'a>(
         return;
     };
     if left.kind() == "identifier" {
-        if is_json_request_expression(right, source) && analysis.json_annotation.is_none() {
-            if let Some(annotation_type) = node.child_by_field_name("type") {
-                analysis.json_annotation =
-                    Some(schema_from_annotation(&node_text(source, annotation_type)));
+        if is_json_request_expression(right, source)
+            && analysis.json_annotation.is_none()
+            && let Some(annotation_type) = node.child_by_field_name("type")
+        {
+            let schema = schema_from_type(unwrap_type(annotation_type), source, models);
+            if !matches!(schema, SchemaRefFact::Unknown) {
+                analysis.json_annotation = Some(schema);
             }
         }
         if is_response_expression(right, source) {
             value_vars.insert(node_text(source, left).to_string(), right);
         }
+        // Track model instantiations (`u = User(...)`) so `jsonify(u)` and
+        // tuple returns resolve to a `$ref`.
+        if right.kind() == "call"
+            && let Some(function) = right.child_by_field_name("function")
+            && function.kind() == "identifier"
+            && models.contains(node_text(source, function))
+        {
+            value_vars.insert(node_text(source, left).to_string(), right);
+        }
         return;
     }
-    if left.kind() == "subscript" {
-        if let Some(chain) = access_chain(left, source) {
-            // `<var>.headers["Name"] = value` on a tracked response variable.
-            if chain.len() == 3 && chain[1] == "headers" && value_vars.contains_key(&chain[0]) {
-                var_headers.entry(chain[0].clone()).or_default().push({
-                    PlannedHeader {
-                        name: chain[2].clone(),
-                        value: plain_string(right, source),
-                        node: left,
-                    }
-                });
-            }
+    if left.kind() == "subscript"
+        && let Some(chain) = access_chain(left, source)
+    {
+        // `<var>.headers["Name"] = value` on a tracked response variable.
+        if chain.len() == 3 && chain[1] == "headers" && value_vars.contains_key(&chain[0]) {
+            var_headers.entry(chain[0].clone()).or_default().push({
+                PlannedHeader {
+                    name: chain[2].clone(),
+                    value: plain_string(right, source),
+                    node: left,
+                }
+            });
         }
     }
 }
@@ -1052,7 +1194,16 @@ fn is_json_request_expression(node: Node<'_>, source: &str) -> bool {
     if node.kind() != "call" && node.kind() != "attribute" {
         return false;
     }
-    let Some(chain) = access_chain(node, source) else {
+    // For `request.get_json()` calls resolve the chain through the callee;
+    // `request.json` is an attribute and carries the chain itself.
+    let target = match node.kind() {
+        "call" => node.child_by_field_name("function"),
+        _ => Some(node),
+    };
+    let Some(target) = target else {
+        return false;
+    };
+    let Some(chain) = access_chain(target, source) else {
         return false;
     };
     let segments: Vec<&str> = chain.iter().map(String::as_str).collect();
@@ -1084,6 +1235,7 @@ fn handle_return<'a>(
     node: Node<'a>,
     source: &str,
     rel: &str,
+    models: &BTreeSet<String>,
 ) {
     let Some(value) = node.named_child(0) else {
         return;
@@ -1107,24 +1259,35 @@ fn handle_return<'a>(
     };
 
     let mut status: Option<String> = None;
-    if let Some(second) = values.get(1) {
-        if second.kind() == "integer" {
-            status = Some(node_text(source, *second).to_string());
-        }
+    if let Some(second) = values.get(1)
+        && second.kind() == "integer"
+    {
+        status = Some(node_text(source, *second).to_string());
     }
     let mut extra_headers: Vec<PlannedHeader> = Vec::new();
-    if let Some(third) = values.get(2) {
-        if third.kind() == "dictionary" {
-            extra_headers = dict_headers(*third, source);
-        }
+    if let Some(third) = values.get(2)
+        && third.kind() == "dictionary"
+    {
+        extra_headers = dict_headers(*third, source);
     }
 
-    match interpret_value(first, source, rel, value_vars, var_headers, 0) {
+    match interpret_value(first, source, rel, value_vars, var_headers, models, 0) {
         Some(mut plan) => {
             if let Some(status) = status {
                 plan.status = status;
             }
             plan.headers.extend(extra_headers);
+            // A typed return annotation (`-> UserModel`, `-> list[User]`)
+            // fills in an otherwise unknown JSON response schema.
+            if plan.media_type.as_deref() == Some("application/json")
+                && matches!(plan.schema, SchemaRefFact::Unknown)
+                && let Some(return_type) = analysis.return_type
+            {
+                let schema = schema_from_type(return_type, source, models);
+                if !matches!(schema, SchemaRefFact::Unknown) {
+                    plan.schema = schema;
+                }
+            }
             analysis.responses.push(plan);
         }
         None => {
@@ -1172,6 +1335,7 @@ fn interpret_value<'a>(
     rel: &str,
     value_vars: &ValueVars<'a>,
     var_headers: &VarHeaders<'a>,
+    models: &BTreeSet<String>,
     depth: usize,
 ) -> Option<ResponsePlan<'a>> {
     if depth > 8 {
@@ -1188,23 +1352,42 @@ fn interpret_value<'a>(
             let args = node.child_by_field_name("arguments")?;
             let positionals = positional_args(args);
             match chain.last().map(String::as_str)? {
-                "jsonify" => Some(ResponsePlan {
-                    status: "200".to_string(),
-                    media_type: Some("application/json".to_string()),
-                    schema: positionals
+                "jsonify" => {
+                    let schema = positionals
                         .first()
-                        .map(|value| schema_from_py_value(*value, source))
-                        .unwrap_or(SchemaRefFact::Unknown),
-                    headers: Vec::new(),
-                    rel: rel.to_string(),
-                    node,
-                    reason: "flask_response_jsonify",
-                }),
+                        .map(|value| match value.kind() {
+                            // Resolve tracked variables (`order = Order(...)`,
+                            // `return jsonify(order)`) to their stored value.
+                            "identifier" => value_vars
+                                .get(node_text(source, *value))
+                                .map(|stored| schema_from_py_value(*stored, source, models))
+                                .unwrap_or(SchemaRefFact::Unknown),
+                            _ => schema_from_py_value(*value, source, models),
+                        })
+                        .unwrap_or(SchemaRefFact::Unknown);
+                    Some(ResponsePlan {
+                        status: "200".to_string(),
+                        media_type: Some("application/json".to_string()),
+                        schema,
+                        headers: Vec::new(),
+                        rel: rel.to_string(),
+                        node,
+                        reason: "flask_response_jsonify",
+                    })
+                }
                 "make_response" => {
                     let mut plan = positionals
                         .first()
                         .and_then(|inner| {
-                            interpret_value(*inner, source, rel, value_vars, var_headers, depth + 1)
+                            interpret_value(
+                                *inner,
+                                source,
+                                rel,
+                                value_vars,
+                                var_headers,
+                                models,
+                                depth + 1,
+                            )
                         })
                         .unwrap_or(ResponsePlan {
                             status: "200".to_string(),
@@ -1218,10 +1401,10 @@ fn interpret_value<'a>(
                     plan.rel = rel.to_string();
                     plan.node = node;
                     plan.reason = "flask_response_make_response";
-                    if let Some(second) = positionals.get(1) {
-                        if second.kind() == "integer" {
-                            plan.status = node_text(source, *second).to_string();
-                        }
+                    if let Some(second) = positionals.get(1)
+                        && second.kind() == "integer"
+                    {
+                        plan.status = node_text(source, *second).to_string();
                     }
                     Some(plan)
                 }
@@ -1294,8 +1477,15 @@ fn interpret_value<'a>(
         "identifier" => {
             let name = node_text(source, node);
             let stored = *value_vars.get(name)?;
-            let mut plan =
-                interpret_value(stored, source, rel, value_vars, var_headers, depth + 1)?;
+            let mut plan = interpret_value(
+                stored,
+                source,
+                rel,
+                value_vars,
+                var_headers,
+                models,
+                depth + 1,
+            )?;
             if let Some(headers) = var_headers.get(name) {
                 plan.headers.extend(headers.iter().cloned());
             }
@@ -1322,7 +1512,7 @@ fn interpret_value<'a>(
             Some(ResponsePlan {
                 status: "200".to_string(),
                 media_type: Some("application/json".to_string()),
-                schema: schema_from_py_value(node, source),
+                schema: schema_from_py_value(node, source, models),
                 headers: Vec::new(),
                 rel: rel.to_string(),
                 node,
@@ -1337,8 +1527,23 @@ fn interpret_value<'a>(
 // Schema inference
 // ---------------------------------------------------------------------------
 
-fn schema_from_py_value(node: Node<'_>, source: &str) -> SchemaRefFact {
+fn schema_from_py_value(node: Node<'_>, source: &str, models: &BTreeSet<String>) -> SchemaRefFact {
     match node.kind() {
+        // A model instantiation (`User(id="u_1", ...)`) becomes a `$ref`.
+        "call" => {
+            let function = match node.child_by_field_name("function") {
+                Some(function) if function.kind() == "identifier" => function,
+                _ => return SchemaRefFact::Unknown,
+            };
+            let name = node_text(source, function);
+            if models.contains(name) {
+                SchemaRefFact::Ref {
+                    name: name.to_string(),
+                }
+            } else {
+                SchemaRefFact::Unknown
+            }
+        }
         "dictionary" => {
             let mut properties = BTreeMap::new();
             let mut required = Vec::new();
@@ -1366,7 +1571,7 @@ fn schema_from_py_value(node: Node<'_>, source: &str) -> SchemaRefFact {
                 properties.insert(
                     name.clone(),
                     SchemaPropertyFact {
-                        schema: schema_from_py_value(value, source),
+                        schema: schema_from_py_value(value, source, models),
                         required: true,
                         source_span: SourceSpan::from_node(
                             String::new(),
@@ -1391,10 +1596,17 @@ fn schema_from_py_value(node: Node<'_>, source: &str) -> SchemaRefFact {
                 .find(|child| {
                     matches!(
                         child.kind(),
-                        "dictionary" | "list" | "string" | "integer" | "float" | "true" | "false"
+                        "call"
+                            | "dictionary"
+                            | "list"
+                            | "string"
+                            | "integer"
+                            | "float"
+                            | "true"
+                            | "false"
                     )
                 })
-                .map(|child| schema_from_py_value(child, source))
+                .map(|child| schema_from_py_value(child, source, models))
                 .unwrap_or(SchemaRefFact::Unknown);
             SchemaRefFact::Inline {
                 schema: SchemaFactShape::Array {
@@ -1435,46 +1647,381 @@ fn schema_from_py_value(node: Node<'_>, source: &str) -> SchemaRefFact {
     }
 }
 
-/// Maps a simple variable annotation on a JSON body target to a schema;
-/// unrecognized annotations keep the body schema unknown.
-fn schema_from_annotation(annotation: &str) -> SchemaRefFact {
-    let name = annotation.trim();
-    let shape = if name == "str" {
-        SchemaFactShape::Primitive {
+/// Maps a type annotation node (variable annotation on a JSON body target,
+/// model field, or function return type) to a schema. Unrecognized annotations
+/// keep the schema unknown.
+fn schema_from_type(node: Node<'_>, source: &str, models: &BTreeSet<String>) -> SchemaRefFact {
+    // Annotation contexts wrap the actual type in a `type` node (and generic
+    // arguments arrive wrapped too); unwrap before dispatching.
+    let node = unwrap_type(node);
+    match node.kind() {
+        "identifier" => schema_from_type_name(node_text(source, node), models),
+        "attribute" => {
+            // Qualified names (`models.User`, `typing.Optional`): use the tail.
+            let tail = node.named_child(node.named_child_count().saturating_sub(1) as u32);
+            match tail {
+                Some(tail) => schema_from_type_name(node_text(source, tail), models),
+                None => SchemaRefFact::Unknown,
+            }
+        }
+        "subscript" | "generic_type" => generic_schema(node, source, models),
+        "binary_operator" => {
+            // PEP 604 unions: `str | None`, `User | Item`.
+            let children: Vec<Node> = {
+                let mut out = Vec::new();
+                let mut cursor = node.walk();
+                for child in node.children(&mut cursor) {
+                    if child.is_named() {
+                        out.push(child);
+                    }
+                }
+                out
+            };
+            if children.len() != 2 {
+                return SchemaRefFact::Unknown;
+            }
+            let (left, right) = (children[0], children[1]);
+            let left_none = left.kind() == "none";
+            let right_none = right.kind() == "none";
+            if left_none && right_none {
+                return SchemaRefFact::Unknown;
+            }
+            if left_none || right_none {
+                let inner = if left_none { right } else { left };
+                return SchemaRefFact::Inline {
+                    schema: SchemaFactShape::Nullable {
+                        schema: Box::new(schema_from_type(inner, source, models)),
+                    },
+                };
+            }
+            SchemaRefFact::Inline {
+                schema: SchemaFactShape::AnyOf {
+                    variants: vec![
+                        schema_from_type(left, source, models),
+                        schema_from_type(right, source, models),
+                    ],
+                },
+            }
+        }
+        _ => SchemaRefFact::Unknown,
+    }
+}
+
+fn schema_from_type_name(name: &str, models: &BTreeSet<String>) -> SchemaRefFact {
+    if models.contains(name) {
+        return SchemaRefFact::Ref {
+            name: name.to_string(),
+        };
+    }
+    let shape = match name {
+        "str" => SchemaFactShape::Primitive {
             name: "string".to_string(),
             format: None,
-        }
-    } else if name == "int" {
-        SchemaFactShape::Primitive {
+        },
+        "int" => SchemaFactShape::Primitive {
             name: "integer".to_string(),
             format: None,
-        }
-    } else if name == "float" {
-        SchemaFactShape::Primitive {
+        },
+        "float" => SchemaFactShape::Primitive {
             name: "number".to_string(),
             format: None,
-        }
-    } else if name == "bool" {
-        SchemaFactShape::Primitive {
+        },
+        "bool" => SchemaFactShape::Primitive {
             name: "boolean".to_string(),
             format: None,
-        }
-    } else if name == "bytes" {
-        SchemaFactShape::Primitive {
+        },
+        "bytes" => SchemaFactShape::Primitive {
             name: "string".to_string(),
             format: Some("binary".to_string()),
-        }
-    } else if name.starts_with("dict") {
-        SchemaFactShape::Object {
+        },
+        "dict" | "Dict" | "Mapping" => SchemaFactShape::Object {
             properties: BTreeMap::new(),
             required: Vec::new(),
+        },
+        "list" | "List" | "set" | "Set" | "tuple" | "Tuple" | "Sequence" | "Iterable" => {
+            SchemaFactShape::Array {
+                items: Box::new(SchemaRefFact::Unknown),
+            }
         }
-    } else if name.starts_with("list") {
-        SchemaFactShape::Array {
-            items: Box::new(SchemaRefFact::Unknown),
-        }
-    } else {
-        return SchemaRefFact::Unknown;
+        _ => return SchemaRefFact::Unknown,
     };
     SchemaRefFact::Inline { schema: shape }
+}
+
+/// Parameterized annotations: `list[User]`, `dict[str, int]`, `Optional[X]`,
+/// `Union[A, B]`, `Annotated[X, ...]`.
+fn generic_schema(node: Node<'_>, source: &str, models: &BTreeSet<String>) -> SchemaRefFact {
+    let mut base: Option<String> = None;
+    let mut args: Vec<Node> = Vec::new();
+    let mut cursor = node.walk();
+    for child in node.children(&mut cursor) {
+        if !child.is_named() {
+            continue;
+        }
+        if base.is_none() {
+            base = Some(match child.kind() {
+                "type_parameter" => String::new(),
+                _ => node_text(source, child).to_string(),
+            });
+            if child.kind() == "type_parameter" {
+                let mut tp = child.walk();
+                for inner in child.children(&mut tp) {
+                    if inner.is_named() {
+                        args.push(inner);
+                    }
+                }
+            }
+            continue;
+        }
+        if child.kind() == "type_parameter" {
+            let mut tp = child.walk();
+            for inner in child.children(&mut tp) {
+                if inner.is_named() {
+                    args.push(inner);
+                }
+            }
+        } else {
+            args.push(child);
+        }
+    }
+    let base = base.as_deref().unwrap_or_default();
+    // The base may be a qualified attribute; keep only its tail.
+    let base_tail = base.rsplit('.').next().unwrap_or_default();
+    match base_tail {
+        "list" | "List" | "set" | "Set" | "tuple" | "Tuple" | "Sequence" | "Iterable" => {
+            let items = args
+                .first()
+                .map(|arg| schema_from_type(*arg, source, models))
+                .unwrap_or(SchemaRefFact::Unknown);
+            SchemaRefFact::Inline {
+                schema: SchemaFactShape::Array {
+                    items: Box::new(items),
+                },
+            }
+        }
+        "dict" | "Dict" | "Mapping" => {
+            let additional = args
+                .get(1)
+                .map(|arg| schema_from_type(*arg, source, models))
+                .unwrap_or(SchemaRefFact::Unknown);
+            SchemaRefFact::Inline {
+                schema: SchemaFactShape::Map {
+                    additional_properties: Box::new(additional),
+                },
+            }
+        }
+        "Optional" => {
+            let inner = args
+                .first()
+                .map(|arg| schema_from_type(*arg, source, models))
+                .unwrap_or(SchemaRefFact::Unknown);
+            SchemaRefFact::Inline {
+                schema: SchemaFactShape::Nullable {
+                    schema: Box::new(inner),
+                },
+            }
+        }
+        "Union" => {
+            let variants: Vec<SchemaRefFact> = args
+                .iter()
+                .filter(|arg| arg.kind() != "none")
+                .map(|arg| schema_from_type(*arg, source, models))
+                .collect();
+            let has_none = args.iter().any(|arg| arg.kind() == "none");
+            if has_none && variants.len() == 1 {
+                SchemaRefFact::Inline {
+                    schema: SchemaFactShape::Nullable {
+                        schema: Box::new(
+                            variants
+                                .into_iter()
+                                .next()
+                                .unwrap_or(SchemaRefFact::Unknown),
+                        ),
+                    },
+                }
+            } else if variants.len() >= 2 {
+                SchemaRefFact::Inline {
+                    schema: SchemaFactShape::AnyOf { variants },
+                }
+            } else {
+                variants
+                    .into_iter()
+                    .next()
+                    .unwrap_or(SchemaRefFact::Unknown)
+            }
+        }
+        "Annotated" => args
+            .first()
+            .map(|arg| schema_from_type(*arg, source, models))
+            .unwrap_or(SchemaRefFact::Unknown),
+        _ => schema_from_type_name(base_tail, models),
+    }
+}
+
+fn unwrap_type(node: Node<'_>) -> Node<'_> {
+    if node.kind() == "type" {
+        node.named_child(0).unwrap_or(node)
+    } else {
+        node
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Named models (dataclasses + Pydantic) -> schema facts
+// ---------------------------------------------------------------------------
+
+/// Kind of a model class: `@dataclass`-decorated or Pydantic `BaseModel`
+/// subclass. Returns the extraction reason used for its schema fact.
+fn model_class_reason(class: Node<'_>, source: &str) -> Option<&'static str> {
+    if let Some(superclasses) = class.child_by_field_name("superclasses") {
+        let mut cursor = superclasses.walk();
+        let is_model = superclasses.children(&mut cursor).any(|child| {
+            child.is_named() && {
+                let tail = child.named_child(child.named_child_count().saturating_sub(1) as u32);
+                let name = tail.unwrap_or(child);
+                node_text(source, name) == "BaseModel"
+            }
+        });
+        if is_model {
+            return Some("flask_pydantic_model");
+        }
+    }
+    let parent = class.parent()?;
+    if parent.kind() != "decorated_definition" {
+        return None;
+    }
+    let mut cursor = parent.walk();
+    for child in parent.children(&mut cursor) {
+        if child.kind() != "decorator" {
+            continue;
+        }
+        let Some(expr) = child.named_child(0) else {
+            continue;
+        };
+        let name = match expr.kind() {
+            "identifier" | "attribute" => Some(expr),
+            "call" => expr.child_by_field_name("function"),
+            _ => None,
+        };
+        if let Some(name) = name {
+            let tail = name.named_child(name.named_child_count().saturating_sub(1) as u32);
+            if node_text(source, tail.unwrap_or(name)) == "dataclass" {
+                return Some("flask_dataclass");
+            }
+        }
+    }
+    None
+}
+
+/// Names of every `@dataclass` class and Pydantic `BaseModel` subclass in the
+/// workspace, used to resolve `$ref` targets from field and annotation types.
+fn collect_models(files: &[&ParsedFile]) -> BTreeSet<String> {
+    let mut models = BTreeSet::new();
+    for file in files {
+        let source = &file.source;
+        for_each_node(file, |node| {
+            if node.kind() != "class_definition" {
+                return;
+            }
+            if model_class_reason(node, source).is_none() {
+                return;
+            }
+            if let Some(name) = node
+                .child_by_field_name("name")
+                .filter(|n| n.kind() == "identifier")
+            {
+                models.insert(node_text(source, name).to_string());
+            }
+        });
+    }
+    models
+}
+
+/// Emits one `SchemaFact` per model class defined in `file`.
+fn extract_schemas(
+    file: &ParsedFile,
+    models: &BTreeSet<String>,
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    let source = &file.source;
+    let rel = file.source_file.relative_path.clone();
+    let mut classes: Vec<Node> = Vec::new();
+    for_each_node(file, |node| {
+        if node.kind() == "class_definition" && model_class_reason(node, source).is_some() {
+            classes.push(node);
+        }
+    });
+    classes.sort_by_key(|class| class.start_byte());
+
+    for class in classes {
+        let Some(name) = class.child_by_field_name("name") else {
+            continue;
+        };
+        let Some(body) = class.child_by_field_name("body") else {
+            continue;
+        };
+        let reason = model_class_reason(class, source).unwrap_or("flask_dataclass");
+
+        let mut properties = BTreeMap::<String, SchemaPropertyFact>::new();
+        let mut required: Vec<String> = Vec::new();
+        let mut cursor = body.walk();
+        for statement in body.children(&mut cursor) {
+            // Class fields are annotated assignments, possibly wrapped in an
+            // `expression_statement` when they carry no default value.
+            let statement = match statement.kind() {
+                "assignment" => statement,
+                "expression_statement" => match statement.named_child(0) {
+                    Some(inner) if inner.kind() == "assignment" => inner,
+                    _ => continue,
+                },
+                _ => continue,
+            };
+            let Some(left) = statement.child_by_field_name("left") else {
+                continue;
+            };
+            if left.kind() != "identifier" {
+                continue;
+            }
+            let Some(type_node) = statement.child_by_field_name("type") else {
+                continue;
+            };
+            let field_name = node_text(source, left).to_string();
+            let schema = schema_from_type(unwrap_type(type_node), source, models);
+            // `Optional[...]`/nullable fields are never required, matching the
+            // documented Optional -> not-required rule.
+            let nullable = matches!(
+                &schema,
+                SchemaRefFact::Inline {
+                    schema: SchemaFactShape::Nullable { .. }
+                }
+            );
+            let is_required = !nullable && statement.child_by_field_name("right").is_none();
+            if is_required {
+                required.push(field_name.clone());
+            }
+            properties.insert(
+                field_name,
+                SchemaPropertyFact {
+                    schema,
+                    required: is_required,
+                    source_span: SourceSpan::from_node(rel.clone(), statement, "flask_model_field"),
+                },
+            );
+        }
+
+        facts.push(ExtractionFact::Schema(SchemaFact {
+            schema_version: 1,
+            id: allocator.next_id("schema"),
+            adapter_id: ADAPTER_ID.to_string(),
+            name: node_text(source, name).to_string(),
+            schema: SchemaFactShape::Object {
+                properties,
+                required,
+            },
+            confidence: Confidence::Exact,
+            source_span: SourceSpan::from_node(rel.clone(), class, reason),
+            extraction_reason: reason.to_string(),
+        }));
+    }
 }

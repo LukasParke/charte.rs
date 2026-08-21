@@ -7,15 +7,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1811,
-                "byte_start": 1799,
+                "byte_end": 3987,
+                "byte_start": 3975,
                 "end_column": 62,
-                "end_line": 58,
+                "end_line": 129,
                 "extraction_reason": "jaxrs_record_component",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "formal_parameter",
                 "start_column": 50,
-                "start_line": 58
+                "start_line": 129
               }
             ]
           },
@@ -23,15 +23,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1797,
-                "byte_start": 1786,
+                "byte_end": 3973,
+                "byte_start": 3962,
                 "end_column": 48,
-                "end_line": 58,
+                "end_line": 129,
                 "extraction_reason": "jaxrs_record_component",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "formal_parameter",
                 "start_column": 37,
-                "start_line": 58
+                "start_line": 129
               }
             ]
           }
@@ -44,15 +44,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1820,
-            "byte_start": 1754,
+            "byte_end": 3996,
+            "byte_start": 3930,
             "end_column": 6,
-            "end_line": 59,
+            "end_line": 130,
             "extraction_reason": "jaxrs_record_schema",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "record_declaration",
             "start_column": 5,
-            "start_line": 58
+            "start_line": 129
           }
         ]
       },
@@ -62,15 +62,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1857,
-                "byte_start": 1848,
+                "byte_end": 4033,
+                "byte_start": 4024,
                 "end_column": 36,
-                "end_line": 61,
+                "end_line": 132,
                 "extraction_reason": "jaxrs_record_component",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "formal_parameter",
                 "start_column": 27,
-                "start_line": 61
+                "start_line": 132
               }
             ]
           },
@@ -78,15 +78,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1870,
-                "byte_start": 1859,
+                "byte_end": 4046,
+                "byte_start": 4035,
                 "end_column": 49,
-                "end_line": 61,
+                "end_line": 132,
                 "extraction_reason": "jaxrs_record_component",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "formal_parameter",
                 "start_column": 38,
-                "start_line": 61
+                "start_line": 132
               }
             ]
           }
@@ -99,71 +99,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1879,
-            "byte_start": 1826,
+            "byte_end": 4055,
+            "byte_start": 4002,
             "end_column": 6,
-            "end_line": 62,
+            "end_line": 133,
             "extraction_reason": "jaxrs_record_schema",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "record_declaration",
             "start_column": 5,
-            "start_line": 61
-          }
-        ]
-      },
-      "UserSearch": {
-        "properties": {
-          "limit": {
-            "format": "int32",
-            "type": "integer",
-            "x-charte.rs-provenance": [
-              {
-                "byte_end": 1739,
-                "byte_start": 1705,
-                "end_column": 91,
-                "end_line": 55,
-                "extraction_reason": "jaxrs_record_component",
-                "file": "src/main/java/com/example/api/UserResource.java",
-                "node_kind": "formal_parameter",
-                "start_column": 57,
-                "start_line": 55
-              }
-            ]
-          },
-          "q": {
-            "type": "string",
-            "x-charte.rs-provenance": [
-              {
-                "byte_end": 1703,
-                "byte_start": 1678,
-                "end_column": 55,
-                "end_line": 55,
-                "extraction_reason": "jaxrs_record_component",
-                "file": "src/main/java/com/example/api/UserResource.java",
-                "node_kind": "formal_parameter",
-                "start_column": 30,
-                "start_line": 55
-              }
-            ]
-          }
-        },
-        "required": [
-          "q",
-          "limit"
-        ],
-        "type": "object",
-        "x-charte.rs-confidence": "exact",
-        "x-charte.rs-provenance": [
-          {
-            "byte_end": 1748,
-            "byte_start": 1653,
-            "end_column": 6,
-            "end_line": 56,
-            "extraction_reason": "jaxrs_record_schema",
-            "file": "src/main/java/com/example/api/UserResource.java",
-            "node_kind": "record_declaration",
-            "start_column": 5,
-            "start_line": 55
+            "start_line": 132
           }
         ]
       }
@@ -177,31 +121,122 @@
   "paths": {
     "/users": {
       "get": {
+        "description": "Lists users matching the search criteria. The caller's trace identifier is echoed back as a response header.",
         "operationId": "listUsers",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserSearch"
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 3618,
+                "byte_start": 3584,
+                "end_column": 43,
+                "end_line": 116,
+                "extraction_reason": "jaxrs_query_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 116
               }
-            }
+            ]
           },
-          "required": true,
-          "x-charte.rs-confidence": "exact",
-          "x-charte.rs-provenance": [
-            {
-              "byte_end": 643,
-              "byte_start": 615,
-              "end_column": 59,
-              "end_line": 23,
-              "extraction_reason": "jaxrs_entity_parameter",
-              "file": "src/main/java/com/example/api/UserResource.java",
-              "node_kind": "formal_parameter",
-              "start_column": 31,
-              "start_line": 23
-            }
-          ]
-        },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 3810,
+                "byte_start": 3763,
+                "end_column": 56,
+                "end_line": 122,
+                "extraction_reason": "jaxrs_query_param+default=1",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 122
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 3574,
+                "byte_start": 3549,
+                "end_column": 34,
+                "end_line": 115,
+                "extraction_reason": "jaxrs_query_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 115
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 3915,
+                "byte_start": 3884,
+                "end_column": 60,
+                "end_line": 126,
+                "extraction_reason": "jaxrs_query_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 29,
+                "start_line": 126
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 955,
+                "byte_start": 914,
+                "end_column": 102,
+                "end_line": 32,
+                "extraction_reason": "jaxrs_header_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 61,
+                "start_line": 32
+              }
+            ]
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -219,15 +254,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 780,
-                    "byte_start": 757,
+                    "byte_end": 1049,
+                    "byte_start": 1026,
                     "end_column": 91,
-                    "end_line": 24,
+                    "end_line": 33,
                     "extraction_reason": "jaxrs_response_header",
                     "file": "src/main/java/com/example/api/UserResource.java",
                     "node_kind": "argument_list",
                     "start_column": 68,
-                    "start_line": 24
+                    "start_line": 33
                   }
                 ]
               }
@@ -238,20 +273,44 @@
         "x-charte.rs-handler": "UserResource.listUsers",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 795,
-            "byte_start": 580,
+            "byte_end": 1064,
+            "byte_start": 849,
             "end_column": 6,
-            "end_line": 25,
+            "end_line": 34,
             "extraction_reason": "jaxrs_resource_method",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "method_declaration",
             "start_column": 5,
-            "start_line": 22
+            "start_line": 31
           }
         ]
       },
       "post": {
         "operationId": "createUser",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1214,
+                "byte_start": 1176,
+                "end_column": 97,
+                "end_line": 38,
+                "extraction_reason": "jaxrs_cookie_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 59,
+                "start_line": 38
+              }
+            ]
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -264,15 +323,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 905,
-              "byte_start": 880,
+              "byte_end": 1174,
+              "byte_start": 1149,
               "end_column": 57,
-              "end_line": 29,
+              "end_line": 38,
               "extraction_reason": "jaxrs_entity_parameter",
               "file": "src/main/java/com/example/api/UserResource.java",
               "node_kind": "formal_parameter",
               "start_column": 32,
-              "start_line": 29
+              "start_line": 38
             }
           ]
         },
@@ -293,15 +352,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 1104,
-                    "byte_start": 1082,
+                    "byte_end": 1373,
+                    "byte_start": 1351,
                     "end_column": 42,
-                    "end_line": 32,
+                    "end_line": 41,
                     "extraction_reason": "jaxrs_response_header",
                     "file": "src/main/java/com/example/api/UserResource.java",
                     "node_kind": "argument_list",
                     "start_column": 20,
-                    "start_line": 32
+                    "start_line": 41
                   }
                 ]
               }
@@ -312,15 +371,258 @@
         "x-charte.rs-handler": "UserResource.createUser",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1132,
-            "byte_start": 801,
+            "byte_end": 1401,
+            "byte_start": 1070,
             "end_column": 6,
-            "end_line": 34,
+            "end_line": 43,
             "extraction_reason": "jaxrs_resource_method",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "method_declaration",
             "start_column": 5,
-            "start_line": 27
+            "start_line": 36
+          }
+        ]
+      }
+    },
+    "/users/archived": {
+      "get": {
+        "operationId": "archivedUsers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UserResource.archivedUsers",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 3210,
+            "byte_start": 3056,
+            "end_column": 6,
+            "end_line": 103,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 99
+          }
+        ]
+      }
+    },
+    "/users/export": {
+      "get": {
+        "operationId": "exportUsers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UserResource.exportUsers",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2711,
+            "byte_start": 2537,
+            "end_column": 6,
+            "end_line": 88,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 84
+          }
+        ]
+      }
+    },
+    "/users/legacy": {
+      "get": {
+        "operationId": "legacyUser",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 3455,
+                "byte_start": 3411,
+                "end_column": 75,
+                "end_line": 110,
+                "extraction_reason": "jaxrs_query_param+encoded",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 31,
+                "start_line": 110
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UserResource.legacyUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 3509,
+            "byte_start": 3339,
+            "end_column": 6,
+            "end_line": 112,
+            "extraction_reason": "jaxrs_resource_method+deprecated",
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 107
+          }
+        ]
+      }
+    },
+    "/users/paged": {
+      "get": {
+        "operationId": "pagedUsers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UserResource.pagedUsers",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2983,
+            "byte_start": 2856,
+            "end_column": 6,
+            "end_line": 96,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 92
+          }
+        ]
+      }
+    },
+    "/users/search": {
+      "get": {
+        "operationId": "searchUsers",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2428,
+                "byte_start": 2378,
+                "end_column": 59,
+                "end_line": 79,
+                "extraction_reason": "jaxrs_query_param+default=10",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 79
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2368,
+                "byte_start": 2316,
+                "end_column": 61,
+                "end_line": 78,
+                "extraction_reason": "jaxrs_query_param+default=ada",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 78
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UserResource.searchUsers",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2463,
+            "byte_start": 2244,
+            "end_column": 6,
+            "end_line": 81,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 75
           }
         ]
       }
@@ -339,43 +641,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1647,
-                "byte_start": 1509,
+                "byte_end": 1964,
+                "byte_start": 1826,
                 "end_column": 6,
-                "end_line": 53,
-                "extraction_reason": "path_template_parameter:route-0013:UserResource.deleteUser",
+                "end_line": 63,
+                "extraction_reason": "path_template_parameter:route-0021:UserResource.deleteUser",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "method_declaration",
                 "start_column": 5,
-                "start_line": 49
+                "start_line": 59
+              },
+              {
+                "byte_end": 1910,
+                "byte_start": 1884,
+                "end_column": 58,
+                "end_line": 61,
+                "extraction_reason": "jaxrs_path_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 32,
+                "start_line": 61
               }
             ]
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "string"
-              }
-            }
-          },
-          "required": true,
-          "x-charte.rs-confidence": "exact",
-          "x-charte.rs-provenance": [
-            {
-              "byte_end": 1593,
-              "byte_start": 1567,
-              "end_column": 58,
-              "end_line": 51,
-              "extraction_reason": "jaxrs_entity_parameter",
-              "file": "src/main/java/com/example/api/UserResource.java",
-              "node_kind": "formal_parameter",
-              "start_column": 32,
-              "start_line": 51
-            }
-          ]
-        },
         "responses": {
           "204": {
             "description": ""
@@ -385,19 +674,20 @@
         "x-charte.rs-handler": "UserResource.deleteUser",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1647,
-            "byte_start": 1509,
+            "byte_end": 1964,
+            "byte_start": 1826,
             "end_column": 6,
-            "end_line": 53,
+            "end_line": 63,
             "extraction_reason": "jaxrs_resource_method",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "method_declaration",
             "start_column": 5,
-            "start_line": 49
+            "start_line": 59
           }
         ]
       },
       "get": {
+        "description": "Returns a single user by identifier.",
         "operationId": "getUser",
         "parameters": [
           {
@@ -410,43 +700,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1263,
-                "byte_start": 1138,
+                "byte_end": 1580,
+                "byte_start": 1455,
                 "end_column": 6,
-                "end_line": 40,
-                "extraction_reason": "path_template_parameter:route-0007:UserResource.getUser",
+                "end_line": 50,
+                "extraction_reason": "path_template_parameter:route-0013:UserResource.getUser",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "method_declaration",
                 "start_column": 5,
-                "start_line": 36
+                "start_line": 46
+              },
+              {
+                "byte_end": 1532,
+                "byte_start": 1506,
+                "end_column": 54,
+                "end_line": 48,
+                "extraction_reason": "jaxrs_path_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 28,
+                "start_line": 48
               }
             ]
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "string"
-              }
-            }
-          },
-          "required": true,
-          "x-charte.rs-confidence": "exact",
-          "x-charte.rs-provenance": [
-            {
-              "byte_end": 1215,
-              "byte_start": 1189,
-              "end_column": 54,
-              "end_line": 38,
-              "extraction_reason": "jaxrs_entity_parameter",
-              "file": "src/main/java/com/example/api/UserResource.java",
-              "node_kind": "formal_parameter",
-              "start_column": 28,
-              "start_line": 38
-            }
-          ]
-        },
         "responses": {
           "200": {
             "content": {
@@ -463,15 +740,15 @@
         "x-charte.rs-handler": "UserResource.getUser",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1263,
-            "byte_start": 1138,
+            "byte_end": 1580,
+            "byte_start": 1455,
             "end_column": 6,
-            "end_line": 40,
+            "end_line": 50,
             "extraction_reason": "jaxrs_resource_method",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "method_declaration",
             "start_column": 5,
-            "start_line": 36
+            "start_line": 46
           }
         ]
       },
@@ -488,24 +765,56 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1503,
-                "byte_start": 1269,
+                "byte_end": 1820,
+                "byte_start": 1586,
                 "end_column": 6,
-                "end_line": 47,
-                "extraction_reason": "path_template_parameter:route-0010:UserResource.updateUser",
+                "end_line": 57,
+                "extraction_reason": "path_template_parameter:route-0017:UserResource.updateUser",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "method_declaration",
                 "start_column": 5,
-                "start_line": 42
+                "start_line": 52
+              },
+              {
+                "byte_end": 1720,
+                "byte_start": 1694,
+                "end_column": 58,
+                "end_line": 55,
+                "extraction_reason": "jaxrs_path_param",
+                "file": "src/main/java/com/example/api/UserResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 32,
+                "start_line": 55
               }
             ]
           }
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "application/x-www-form-urlencoded": {
               "schema": {
-                "type": "string"
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "x-charte.rs-provenance": [
+                      {
+                        "byte_end": 1740,
+                        "byte_start": 1722,
+                        "end_column": 78,
+                        "end_line": 55,
+                        "extraction_reason": "jaxrs_form_param",
+                        "file": "src/main/java/com/example/api/UserResource.java",
+                        "node_kind": "annotation",
+                        "start_column": 60,
+                        "start_line": 55
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
               }
             }
           },
@@ -513,15 +822,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1403,
-              "byte_start": 1377,
-              "end_column": 58,
-              "end_line": 45,
-              "extraction_reason": "jaxrs_entity_parameter",
+              "byte_end": 1820,
+              "byte_start": 1586,
+              "end_column": 6,
+              "end_line": 57,
+              "extraction_reason": "jaxrs_form_params",
               "file": "src/main/java/com/example/api/UserResource.java",
-              "node_kind": "formal_parameter",
-              "start_column": 32,
-              "start_line": 45
+              "node_kind": "method_declaration",
+              "start_column": 5,
+              "start_line": 52
             }
           ]
         },
@@ -541,18 +850,39 @@
         "x-charte.rs-handler": "UserResource.updateUser",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1503,
-            "byte_start": 1269,
+            "byte_end": 1820,
+            "byte_start": 1586,
             "end_column": 6,
-            "end_line": 47,
+            "end_line": 57,
             "extraction_reason": "jaxrs_resource_method",
             "file": "src/main/java/com/example/api/UserResource.java",
             "node_kind": "method_declaration",
             "start_column": 5,
-            "start_line": 42
+            "start_line": 52
           }
         ]
       }
     }
-  }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "java/jaxrs",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_JAXRS_DYNAMIC_PATH",
+      "message": "JAX-RS @Path value is not a string literal; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 2173,
+        "byte_start": 2163,
+        "end_column": 21,
+        "end_line": 69,
+        "extraction_reason": "jaxrs_dynamic_path",
+        "file": "src/main/java/com/example/api/UserResource.java",
+        "node_kind": "identifier",
+        "start_column": 11,
+        "start_line": 69
+      }
+    }
+  ]
 }

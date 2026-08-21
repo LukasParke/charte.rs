@@ -14,6 +14,12 @@ These fixtures define the current supported surface for the `typescript/svelteki
 - Responses from `new Response(body)` and `new Response(body, { status, headers })`; body shape is inferred for `JSON.stringify(...)` (`application/json`), string literals, and substitution-free template literals; an explicit literal `Content-Type` header wins over inference.
 - `setHeaders({ ... })` (and destructured `setHeaders(...)`) rendered as response headers on every response of the handler, with literal string values captured.
 - Inline JSON value schemas from object/array/string/number/boolean literals in `json(...)`/`JSON.stringify(...)` arguments.
+- Locally declared `interface` and `type` declarations in route modules become named component schemas (`sveltekit_payload_type` facts): object properties with primitive types, arrays, nested refs to other locally declared types, `Record<string, T>` maps, optional properties (`?`), and unions that strip a single `null`/`undefined` member.
+- Typed payload components: `json(value satisfies T)` / `json(value as T)` type the response payload as a ref to `T`; `(await request.json()) as T` / `satisfies T` type the request JSON body; `JSON.stringify(x as T)` inside `new Response(...)` types that response body; and a `RequestHandler<RouteVars, T>` annotation on an exported handler types every `json(...)` response of that handler that carries no explicit `as`/`satisfies` type.
+- Handler documentation: a `/** ... */` or `///` comment directly above an exported handler declaration is lifted into a `sveltekit_doc_comment` `DescriptionFact` and rendered as the OpenAPI operation `description`; plain `//` remarks are ignored.
+- Payload type annotations naming a type that is not declared in the same module emit `CHARTE_RS_SVELTEKIT_UNKNOWN_TYPE_REF` and fall back to shape inference.
+- `event.locals.*` accesses are deliberately not modeled: no parameter, header, or schema is ever fabricated from them. They surface only through the handler-level `x-charte.rs-provenance` spans already attached to extracted facts.
+- Route groups `(group)` never appear in the URL path, at any nesting depth (locked by both `(dashboard)/settings` and the nested `(marketing)/blog/[slug]`).
 
 ## Known Unsupported Or Partial Cases
 
@@ -21,5 +27,4 @@ These fixtures define the current supported surface for the `typescript/svelteki
 - Response constructions whose status cannot be resolved to a numeric literal (variables, calls, expressions) or whose `new Response(...)` body is too dynamic (opaque identifiers/calls) emit `CHARTE_RS_SVELTEKIT_DYNAMIC_RESPONSE` and the affected response is skipped.
 - Optional segments `[[id]]` are emitted as not-required path parameter facts, but the shared IR re-derives path parameters from the `{id}` template and renders them as required in the final OpenAPI document.
 - Param matchers such as `[page=integer]` are stripped rather than modeled as validation constraints on the parameter schema.
-- TypeScript interfaces/types are not turned into named component schemas; request/response bodies use inline or unknown schemas.
 - Non-literal header values (e.g. `traceID ?? 'missing'`) are listed as headers without concrete values.

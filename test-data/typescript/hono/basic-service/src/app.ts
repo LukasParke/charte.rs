@@ -1,4 +1,8 @@
 import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import { billingApp } from './apps/billing';
+import supportApi from './apps/support';
 
 const app = new Hono();
 const admin = new Hono();
@@ -72,6 +76,14 @@ admin.get('/metrics', (c) => {
   return c.json({ token });
 });
 
+/**
+ * Reports liveness counters for the admin surface.
+ */
+const statusHandler = async (c) => {
+  return c.json({ ok: true });
+};
+admin.get('/status', statusHandler);
+
 app.route('/admin', admin);
 
 const prefixed = new Hono().basePath('/api/v1');
@@ -87,6 +99,99 @@ chained
 app.route('/chained', chained);
 
 new Hono().get('/anon-one', (c) => c.body('anon')).post('/anon-two', (c) => c.body('two'));
+
+// --- Scoped middleware (app.use('/x', mw) applies only under /x) ---
+
+const scopedLogger = async (_c, next) => {
+  await next();
+};
+
+app.use('/scoped', scopedLogger);
+
+app.get('/scoped/thing', (c) => c.text('scoped'));
+
+app.get('/outside', (c) => c.text('outside'));
+
+// --- Named component schemas (interfaces / type aliases) ---
+
+interface UserProfile {
+  bio: string;
+}
+
+interface CreateUser {
+  name: string;
+  email?: string;
+  roles: string[];
+  profile: UserProfile;
+}
+
+type ListQuery = {
+  page: number;
+  limit?: number;
+};
+
+app.post('/typed-users', async (c) => {
+  const body = await c.req.json<CreateUser>();
+  return c.json(body, 201);
+});
+
+app.get('/typed-echo', async (c) => {
+  const payload: CreateUser = { name: 'a', roles: [], profile: { bio: 'b' } };
+  return c.json(payload);
+});
+
+// --- Validator-backed query/param fields ---
+
+const listQuery = z.object({ page: z.string(), limit: z.string().optional() });
+
+app.get('/items', zValidator('query', listQuery), (c) => {
+  const q = c.req.valid('query');
+  return c.json(q);
+});
+
+app.get(
+  '/items/:itemId',
+  zValidator('param', z.object({ itemId: z.string() })),
+  (c) => {
+    const p = c.req.valid('param');
+    return c.json(p);
+  },
+);
+
+// No resolvable validator: `c.req.valid('query')` produces no facts.
+app.get('/unvalidated-query', (c) => {
+  const q = c.req.valid('query');
+  return c.json(q);
+});
+
+// --- Cross-file mounts (apps exported from src/apps/) ---
+
+app.route('/billing', billingApp);
+app.route('/support', supportApi);
+
+// --- Handler doc comments lifted into descriptions ---
+
+/**
+ * Lists every widget known to the service.
+ * Includes soft-deleted records.
+ */
+async function listWidgets(c) {
+  return c.json({ widgets: [] });
+}
+app.get('/widgets', listWidgets);
+
+/** Deletes a widget by id and returns the removed record. */
+async function deleteWidget(c) {
+  return c.json({ id: c.req.param('widgetId') });
+}
+app.delete('/widgets/:widgetId', deleteWidget);
+
+// Refreshes the cached report set.
+// Returns the number of rebuilt reports as plain text.
+function refreshReports(c) {
+  return c.text('refreshed');
+}
+app.post('/reports/refresh', refreshReports);
 
 // --- Unsupported patterns (each must produce a diagnostic) ---
 

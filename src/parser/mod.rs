@@ -41,7 +41,13 @@ pub fn parse_file(source_file: &SourceFile) -> Result<ParsedFile, ParseError> {
     let language = source_file.language;
     let grammar = match language {
         Language::Java => tree_sitter_java::LANGUAGE.into(),
-        Language::TypeScript => tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into(),
+        Language::TypeScript => {
+            if source_file.path.extension().and_then(|ext| ext.to_str()) == Some("tsx") {
+                tree_sitter_typescript::LANGUAGE_TSX.into()
+            } else {
+                tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into()
+            }
+        }
         Language::Python => tree_sitter_python::LANGUAGE.into(),
         Language::Rust => tree_sitter_rust::LANGUAGE.into(),
         Language::Go => {
@@ -106,5 +112,89 @@ fn collect_parse_errors(
     let mut cursor = node.walk();
     for child in node.children(&mut cursor) {
         collect_parse_errors(child, relative_path, code, diagnostics);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::workspace::{Language, SourceFile};
+    use std::fs;
+    use std::path::PathBuf;
+
+    fn source_file(relative: &str, language: Language) -> SourceFile {
+        SourceFile {
+            path: PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(relative),
+            relative_path: relative.to_string(),
+            language,
+        }
+    }
+
+    fn write_temp(relative: &str, contents: &str) -> SourceFile {
+        let path =
+            std::env::temp_dir().join(format!("charte-parse-{}", relative.replace('/', "_")));
+        fs::write(&path, contents).unwrap();
+        SourceFile {
+            path,
+            relative_path: relative.to_string(),
+            language: Language::TypeScript,
+        }
+    }
+
+    #[test]
+    fn valid_typescript_parses_without_diagnostics() {
+        let parsed = parse_file(&source_file(
+            "test-data/typescript/express/basic-service/src/app.ts",
+            Language::TypeScript,
+        ))
+        .unwrap();
+        assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+    }
+
+    #[test]
+    fn syntax_errors_surface_as_diagnostics() {
+        let broken = write_temp("broken.ts", "const x: = {{{;;");
+        let parsed = parse_file(&broken).unwrap();
+        assert!(
+            !parsed.diagnostics.is_empty(),
+            "expected parse-error diagnostics"
+        );
+        let _ = fs::remove_file(broken.path);
+    }
+
+    #[test]
+    fn go_files_reject_generic_parsing() {
+        let error = parse_file(&source_file(
+            "test-data/go/mux/basic-service/main.go",
+            Language::Go,
+        ))
+        .unwrap_err();
+        assert!(matches!(error, ParseError::Unsupported(_)));
+    }
+
+    #[test]
+    fn every_supported_language_parses_its_fixture() {
+        let cases = [
+            (
+                "test-data/python/flask/basic-service/app.py",
+                Language::Python,
+            ),
+            (
+                "test-data/java/jaxrs/basic-service/src/main/java/com/example/api/UserResource.java",
+                Language::Java,
+            ),
+            (
+                "test-data/rust/axum/basic-service/src/main.rs",
+                Language::Rust,
+            ),
+        ];
+        for (relative, language) in cases {
+            let parsed = parse_file(&source_file(relative, language)).unwrap();
+            assert!(
+                parsed.diagnostics.is_empty(),
+                "{relative}: {:?}",
+                parsed.diagnostics
+            );
+        }
     }
 }

@@ -60,6 +60,8 @@ pub enum ExtractionFact {
     RequestBody(RequestBodyFact),
     Response(ResponseFact),
     Schema(SchemaFact),
+    Tag(TagFact),
+    Description(DescriptionFact),
 }
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
@@ -179,6 +181,33 @@ pub struct MiddlewareFact {
     pub middleware: String,
     pub order: usize,
     pub confidence: Confidence,
+    pub source_span: SourceSpan,
+    pub extraction_reason: String,
+}
+
+/// A grouping tag attached to a route (e.g. FastAPI `tags=[...]`, NestJS
+/// `@ApiTags`). Rendered as OpenAPI operation and document tags.
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+pub struct TagFact {
+    pub schema_version: u16,
+    pub id: String,
+    pub adapter_id: String,
+    pub route_id: String,
+    pub name: String,
+    pub confidence: Confidence,
+    pub source_span: SourceSpan,
+    pub extraction_reason: String,
+}
+
+/// Handler documentation lifted into an operation description (doc comments,
+/// JSDoc, docstrings). Rendered as the OpenAPI operation `description`.
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+pub struct DescriptionFact {
+    pub schema_version: u16,
+    pub id: String,
+    pub adapter_id: String,
+    pub route_id: String,
+    pub text: String,
     pub source_span: SourceSpan,
     pub extraction_reason: String,
 }

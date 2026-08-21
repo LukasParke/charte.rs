@@ -7,11 +7,11 @@
     "adapter_id": "typescript/express",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 1218,
-      "byte_end": 1234,
-      "start_line": 46,
+      "byte_start": 561,
+      "byte_end": 577,
+      "start_line": 25,
       "start_column": 9,
-      "end_line": 46,
+      "end_line": 25,
       "end_column": 25,
       "node_kind": "array",
       "extraction_reason": "express_path_array"
@@ -26,11 +26,11 @@
     "adapter_id": "typescript/express",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 1581,
-      "byte_end": 1600,
-      "start_line": 62,
+      "byte_start": 944,
+      "byte_end": 963,
+      "start_line": 38,
       "start_column": 9,
-      "end_line": 62,
+      "end_line": 38,
       "end_column": 28,
       "node_kind": "regex",
       "extraction_reason": "express_regex_route"

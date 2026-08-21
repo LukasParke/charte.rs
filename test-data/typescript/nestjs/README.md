@@ -35,9 +35,23 @@ adapter.
   header (default status `302`).
 - `@Res()`/`@Response()` parameters suppressing inferred response bodies
   (the handler writes the reply manually).
-- Swagger decorators such as `@ApiTags`, `@ApiOperation`, `@ApiResponse`,
-  `@ApiBody`, `@ApiParam`, and `@ApiQuery` are ignored silently; they only
-  carry documentation metadata.
+- `@ApiTags('a', 'b')` on controller classes and methods emits one `TagFact`
+  per route per tag (class-level tags first, method-level tags appended,
+  deduplicated); the renderer turns them into operation and document tags.
+- `@Version('1')` / `@Version('v1')` on controller classes and methods
+  prefixes the composed path with `/v1` (leading `v` normalized); a
+  method-level `@Version` overrides the controller-level one.
+- `@Module({ controllers: [...] })` discovery: controllers registered in a
+  module file are extracted even when their own file does not import
+  `@nestjs/common` directly, via an import map over all scanned TypeScript
+  files (see `src/reports.controller.ts` + `src/app.module.ts`).
+- JSDoc comments attached to a route handler method (`/** ... */` or `//`
+  runs directly above the method and its decorators) are lifted into a
+  `DescriptionFact` and rendered as the OpenAPI operation `description`;
+  markers are stripped and lines are collapsed to a single trimmed line.
+- Swagger decorators such as `@ApiOperation`, `@ApiResponse`, `@ApiBody`,
+  `@ApiParam`, and `@ApiQuery` are ignored silently; they only carry
+  documentation metadata.
 
 ## Known Unsupported Or Partial Cases
 
@@ -52,9 +66,10 @@ adapter.
   unnamed `@Query()`, unnamed `@Headers()`, unnamed `@Param()`, plus raw
   injectables `@Req()`, `@Request()`, `@Session()`, `@Next()`, `@Ip()`, and
   `@HostParam()` — emit `CHARTE_RS_NESTJS_UNSUPPORTED_PARAM_TARGET`.
-- `@Module({ controllers: [...] })` discovery is not modeled; controllers are
-  detected per-file by decorator, which covers single-service layouts.
-- Wildcard routes (`*splat`) and versioned URIs (`@Version()`) are passed
-  through verbatim rather than interpreted.
+- Wildcard route paths (NestJS v11 `*splat`, legacy `*`, or any other
+  `*`-prefixed segment) emit `CHARTE_RS_NESTJS_WILDCARD_ROUTE` and the route
+  is skipped.
+- Dynamic `@Version(...)` values emit `CHARTE_RS_NESTJS_DYNAMIC_PATH` and the
+  affected routes are skipped.
 - Non-DTO class references (types imported from other modules) resolve to
   unknown schemas; only classes visible in scanned files become named schemas.

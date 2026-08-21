@@ -7,11 +7,11 @@
     "adapter_id": "python/flask",
     "source_span": {
       "file": "app.py",
-      "byte_start": 1471,
-      "byte_end": 1485,
-      "start_line": 56,
+      "byte_start": 1716,
+      "byte_end": 1730,
+      "start_line": 64,
       "start_column": 12,
-      "end_line": 56,
+      "end_line": 64,
       "end_column": 26,
       "node_kind": "identifier",
       "extraction_reason": "flask_dynamic_rule"

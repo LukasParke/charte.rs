@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_FASTAPI_DYNAMIC_PATH",
+    "severity": "warning",
+    "message": "FastAPI dynamic (non-literal) route path is not supported; the route was skipped.",
+    "adapter_id": "python/fastapi",
+    "source_span": {
+      "file": "app/main.py",
+      "byte_start": 1941,
+      "byte_end": 1957,
+      "start_line": 70,
+      "start_column": 10,
+      "end_line": 70,
+      "end_column": 26,
+      "node_kind": "string",
+      "extraction_reason": "fastapi_dynamic_route"
+    },
+    "affects_output_validity": false
+  }
+]

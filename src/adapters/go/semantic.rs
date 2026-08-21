@@ -399,25 +399,25 @@ fn normalize_go_type(go_type: &str, current_import_path: &str) -> String {
     if let Some(inner) = trimmed.strip_prefix("[]") {
         return format!("[]{}", normalize_go_type(inner, current_import_path));
     }
-    if let Some(rest) = trimmed.strip_prefix("map[") {
-        if let Some(end) = rest.find(']') {
-            return format!(
-                "map[{}]{}",
-                normalize_go_type(&rest[..end], current_import_path),
-                normalize_go_type(&rest[end + 1..], current_import_path)
-            );
-        }
+    if let Some(rest) = trimmed.strip_prefix("map[")
+        && let Some(end) = rest.find(']')
+    {
+        return format!(
+            "map[{}]{}",
+            normalize_go_type(&rest[..end], current_import_path),
+            normalize_go_type(&rest[end + 1..], current_import_path)
+        );
     }
-    if let Some(rest) = trimmed.strip_prefix(current_import_path) {
-        if let Some(local_name) = rest.strip_prefix('.') {
-            return local_name.to_string();
-        }
+    if let Some(rest) = trimmed.strip_prefix(current_import_path)
+        && let Some(local_name) = rest.strip_prefix('.')
+    {
+        return local_name.to_string();
     }
-    if trimmed.contains('/') {
-        if let Some((path, name)) = trimmed.rsplit_once('.') {
-            let qualifier = path.rsplit('/').next().unwrap_or(path);
-            return format!("{qualifier}.{name}");
-        }
+    if trimmed.contains('/')
+        && let Some((path, name)) = trimmed.rsplit_once('.')
+    {
+        let qualifier = path.rsplit('/').next().unwrap_or(path);
+        return format!("{qualifier}.{name}");
     }
     trimmed.to_string()
 }

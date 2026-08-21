@@ -22,18 +22,33 @@ adapter.
   `Query(...)`, `Header(...)`, `Cookie(...)`, `Body(...)`, `Form(...)`,
   `File(...)` markers set location/required/constraints, including
   `Annotated[Type, Query(...)]` form; defaults make parameters optional.
+  Required (no-default) parameters are extracted as well.
 - Pydantic `BaseModel` request bodies referencing named component schemas;
   model fields with `Optional[...]` render not-required.
 - Responses from `response_model` (primary source), literal dict/list returns
   (low-confidence inline schemas), and `response_class=` media types via the
   response-class table (`JSONResponse` -> `application/json`,
   `PlainTextResponse` -> `text/plain`, ...).
+- `response_model=list[Model]` renders an array-of-`$ref` response;
+  `response_model=Model | None` (and `Optional[Model]`) renders a nullable
+  `$ref` response.
+- Grouping tags: router-level `APIRouter(tags=[...])`, decorator
+  `tags=[...]`, and `include_router(tags=...)` all flow to each route and are
+  emitted as `tag` facts (`fastapi_tags`); the renderer produces operation
+  `tags` and the document-level `tags` array.
+- Handler docstrings: the first string statement of a route handler's body is
+  lifted as a `description` fact (`fastapi_doc_comment`, `inspect.cleandoc`-
+  style dedent) and rendered as the OpenAPI operation `description`; an
+  explicit decorator `description=` takes precedence.
+- Validation constraints from `Field(...)` / `Query(...)` / `Path(...)`
+  metadata map to OpenAPI keywords: `gt/ge/lt/le` ->
+  `exclusiveMinimum`/`minimum`/`exclusiveMaximum`/`maximum`,
+  `min_length/max_length` -> `minLength`/`maxLength`, `regex` -> `pattern`.
 
 ## Known Unsupported Or Partial Cases
 
 - Dynamic path expressions (`f"/x/{var}"`, variables) are skipped with
-  `CHARTE_RS_FASTAPI_DYNAMIC_PATH`.
+  `CHARTE_RS_FASTAPI_DYNAMIC_PATH`; exercised by the negative case in
+  `basic-service`.
 - `Depends(...)` dependencies are skipped silently (no request-body impact);
   documented as out of scope.
-- Validation constraints from `Field(...)` are recorded as constraint evidence
-  but only partially mapped to OpenAPI keywords.

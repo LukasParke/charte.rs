@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_JAXRS_DYNAMIC_PATH",
+    "severity": "warning",
+    "message": "JAX-RS @Path value is not a string literal; the route was skipped.",
+    "adapter_id": "java/jaxrs",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 2163,
+      "byte_end": 2173,
+      "start_line": 69,
+      "start_column": 11,
+      "end_line": 69,
+      "end_column": 21,
+      "node_kind": "identifier",
+      "extraction_reason": "jaxrs_dynamic_path"
+    },
+    "affects_output_validity": false
+  }
+]
