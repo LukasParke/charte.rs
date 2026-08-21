@@ -1575,12 +1575,20 @@ fn extract_request_body(
         && function.source.contains(".Body")
         && !function.source.contains("json.Unmarshal(")
     {
-        context.diagnostics.push(Diagnostic::warning(
-            "CHARTE_RS_GO_MUX_AMBIGUOUS_BODY_READER",
-            "handler reads request body bytes but does not unmarshal into a resolvable type",
-            Some(ADAPTER_ID.to_string()),
-            Some(function.source_span.clone()),
-        ));
+        push_request_body(
+            context,
+            route,
+            function,
+            "application/octet-stream".to_string(),
+            SchemaRefFact::Inline {
+                schema: SchemaFactShape::Primitive {
+                    name: "string".to_string(),
+                    format: Some("binary".to_string()),
+                },
+            },
+            true,
+            "go_raw_body_read",
+        );
     }
 }
 

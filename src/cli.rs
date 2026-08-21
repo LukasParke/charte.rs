@@ -4,10 +4,11 @@ use clap::{Parser, Subcommand};
 
 use crate::{
     CharteRsError,
-    config::{GenerateOptions, GeneratedSourcePolicy, GoAnalyzerMode, ResolverMode},
-    generate_with_options, to_pretty_json,
+    config::{GenerateOptions, GeneratedSourcePolicy, GoAnalyzerMode, OutputFormat, ResolverMode},
+    generate_with_options,
+    render::yaml::to_yaml_string,
+    to_pretty_json,
 };
-
 #[derive(Debug, Parser)]
 #[command(name = "charte.rs", bin_name = "charte.rs")]
 #[command(about = "Generate OpenAPI from source code")]
@@ -42,6 +43,8 @@ struct GenerateArgs {
     go_build_tags: Vec<String>,
     #[arg(long, value_enum, default_value_t = GeneratedSourcePolicy::Include)]
     generated_source_policy: GeneratedSourcePolicy,
+    #[arg(long, value_enum, default_value_t = OutputFormat::Json)]
+    format: OutputFormat,
 }
 
 pub fn run() -> Result<(), CharteRsError> {
@@ -65,7 +68,12 @@ fn generate_command(args: GenerateArgs) -> Result<(), CharteRsError> {
         },
     )?;
 
-    fs::write(args.output, to_pretty_json(&result.openapi)?)?;
+    let body = match args.format {
+        OutputFormat::Json => to_pretty_json(&result.openapi)?,
+        OutputFormat::Yaml => to_yaml_string(&result.openapi),
+    };
+
+    fs::write(args.output, body)?;
 
     if let Some(path) = args.facts_output {
         fs::write(path, to_pretty_json(&result.facts)?)?;

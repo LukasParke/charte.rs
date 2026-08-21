@@ -30,10 +30,14 @@ pub enum WorkspaceError {
     Walk(#[from] ignore::Error),
 }
 
-#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Language {
     Go,
+    Java,
+    TypeScript,
+    Python,
+    Rust,
 }
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
@@ -59,7 +63,10 @@ pub enum ManifestKind {
     GoWork,
     GradleBuild,
     MavenPom,
+    NpmPackageJson,
     NpmPackageLock,
+    PythonPyproject,
+    PythonRequirements,
     PythonUvLock,
 }
 
@@ -103,15 +110,18 @@ pub fn discover_workspace(
             });
         }
 
-        if path.extension().and_then(|ext| ext.to_str()) == Some("go")
-            && should_include_go_file(path, options)
-        {
-            source_files.push(SourceFile {
-                path: path.to_path_buf(),
-                relative_path: relative_path(root, path),
-                language: Language::Go,
-            });
+        let Some(language) = language_for_path(path) else {
+            continue;
+        };
+        if language == Language::Go && !should_include_go_file(path, options) {
+            continue;
         }
+
+        source_files.push(SourceFile {
+            path: path.to_path_buf(),
+            relative_path: relative_path(root, path),
+            language,
+        });
     }
 
     source_files.sort();
@@ -277,6 +287,21 @@ fn is_known_goarch(value: &str) -> bool {
     )
 }
 
+fn language_for_path(path: &Path) -> Option<Language> {
+    let file_name = path.file_name()?.to_str()?;
+    if file_name.ends_with(".d.ts") {
+        return None;
+    }
+    match path.extension().and_then(|ext| ext.to_str())? {
+        "go" => Some(Language::Go),
+        "ts" => Some(Language::TypeScript),
+        "py" => Some(Language::Python),
+        "java" => Some(Language::Java),
+        "rs" => Some(Language::Rust),
+        _ => None,
+    }
+}
+
 fn manifest_kind(path: &Path) -> Option<ManifestKind> {
     match path.file_name().and_then(|name| name.to_str()) {
         Some("Cargo.lock") => Some(ManifestKind::CargoLock),
@@ -286,7 +311,10 @@ fn manifest_kind(path: &Path) -> Option<ManifestKind> {
         Some("go.work") => Some(ManifestKind::GoWork),
         Some("build.gradle") | Some("build.gradle.kts") => Some(ManifestKind::GradleBuild),
         Some("pom.xml") => Some(ManifestKind::MavenPom),
+        Some("package.json") => Some(ManifestKind::NpmPackageJson),
         Some("package-lock.json") => Some(ManifestKind::NpmPackageLock),
+        Some("pyproject.toml") => Some(ManifestKind::PythonPyproject),
+        Some("requirements.txt") => Some(ManifestKind::PythonRequirements),
         Some("uv.lock") => Some(ManifestKind::PythonUvLock),
         _ => None,
     }

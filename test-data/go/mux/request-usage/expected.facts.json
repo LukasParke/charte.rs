@@ -10,11 +10,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 238,
-      "byte_end": 293,
-      "start_line": 20,
+      "byte_start": 244,
+      "byte_end": 299,
+      "start_line": 21,
       "start_column": 2,
-      "end_line": 20,
+      "end_line": 21,
       "end_column": 57,
       "node_kind": "expression_statement",
       "extraction_reason": "mux_handle_func_route"
@@ -27,16 +27,38 @@
     "id": "route-0002",
     "adapter_id": "go/mux",
     "method": "POST",
+    "path": "/widgets/raw",
+    "handler": "importWidget",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 301,
+      "byte_end": 359,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 60,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_handle_func_route"
+    },
+    "extraction_reason": "mux_handle_func_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/mux",
+    "method": "POST",
     "path": "/widgets",
     "handler": "createWidget",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 295,
-      "byte_end": 349,
-      "start_line": 21,
+      "byte_start": 361,
+      "byte_end": 415,
+      "start_line": 23,
       "start_column": 2,
-      "end_line": 21,
+      "end_line": 23,
       "end_column": 56,
       "node_kind": "expression_statement",
       "extraction_reason": "mux_handle_func_route"
@@ -46,18 +68,18 @@
   {
     "kind": "handler",
     "schema_version": 1,
-    "id": "handler-0005",
+    "id": "handler-0006",
     "adapter_id": "go/mux",
     "handler": "getWidget",
     "package": "main",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 386,
-      "byte_end": 663,
-      "start_line": 25,
+      "byte_start": 452,
+      "byte_end": 729,
+      "start_line": 27,
       "start_column": 1,
-      "end_line": 32,
+      "end_line": 34,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
@@ -67,18 +89,39 @@
   {
     "kind": "handler",
     "schema_version": 1,
-    "id": "handler-0012",
+    "id": "handler-0013",
+    "adapter_id": "go/mux",
+    "handler": "importWidget",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 958,
+      "byte_end": 1229,
+      "start_line": 42,
+      "start_column": 1,
+      "end_line": 50,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0018",
     "adapter_id": "go/mux",
     "handler": "createWidget",
     "package": "main",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 665,
-      "byte_end": 891,
-      "start_line": 34,
+      "byte_start": 731,
+      "byte_end": 957,
+      "start_line": 36,
       "start_column": 1,
-      "end_line": 39,
+      "end_line": 41,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
@@ -88,7 +131,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0006",
+    "id": "parameter-0007",
     "adapter_id": "go/mux",
     "route_id": "route-0001",
     "handler": "getWidget",
@@ -107,11 +150,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 238,
-      "byte_end": 293,
-      "start_line": 20,
+      "byte_start": 244,
+      "byte_end": 299,
+      "start_line": 21,
       "start_column": 2,
-      "end_line": 20,
+      "end_line": 21,
       "end_column": 57,
       "node_kind": "expression_statement",
       "extraction_reason": "mux_path_template_parameter"
@@ -121,7 +164,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0007",
+    "id": "parameter-0008",
     "adapter_id": "go/mux",
     "route_id": "route-0001",
     "handler": "getWidget",
@@ -140,11 +183,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 386,
-      "byte_end": 663,
-      "start_line": 25,
+      "byte_start": 452,
+      "byte_end": 729,
+      "start_line": 27,
       "start_column": 1,
-      "end_line": 32,
+      "end_line": 34,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_query_parameter_usage"
@@ -154,7 +197,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0008",
+    "id": "parameter-0009",
     "adapter_id": "go/mux",
     "route_id": "route-0001",
     "handler": "getWidget",
@@ -173,11 +216,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 386,
-      "byte_end": 663,
-      "start_line": 25,
+      "byte_start": 452,
+      "byte_end": 729,
+      "start_line": 27,
       "start_column": 1,
-      "end_line": 32,
+      "end_line": 34,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_header_parameter_usage"
@@ -187,7 +230,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0009",
+    "id": "parameter-0010",
     "adapter_id": "go/mux",
     "route_id": "route-0001",
     "handler": "getWidget",
@@ -206,11 +249,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 386,
-      "byte_end": 663,
-      "start_line": 25,
+      "byte_start": 452,
+      "byte_end": 729,
+      "start_line": 27,
       "start_column": 1,
-      "end_line": 32,
+      "end_line": 34,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_cookie_parameter_usage"
@@ -220,7 +263,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0010",
+    "id": "parameter-0011",
     "adapter_id": "go/mux",
     "route_id": "route-0001",
     "handler": "getWidget",
@@ -239,11 +282,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 386,
-      "byte_end": 663,
-      "start_line": 25,
+      "byte_start": 452,
+      "byte_end": 729,
+      "start_line": 27,
       "start_column": 1,
-      "end_line": 32,
+      "end_line": 34,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_mux_vars_parameter_usage"
@@ -253,9 +296,41 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0013",
+    "id": "request-body-0014",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
+    "handler": "importWidget",
+    "media_type": "application/octet-stream",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": "binary"
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 958,
+      "byte_end": 1229,
+      "start_line": 42,
+      "start_column": 1,
+      "end_line": 50,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_raw_body_read"
+    },
+    "extraction_reason": "go_raw_body_read"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0019",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
     "handler": "createWidget",
     "media_type": "application/json",
     "schema": {
@@ -267,11 +342,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 665,
-      "byte_end": 891,
-      "start_line": 34,
+      "byte_start": 731,
+      "byte_end": 957,
+      "start_line": 36,
       "start_column": 1,
-      "end_line": 39,
+      "end_line": 41,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_json_decode_request_body"
@@ -281,7 +356,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0011",
+    "id": "response-0012",
     "adapter_id": "go/mux",
     "route_id": "route-0001",
     "handler": "getWidget",
@@ -297,11 +372,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 386,
-      "byte_end": 663,
-      "start_line": 25,
+      "byte_start": 452,
+      "byte_end": 729,
+      "start_line": 27,
       "start_column": 1,
-      "end_line": 32,
+      "end_line": 34,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_json_encode_response"
@@ -311,23 +386,23 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0014",
+    "id": "response-0015",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
-    "handler": "createWidget",
-    "status": "201",
-    "description": "Created",
+    "handler": "importWidget",
+    "status": "202",
+    "description": "Accepted",
     "media_type": null,
     "schema": "unknown",
     "headers": [],
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 665,
-      "byte_end": 891,
-      "start_line": 34,
+      "byte_start": 958,
+      "byte_end": 1229,
+      "start_line": 42,
       "start_column": 1,
-      "end_line": 39,
+      "end_line": 50,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_write_header_response"
@@ -337,9 +412,99 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0015",
+    "id": "response-0016",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
+    "handler": "importWidget",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 958,
+      "byte_end": 1229,
+      "start_line": 42,
+      "start_column": 1,
+      "end_line": 50,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_http_error_response"
+    },
+    "extraction_reason": "go_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0017",
+    "adapter_id": "go/mux",
+    "route_id": "route-0002",
+    "handler": "importWidget",
+    "status": "202",
+    "description": "Accepted",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "WidgetResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 958,
+      "byte_end": 1229,
+      "start_line": 42,
+      "start_column": 1,
+      "end_line": 50,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_json_encode_response"
+    },
+    "extraction_reason": "go_json_encode_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0020",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
+    "handler": "createWidget",
+    "status": "201",
+    "description": "Created",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 731,
+      "byte_end": 957,
+      "start_line": 36,
+      "start_column": 1,
+      "end_line": 41,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_write_header_response"
+    },
+    "extraction_reason": "go_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0021",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
     "handler": "createWidget",
     "status": "201",
     "description": "Created",
@@ -353,11 +518,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 665,
-      "byte_end": 891,
-      "start_line": 34,
+      "byte_start": 731,
+      "byte_end": 957,
+      "start_line": 36,
       "start_column": 1,
-      "end_line": 39,
+      "end_line": 41,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_json_encode_response"
@@ -367,7 +532,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0003",
+    "id": "schema-0004",
     "adapter_id": "go/mux",
     "name": "CreateWidgetRequest",
     "schema": {
@@ -386,11 +551,11 @@
           "required": true,
           "source_span": {
             "file": "main.go",
-            "byte_start": 87,
-            "byte_end": 144,
-            "start_line": 10,
+            "byte_start": 93,
+            "byte_end": 150,
+            "start_line": 11,
             "start_column": 6,
-            "end_line": 12,
+            "end_line": 13,
             "end_column": 2,
             "node_kind": "type_spec",
             "extraction_reason": "go_struct_field"
@@ -404,11 +569,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 87,
-      "byte_end": 144,
-      "start_line": 10,
+      "byte_start": 93,
+      "byte_end": 150,
+      "start_line": 11,
       "start_column": 6,
-      "end_line": 12,
+      "end_line": 13,
       "end_column": 2,
       "node_kind": "type_spec",
       "extraction_reason": "go_type_declaration"
@@ -418,7 +583,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0004",
+    "id": "schema-0005",
     "adapter_id": "go/mux",
     "name": "WidgetResponse",
     "schema": {
@@ -437,11 +602,11 @@
           "required": true,
           "source_span": {
             "file": "main.go",
-            "byte_start": 151,
-            "byte_end": 199,
-            "start_line": 14,
+            "byte_start": 157,
+            "byte_end": 205,
+            "start_line": 15,
             "start_column": 6,
-            "end_line": 16,
+            "end_line": 17,
             "end_column": 2,
             "node_kind": "type_spec",
             "extraction_reason": "go_struct_field"
@@ -455,11 +620,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 151,
-      "byte_end": 199,
-      "start_line": 14,
+      "byte_start": 157,
+      "byte_end": 205,
+      "start_line": 15,
       "start_column": 6,
-      "end_line": 16,
+      "end_line": 17,
       "end_column": 2,
       "node_kind": "type_spec",
       "extraction_reason": "go_type_declaration"

@@ -1,0 +1,391 @@
+{
+  "components": {
+    "schemas": {
+      "UserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 346,
+                "byte_start": 339,
+                "end_column": 12,
+                "end_line": 14,
+                "extraction_reason": "pydantic_model_field",
+                "file": "app/main.py",
+                "node_kind": "assignment",
+                "start_column": 5,
+                "start_line": 14
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 360,
+                "byte_start": 351,
+                "end_column": 14,
+                "end_line": 15,
+                "extraction_reason": "pydantic_model_field",
+                "file": "app/main.py",
+                "node_kind": "assignment",
+                "start_column": 5,
+                "start_line": 15
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 360,
+            "byte_start": 304,
+            "end_column": 14,
+            "end_line": 15,
+            "extraction_reason": "pydantic_base_model",
+            "file": "app/main.py",
+            "node_kind": "class_definition",
+            "start_column": 1,
+            "start_line": 13
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/": {
+      "get": {
+        "operationId": "list_users",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 754,
+                "byte_start": 707,
+                "end_column": 52,
+                "end_line": 32,
+                "extraction_reason": "fastapi_query_parameter",
+                "file": "app/main.py",
+                "node_kind": "typed_default_parameter",
+                "start_column": 5,
+                "start_line": 32
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 807,
+                "byte_start": 760,
+                "end_column": 52,
+                "end_line": 33,
+                "extraction_reason": "fastapi_query_parameter",
+                "file": "app/main.py",
+                "node_kind": "typed_default_parameter",
+                "start_column": 5,
+                "start_line": 33
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "list_users",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 680,
+            "byte_start": 608,
+            "end_column": 74,
+            "end_line": 30,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 30
+          }
+        ]
+      },
+      "post": {
+        "operationId": "create_user",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "create_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 949,
+            "byte_start": 887,
+            "end_column": 64,
+            "end_line": 38,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 38
+          }
+        ]
+      }
+    },
+    "/api/v1/{user_id}": {
+      "delete": {
+        "operationId": "delete_user",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1416,
+                "byte_start": 1355,
+                "end_column": 63,
+                "end_line": 52,
+                "extraction_reason": "path_template_parameter:route-0012:delete_user",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 2,
+                "start_line": 52
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "delete_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1416,
+            "byte_start": 1355,
+            "end_column": 63,
+            "end_line": 52,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 52
+          }
+        ]
+      },
+      "put": {
+        "operationId": "update_user",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1265,
+                "byte_start": 1219,
+                "end_column": 51,
+                "end_line": 47,
+                "extraction_reason": "fastapi_query_parameter",
+                "file": "app/main.py",
+                "node_kind": "typed_default_parameter",
+                "start_column": 5,
+                "start_line": 47
+              }
+            ]
+          },
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1106,
+                "byte_start": 1053,
+                "end_column": 55,
+                "end_line": 43,
+                "extraction_reason": "path_template_parameter:route-0009:update_user",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 2,
+                "start_line": 43
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "update_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1106,
+            "byte_start": 1053,
+            "end_column": 55,
+            "end_line": 43,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 43
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "health",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1638,
+            "byte_start": 1586,
+            "end_column": 54,
+            "end_line": 61,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 61
+          }
+        ]
+      }
+    },
+    "/raw-response": {
+      "get": {
+        "operationId": "raw_response",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "\"ok\"": {
+                      "type": "boolean",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1765,
+                          "byte_start": 1753,
+                          "end_column": 37,
+                          "end_line": 68,
+                          "extraction_reason": "literal_property",
+                          "file": "",
+                          "node_kind": "dictionary",
+                          "start_column": 25,
+                          "start_line": 68
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "\"ok\""
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "raw_response",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1702,
+            "byte_start": 1678,
+            "end_column": 26,
+            "end_line": 66,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 66
+          }
+        ]
+      }
+    }
+  }
+}

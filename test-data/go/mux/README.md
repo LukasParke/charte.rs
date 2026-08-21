@@ -18,6 +18,7 @@ These fixtures define the current supported surface for the `go/mux` adapter.
 - Typed parameter inference from obvious `strconv` conversion calls.
 - JSON request bodies from `json.NewDecoder(r.Body).Decode(&target)`, `json.NewDecoder(r.Body).Decode(target)`, and `json.Unmarshal(..., &target)` when the target variable type is locally resolvable, including pointer variables initialized with typed composite literals.
 - Form and multipart request bodies from `FormValue`, `PostFormValue`, `ParseForm`, `ParseMultipartForm`, and `FormFile`.
+- Raw request bodies from `io.ReadAll(r.Body)` as `application/octet-stream` binary schemas when no JSON unmarshal follows.
 - Response statuses from `w.WriteHeader`, `http.Error`, and `http.Redirect`.
 - JSON responses from `json.NewEncoder(w).Encode(value)`, `json.Marshal(value)` plus `w.Write(bytes)`, and framework helpers shaped like `WriteJSON(ctx, w, value)` when the value type is locally resolvable.
 - Framework error helpers shaped like `BadRequest(...)`, `Unauthorized(...)`, `Forbidden(...)`, `InternalServerError(...)`, and `ServiceUnavailable(...)` as status-bearing JSON responses.

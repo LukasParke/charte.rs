@@ -1,0 +1,21 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_CHI_DYNAMIC_PATH",
+    "severity": "warning",
+    "message": "route path expression could not be resolved to a stable literal path",
+    "adapter_id": "go/chi",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1184,
+      "byte_end": 1209,
+      "start_line": 56,
+      "start_column": 2,
+      "end_line": 56,
+      "end_column": 27,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_dynamic_path"
+    },
+    "affects_output_validity": false
+  }
+]

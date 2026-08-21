@@ -11,17 +11,19 @@ pub mod workspace;
 use std::path::Path;
 
 use adapters::go::{
-    index::GoIndex, mux::MuxAdapter, resolver::GoModuleGraph, semantic::GoSemanticIndex,
+    chi::ChiAdapter, index::GoIndex, mux::MuxAdapter, resolver::GoModuleGraph,
+    semantic::GoSemanticIndex,
 };
+use adapters::{AdapterContext, framework_adapters};
 use config::{GenerateOptions, GoAnalyzerMode};
 use diagnostics::Diagnostic;
 use facts::ExtractionFact;
 use ir::ApiDocument;
-use parser::go::parse_go_file;
+use parser::{go::parse_go_file, parse_file};
 use render::openapi::render_openapi;
 use serde_json::Value;
 use thiserror::Error;
-use workspace::discover_workspace;
+use workspace::{Language, discover_workspace};
 
 #[derive(Debug, Error)]
 pub enum CharteRsError {
@@ -29,6 +31,8 @@ pub enum CharteRsError {
     Workspace(#[from] workspace::WorkspaceError),
     #[error("go parsing failed: {0}")]
     Parse(#[from] parser::go::GoParseError),
+    #[error("parsing failed: {0}")]
+    GenericParse(#[from] parser::ParseError),
     #[error("rendering failed: {0}")]
     Render(#[from] render::RenderError),
     #[error("io failed: {0}")]
@@ -54,13 +58,14 @@ pub fn generate_with_options(
     options: GenerateOptions,
 ) -> Result<GenerationResult, CharteRsError> {
     let workspace = discover_workspace(repo_root.as_ref(), &options)?;
-    let adapter = MuxAdapter::default();
     let mut facts = Vec::new();
     let mut diagnostics = Vec::new();
-    let mut parsed_go_files = Vec::new();
 
+    // Go path: parse Go files, build the module graph + index (+ semantic), then run
+    // the Go framework adapters (mux, chi) gated on detected framework usage.
+    let mut parsed_go_files = Vec::new();
     for source_file in &workspace.source_files {
-        if source_file.language != workspace::Language::Go {
+        if source_file.language != Language::Go {
             continue;
         }
 
@@ -69,28 +74,66 @@ pub fn generate_with_options(
         parsed_go_files.push(parsed);
     }
 
-    let module_graph = GoModuleGraph::build(repo_root.as_ref(), &options, &mut diagnostics);
-    let mut go_index = GoIndex::build(
-        repo_root.as_ref(),
-        &parsed_go_files,
-        &options,
-        &module_graph,
-    );
-    if matches!(
-        options.go_analyzer_mode,
-        GoAnalyzerMode::Semantic | GoAnalyzerMode::SemanticShadow
-    ) {
-        if let Some(semantic_index) = GoSemanticIndex::load(repo_root.as_ref(), &options) {
-            if matches!(options.go_analyzer_mode, GoAnalyzerMode::Semantic) {
+    if !parsed_go_files.is_empty() {
+        let module_graph = GoModuleGraph::build(repo_root.as_ref(), &options, &mut diagnostics);
+        let mut go_index = GoIndex::build(
+            repo_root.as_ref(),
+            &parsed_go_files,
+            &options,
+            &module_graph,
+        );
+        if options.go_analyzer_mode == GoAnalyzerMode::Semantic {
+            if let Some(semantic_index) = GoSemanticIndex::load(repo_root.as_ref(), &options) {
                 semantic_index.merge_schema_types_into(&mut go_index.packages);
                 go_index.refresh_schema_names();
                 diagnostics.extend(semantic_index.diagnostics.clone());
             }
         }
+
+        let uses_mux = parsed_go_files
+            .iter()
+            .any(|f| f.source.contains("gorilla/mux"));
+        let uses_chi = parsed_go_files
+            .iter()
+            .any(|f| f.source.contains("go-chi/chi"));
+
+        if uses_mux {
+            let adapter = MuxAdapter::default();
+            for parsed in &parsed_go_files {
+                adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
+            }
+        }
+        if uses_chi {
+            let adapter = ChiAdapter::default();
+            for parsed in &parsed_go_files {
+                adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
+            }
+        }
     }
 
-    for parsed in &parsed_go_files {
-        adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
+    // Non-Go path: parse the remaining files and run the framework adapters that match.
+    let mut parsed_other_files = Vec::new();
+    for source_file in &workspace.source_files {
+        if source_file.language == Language::Go {
+            continue;
+        }
+
+        let parsed = parse_file(source_file)?;
+        diagnostics.extend(parsed.diagnostics.clone());
+        parsed_other_files.push(parsed);
+    }
+
+    if !parsed_other_files.is_empty() {
+        let context = AdapterContext {
+            workspace: &workspace,
+            options: &options,
+            parsed_files: &parsed_other_files,
+        };
+        for adapter in framework_adapters() {
+            if adapter.matches(&context) {
+                adapter.extract(&context, &mut facts, &mut diagnostics);
+            }
+        }
     }
 
     facts.sort();

@@ -1,34 +1,51 @@
 import {
+  All,
   Body,
   Controller,
   Delete,
   Get,
+  Head,
   Header,
   Headers,
   HttpCode,
+  Options,
   Param,
+  Patch,
   Post,
   Put,
   Query,
   Redirect,
+  Res,
   UploadedFile,
 } from '@nestjs/common';
+
+class AddressDto {
+  street!: string;
+  city!: string;
+}
 
 class CreateUserDto {
   name!: string;
   email!: string;
+  age?: number;
+  tags!: string[];
+  address!: AddressDto;
 }
 
 class UserDto {
   id!: string;
   name!: string;
+  address?: AddressDto;
 }
 
 @Controller('users')
 export class UsersController {
   @Get()
   @Header('X-Fixture', 'nestjs')
-  listUsers(@Query('limit') limit: string, @Headers('x-trace-id') traceId: string): UserDto[] {
+  listUsers(
+    @Query('limit') limit: string,
+    @Headers('x-trace-id') traceId: string,
+  ): UserDto[] {
     return [{ id: traceId, name: `limit=${limit}` }];
   }
 
@@ -38,14 +55,22 @@ export class UsersController {
     return { id: 'u_123', name: body.name };
   }
 
+  @Patch(':id')
+  renameUser(@Param('id') id: string, @Body('name') name: string): UserDto {
+    return { id, name };
+  }
+
   @Get(':id')
   getUser(@Param('id') id: string): UserDto {
     return { id, name: 'Ada' };
   }
 
   @Put(':id/avatar')
-  uploadAvatar(@Param('id') id: string, @UploadedFile() file: unknown): UserDto {
-    return { id, name: String(file) };
+  uploadAvatar(
+    @Param('id') id: string,
+    @UploadedFile() avatar: unknown,
+  ): UserDto {
+    return { id, name: String(avatar) };
   }
 
   @Delete(':id')
@@ -54,9 +79,30 @@ export class UsersController {
     void id;
   }
 
+  @Options('probe')
+  probeOptions(): void {}
+
+  @Head('meta/:id')
+  headUser(@Param('id') id: string): void {
+    void id;
+  }
+
+  @All('search')
+  searchEverywhere(@Query('q') q: string): UserDto[] {
+    return [];
+  }
+
   @Get(':id/legacy')
-  @Redirect('/users', 302)
+  @Redirect('/users', 301)
   legacyUser(@Param('id') id: string): void {
     void id;
   }
+
+  @Get('raw')
+  rawResponse(@Res() response: unknown): void {
+    void response;
+  }
+
+  @Get(`v${1}/dyn`)
+  dynamicVersion(): void {}
 }

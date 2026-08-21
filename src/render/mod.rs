@@ -1,4 +1,5 @@
 pub mod openapi;
+pub mod yaml;
 
 use thiserror::Error;
 

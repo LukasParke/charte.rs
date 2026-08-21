@@ -2,6 +2,9 @@ from flask import Blueprint, Flask, Response, abort, jsonify, make_response, red
 
 app = Flask(__name__)
 api = Blueprint("api", __name__, url_prefix="/api/v1")
+admin = Blueprint("admin", __name__, url_prefix="/admin")
+
+DYNAMIC_PREFIX = "/dynamic"
 
 
 @app.route("/health")
@@ -50,5 +53,24 @@ def legacy():
     return redirect("/api/v1/users", code=302)
 
 
+@app.route(DYNAMIC_PREFIX)
+def dynamic_route():
+    return "", 204
+
+
+@api.route("/search", methods=["POST"])
+def search():
+    payload: dict = request.json
+    limit = request.args["limit"]
+    name = request.form.get("name")
+    return jsonify({"query": payload, "limit": limit, "name": name})
+
+
+@admin.route("/stats")
+def admin_stats():
+    return jsonify({"users": 42})
+
+
 app.add_url_rule("/status", "status", health, methods=["GET"])
 app.register_blueprint(api)
+app.register_blueprint(admin, url_prefix="/manage")

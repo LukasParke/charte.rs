@@ -1,0 +1,1364 @@
+{
+  "components": {
+    "schemas": {
+      "AddressDto": {
+        "properties": {
+          "city": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 263,
+                "byte_start": 250,
+                "end_column": 16,
+                "end_line": 24,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 24
+              }
+            ]
+          },
+          "street": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 246,
+                "byte_start": 231,
+                "end_column": 18,
+                "end_line": 23,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 23
+              }
+            ]
+          }
+        },
+        "required": [
+          "street",
+          "city"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 266,
+            "byte_start": 210,
+            "end_column": 2,
+            "end_line": 25,
+            "extraction_reason": "nestjs_dto_class",
+            "file": "src/users.controller.ts",
+            "node_kind": "class_declaration",
+            "start_column": 1,
+            "start_line": 22
+          }
+        ]
+      },
+      "CreateUserDto": {
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/AddressDto",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 382,
+                "byte_start": 362,
+                "end_column": 23,
+                "end_line": 32,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 32
+              }
+            ]
+          },
+          "age": {
+            "type": "number",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 339,
+                "byte_start": 327,
+                "end_column": 15,
+                "end_line": 30,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 30
+              }
+            ]
+          },
+          "email": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 323,
+                "byte_start": 309,
+                "end_column": 17,
+                "end_line": 29,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 29
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 305,
+                "byte_start": 292,
+                "end_column": 16,
+                "end_line": 28,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 28
+              }
+            ]
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 358,
+                "byte_start": 343,
+                "end_column": 18,
+                "end_line": 31,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 31
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "tags",
+          "address"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 385,
+            "byte_start": 268,
+            "end_column": 2,
+            "end_line": 33,
+            "extraction_reason": "nestjs_dto_class",
+            "file": "src/users.controller.ts",
+            "node_kind": "class_declaration",
+            "start_column": 1,
+            "start_line": 27
+          }
+        ]
+      },
+      "UserDto": {
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/AddressDto",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 457,
+                "byte_start": 437,
+                "end_column": 23,
+                "end_line": 38,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 38
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 416,
+                "byte_start": 405,
+                "end_column": 14,
+                "end_line": 36,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 36
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 433,
+                "byte_start": 420,
+                "end_column": 16,
+                "end_line": 37,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 37
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 460,
+            "byte_start": 387,
+            "end_column": 2,
+            "end_line": 39,
+            "extraction_reason": "nestjs_dto_class",
+            "file": "src/users.controller.ts",
+            "node_kind": "class_declaration",
+            "start_column": 1,
+            "start_line": 35
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/users": {
+      "get": {
+        "operationId": "listUsers",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 588,
+                "byte_start": 574,
+                "end_column": 20,
+                "end_line": 46,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 6,
+                "start_line": 46
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 630,
+                "byte_start": 609,
+                "end_column": 27,
+                "end_line": 47,
+                "extraction_reason": "nestjs_header_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 6,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "X-Fixture": {
+                "schema": {
+                  "const": "nestjs",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 555,
+                    "byte_start": 526,
+                    "end_column": 33,
+                    "end_line": 44,
+                    "extraction_reason": "nestjs_response_header",
+                    "file": "src/users.controller.ts",
+                    "node_kind": "call_expression",
+                    "start_column": 4,
+                    "start_line": 44
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.listUsers",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 522,
+            "byte_start": 517,
+            "end_column": 9,
+            "end_line": 43,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 43
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "exact",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 771,
+              "byte_start": 765,
+              "end_column": 21,
+              "end_line": 54,
+              "extraction_reason": "nestjs_request_body",
+              "file": "src/users.controller.ts",
+              "node_kind": "call_expression",
+              "start_column": 15,
+              "start_line": 54
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.createUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 733,
+            "byte_start": 727,
+            "end_column": 10,
+            "end_line": 52,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 52
+          }
+        ]
+      }
+    },
+    "/users/meta/{id}": {
+      "head": {
+        "operationId": "headUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1402,
+                "byte_start": 1386,
+                "end_column": 20,
+                "end_line": 85,
+                "extraction_reason": "path_template_parameter:route-0027:UsersController.headUser",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 85
+              },
+              {
+                "byte_end": 1426,
+                "byte_start": 1415,
+                "end_column": 24,
+                "end_line": 86,
+                "extraction_reason": "nestjs_path_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 13,
+                "start_line": 86
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.headUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1402,
+            "byte_start": 1386,
+            "end_column": 20,
+            "end_line": 85,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 85
+          }
+        ]
+      }
+    },
+    "/users/probe": {
+      "options": {
+        "operationId": "probeOptions",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.probeOptions",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1355,
+            "byte_start": 1339,
+            "end_column": 20,
+            "end_line": 82,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 82
+          }
+        ]
+      }
+    },
+    "/users/raw": {
+      "get": {
+        "operationId": "rawResponse",
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.rawResponse",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1682,
+            "byte_start": 1672,
+            "end_column": 14,
+            "end_line": 101,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 101
+          }
+        ]
+      }
+    },
+    "/users/search": {
+      "delete": {
+        "operationId": "searchEverywhere_delete_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      },
+      "get": {
+        "operationId": "searchEverywhere_get_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      },
+      "head": {
+        "operationId": "searchEverywhere_head_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      },
+      "options": {
+        "operationId": "searchEverywhere_options_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "searchEverywhere_patch_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      },
+      "post": {
+        "operationId": "searchEverywhere_post_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      },
+      "put": {
+        "operationId": "searchEverywhere_put_users_search",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1512,
+                "byte_start": 1502,
+                "end_column": 31,
+                "end_line": 91,
+                "extraction_reason": "nestjs_query_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 91
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1481,
+            "byte_start": 1468,
+            "end_column": 17,
+            "end_line": 90,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 90
+          }
+        ]
+      }
+    },
+    "/users/{id}": {
+      "delete": {
+        "operationId": "deleteUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1254,
+                "byte_start": 1241,
+                "end_column": 17,
+                "end_line": 76,
+                "extraction_reason": "path_template_parameter:route-0022:UsersController.deleteUser",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 76
+              },
+              {
+                "byte_end": 1297,
+                "byte_start": 1286,
+                "end_column": 26,
+                "end_line": 78,
+                "extraction_reason": "nestjs_path_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 15,
+                "start_line": 78
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.deleteUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1254,
+            "byte_start": 1241,
+            "end_column": 17,
+            "end_line": 76,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 76
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 990,
+                "byte_start": 980,
+                "end_column": 14,
+                "end_line": 63,
+                "extraction_reason": "path_template_parameter:route-0015:UsersController.getUser",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 63
+              },
+              {
+                "byte_end": 1013,
+                "byte_start": 1002,
+                "end_column": 23,
+                "end_line": 64,
+                "extraction_reason": "nestjs_path_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 12,
+                "start_line": 64
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.getUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 990,
+            "byte_start": 980,
+            "end_column": 14,
+            "end_line": 63,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 63
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "renameUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 869,
+                "byte_start": 857,
+                "end_column": 16,
+                "end_line": 58,
+                "extraction_reason": "path_template_parameter:route-0011:UsersController.renameUser",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 58
+              },
+              {
+                "byte_end": 895,
+                "byte_start": 884,
+                "end_column": 26,
+                "end_line": 59,
+                "extraction_reason": "nestjs_path_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 15,
+                "start_line": 59
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "x-charte.rs-provenance": [
+                      {
+                        "byte_end": 921,
+                        "byte_start": 909,
+                        "end_column": 52,
+                        "end_line": 59,
+                        "extraction_reason": "nestjs_inline_body_field",
+                        "file": "src/users.controller.ts",
+                        "node_kind": "call_expression",
+                        "start_column": 40,
+                        "start_line": 59
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "partial",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 921,
+              "byte_start": 909,
+              "end_column": 52,
+              "end_line": 59,
+              "extraction_reason": "nestjs_body_field",
+              "file": "src/users.controller.ts",
+              "node_kind": "call_expression",
+              "start_column": 40,
+              "start_line": 59
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.renameUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 869,
+            "byte_start": 857,
+            "end_column": 16,
+            "end_line": 58,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 58
+          }
+        ]
+      }
+    },
+    "/users/{id}/avatar": {
+      "put": {
+        "operationId": "uploadAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1094,
+                "byte_start": 1077,
+                "end_column": 21,
+                "end_line": 68,
+                "extraction_reason": "path_template_parameter:route-0018:UsersController.uploadAvatar",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 68
+              },
+              {
+                "byte_end": 1127,
+                "byte_start": 1116,
+                "end_column": 17,
+                "end_line": 70,
+                "extraction_reason": "nestjs_path_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 6,
+                "start_line": 70
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "avatar": {
+                    "format": "binary",
+                    "type": "string",
+                    "x-charte.rs-provenance": [
+                      {
+                        "byte_end": 1159,
+                        "byte_start": 1145,
+                        "end_column": 20,
+                        "end_line": 71,
+                        "extraction_reason": "nestjs_inline_body_field",
+                        "file": "src/users.controller.ts",
+                        "node_kind": "call_expression",
+                        "start_column": 6,
+                        "start_line": 71
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "avatar"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "partial",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 1159,
+              "byte_start": 1145,
+              "end_column": 20,
+              "end_line": 71,
+              "extraction_reason": "nestjs_uploaded_file_body",
+              "file": "src/users.controller.ts",
+              "node_kind": "call_expression",
+              "start_column": 6,
+              "start_line": 71
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.uploadAvatar",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1094,
+            "byte_start": 1077,
+            "end_column": 21,
+            "end_line": 68,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 68
+          }
+        ]
+      }
+    },
+    "/users/{id}/legacy": {
+      "get": {
+        "operationId": "legacyUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1577,
+                "byte_start": 1560,
+                "end_column": 21,
+                "end_line": 95,
+                "extraction_reason": "path_template_parameter:route-0051:UsersController.legacyUser",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 95
+              },
+              {
+                "byte_end": 1630,
+                "byte_start": 1619,
+                "end_column": 26,
+                "end_line": 97,
+                "extraction_reason": "nestjs_path_param",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 15,
+                "start_line": 97
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "301": {
+            "description": "",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "const": "/users",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 1604,
+                    "byte_start": 1581,
+                    "end_column": 27,
+                    "end_line": 96,
+                    "extraction_reason": "nestjs_redirect",
+                    "file": "src/users.controller.ts",
+                    "node_kind": "call_expression",
+                    "start_column": 4,
+                    "start_line": 96
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.legacyUser",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1577,
+            "byte_start": 1560,
+            "end_column": 21,
+            "end_line": 95,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 95
+          }
+        ]
+      }
+    }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "typescript/nestjs",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_NESTJS_DYNAMIC_PATH",
+      "message": "NestJS dynamic (non-literal) route path is not supported; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1773,
+        "byte_start": 1762,
+        "end_column": 19,
+        "end_line": 106,
+        "extraction_reason": "nestjs_dynamic_path",
+        "file": "src/users.controller.ts",
+        "node_kind": "template_string",
+        "start_column": 8,
+        "start_line": 106
+      }
+    }
+  ]
+}

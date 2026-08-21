@@ -1,0 +1,21 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_FLASK_DYNAMIC_RULE",
+    "severity": "warning",
+    "message": "Flask dynamic (non-literal) URL rule is not supported; the route was skipped.",
+    "adapter_id": "python/flask",
+    "source_span": {
+      "file": "app.py",
+      "byte_start": 1471,
+      "byte_end": 1485,
+      "start_line": 56,
+      "start_column": 12,
+      "end_line": 56,
+      "end_column": 26,
+      "node_kind": "identifier",
+      "extraction_reason": "flask_dynamic_rule"
+    },
+    "affects_output_validity": false
+  }
+]

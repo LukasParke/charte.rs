@@ -1,0 +1,2190 @@
+{
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/metrics": {
+      "get": {
+        "operationId": "get_admin_metrics",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-admin-token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1675,
+                "byte_start": 1646,
+                "end_column": 46,
+                "end_line": 71,
+                "extraction_reason": "hono_header_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 17,
+                "start_line": 71
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "token": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1700,
+                          "byte_start": 1695,
+                          "end_column": 24,
+                          "end_line": 72,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 19,
+                          "start_line": 72
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "token"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_admin_metrics",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1707,
+            "byte_start": 1599,
+            "end_column": 3,
+            "end_line": 73,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 70
+          }
+        ]
+      }
+    },
+    "/anon-one": {
+      "get": {
+        "operationId": "get_anon_one",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_anon_one",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2126,
+            "byte_start": 2076,
+            "end_column": 51,
+            "end_line": 89,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 89
+          }
+        ]
+      }
+    },
+    "/anon-two": {
+      "post": {
+        "operationId": "post_anon_two",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_anon_two",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2166,
+            "byte_start": 2076,
+            "end_column": 91,
+            "end_line": 89,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 89
+          }
+        ]
+      }
+    },
+    "/any": {
+      "delete": {
+        "operationId": "all_any_delete_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "get": {
+        "operationId": "all_any_get_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "head": {
+        "operationId": "all_any_head_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "options": {
+        "operationId": "all_any_options_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "all_any_patch_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "post": {
+        "operationId": "all_any_post_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "put": {
+        "operationId": "all_any_put_any",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "all_any",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 931,
+            "byte_start": 887,
+            "end_column": 45,
+            "end_line": 39,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/{reportId}": {
+      "get": {
+        "operationId": "get_api_v1_reports_reportid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reportId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1876,
+                "byte_start": 1788,
+                "end_column": 89,
+                "end_line": 78,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 78
+              },
+              {
+                "byte_end": 1876,
+                "byte_start": 1788,
+                "end_column": 89,
+                "end_line": 78,
+                "extraction_reason": "path_template_parameter:route-0091:get_api_v1_reports_reportid",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 78
+              },
+              {
+                "byte_end": 1872,
+                "byte_start": 1849,
+                "end_column": 85,
+                "end_line": 78,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 62,
+                "start_line": 78
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "reportId": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1872,
+                          "byte_start": 1839,
+                          "end_column": 85,
+                          "end_line": 78,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 52,
+                          "start_line": 78
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "reportId"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_api_v1_reports_reportid",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1876,
+            "byte_start": 1788,
+            "end_column": 89,
+            "end_line": 78,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 78
+          }
+        ]
+      }
+    },
+    "/chained/chain-one": {
+      "get": {
+        "operationId": "get_chained_chain_one",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_chained_chain_one",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1984,
+            "byte_start": 1934,
+            "end_column": 43,
+            "end_line": 84,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 83
+          }
+        ]
+      }
+    },
+    "/chained/chain-two": {
+      "post": {
+        "operationId": "post_chained_chain_two",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 2031,
+                          "byte_start": 2023,
+                          "end_column": 47,
+                          "end_line": 85,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 39,
+                          "start_line": 85
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_chained_chain_two",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2040,
+            "byte_start": 1934,
+            "end_column": 56,
+            "end_line": 85,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 83
+          }
+        ]
+      }
+    },
+    "/files/{name}": {
+      "get": {
+        "operationId": "get_files_name",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 884,
+                "byte_start": 775,
+                "end_column": 3,
+                "end_line": 37,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 34
+              },
+              {
+                "byte_end": 884,
+                "byte_start": 775,
+                "end_column": 3,
+                "end_line": 37,
+                "extraction_reason": "path_template_parameter:route-0024:get_files_name",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 34
+              },
+              {
+                "byte_end": 843,
+                "byte_start": 824,
+                "end_column": 35,
+                "end_line": 35,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 16,
+                "start_line": 35
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_files_name",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 884,
+            "byte_start": 775,
+            "end_column": 3,
+            "end_line": 37,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 34
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "get_health",
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_health",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 238,
+            "byte_start": 194,
+            "end_column": 45,
+            "end_line": 14,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 14
+          }
+        ]
+      }
+    },
+    "/legacy-a": {
+      "get": {
+        "operationId": "get_legacy_a",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_legacy_a",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1156,
+            "byte_start": 1090,
+            "end_column": 67,
+            "end_line": 49,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 49
+          }
+        ]
+      }
+    },
+    "/legacy-b": {
+      "get": {
+        "operationId": "get_legacy_b",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_legacy_b",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1156,
+            "byte_start": 1090,
+            "end_column": 67,
+            "end_line": 49,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 49
+          }
+        ]
+      }
+    },
+    "/moved": {
+      "get": {
+        "operationId": "get_moved",
+        "responses": {
+          "302": {
+            "description": "",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "const": "/health",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 1595,
+                    "byte_start": 1574,
+                    "end_column": 47,
+                    "end_line": 68,
+                    "extraction_reason": "hono_redirect_location",
+                    "file": "",
+                    "node_kind": "call_expression",
+                    "start_column": 26,
+                    "start_line": 68
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_moved",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1596,
+            "byte_start": 1549,
+            "end_column": 48,
+            "end_line": 68,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 68
+          }
+        ]
+      }
+    },
+    "/old": {
+      "get": {
+        "operationId": "get_old",
+        "responses": {
+          "301": {
+            "description": "",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "const": "/health",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 1545,
+                    "byte_start": 1519,
+                    "end_column": 50,
+                    "end_line": 66,
+                    "extraction_reason": "hono_redirect_location",
+                    "file": "",
+                    "node_kind": "call_expression",
+                    "start_column": 24,
+                    "start_line": 66
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_old",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1546,
+            "byte_start": 1496,
+            "end_column": 51,
+            "end_line": 66,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 66
+          }
+        ]
+      }
+    },
+    "/ping": {
+      "head": {
+        "operationId": "head_ping",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "head_ping",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 972,
+            "byte_start": 934,
+            "end_column": 39,
+            "end_line": 41,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 41
+          }
+        ]
+      }
+    },
+    "/posts/{date}/{title}": {
+      "get": {
+        "operationId": "get_posts_date_0_9_title_a_z",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "pattern": "[0-9]+",
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              },
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "hono_regex_param_constraint",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              },
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0015:get_posts_date_0_9_title_a_z",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              },
+              {
+                "byte_end": 726,
+                "byte_start": 695,
+                "end_column": 40,
+                "end_line": 30,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "variable_declarator",
+                "start_column": 9,
+                "start_line": 30
+              }
+            ]
+          },
+          {
+            "in": "path",
+            "name": "title",
+            "required": true,
+            "schema": {
+              "pattern": "[a-z]+",
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              },
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "hono_regex_param_constraint",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              },
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "path_template_parameter:route-0015:get_posts_date_0_9_title_a_z",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              },
+              {
+                "byte_end": 726,
+                "byte_start": 695,
+                "end_column": 40,
+                "end_line": 30,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "variable_declarator",
+                "start_column": 9,
+                "start_line": 30
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_posts_date_0_9_title_a_z",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 772,
+            "byte_start": 631,
+            "end_column": 3,
+            "end_line": 32,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 29
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "date",
+              "pattern": "[0-9]+"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "hono_regex_param_constraint",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              }
+            ]
+          },
+          {
+            "constraint": {
+              "kind": "path_pattern",
+              "name": "title",
+              "pattern": "[a-z]+"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 772,
+                "byte_start": 631,
+                "end_column": 3,
+                "end_line": 32,
+                "extraction_reason": "hono_regex_param_constraint",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 29
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/protected": {
+      "get": {
+        "operationId": "get_protected",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-admin-token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1248,
+                "byte_start": 1219,
+                "end_column": 46,
+                "end_line": 52,
+                "extraction_reason": "hono_header_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 17,
+                "start_line": 52
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "secret": {
+                      "type": "boolean",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1280,
+                          "byte_start": 1268,
+                          "end_column": 31,
+                          "end_line": 53,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 19,
+                          "start_line": 53
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "secret"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_protected",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          },
+          {
+            "name": "requireAuth",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1192,
+                "byte_start": 1181,
+                "end_column": 34,
+                "end_line": 51,
+                "extraction_reason": "hono_handler_middleware",
+                "file": "src/app.ts",
+                "node_kind": "identifier",
+                "start_column": 23,
+                "start_line": 51
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1287,
+            "byte_start": 1159,
+            "end_column": 3,
+            "end_line": 54,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 51
+          }
+        ]
+      }
+    },
+    "/upload": {
+      "post": {
+        "operationId": "post_upload",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {}
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 1350,
+              "byte_start": 1333,
+              "end_column": 26,
+              "end_line": 57,
+              "extraction_reason": "hono_request_body",
+              "file": "src/app.ts",
+              "node_kind": "call_expression",
+              "start_column": 9,
+              "start_line": 57
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1378,
+                          "byte_start": 1370,
+                          "end_column": 27,
+                          "end_line": 58,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 19,
+                          "start_line": 58
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_upload",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1385,
+            "byte_start": 1290,
+            "end_column": 3,
+            "end_line": 59,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 56
+          }
+        ]
+      }
+    },
+    "/users": {
+      "post": {
+        "operationId": "post_users",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 536,
+              "byte_start": 524,
+              "end_column": 36,
+              "end_line": 25,
+              "extraction_reason": "hono_request_body",
+              "file": "src/app.ts",
+              "node_kind": "call_expression",
+              "start_column": 24,
+              "start_line": 25
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 569,
+                          "byte_start": 558,
+                          "end_column": 32,
+                          "end_line": 26,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 21,
+                          "start_line": 26
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "X-Created-By": {
+                "schema": {
+                  "const": "hono-fixture",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 621,
+                    "byte_start": 587,
+                    "end_column": 84,
+                    "end_line": 26,
+                    "extraction_reason": "hono_response_headers_arg",
+                    "file": "",
+                    "node_kind": "object",
+                    "start_column": 50,
+                    "start_line": 26
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_users",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 628,
+            "byte_start": 241,
+            "end_column": 5,
+            "end_line": 27,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 16
+          }
+        ]
+      }
+    },
+    "/users/{id}": {
+      "delete": {
+        "operationId": "delete_users_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1087,
+                "byte_start": 975,
+                "end_column": 3,
+                "end_line": 47,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 43
+              },
+              {
+                "byte_end": 1087,
+                "byte_start": 975,
+                "end_column": 3,
+                "end_line": 47,
+                "extraction_reason": "path_template_parameter:route-0058:delete_users_id",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 43
+              },
+              {
+                "byte_end": 1043,
+                "byte_start": 1026,
+                "end_column": 20,
+                "end_line": 44,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 3,
+                "start_line": 44
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "delete_users_id",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1087,
+            "byte_start": 975,
+            "end_column": 3,
+            "end_line": 47,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 43
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_users_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 467,
+                "byte_start": 241,
+                "end_column": 5,
+                "end_line": 23,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 16
+              },
+              {
+                "byte_end": 467,
+                "byte_start": 241,
+                "end_column": 5,
+                "end_line": 23,
+                "extraction_reason": "path_template_parameter:route-0008:get_users_id",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 16
+              },
+              {
+                "byte_end": 307,
+                "byte_start": 290,
+                "end_column": 33,
+                "end_line": 18,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 16,
+                "start_line": 18
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 329,
+                "end_column": 43,
+                "end_line": 19,
+                "extraction_reason": "hono_query_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 21,
+                "start_line": 19
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 390,
+                "byte_start": 370,
+                "end_column": 38,
+                "end_line": 20,
+                "extraction_reason": "hono_query_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 18,
+                "start_line": 20
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 449,
+                          "byte_start": 447,
+                          "end_column": 23,
+                          "end_line": 22,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 21,
+                          "start_line": 22
+                        }
+                      ]
+                    },
+                    "include": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 458,
+                          "byte_start": 451,
+                          "end_column": 32,
+                          "end_line": 22,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 25,
+                          "start_line": 22
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "include"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "X-Fixture": {
+                "schema": {
+                  "const": "hono",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 425,
+                    "byte_start": 396,
+                    "end_column": 34,
+                    "end_line": 21,
+                    "extraction_reason": "hono_response_header",
+                    "file": "src/app.ts",
+                    "node_kind": "call_expression",
+                    "start_column": 5,
+                    "start_line": 21
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_users_id",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 467,
+            "byte_start": 241,
+            "end_column": 5,
+            "end_line": 23,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 16
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_users_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1087,
+                "byte_start": 975,
+                "end_column": 3,
+                "end_line": 47,
+                "extraction_reason": "hono_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 43
+              },
+              {
+                "byte_end": 1087,
+                "byte_start": 975,
+                "end_column": 3,
+                "end_line": 47,
+                "extraction_reason": "path_template_parameter:route-0053:put_users_id",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 43
+              },
+              {
+                "byte_end": 1043,
+                "byte_start": 1026,
+                "end_column": 20,
+                "end_line": 44,
+                "extraction_reason": "hono_ctx_param_access",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 3,
+                "start_line": 44
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "put_users_id",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1087,
+            "byte_start": 975,
+            "end_column": 3,
+            "end_line": 47,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 43
+          }
+        ]
+      }
+    },
+    "/validated": {
+      "post": {
+        "operationId": "post_validated",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 1466,
+              "byte_start": 1447,
+              "end_column": 41,
+              "end_line": 62,
+              "extraction_reason": "hono_request_body",
+              "file": "src/app.ts",
+              "node_kind": "call_expression",
+              "start_column": 22,
+              "start_line": 62
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_validated",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:6>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 128,
+                "byte_start": 89,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1493,
+            "byte_start": 1388,
+            "end_column": 3,
+            "end_line": 64,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 61
+          }
+        ]
+      }
+    }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "typescript/hono",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_HONO_UNSUPPORTED_PATH",
+      "message": "Hono dynamic (non-literal) route path cannot be resolved locally; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 2298,
+        "byte_start": 2287,
+        "end_column": 20,
+        "end_line": 94,
+        "extraction_reason": "hono_unsupported_path",
+        "file": "src/app.ts",
+        "node_kind": "identifier",
+        "start_column": 9,
+        "start_line": 94
+      }
+    },
+    {
+      "adapter_id": "typescript/hono",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_HONO_UNSUPPORTED_PATH",
+      "message": "Hono wildcard-heavy route path cannot be mapped cleanly to an OpenAPI path template; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 2347,
+        "byte_start": 2336,
+        "end_column": 20,
+        "end_line": 96,
+        "extraction_reason": "hono_unsupported_path",
+        "file": "src/app.ts",
+        "node_kind": "string",
+        "start_column": 9,
+        "start_line": 96
+      }
+    },
+    {
+      "adapter_id": "typescript/hono",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_HONO_UNSUPPORTED_PATH",
+      "message": "Hono route path arrays are not supported outside app.on expansions; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 2407,
+        "byte_start": 2383,
+        "end_column": 33,
+        "end_line": 98,
+        "extraction_reason": "hono_unsupported_path",
+        "file": "src/app.ts",
+        "node_kind": "array",
+        "start_column": 9,
+        "start_line": 98
+      }
+    },
+    {
+      "adapter_id": "typescript/hono",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_HONO_CUSTOM_METHOD",
+      "message": "Custom HTTP method `PURGE` registered via app.on cannot be represented in OpenAPI; it was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 2449,
+        "byte_start": 2442,
+        "end_column": 15,
+        "end_line": 100,
+        "extraction_reason": "hono_custom_method",
+        "file": "src/app.ts",
+        "node_kind": "string",
+        "start_column": 8,
+        "start_line": 100
+      }
+    }
+  ]
+}

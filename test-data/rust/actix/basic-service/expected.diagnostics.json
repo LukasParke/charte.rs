@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_ACTIX_DYNAMIC_PATH",
+    "severity": "warning",
+    "message": "Actix dynamic (non-literal) path expression is not supported; the route was skipped.",
+    "adapter_id": "rust/actix",
+    "source_span": {
+      "file": "src/main.rs",
+      "byte_start": 2994,
+      "byte_end": 3017,
+      "start_line": 114,
+      "start_column": 36,
+      "end_line": 114,
+      "end_column": 59,
+      "node_kind": "call_expression",
+      "extraction_reason": "actix_dynamic_path"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_ACTIX_UNRESOLVED_SCOPE",
+    "severity": "warning",
+    "message": "Actix `service` argument `unknown_service` could not be resolved to a handler, resource, or scope; the registration was skipped.",
+    "adapter_id": "rust/actix",
+    "source_span": {
+      "file": "src/main.rs",
+      "byte_start": 3076,
+      "byte_end": 3091,
+      "start_line": 115,
+      "start_column": 22,
+      "end_line": 115,
+      "end_column": 37,
+      "node_kind": "identifier",
+      "extraction_reason": "actix_unresolved_scope"
+    },
+    "affects_output_validity": false
+  }
+]

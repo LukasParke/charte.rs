@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SVELTEKIT_REST_SEGMENT",
+    "severity": "warning",
+    "message": "SvelteKit rest segment `[...path]` matches any number of trailing segments but is rendered as the single-segment path parameter `{path}`.",
+    "adapter_id": "typescript/sveltekit",
+    "source_span": {
+      "file": "src/routes/api/files/[...path]/+server.ts",
+      "byte_start": 0,
+      "byte_end": 427,
+      "start_line": 1,
+      "start_column": 1,
+      "end_line": 19,
+      "end_column": 1,
+      "node_kind": "program",
+      "extraction_reason": "sveltekit_rest_segment"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_SVELTEKIT_DYNAMIC_RESPONSE",
+    "severity": "warning",
+    "message": "SvelteKit response construction is partially unsupported: response status could not be resolved to a literal; the response was skipped.",
+    "adapter_id": "typescript/sveltekit",
+    "source_span": {
+      "file": "src/routes/api/status/+server.ts",
+      "byte_start": 278,
+      "byte_end": 314,
+      "start_line": 12,
+      "start_column": 10,
+      "end_line": 12,
+      "end_column": 46,
+      "node_kind": "call_expression",
+      "extraction_reason": "sveltekit_dynamic_response"
+    },
+    "affects_output_validity": false
+  }
+]

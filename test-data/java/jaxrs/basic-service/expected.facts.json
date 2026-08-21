@@ -1,0 +1,667 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "java/jaxrs",
+    "method": "get",
+    "path": "/users",
+    "handler": "UserResource.listUsers",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 580,
+      "byte_end": 795,
+      "start_line": 22,
+      "start_column": 5,
+      "end_line": 25,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "jaxrs_resource_method"
+    },
+    "extraction_reason": "jaxrs_resource_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0004",
+    "adapter_id": "java/jaxrs",
+    "method": "post",
+    "path": "/users",
+    "handler": "UserResource.createUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 801,
+      "byte_end": 1132,
+      "start_line": 27,
+      "start_column": 5,
+      "end_line": 34,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "jaxrs_resource_method"
+    },
+    "extraction_reason": "jaxrs_resource_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0007",
+    "adapter_id": "java/jaxrs",
+    "method": "get",
+    "path": "/users/{id}",
+    "handler": "UserResource.getUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1138,
+      "byte_end": 1263,
+      "start_line": 36,
+      "start_column": 5,
+      "end_line": 40,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "jaxrs_resource_method"
+    },
+    "extraction_reason": "jaxrs_resource_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0010",
+    "adapter_id": "java/jaxrs",
+    "method": "put",
+    "path": "/users/{id}",
+    "handler": "UserResource.updateUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1269,
+      "byte_end": 1503,
+      "start_line": 42,
+      "start_column": 5,
+      "end_line": 47,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "jaxrs_resource_method"
+    },
+    "extraction_reason": "jaxrs_resource_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0013",
+    "adapter_id": "java/jaxrs",
+    "method": "delete",
+    "path": "/users/{id}",
+    "handler": "UserResource.deleteUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1509,
+      "byte_end": 1647,
+      "start_line": 49,
+      "start_column": 5,
+      "end_line": 53,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "jaxrs_resource_method"
+    },
+    "extraction_reason": "jaxrs_resource_method"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0002",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0001",
+    "handler": "UserResource.listUsers",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserSearch"
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 615,
+      "byte_end": 643,
+      "start_line": 23,
+      "start_column": 31,
+      "end_line": 23,
+      "end_column": 59,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "jaxrs_entity_parameter"
+    },
+    "extraction_reason": "jaxrs_entity_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0005",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0004",
+    "handler": "UserResource.createUser",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateUserRequest"
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 880,
+      "byte_end": 905,
+      "start_line": 29,
+      "start_column": 32,
+      "end_line": 29,
+      "end_column": 57,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "jaxrs_entity_parameter"
+    },
+    "extraction_reason": "jaxrs_entity_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0008",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0007",
+    "handler": "UserResource.getUser",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1189,
+      "byte_end": 1215,
+      "start_line": 38,
+      "start_column": 28,
+      "end_line": 38,
+      "end_column": 54,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "jaxrs_entity_parameter"
+    },
+    "extraction_reason": "jaxrs_entity_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0011",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0010",
+    "handler": "UserResource.updateUser",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1377,
+      "byte_end": 1403,
+      "start_line": 45,
+      "start_column": 32,
+      "end_line": 45,
+      "end_column": 58,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "jaxrs_entity_parameter"
+    },
+    "extraction_reason": "jaxrs_entity_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0014",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0013",
+    "handler": "UserResource.deleteUser",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1567,
+      "byte_end": 1593,
+      "start_line": 51,
+      "start_column": 32,
+      "end_line": 51,
+      "end_column": 58,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "jaxrs_entity_parameter"
+    },
+    "extraction_reason": "jaxrs_entity_parameter"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0003",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0001",
+    "handler": "UserResource.listUsers",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [
+      {
+        "name": "X-Trace-ID",
+        "value": null,
+        "source_span": {
+          "file": "src/main/java/com/example/api/UserResource.java",
+          "byte_start": 757,
+          "byte_end": 780,
+          "start_line": 24,
+          "start_column": 68,
+          "end_line": 24,
+          "end_column": 91,
+          "node_kind": "argument_list",
+          "extraction_reason": "jaxrs_response_header"
+        }
+      }
+    ],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 705,
+      "byte_end": 788,
+      "start_line": 24,
+      "start_column": 16,
+      "end_line": 24,
+      "end_column": 99,
+      "node_kind": "method_invocation",
+      "extraction_reason": "jaxrs_response_builder"
+    },
+    "extraction_reason": "jaxrs_response_builder"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0006",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0004",
+    "handler": "UserResource.createUser",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [
+      {
+        "name": "X-Session",
+        "value": null,
+        "source_span": {
+          "file": "src/main/java/com/example/api/UserResource.java",
+          "byte_start": 1082,
+          "byte_end": 1104,
+          "start_line": 32,
+          "start_column": 20,
+          "end_line": 32,
+          "end_column": 42,
+          "node_kind": "argument_list",
+          "extraction_reason": "jaxrs_response_header"
+        }
+      }
+    ],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 964,
+      "byte_end": 1125,
+      "start_line": 30,
+      "start_column": 16,
+      "end_line": 33,
+      "end_column": 21,
+      "node_kind": "method_invocation",
+      "extraction_reason": "jaxrs_response_builder"
+    },
+    "extraction_reason": "jaxrs_response_builder"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0009",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0007",
+    "handler": "UserResource.getUser",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1234,
+      "byte_end": 1256,
+      "start_line": 39,
+      "start_column": 16,
+      "end_line": 39,
+      "end_column": 38,
+      "node_kind": "object_creation_expression",
+      "extraction_reason": "jaxrs_entity_return"
+    },
+    "extraction_reason": "jaxrs_entity_return"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0012",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0010",
+    "handler": "UserResource.updateUser",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1454,
+      "byte_end": 1496,
+      "start_line": 46,
+      "start_column": 16,
+      "end_line": 46,
+      "end_column": 58,
+      "node_kind": "method_invocation",
+      "extraction_reason": "jaxrs_response_builder"
+    },
+    "extraction_reason": "jaxrs_response_builder"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0015",
+    "adapter_id": "java/jaxrs",
+    "route_id": "route-0013",
+    "handler": "UserResource.deleteUser",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1612,
+      "byte_end": 1640,
+      "start_line": 52,
+      "start_column": 16,
+      "end_line": 52,
+      "end_column": 44,
+      "node_kind": "method_invocation",
+      "extraction_reason": "jaxrs_response_builder"
+    },
+    "extraction_reason": "jaxrs_response_builder"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0016",
+    "adapter_id": "java/jaxrs",
+    "name": "CreateUserRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "byte_start": 1799,
+            "byte_end": 1811,
+            "start_line": 58,
+            "start_column": 50,
+            "end_line": 58,
+            "end_column": 62,
+            "node_kind": "formal_parameter",
+            "extraction_reason": "jaxrs_record_component"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "byte_start": 1786,
+            "byte_end": 1797,
+            "start_line": 58,
+            "start_column": 37,
+            "end_line": 58,
+            "end_column": 48,
+            "node_kind": "formal_parameter",
+            "extraction_reason": "jaxrs_record_component"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "email"
+      ]
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1754,
+      "byte_end": 1820,
+      "start_line": 58,
+      "start_column": 5,
+      "end_line": 59,
+      "end_column": 6,
+      "node_kind": "record_declaration",
+      "extraction_reason": "jaxrs_record_schema"
+    },
+    "extraction_reason": "jaxrs_record_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0017",
+    "adapter_id": "java/jaxrs",
+    "name": "UserDto",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "byte_start": 1848,
+            "byte_end": 1857,
+            "start_line": 61,
+            "start_column": 27,
+            "end_line": 61,
+            "end_column": 36,
+            "node_kind": "formal_parameter",
+            "extraction_reason": "jaxrs_record_component"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "byte_start": 1859,
+            "byte_end": 1870,
+            "start_line": 61,
+            "start_column": 38,
+            "end_line": 61,
+            "end_column": 49,
+            "node_kind": "formal_parameter",
+            "extraction_reason": "jaxrs_record_component"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1826,
+      "byte_end": 1879,
+      "start_line": 61,
+      "start_column": 5,
+      "end_line": 62,
+      "end_column": 6,
+      "node_kind": "record_declaration",
+      "extraction_reason": "jaxrs_record_schema"
+    },
+    "extraction_reason": "jaxrs_record_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0018",
+    "adapter_id": "java/jaxrs",
+    "name": "UserSearch",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "byte_start": 1705,
+            "byte_end": 1739,
+            "start_line": 55,
+            "start_column": 57,
+            "end_line": 55,
+            "end_column": 91,
+            "node_kind": "formal_parameter",
+            "extraction_reason": "jaxrs_record_component"
+          }
+        },
+        "q": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "byte_start": 1678,
+            "byte_end": 1703,
+            "start_line": 55,
+            "start_column": 30,
+            "end_line": 55,
+            "end_column": 55,
+            "node_kind": "formal_parameter",
+            "extraction_reason": "jaxrs_record_component"
+          }
+        }
+      },
+      "required": [
+        "q",
+        "limit"
+      ]
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/UserResource.java",
+      "byte_start": 1653,
+      "byte_end": 1748,
+      "start_line": 55,
+      "start_column": 5,
+      "end_line": 56,
+      "end_column": 6,
+      "node_kind": "record_declaration",
+      "extraction_reason": "jaxrs_record_schema"
+    },
+    "extraction_reason": "jaxrs_record_schema"
+  }
+]

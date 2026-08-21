@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
+	"io"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -19,7 +21,13 @@ type ProjectResponse struct {
 func main() {
 	r := chi.NewRouter()
 
+	r.Use(requestLogger)
 	r.Get("/health", health)
+	r.Head("/health", health)
+	r.Get("/status", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		fmt.Fprintf(w, "status: ok")
+	})
 	r.Route("/projects", func(r chi.Router) {
 		r.Get("/", listProjects)
 		r.Post("/", createProject)
@@ -28,11 +36,24 @@ func main() {
 			r.Delete("/", deleteProject)
 		})
 	})
+	r.Group(func(api chi.Router) {
+		api.Use(requireAdmin)
+		api.Post("/echo", echo)
+	})
+	r.MethodFunc("PATCH", "/projects/{projectID}", patchProject)
+	r.Put("/projects/{projectID}", updateProject)
+	r.Get("/legacy", legacyRedirect)
 
 	admin := chi.NewRouter()
 	admin.With(requireAdmin).Get("/metrics", metrics)
 	r.Mount("/admin", admin)
-	r.MethodFunc("PATCH", "/projects/{projectID}", patchProject)
+
+	files := chi.NewRouter()
+	files.Post("/{fileID}/content", uploadFile)
+	r.Mount("/files", files)
+
+	pages := fmt.Sprintf("/%s", "pages")
+	r.Get(pages, notAnalyzed)
 
 	http.ListenAndServe(":8080", r)
 }
@@ -70,14 +91,67 @@ func deleteProject(w http.ResponseWriter, r *http.Request) {
 }
 
 func patchProject(w http.ResponseWriter, r *http.Request) {
-	chi.URLParam(r, "projectID")
+	id := chi.URLParam(r, "projectID")
+	_ = id
 	r.ParseForm()
+	description := r.FormValue("description")
+	_ = description
 	w.WriteHeader(http.StatusAccepted)
+}
+
+func updateProject(w http.ResponseWriter, r *http.Request) {
+	var input ProjectRequest
+	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func metrics(w http.ResponseWriter, r *http.Request) {
 	r.Header.Get("x-admin-token")
 	w.Write([]byte("ok"))
+}
+
+func echo(w http.ResponseWriter, r *http.Request) {
+	body, err := io.ReadAll(r.Body)
+	if err != nil {
+		http.Error(w, "read error", http.StatusInternalServerError)
+		return
+	}
+	_ = body
+	if err := json.NewEncoder(w).Encode(map[string]bool{"echoed": true}); err != nil {
+		http.Error(w, "encode error", http.StatusInternalServerError)
+		return
+	}
+}
+
+func uploadFile(w http.ResponseWriter, r *http.Request) {
+	fileID := chi.URLParam(r, "fileID")
+	_ = fileID
+	r.ParseMultipartForm(10 << 20)
+	label := r.FormValue("label")
+	_, _, err := r.FormFile("upload")
+	if err != nil {
+		http.Error(w, "upload failed", http.StatusBadRequest)
+		return
+	}
+	_ = label
+	w.WriteHeader(http.StatusCreated)
+}
+
+func legacyRedirect(w http.ResponseWriter, r *http.Request) {
+	http.Redirect(w, r, "/health", http.StatusFound)
+}
+
+func notAnalyzed(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+func requestLogger(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		next.ServeHTTP(w, r)
+	})
 }
 
 func requireAdmin(next http.Handler) http.Handler {

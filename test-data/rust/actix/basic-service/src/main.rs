@@ -2,6 +2,7 @@ use actix_web::{
     App, HttpRequest, HttpResponse, HttpServer, Responder, delete, get, post, put,
     web::{self, Json, Path, Query},
 };
+use actix_web::http::StatusCode;
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
@@ -19,6 +20,13 @@ struct CreateUserRequest {
 struct UserResponse {
     id: String,
     name: String,
+}
+
+#[derive(Serialize)]
+struct TeamResponse {
+    id: String,
+    members: Vec<UserResponse>,
+    owner: Option<String>,
 }
 
 #[get("/health")]
@@ -71,8 +79,30 @@ async fn metrics() -> HttpResponse {
     })
 }
 
+async fn list_teams(_query: Query<UserQuery>) -> web::Json<Vec<TeamResponse>> {
+    web::Json(Vec::new())
+}
+
+async fn delete_team(path: Path<(String,)>) -> Result<impl Responder, std::convert::Infallible> {
+    let _id = path.into_inner();
+    Ok(HttpResponse::NoContent().finish())
+}
+
+async fn admin_stats() -> HttpResponse {
+    HttpResponse::build(StatusCode::CONFLICT).finish()
+}
+
+fn dynamic_resource_path() -> String {
+    "/dynamic".to_string()
+}
+
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
+    let api_scope = web::scope("/api")
+        .service(web::resource("/teams").route(web::get().to(list_teams)))
+        .route("/teams/{id}", web::delete().to(delete_team))
+        .service(web::scope("/admin").route("/stats", web::get().to(admin_stats)));
+
     HttpServer::new(|| {
         App::new()
             .service(health)
@@ -80,7 +110,9 @@ async fn main() -> std::io::Result<()> {
             .service(get_user)
             .service(update_user)
             .service(delete_user)
-            .service(web::scope("/admin").route("/metrics", web::get().to(metrics)))
+            .service(api_scope)
+            .service(web::resource(dynamic_resource_path()).route(web::post().to(create_user)))
+            .service(unknown_service)
             .route("/legacy", web::get().to(metrics))
     })
     .bind(("127.0.0.1", 8080))?

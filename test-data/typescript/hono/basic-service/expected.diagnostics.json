@@ -1,0 +1,78 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_HONO_UNSUPPORTED_PATH",
+    "severity": "warning",
+    "message": "Hono dynamic (non-literal) route path cannot be resolved locally; the route was skipped.",
+    "adapter_id": "typescript/hono",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 2287,
+      "byte_end": 2298,
+      "start_line": 94,
+      "start_column": 9,
+      "end_line": 94,
+      "end_column": 20,
+      "node_kind": "identifier",
+      "extraction_reason": "hono_unsupported_path"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_HONO_UNSUPPORTED_PATH",
+    "severity": "warning",
+    "message": "Hono wildcard-heavy route path cannot be mapped cleanly to an OpenAPI path template; the route was skipped.",
+    "adapter_id": "typescript/hono",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 2336,
+      "byte_end": 2347,
+      "start_line": 96,
+      "start_column": 9,
+      "end_line": 96,
+      "end_column": 20,
+      "node_kind": "string",
+      "extraction_reason": "hono_unsupported_path"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_HONO_UNSUPPORTED_PATH",
+    "severity": "warning",
+    "message": "Hono route path arrays are not supported outside app.on expansions; the route was skipped.",
+    "adapter_id": "typescript/hono",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 2383,
+      "byte_end": 2407,
+      "start_line": 98,
+      "start_column": 9,
+      "end_line": 98,
+      "end_column": 33,
+      "node_kind": "array",
+      "extraction_reason": "hono_unsupported_path"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_HONO_CUSTOM_METHOD",
+    "severity": "warning",
+    "message": "Custom HTTP method `PURGE` registered via app.on cannot be represented in OpenAPI; it was skipped.",
+    "adapter_id": "typescript/hono",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 2442,
+      "byte_end": 2449,
+      "start_line": 100,
+      "start_column": 8,
+      "end_line": 100,
+      "end_column": 15,
+      "node_kind": "string",
+      "extraction_reason": "hono_custom_method"
+    },
+    "affects_output_validity": false
+  }
+]

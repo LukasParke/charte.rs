@@ -22,9 +22,11 @@ pub struct ApiDocument {
 }
 
 impl ApiDocument {
-    pub fn from_facts(facts: Vec<ExtractionFact>, diagnostics: Vec<Diagnostic>) -> Self {
+    pub fn from_facts(facts: Vec<ExtractionFact>, mut diagnostics: Vec<Diagnostic>) -> Self {
         let mut operations_by_key: BTreeMap<(String, String), Operation> = BTreeMap::new();
         let mut route_keys_by_id: BTreeMap<String, (String, String)> = BTreeMap::new();
+        let mut handlers_by_key: BTreeMap<(String, String), BTreeSet<String>> = BTreeMap::new();
+        let mut spans_by_key: BTreeMap<(String, String), SourceSpan> = BTreeMap::new();
         let mut schemas = BTreeMap::new();
         let mut security_schemes = BTreeMap::new();
 
@@ -32,6 +34,13 @@ impl ApiDocument {
             if let ExtractionFact::Route(fact) = fact {
                 let key = (fact.path.clone(), fact.method.clone());
                 route_keys_by_id.insert(fact.id.clone(), key.clone());
+                handlers_by_key
+                    .entry(key.clone())
+                    .or_default()
+                    .insert(fact.handler.clone());
+                spans_by_key
+                    .entry(key.clone())
+                    .or_insert_with(|| fact.source_span.clone());
                 operations_by_key
                     .entry(key)
                     .and_modify(|operation| {
@@ -63,6 +72,25 @@ impl ApiDocument {
             }
         }
 
+        for ((path, method), handlers) in &handlers_by_key {
+            if handlers.len() > 1 {
+                let listed = handlers
+                    .iter()
+                    .map(|handler| format!("`{handler}`"))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                diagnostics.push(Diagnostic::warning(
+                    "CHARTE_RS_IR_CONFLICTING_ROUTES",
+                    format!(
+                        "{method} {path} is declared by multiple distinct handlers: {listed}; \
+                         their sub-facts were merged"
+                    ),
+                    None,
+                    spans_by_key.get(&(path.clone(), method.clone())).cloned(),
+                ));
+            }
+        }
+        diagnostics.sort();
         for fact in facts {
             match fact {
                 ExtractionFact::Route(_) | ExtractionFact::Handler(_) => {}

@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_EXPRESS_UNSUPPORTED_PATH_ARRAY",
+    "severity": "warning",
+    "message": "Express route path arrays are not supported; the route was skipped.",
+    "adapter_id": "typescript/express",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 1218,
+      "byte_end": 1234,
+      "start_line": 46,
+      "start_column": 9,
+      "end_line": 46,
+      "end_column": 25,
+      "node_kind": "array",
+      "extraction_reason": "express_path_array"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_EXPRESS_UNSUPPORTED_REGEX_ROUTE",
+    "severity": "warning",
+    "message": "Express regex route path is not supported; the route was skipped.",
+    "adapter_id": "typescript/express",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 1581,
+      "byte_end": 1600,
+      "start_line": 62,
+      "start_column": 9,
+      "end_line": 62,
+      "end_column": 28,
+      "node_kind": "regex",
+      "extraction_reason": "express_regex_route"
+    },
+    "affects_output_validity": false
+  }
+]

@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use std::{collections::BTreeMap, path::Path};
 
 use serde::{Deserialize, Serialize};
@@ -266,65 +264,6 @@ impl GoSemanticIndex {
             }
         }
     }
-
-    pub fn package(&self, import_path: &str) -> Option<&GoSemanticPackage> {
-        self.packages.get(import_path)
-    }
-
-    pub fn type_by_name(&self, import_path: &str, name: &str) -> Option<&GoSemanticType> {
-        self.package(import_path)?
-            .types
-            .iter()
-            .find(|semantic_type| semantic_type.name == name)
-    }
-
-    pub fn symbols_for_file(&self, file: &str) -> Vec<&GoSemanticSymbol> {
-        self.packages
-            .values()
-            .flat_map(|package| &package.symbols)
-            .filter(|symbol| span_matches_file(symbol.span.as_ref(), file))
-            .collect()
-    }
-
-    pub fn calls_for_file(&self, file: &str) -> Vec<&GoSemanticCall> {
-        self.packages
-            .values()
-            .flat_map(|package| &package.calls)
-            .filter(|call| span_matches_file(call.span.as_ref(), file))
-            .collect()
-    }
-
-    pub fn route_candidates_for_file(&self, file: &str) -> Vec<&GoSemanticRouteCandidate> {
-        self.packages
-            .values()
-            .flat_map(|package| &package.route_candidates)
-            .filter(|candidate| span_matches_file(candidate.span.as_ref(), file))
-            .collect()
-    }
-
-    pub fn interface_implementors(
-        &self,
-        import_path: &str,
-        interface_name: &str,
-    ) -> Vec<&GoSemanticType> {
-        let Some(interface_type) = self.type_by_name(import_path, interface_name) else {
-            return Vec::new();
-        };
-        if interface_type.kind != "interface" || interface_type.methods.is_empty() {
-            return Vec::new();
-        }
-        self.package(import_path)
-            .into_iter()
-            .flat_map(|package| &package.types)
-            .filter(|candidate| candidate.kind == "struct")
-            .filter(|candidate| {
-                interface_type
-                    .methods
-                    .iter()
-                    .all(|method| candidate.methods.contains(method))
-            })
-            .collect()
-    }
 }
 
 #[derive(Serialize)]
@@ -396,13 +335,6 @@ fn semantic_type_kind(
             target: normalize_go_type(&semantic_type.underlying, current_import_path),
         },
     }
-}
-
-fn span_matches_file(span: Option<&GoSemanticSpan>, file: &str) -> bool {
-    let Some(span) = span else {
-        return false;
-    };
-    span.file == file || span.file.ends_with(file)
 }
 
 fn semantic_struct_field(

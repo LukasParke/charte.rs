@@ -1,0 +1,1116 @@
+{
+  "components": {
+    "schemas": {
+      "CreateUserRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 469,
+                "byte_start": 456,
+                "end_column": 18,
+                "end_line": 23,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 23
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 450,
+                "byte_start": 438,
+                "end_column": 17,
+                "end_line": 22,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 22
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 472,
+            "byte_start": 407,
+            "end_column": 2,
+            "end_line": 24,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 21
+          }
+        ]
+      },
+      "Invoice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 716,
+                "byte_start": 706,
+                "end_column": 15,
+                "end_line": 40,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 40
+              }
+            ]
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 734,
+                "byte_start": 722,
+                "end_column": 17,
+                "end_line": 41,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 41
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "total"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 737,
+            "byte_start": 685,
+            "end_column": 2,
+            "end_line": 42,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 39
+          }
+        ]
+      },
+      "InvoiceList": {
+        "properties": {
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/Invoice"
+            },
+            "type": "array",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 807,
+                "byte_start": 785,
+                "end_column": 27,
+                "end_line": 46,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 46
+              }
+            ]
+          },
+          "next_cursor": {
+            "nullable": true,
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 840,
+                "byte_start": 813,
+                "end_column": 32,
+                "end_line": 47,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 47
+              }
+            ]
+          }
+        },
+        "required": [
+          "invoices"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 843,
+            "byte_start": 760,
+            "end_column": 2,
+            "end_line": 48,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 45
+          }
+        ]
+      },
+      "Money": {
+        "properties": {
+          "amount_cents": {
+            "format": "int64",
+            "type": "integer",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 659,
+                "byte_start": 642,
+                "end_column": 22,
+                "end_line": 35,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 35
+              }
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 636,
+                "byte_start": 620,
+                "end_column": 21,
+                "end_line": 34,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 34
+              }
+            ]
+          }
+        },
+        "required": [
+          "currency",
+          "amount_cents"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 662,
+            "byte_start": 601,
+            "end_column": 2,
+            "end_line": 36,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 33
+          }
+        ]
+      },
+      "UpdateUserRequest": {
+        "properties": {
+          "display_name": {
+            "nullable": true,
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 575,
+                "byte_start": 547,
+                "end_column": 33,
+                "end_line": 29,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 29
+              }
+            ]
+          },
+          "email": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 541,
+                "byte_start": 528,
+                "end_column": 18,
+                "end_line": 28,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 28
+              }
+            ]
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 578,
+            "byte_start": 497,
+            "end_column": 2,
+            "end_line": 30,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 27
+          }
+        ]
+      },
+      "UserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1002,
+                "byte_start": 992,
+                "end_column": 15,
+                "end_line": 58,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 58
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1020,
+                "byte_start": 1008,
+                "end_column": 17,
+                "end_line": 59,
+                "extraction_reason": "rust_struct_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 59
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1023,
+            "byte_start": 966,
+            "end_column": 2,
+            "end_line": 60,
+            "extraction_reason": "rust_struct",
+            "file": "src/main.rs",
+            "node_kind": "struct_item",
+            "start_column": 1,
+            "start_line": 57
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/metrics": {
+      "get": {
+        "operationId": "metrics",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "metrics",
+        "x-charte.rs-middleware": [
+          {
+            "name": "require_admin",
+            "order": 0,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1248,
+                "byte_start": 1235,
+                "end_column": 35,
+                "end_line": 70,
+                "extraction_reason": "axum_router_layer",
+                "file": "",
+                "node_kind": "identifier",
+                "start_column": 22,
+                "start_line": 70
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1213,
+            "byte_start": 1159,
+            "end_column": 41,
+            "end_line": 69,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 17,
+            "start_line": 68
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_get_health",
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "health",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1399,
+            "byte_start": 1347,
+            "end_column": 39,
+            "end_line": 75,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      },
+      "head": {
+        "operationId": "health_head_health",
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "health",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1439,
+            "byte_start": 1347,
+            "end_column": 40,
+            "end_line": 76,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      }
+    },
+    "/invoices": {
+      "get": {
+        "operationId": "list_invoices",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "nullable": true,
+              "type": "integer"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 940,
+                "byte_start": 922,
+                "end_column": 23,
+                "end_line": 53,
+                "extraction_reason": "axum_query_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 53
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 916,
+                "byte_start": 894,
+                "end_column": 27,
+                "end_line": 52,
+                "extraction_reason": "axum_query_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 52
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceList"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "list_invoices",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1322,
+            "byte_start": 1270,
+            "end_column": 71,
+            "end_line": 72,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 19,
+            "start_line": 72
+          }
+        ]
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "me",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2428,
+                "byte_start": 2374,
+                "end_column": 67,
+                "end_line": 116,
+                "extraction_reason": "axum_typed_header_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 13,
+                "start_line": 116
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "me",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1728,
+            "byte_start": 1347,
+            "end_column": 31,
+            "end_line": 84,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      }
+    },
+    "/users": {
+      "options": {
+        "operationId": "user_options",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "user_options",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1531,
+            "byte_start": 1347,
+            "end_column": 48,
+            "end_line": 78,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      },
+      "post": {
+        "operationId": "create_user",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "exact",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 3180,
+              "byte_start": 3144,
+              "end_column": 58,
+              "end_line": 144,
+              "extraction_reason": "axum_json_extractor",
+              "file": "src/main.rs",
+              "node_kind": "parameter",
+              "start_column": 22,
+              "start_line": 144
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "create_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1483,
+            "byte_start": 1347,
+            "end_column": 44,
+            "end_line": 77,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      }
+    },
+    "/users/{id}": {
+      "delete": {
+        "operationId": "delete_user",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1648,
+                "byte_start": 1347,
+                "end_column": 10,
+                "end_line": 82,
+                "extraction_reason": "path_template_parameter:route-0016:delete_user",
+                "file": "src/main.rs",
+                "node_kind": "call_expression",
+                "start_column": 23,
+                "start_line": 74
+              },
+              {
+                "byte_end": 3882,
+                "byte_start": 3859,
+                "end_column": 45,
+                "end_line": 177,
+                "extraction_reason": "axum_path_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 22,
+                "start_line": 177
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "delete_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1648,
+            "byte_start": 1347,
+            "end_column": 10,
+            "end_line": 82,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_user",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1648,
+                "byte_start": 1347,
+                "end_column": 10,
+                "end_line": 82,
+                "extraction_reason": "path_template_parameter:route-0023:get_user",
+                "file": "src/main.rs",
+                "node_kind": "call_expression",
+                "start_column": 23,
+                "start_line": 74
+              },
+              {
+                "byte_end": 2614,
+                "byte_start": 2592,
+                "end_column": 27,
+                "end_line": 124,
+                "extraction_reason": "axum_path_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 5,
+                "start_line": 124
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "nullable": true,
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 379,
+                "byte_start": 356,
+                "end_column": 28,
+                "end_line": 17,
+                "extraction_reason": "axum_query_field",
+                "file": "src/main.rs",
+                "node_kind": "field_declaration",
+                "start_column": 5,
+                "start_line": 17
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2864,
+                "byte_start": 2839,
+                "end_column": 54,
+                "end_line": 130,
+                "extraction_reason": "axum_header_map_access",
+                "file": "src/main.rs",
+                "node_kind": "call_expression",
+                "start_column": 29,
+                "start_line": 130
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "x-trace-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 2930,
+                    "byte_start": 2875,
+                    "end_column": 64,
+                    "end_line": 131,
+                    "extraction_reason": "axum_response_header_insert",
+                    "file": "src/main.rs",
+                    "node_kind": "call_expression",
+                    "start_column": 9,
+                    "start_line": 131
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1648,
+            "byte_start": 1347,
+            "end_column": 10,
+            "end_line": 82,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patch_user",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1697,
+                "byte_start": 1347,
+                "end_column": 49,
+                "end_line": 83,
+                "extraction_reason": "path_template_parameter:route-0012:patch_user",
+                "file": "src/main.rs",
+                "node_kind": "call_expression",
+                "start_column": 23,
+                "start_line": 74
+              },
+              {
+                "byte_end": 3679,
+                "byte_start": 3660,
+                "end_column": 24,
+                "end_line": 168,
+                "extraction_reason": "axum_path_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 5,
+                "start_line": 168
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "exact",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 3721,
+              "byte_start": 3685,
+              "end_column": 41,
+              "end_line": 169,
+              "extraction_reason": "axum_json_extractor",
+              "file": "src/main.rs",
+              "node_kind": "parameter",
+              "start_column": 5,
+              "start_line": 169
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "patch_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1697,
+            "byte_start": 1347,
+            "end_column": 49,
+            "end_line": 83,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      },
+      "put": {
+        "operationId": "update_user",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1648,
+                "byte_start": 1347,
+                "end_column": 10,
+                "end_line": 82,
+                "extraction_reason": "path_template_parameter:route-0019:update_user",
+                "file": "src/main.rs",
+                "node_kind": "call_expression",
+                "start_column": 23,
+                "start_line": 74
+              },
+              {
+                "byte_end": 3419,
+                "byte_start": 3397,
+                "end_column": 27,
+                "end_line": 155,
+                "extraction_reason": "axum_path_extractor",
+                "file": "src/main.rs",
+                "node_kind": "parameter",
+                "start_column": 5,
+                "start_line": 155
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "exact",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 3461,
+              "byte_start": 3425,
+              "end_column": 41,
+              "end_line": 156,
+              "extraction_reason": "axum_form_extractor",
+              "file": "src/main.rs",
+              "node_kind": "parameter",
+              "start_column": 5,
+              "start_line": 156
+            }
+          ]
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "update_user",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1648,
+            "byte_start": 1347,
+            "end_column": 10,
+            "end_line": 82,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      }
+    },
+    "/version": {
+      "get": {
+        "operationId": "version",
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "version",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1769,
+            "byte_start": 1347,
+            "end_column": 41,
+            "end_line": 85,
+            "extraction_reason": "axum_route",
+            "file": "src/main.rs",
+            "node_kind": "call_expression",
+            "start_column": 23,
+            "start_line": 74
+          }
+        ]
+      }
+    }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "rust/axum",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_AXUM_ANY_METHOD",
+      "message": "Axum `any` matches every HTTP method and is not expanded; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1812,
+        "byte_start": 1798,
+        "end_column": 43,
+        "end_line": 86,
+        "extraction_reason": "axum_any_method",
+        "file": "src/main.rs",
+        "node_kind": "call_expression",
+        "start_column": 29,
+        "start_line": 86
+      }
+    },
+    {
+      "adapter_id": "rust/axum",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_AXUM_DYNAMIC_PATH",
+      "message": "Axum dynamic (non-literal) route path is not supported; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1865,
+        "byte_start": 1829,
+        "end_column": 52,
+        "end_line": 87,
+        "extraction_reason": "axum_dynamic_path",
+        "file": "src/main.rs",
+        "node_kind": "reference_expression",
+        "start_column": 16,
+        "start_line": 87
+      }
+    },
+    {
+      "adapter_id": "rust/axum",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_AXUM_UNRESOLVED_NEST",
+      "message": "Axum nest target `legacy_router` is not a router variable defined in this file; its routes could not be composed.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1955,
+        "byte_start": 1942,
+        "end_column": 39,
+        "end_line": 89,
+        "extraction_reason": "axum_unresolved_nest",
+        "file": "src/main.rs",
+        "node_kind": "identifier",
+        "start_column": 26,
+        "start_line": 89
+      }
+    }
+  ]
+}

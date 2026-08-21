@@ -1,0 +1,1885 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0004",
+    "adapter_id": "typescript/nestjs",
+    "method": "get",
+    "path": "/users",
+    "handler": "UsersController.listUsers",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 517,
+      "byte_end": 522,
+      "start_line": 43,
+      "start_column": 4,
+      "end_line": 43,
+      "end_column": 9,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0008",
+    "adapter_id": "typescript/nestjs",
+    "method": "post",
+    "path": "/users",
+    "handler": "UsersController.createUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 727,
+      "byte_end": 733,
+      "start_line": 52,
+      "start_column": 4,
+      "end_line": 52,
+      "end_column": 10,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0011",
+    "adapter_id": "typescript/nestjs",
+    "method": "patch",
+    "path": "/users/{id}",
+    "handler": "UsersController.renameUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 857,
+      "byte_end": 869,
+      "start_line": 58,
+      "start_column": 4,
+      "end_line": 58,
+      "end_column": 16,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0015",
+    "adapter_id": "typescript/nestjs",
+    "method": "get",
+    "path": "/users/{id}",
+    "handler": "UsersController.getUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 980,
+      "byte_end": 990,
+      "start_line": 63,
+      "start_column": 4,
+      "end_line": 63,
+      "end_column": 14,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0018",
+    "adapter_id": "typescript/nestjs",
+    "method": "put",
+    "path": "/users/{id}/avatar",
+    "handler": "UsersController.uploadAvatar",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1077,
+      "byte_end": 1094,
+      "start_line": 68,
+      "start_column": 4,
+      "end_line": 68,
+      "end_column": 21,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0022",
+    "adapter_id": "typescript/nestjs",
+    "method": "delete",
+    "path": "/users/{id}",
+    "handler": "UsersController.deleteUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1241,
+      "byte_end": 1254,
+      "start_line": 76,
+      "start_column": 4,
+      "end_line": 76,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0025",
+    "adapter_id": "typescript/nestjs",
+    "method": "options",
+    "path": "/users/probe",
+    "handler": "UsersController.probeOptions",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1339,
+      "byte_end": 1355,
+      "start_line": 82,
+      "start_column": 4,
+      "end_line": 82,
+      "end_column": 20,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0027",
+    "adapter_id": "typescript/nestjs",
+    "method": "head",
+    "path": "/users/meta/{id}",
+    "handler": "UsersController.headUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1386,
+      "byte_end": 1402,
+      "start_line": 85,
+      "start_column": 4,
+      "end_line": 85,
+      "end_column": 20,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0030",
+    "adapter_id": "typescript/nestjs",
+    "method": "delete",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0033",
+    "adapter_id": "typescript/nestjs",
+    "method": "get",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0036",
+    "adapter_id": "typescript/nestjs",
+    "method": "head",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0039",
+    "adapter_id": "typescript/nestjs",
+    "method": "options",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0042",
+    "adapter_id": "typescript/nestjs",
+    "method": "patch",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0045",
+    "adapter_id": "typescript/nestjs",
+    "method": "post",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0048",
+    "adapter_id": "typescript/nestjs",
+    "method": "put",
+    "path": "/users/search",
+    "handler": "UsersController.searchEverywhere",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1468,
+      "byte_end": 1481,
+      "start_line": 90,
+      "start_column": 4,
+      "end_line": 90,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0051",
+    "adapter_id": "typescript/nestjs",
+    "method": "get",
+    "path": "/users/{id}/legacy",
+    "handler": "UsersController.legacyUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1560,
+      "byte_end": 1577,
+      "start_line": 95,
+      "start_column": 4,
+      "end_line": 95,
+      "end_column": 21,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0054",
+    "adapter_id": "typescript/nestjs",
+    "method": "get",
+    "path": "/users/raw",
+    "handler": "UsersController.rawResponse",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1672,
+      "byte_end": 1682,
+      "start_line": 101,
+      "start_column": 4,
+      "end_line": 101,
+      "end_column": 14,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_route"
+    },
+    "extraction_reason": "nestjs_route"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0005",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0004",
+    "handler": "UsersController.listUsers",
+    "name": "limit",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 574,
+      "byte_end": 588,
+      "start_line": 46,
+      "start_column": 6,
+      "end_line": 46,
+      "end_column": 20,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0006",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0004",
+    "handler": "UsersController.listUsers",
+    "name": "x-trace-id",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 609,
+      "byte_end": 630,
+      "start_line": 47,
+      "start_column": 6,
+      "end_line": 47,
+      "end_column": 27,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_header_param"
+    },
+    "extraction_reason": "nestjs_header_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0012",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0011",
+    "handler": "UsersController.renameUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 884,
+      "byte_end": 895,
+      "start_line": 59,
+      "start_column": 15,
+      "end_line": 59,
+      "end_column": 26,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_path_param"
+    },
+    "extraction_reason": "nestjs_path_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0016",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0015",
+    "handler": "UsersController.getUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1002,
+      "byte_end": 1013,
+      "start_line": 64,
+      "start_column": 12,
+      "end_line": 64,
+      "end_column": 23,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_path_param"
+    },
+    "extraction_reason": "nestjs_path_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0019",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0018",
+    "handler": "UsersController.uploadAvatar",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1116,
+      "byte_end": 1127,
+      "start_line": 70,
+      "start_column": 6,
+      "end_line": 70,
+      "end_column": 17,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_path_param"
+    },
+    "extraction_reason": "nestjs_path_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0023",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0022",
+    "handler": "UsersController.deleteUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1286,
+      "byte_end": 1297,
+      "start_line": 78,
+      "start_column": 15,
+      "end_line": 78,
+      "end_column": 26,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_path_param"
+    },
+    "extraction_reason": "nestjs_path_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0028",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0027",
+    "handler": "UsersController.headUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1415,
+      "byte_end": 1426,
+      "start_line": 86,
+      "start_column": 13,
+      "end_line": 86,
+      "end_column": 24,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_path_param"
+    },
+    "extraction_reason": "nestjs_path_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0031",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0030",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0034",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0033",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0037",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0036",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0040",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0039",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0043",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0042",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0046",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0045",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0049",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0048",
+    "handler": "UsersController.searchEverywhere",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1502,
+      "byte_end": 1512,
+      "start_line": 91,
+      "start_column": 21,
+      "end_line": 91,
+      "end_column": 31,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_query_param"
+    },
+    "extraction_reason": "nestjs_query_param"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0052",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0051",
+    "handler": "UsersController.legacyUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1619,
+      "byte_end": 1630,
+      "start_line": 97,
+      "start_column": 15,
+      "end_line": 97,
+      "end_column": 26,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_path_param"
+    },
+    "extraction_reason": "nestjs_path_param"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0009",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0008",
+    "handler": "UsersController.createUser",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateUserDto"
+      }
+    },
+    "required": true,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 765,
+      "byte_end": 771,
+      "start_line": 54,
+      "start_column": 15,
+      "end_line": 54,
+      "end_column": 21,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_request_body"
+    },
+    "extraction_reason": "nestjs_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0013",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0011",
+    "handler": "UsersController.renameUser",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "src/users.controller.ts",
+                "byte_start": 909,
+                "byte_end": 921,
+                "start_line": 59,
+                "start_column": 40,
+                "end_line": 59,
+                "end_column": 52,
+                "node_kind": "call_expression",
+                "extraction_reason": "nestjs_inline_body_field"
+              }
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "partial",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 909,
+      "byte_end": 921,
+      "start_line": 59,
+      "start_column": 40,
+      "end_line": 59,
+      "end_column": 52,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_body_field"
+    },
+    "extraction_reason": "nestjs_body_field"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0020",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0018",
+    "handler": "UsersController.uploadAvatar",
+    "media_type": "multipart/form-data",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "avatar": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "src/users.controller.ts",
+                "byte_start": 1145,
+                "byte_end": 1159,
+                "start_line": 71,
+                "start_column": 6,
+                "end_line": 71,
+                "end_column": 20,
+                "node_kind": "call_expression",
+                "extraction_reason": "nestjs_inline_body_field"
+              }
+            }
+          },
+          "required": [
+            "avatar"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "partial",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1145,
+      "byte_end": 1159,
+      "start_line": 71,
+      "start_column": 6,
+      "end_line": 71,
+      "end_column": 20,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_uploaded_file_body"
+    },
+    "extraction_reason": "nestjs_uploaded_file_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0007",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0004",
+    "handler": "UsersController.listUsers",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [
+      {
+        "name": "X-Fixture",
+        "value": "nestjs",
+        "source_span": {
+          "file": "src/users.controller.ts",
+          "byte_start": 526,
+          "byte_end": 555,
+          "start_line": 44,
+          "start_column": 4,
+          "end_line": 44,
+          "end_column": 33,
+          "node_kind": "call_expression",
+          "extraction_reason": "nestjs_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 558,
+      "byte_end": 722,
+      "start_line": 45,
+      "start_column": 3,
+      "end_line": 50,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0010",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0008",
+    "handler": "UsersController.createUser",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 753,
+      "byte_end": 852,
+      "start_line": 54,
+      "start_column": 3,
+      "end_line": 56,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0014",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0011",
+    "handler": "UsersController.renameUser",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 872,
+      "byte_end": 975,
+      "start_line": 59,
+      "start_column": 3,
+      "end_line": 61,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0017",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0015",
+    "handler": "UsersController.getUser",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 993,
+      "byte_end": 1072,
+      "start_line": 64,
+      "start_column": 3,
+      "end_line": 66,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0021",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0018",
+    "handler": "UsersController.uploadAvatar",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UserDto"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1097,
+      "byte_end": 1236,
+      "start_line": 69,
+      "start_column": 3,
+      "end_line": 74,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0024",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0022",
+    "handler": "UsersController.deleteUser",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1274,
+      "byte_end": 1334,
+      "start_line": 78,
+      "start_column": 3,
+      "end_line": 80,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_void_response"
+    },
+    "extraction_reason": "nestjs_void_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0026",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0025",
+    "handler": "UsersController.probeOptions",
+    "status": "200",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1358,
+      "byte_end": 1381,
+      "start_line": 83,
+      "start_column": 3,
+      "end_line": 83,
+      "end_column": 26,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_void_response"
+    },
+    "extraction_reason": "nestjs_void_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0029",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0027",
+    "handler": "UsersController.headUser",
+    "status": "200",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1405,
+      "byte_end": 1463,
+      "start_line": 86,
+      "start_column": 3,
+      "end_line": 88,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_void_response"
+    },
+    "extraction_reason": "nestjs_void_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0032",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0030",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0035",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0033",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0038",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0036",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0041",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0039",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0044",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0042",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0047",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0045",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0050",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0048",
+    "handler": "UsersController.searchEverywhere",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "UserDto"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1484,
+      "byte_end": 1555,
+      "start_line": 91,
+      "start_column": 3,
+      "end_line": 93,
+      "end_column": 4,
+      "node_kind": "method_definition",
+      "extraction_reason": "nestjs_return_type"
+    },
+    "extraction_reason": "nestjs_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0053",
+    "adapter_id": "typescript/nestjs",
+    "route_id": "route-0051",
+    "handler": "UsersController.legacyUser",
+    "status": "301",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [
+      {
+        "name": "Location",
+        "value": "/users",
+        "source_span": {
+          "file": "src/users.controller.ts",
+          "byte_start": 1581,
+          "byte_end": 1604,
+          "start_line": 96,
+          "start_column": 4,
+          "end_line": 96,
+          "end_column": 27,
+          "node_kind": "call_expression",
+          "extraction_reason": "nestjs_redirect"
+        }
+      }
+    ],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1581,
+      "byte_end": 1604,
+      "start_line": 96,
+      "start_column": 4,
+      "end_line": 96,
+      "end_column": 27,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_redirect"
+    },
+    "extraction_reason": "nestjs_redirect"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0001",
+    "adapter_id": "typescript/nestjs",
+    "name": "AddressDto",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 250,
+            "byte_end": 263,
+            "start_line": 24,
+            "start_column": 3,
+            "end_line": 24,
+            "end_column": 16,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "street": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 231,
+            "byte_end": 246,
+            "start_line": 23,
+            "start_column": 3,
+            "end_line": 23,
+            "end_column": 18,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        }
+      },
+      "required": [
+        "street",
+        "city"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 210,
+      "byte_end": 266,
+      "start_line": 22,
+      "start_column": 1,
+      "end_line": 25,
+      "end_column": 2,
+      "node_kind": "class_declaration",
+      "extraction_reason": "nestjs_dto_class"
+    },
+    "extraction_reason": "nestjs_dto_class"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0002",
+    "adapter_id": "typescript/nestjs",
+    "name": "CreateUserDto",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "schema": {
+            "ref": {
+              "name": "AddressDto"
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 362,
+            "byte_end": 382,
+            "start_line": 32,
+            "start_column": 3,
+            "end_line": 32,
+            "end_column": 23,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "age": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "number",
+                "format": null
+              }
+            }
+          },
+          "required": false,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 327,
+            "byte_end": 339,
+            "start_line": 30,
+            "start_column": 3,
+            "end_line": 30,
+            "end_column": 15,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "email": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 309,
+            "byte_end": 323,
+            "start_line": 29,
+            "start_column": 3,
+            "end_line": 29,
+            "end_column": 17,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 292,
+            "byte_end": 305,
+            "start_line": 28,
+            "start_column": 3,
+            "end_line": 28,
+            "end_column": 16,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "tags": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "inline": {
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 343,
+            "byte_end": 358,
+            "start_line": 31,
+            "start_column": 3,
+            "end_line": 31,
+            "end_column": 18,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "tags",
+        "address"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 268,
+      "byte_end": 385,
+      "start_line": 27,
+      "start_column": 1,
+      "end_line": 33,
+      "end_column": 2,
+      "node_kind": "class_declaration",
+      "extraction_reason": "nestjs_dto_class"
+    },
+    "extraction_reason": "nestjs_dto_class"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0003",
+    "adapter_id": "typescript/nestjs",
+    "name": "UserDto",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "schema": {
+            "ref": {
+              "name": "AddressDto"
+            }
+          },
+          "required": false,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 437,
+            "byte_end": 457,
+            "start_line": 38,
+            "start_column": 3,
+            "end_line": 38,
+            "end_column": 23,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 405,
+            "byte_end": 416,
+            "start_line": 36,
+            "start_column": 3,
+            "end_line": 36,
+            "end_column": 14,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "src/users.controller.ts",
+            "byte_start": 420,
+            "byte_end": 433,
+            "start_line": 37,
+            "start_column": 3,
+            "end_line": 37,
+            "end_column": 16,
+            "node_kind": "public_field_definition",
+            "extraction_reason": "nestjs_dto_property"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 387,
+      "byte_end": 460,
+      "start_line": 35,
+      "start_column": 1,
+      "end_line": 39,
+      "end_column": 2,
+      "node_kind": "class_declaration",
+      "extraction_reason": "nestjs_dto_class"
+    },
+    "extraction_reason": "nestjs_dto_class"
+  }
+]

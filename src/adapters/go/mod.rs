@@ -1,3 +1,4 @@
+pub mod chi;
 pub mod helper;
 pub mod index;
 pub mod mux;

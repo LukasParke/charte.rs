@@ -1,0 +1,474 @@
+{
+  "components": {
+    "schemas": {
+      "CreateOrderRequest": {
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2449,
+                "byte_start": 2386,
+                "end_column": 6,
+                "end_line": 59,
+                "extraction_reason": "spring_dto_component",
+                "file": "",
+                "node_kind": "record_declaration",
+                "start_column": 5,
+                "start_line": 58
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2449,
+            "byte_start": 2386,
+            "end_column": 6,
+            "end_line": 59,
+            "extraction_reason": "spring_record_dto",
+            "file": "",
+            "node_kind": "record_declaration",
+            "start_column": 5,
+            "start_line": 58
+          }
+        ]
+      },
+      "OrderSearch": {
+        "properties": {
+          "limit": {
+            "format": "int32",
+            "type": "integer",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2646,
+                "byte_start": 2592,
+                "end_column": 6,
+                "end_line": 68,
+                "extraction_reason": "spring_dto_component",
+                "file": "",
+                "node_kind": "record_declaration",
+                "start_column": 5,
+                "start_line": 67
+              }
+            ]
+          },
+          "q": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2646,
+                "byte_start": 2592,
+                "end_column": 6,
+                "end_line": 68,
+                "extraction_reason": "spring_dto_component",
+                "file": "",
+                "node_kind": "record_declaration",
+                "start_column": 5,
+                "start_line": 67
+              }
+            ]
+          }
+        },
+        "required": [
+          "q",
+          "limit"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2646,
+            "byte_start": 2592,
+            "end_column": 6,
+            "end_line": 68,
+            "extraction_reason": "spring_record_dto",
+            "file": "",
+            "node_kind": "record_declaration",
+            "start_column": 5,
+            "start_line": 67
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/orders": {
+      "get": {
+        "operationId": "listOrders",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "min": 1,
+              "type": "integer"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1341,
+                "byte_start": 1289,
+                "end_column": 61,
+                "end_line": 29,
+                "extraction_reason": "request_param",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 29
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1394,
+                "byte_start": 1351,
+                "end_column": 52,
+                "end_line": 30,
+                "extraction_reason": "request_header",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 9,
+                "start_line": 30
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "OrderController.listOrders",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1589,
+            "byte_start": 1212,
+            "end_column": 6,
+            "end_line": 35,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 27
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createOrder",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "session",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1802,
+                "byte_start": 1764,
+                "end_column": 124,
+                "end_line": 39,
+                "extraction_reason": "cookie_value",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 86,
+                "start_line": 39
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "exact",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 1762,
+              "byte_start": 1716,
+              "end_column": 84,
+              "end_line": 39,
+              "extraction_reason": "request_body",
+              "file": "src/main/java/com/example/api/OrderController.java",
+              "node_kind": "formal_parameter",
+              "start_column": 38,
+              "start_line": 39
+            }
+          ]
+        },
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "OrderController.createOrder",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1879,
+            "byte_start": 1595,
+            "end_column": 6,
+            "end_line": 41,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 37
+          }
+        ]
+      }
+    },
+    "/orders/search": {
+      "get": {
+        "operationId": "search",
+        "requestBody": {
+          "content": {
+            "/search": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderSearch"
+              }
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 2380,
+              "byte_start": 2224,
+              "end_column": 6,
+              "end_line": 56,
+              "extraction_reason": "model_attribute",
+              "file": "src/main/java/com/example/api/OrderController.java",
+              "node_kind": "method_declaration",
+              "start_column": 5,
+              "start_line": 53
+            }
+          ]
+        },
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "OrderController.search",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2245,
+            "byte_start": 2236,
+            "end_column": 26,
+            "end_line": 53,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "string_literal",
+            "start_column": 17,
+            "start_line": 53
+          },
+          {
+            "byte_end": 2245,
+            "byte_start": 2236,
+            "end_column": 26,
+            "end_line": 53,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "string_literal",
+            "start_column": 17,
+            "start_line": 53
+          }
+        ]
+      }
+    },
+    "/orders/{id}": {
+      "delete": {
+        "operationId": "deleteOrder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2089,
+                "byte_start": 2082,
+                "end_column": 27,
+                "end_line": 48,
+                "extraction_reason": "path_template_parameter:route-0017:OrderController.deleteOrder",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "string_literal",
+                "start_column": 20,
+                "start_line": 48
+              },
+              {
+                "byte_end": 2158,
+                "byte_start": 2135,
+                "end_column": 68,
+                "end_line": 49,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 45,
+                "start_line": 49
+              },
+              {
+                "byte_end": 2158,
+                "byte_start": 2135,
+                "end_column": 68,
+                "end_line": 49,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 45,
+                "start_line": 49
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "OrderController.deleteOrder",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2089,
+            "byte_start": 2082,
+            "end_column": 27,
+            "end_line": 48,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "string_literal",
+            "start_column": 20,
+            "start_line": 48
+          },
+          {
+            "byte_end": 2089,
+            "byte_start": 2082,
+            "end_column": 27,
+            "end_line": 48,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "string_literal",
+            "start_column": 20,
+            "start_line": 48
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getOrder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1904,
+                "byte_start": 1897,
+                "end_column": 24,
+                "end_line": 43,
+                "extraction_reason": "path_template_parameter:route-0012:OrderController.getOrder",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "string_literal",
+                "start_column": 17,
+                "start_line": 43
+              },
+              {
+                "byte_end": 1979,
+                "byte_start": 1956,
+                "end_column": 74,
+                "end_line": 44,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 51,
+                "start_line": 44
+              },
+              {
+                "byte_end": 1979,
+                "byte_start": 1956,
+                "end_column": 74,
+                "end_line": 44,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/OrderController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 51,
+                "start_line": 44
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "OrderController.getOrder",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1904,
+            "byte_start": 1897,
+            "end_column": 24,
+            "end_line": 43,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "string_literal",
+            "start_column": 17,
+            "start_line": 43
+          },
+          {
+            "byte_end": 1904,
+            "byte_start": 1897,
+            "end_column": 24,
+            "end_line": 43,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "node_kind": "string_literal",
+            "start_column": 17,
+            "start_line": 43
+          }
+        ]
+      }
+    }
+  }
+}

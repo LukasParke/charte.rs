@@ -1,0 +1,2343 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "go/chi",
+    "method": "GET",
+    "path": "/health",
+    "handler": "health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 301,
+      "byte_end": 325,
+      "start_line": 25,
+      "start_column": 2,
+      "end_line": 25,
+      "end_column": 26,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/chi",
+    "method": "HEAD",
+    "path": "/health",
+    "handler": "health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 327,
+      "byte_end": 352,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 27,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0005",
+    "adapter_id": "go/chi",
+    "method": "GET",
+    "path": "/status",
+    "handler": "inline_f55bddd2df1a2c91",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 354,
+      "byte_end": 499,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 30,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0007",
+    "adapter_id": "go/chi",
+    "method": "GET",
+    "path": "/projects",
+    "handler": "listProjects",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 545,
+      "byte_end": 569,
+      "start_line": 32,
+      "start_column": 3,
+      "end_line": 32,
+      "end_column": 27,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0009",
+    "adapter_id": "go/chi",
+    "method": "POST",
+    "path": "/projects",
+    "handler": "createProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 572,
+      "byte_end": 598,
+      "start_line": 33,
+      "start_column": 3,
+      "end_line": 33,
+      "end_column": 29,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0011",
+    "adapter_id": "go/chi",
+    "method": "GET",
+    "path": "/projects/{projectID}",
+    "handler": "getProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 649,
+      "byte_end": 671,
+      "start_line": 35,
+      "start_column": 4,
+      "end_line": 35,
+      "end_column": 26,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0013",
+    "adapter_id": "go/chi",
+    "method": "DELETE",
+    "path": "/projects/{projectID}",
+    "handler": "deleteProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 675,
+      "byte_end": 703,
+      "start_line": 36,
+      "start_column": 4,
+      "end_line": 36,
+      "end_column": 32,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0015",
+    "adapter_id": "go/chi",
+    "method": "POST",
+    "path": "/echo",
+    "handler": "echo",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 771,
+      "byte_end": 794,
+      "start_line": 41,
+      "start_column": 3,
+      "end_line": 41,
+      "end_column": 26,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0018",
+    "adapter_id": "go/chi",
+    "method": "PATCH",
+    "path": "/projects/{projectID}",
+    "handler": "patchProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 800,
+      "byte_end": 860,
+      "start_line": 43,
+      "start_column": 2,
+      "end_line": 43,
+      "end_column": 62,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_method_route_declaration"
+    },
+    "extraction_reason": "chi_method_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0020",
+    "adapter_id": "go/chi",
+    "method": "PUT",
+    "path": "/projects/{projectID}",
+    "handler": "updateProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 862,
+      "byte_end": 907,
+      "start_line": 44,
+      "start_column": 2,
+      "end_line": 44,
+      "end_column": 47,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0022",
+    "adapter_id": "go/chi",
+    "method": "GET",
+    "path": "/legacy",
+    "handler": "legacyRedirect",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 909,
+      "byte_end": 941,
+      "start_line": 45,
+      "start_column": 2,
+      "end_line": 45,
+      "end_column": 34,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0024",
+    "adapter_id": "go/chi",
+    "method": "GET",
+    "path": "/admin/metrics",
+    "handler": "metrics",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 970,
+      "byte_end": 1019,
+      "start_line": 48,
+      "start_column": 2,
+      "end_line": 48,
+      "end_column": 51,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_mounted_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0027",
+    "adapter_id": "go/chi",
+    "method": "POST",
+    "path": "/files/{fileID}/content",
+    "handler": "uploadFile",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1074,
+      "byte_end": 1117,
+      "start_line": 52,
+      "start_column": 2,
+      "end_line": 52,
+      "end_column": 45,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_mounted_route"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0031",
+    "adapter_id": "go/chi",
+    "handler": "health",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1247,
+      "byte_end": 1339,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 63,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0033",
+    "adapter_id": "go/chi",
+    "handler": "health",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1247,
+      "byte_end": 1339,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 63,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0035",
+    "adapter_id": "go/chi",
+    "handler": "inline_f55bddd2df1a2c91",
+    "package": "main",
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 354,
+      "byte_end": 499,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 30,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_route_declaration"
+    },
+    "extraction_reason": "chi_inline_handler_synthetic"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0037",
+    "adapter_id": "go/chi",
+    "handler": "listProjects",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1341,
+      "byte_end": 1568,
+      "start_line": 65,
+      "start_column": 1,
+      "end_line": 69,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0040",
+    "adapter_id": "go/chi",
+    "handler": "createProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1570,
+      "byte_end": 1900,
+      "start_line": 71,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0045",
+    "adapter_id": "go/chi",
+    "handler": "getProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1902,
+      "byte_end": 2101,
+      "start_line": 82,
+      "start_column": 1,
+      "end_line": 86,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0049",
+    "adapter_id": "go/chi",
+    "handler": "deleteProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2103,
+      "byte_end": 2232,
+      "start_line": 88,
+      "start_column": 1,
+      "end_line": 91,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0053",
+    "adapter_id": "go/chi",
+    "handler": "echo",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2822,
+      "byte_end": 3169,
+      "start_line": 116,
+      "start_column": 1,
+      "end_line": 127,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0058",
+    "adapter_id": "go/chi",
+    "handler": "patchProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2234,
+      "byte_end": 2450,
+      "start_line": 93,
+      "start_column": 1,
+      "end_line": 100,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0063",
+    "adapter_id": "go/chi",
+    "handler": "updateProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2452,
+      "byte_end": 2708,
+      "start_line": 102,
+      "start_column": 1,
+      "end_line": 109,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0068",
+    "adapter_id": "go/chi",
+    "handler": "legacyRedirect",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3510,
+      "byte_end": 3623,
+      "start_line": 143,
+      "start_column": 1,
+      "end_line": 145,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0070",
+    "adapter_id": "go/chi",
+    "handler": "metrics",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2710,
+      "byte_end": 2820,
+      "start_line": 111,
+      "start_column": 1,
+      "end_line": 114,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0073",
+    "adapter_id": "go/chi",
+    "handler": "uploadFile",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3171,
+      "byte_end": 3508,
+      "start_line": 129,
+      "start_column": 1,
+      "end_line": 141,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "chi_handler_resolution"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0002",
+    "adapter_id": "go/chi",
+    "route_id": "route-0001",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0004",
+    "adapter_id": "go/chi",
+    "route_id": "route-0003",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0006",
+    "adapter_id": "go/chi",
+    "route_id": "route-0005",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0008",
+    "adapter_id": "go/chi",
+    "route_id": "route-0007",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0010",
+    "adapter_id": "go/chi",
+    "route_id": "route-0009",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0012",
+    "adapter_id": "go/chi",
+    "route_id": "route-0011",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0014",
+    "adapter_id": "go/chi",
+    "route_id": "route-0013",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0016",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "router": "api",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0017",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "router": "api",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 747,
+      "byte_end": 768,
+      "start_line": 40,
+      "start_column": 3,
+      "end_line": 40,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0019",
+    "adapter_id": "go/chi",
+    "route_id": "route-0018",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0021",
+    "adapter_id": "go/chi",
+    "route_id": "route-0020",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0023",
+    "adapter_id": "go/chi",
+    "route_id": "route-0022",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0025",
+    "adapter_id": "go/chi",
+    "route_id": "route-0024",
+    "router": "admin",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0026",
+    "adapter_id": "go/chi",
+    "route_id": "route-0024",
+    "router": "admin",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 970,
+      "byte_end": 1019,
+      "start_line": 48,
+      "start_column": 2,
+      "end_line": 48,
+      "end_column": 51,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_with_middleware"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0028",
+    "adapter_id": "go/chi",
+    "route_id": "route-0027",
+    "router": "files",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 279,
+      "byte_end": 299,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_middleware_registration"
+    },
+    "extraction_reason": "chi_router_middleware"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0038",
+    "adapter_id": "go/chi",
+    "route_id": "route-0007",
+    "handler": "listProjects",
+    "name": "status",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1341,
+      "byte_end": 1568,
+      "start_line": 65,
+      "start_column": 1,
+      "end_line": 69,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_query_parameter_usage"
+    },
+    "extraction_reason": "chi_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0046",
+    "adapter_id": "go/chi",
+    "route_id": "route-0011",
+    "handler": "getProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 649,
+      "byte_end": 671,
+      "start_line": 35,
+      "start_column": 4,
+      "end_line": 35,
+      "end_column": 26,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_path_template_parameter"
+    },
+    "extraction_reason": "chi_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0047",
+    "adapter_id": "go/chi",
+    "route_id": "route-0011",
+    "handler": "getProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1902,
+      "byte_end": 2101,
+      "start_line": 82,
+      "start_column": 1,
+      "end_line": 86,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_url_param_usage"
+    },
+    "extraction_reason": "chi_url_param_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0050",
+    "adapter_id": "go/chi",
+    "route_id": "route-0013",
+    "handler": "deleteProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 675,
+      "byte_end": 703,
+      "start_line": 36,
+      "start_column": 4,
+      "end_line": 36,
+      "end_column": 32,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_path_template_parameter"
+    },
+    "extraction_reason": "chi_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0051",
+    "adapter_id": "go/chi",
+    "route_id": "route-0013",
+    "handler": "deleteProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2103,
+      "byte_end": 2232,
+      "start_line": 88,
+      "start_column": 1,
+      "end_line": 91,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_url_param_usage"
+    },
+    "extraction_reason": "chi_url_param_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0059",
+    "adapter_id": "go/chi",
+    "route_id": "route-0018",
+    "handler": "patchProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 800,
+      "byte_end": 860,
+      "start_line": 43,
+      "start_column": 2,
+      "end_line": 43,
+      "end_column": 62,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_path_template_parameter"
+    },
+    "extraction_reason": "chi_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0060",
+    "adapter_id": "go/chi",
+    "route_id": "route-0018",
+    "handler": "patchProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2234,
+      "byte_end": 2450,
+      "start_line": 93,
+      "start_column": 1,
+      "end_line": 100,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_url_param_usage"
+    },
+    "extraction_reason": "chi_url_param_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0064",
+    "adapter_id": "go/chi",
+    "route_id": "route-0020",
+    "handler": "updateProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 862,
+      "byte_end": 907,
+      "start_line": 44,
+      "start_column": 2,
+      "end_line": 44,
+      "end_column": 47,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_path_template_parameter"
+    },
+    "extraction_reason": "chi_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0071",
+    "adapter_id": "go/chi",
+    "route_id": "route-0024",
+    "handler": "metrics",
+    "name": "x-admin-token",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2710,
+      "byte_end": 2820,
+      "start_line": 111,
+      "start_column": 1,
+      "end_line": 114,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_header_parameter_usage"
+    },
+    "extraction_reason": "chi_header_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0074",
+    "adapter_id": "go/chi",
+    "route_id": "route-0027",
+    "handler": "uploadFile",
+    "name": "fileID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1074,
+      "byte_end": 1117,
+      "start_line": 52,
+      "start_column": 2,
+      "end_line": 52,
+      "end_column": 45,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_path_template_parameter"
+    },
+    "extraction_reason": "chi_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0075",
+    "adapter_id": "go/chi",
+    "route_id": "route-0027",
+    "handler": "uploadFile",
+    "name": "fileID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3171,
+      "byte_end": 3508,
+      "start_line": 129,
+      "start_column": 1,
+      "end_line": 141,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_url_param_usage"
+    },
+    "extraction_reason": "chi_url_param_usage"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0041",
+    "adapter_id": "go/chi",
+    "route_id": "route-0009",
+    "handler": "createProject",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1570,
+      "byte_end": 1900,
+      "start_line": 71,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_json_decode_request_body"
+    },
+    "extraction_reason": "chi_json_decode_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0054",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "handler": "echo",
+    "media_type": "application/octet-stream",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": "binary"
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2822,
+      "byte_end": 3169,
+      "start_line": 116,
+      "start_column": 1,
+      "end_line": 127,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_raw_body_read"
+    },
+    "extraction_reason": "chi_raw_body_read"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0061",
+    "adapter_id": "go/chi",
+    "route_id": "route-0018",
+    "handler": "patchProject",
+    "media_type": "application/x-www-form-urlencoded",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "constrained",
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": null
+                    },
+                    "constraints": {}
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "main.go",
+                "byte_start": 2234,
+                "byte_end": 2450,
+                "start_line": 93,
+                "start_column": 1,
+                "end_line": 100,
+                "end_column": 2,
+                "node_kind": "function_declaration",
+                "extraction_reason": "chi_form_request_body_field"
+              }
+            }
+          },
+          "required": [
+            "description"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2234,
+      "byte_end": 2450,
+      "start_line": 93,
+      "start_column": 1,
+      "end_line": 100,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_form_request_body"
+    },
+    "extraction_reason": "chi_form_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0065",
+    "adapter_id": "go/chi",
+    "route_id": "route-0020",
+    "handler": "updateProject",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2452,
+      "byte_end": 2708,
+      "start_line": 102,
+      "start_column": 1,
+      "end_line": 109,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_json_decode_request_body"
+    },
+    "extraction_reason": "chi_json_decode_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0076",
+    "adapter_id": "go/chi",
+    "route_id": "route-0027",
+    "handler": "uploadFile",
+    "media_type": "multipart/form-data",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "constrained",
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": null
+                    },
+                    "constraints": {}
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "main.go",
+                "byte_start": 3171,
+                "byte_end": 3508,
+                "start_line": 129,
+                "start_column": 1,
+                "end_line": 141,
+                "end_column": 2,
+                "node_kind": "function_declaration",
+                "extraction_reason": "chi_form_request_body_field"
+              }
+            },
+            "upload": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "constrained",
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": "binary"
+                    },
+                    "constraints": {}
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "main.go",
+                "byte_start": 3171,
+                "byte_end": 3508,
+                "start_line": 129,
+                "start_column": 1,
+                "end_line": 141,
+                "end_column": 2,
+                "node_kind": "function_declaration",
+                "extraction_reason": "chi_form_request_body_field"
+              }
+            }
+          },
+          "required": [
+            "label",
+            "upload"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3171,
+      "byte_end": 3508,
+      "start_line": 129,
+      "start_column": 1,
+      "end_line": 141,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_form_request_body"
+    },
+    "extraction_reason": "chi_form_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0032",
+    "adapter_id": "go/chi",
+    "route_id": "route-0001",
+    "handler": "health",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1247,
+      "byte_end": 1339,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 63,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0034",
+    "adapter_id": "go/chi",
+    "route_id": "route-0003",
+    "handler": "health",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1247,
+      "byte_end": 1339,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 63,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0036",
+    "adapter_id": "go/chi",
+    "route_id": "route-0005",
+    "handler": "inline_f55bddd2df1a2c91",
+    "status": "200",
+    "description": "OK",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "text/plain",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 354,
+          "byte_end": 499,
+          "start_line": 27,
+          "start_column": 2,
+          "end_line": 30,
+          "end_column": 4,
+          "node_kind": "expression_statement",
+          "extraction_reason": "chi_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 354,
+      "byte_end": 499,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 30,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "chi_fmt_text_response"
+    },
+    "extraction_reason": "chi_fmt_text_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0039",
+    "adapter_id": "go/chi",
+    "route_id": "route-0007",
+    "handler": "listProjects",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "ProjectResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 1341,
+          "byte_end": 1568,
+          "start_line": 65,
+          "start_column": 1,
+          "end_line": 69,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "chi_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1341,
+      "byte_end": 1568,
+      "start_line": 65,
+      "start_column": 1,
+      "end_line": 69,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_json_encode_response"
+    },
+    "extraction_reason": "chi_json_encode_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0042",
+    "adapter_id": "go/chi",
+    "route_id": "route-0009",
+    "handler": "createProject",
+    "status": "201",
+    "description": "Created",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1570,
+      "byte_end": 1900,
+      "start_line": 71,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0043",
+    "adapter_id": "go/chi",
+    "route_id": "route-0009",
+    "handler": "createProject",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1570,
+      "byte_end": 1900,
+      "start_line": 71,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_http_error_response"
+    },
+    "extraction_reason": "chi_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0044",
+    "adapter_id": "go/chi",
+    "route_id": "route-0009",
+    "handler": "createProject",
+    "status": "201",
+    "description": "Created",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1570,
+      "byte_end": 1900,
+      "start_line": 71,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_json_encode_response"
+    },
+    "extraction_reason": "chi_json_encode_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0048",
+    "adapter_id": "go/chi",
+    "route_id": "route-0011",
+    "handler": "getProject",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectResponse"
+      }
+    },
+    "headers": [
+      {
+        "name": "X-Project-ID",
+        "value": null,
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 1902,
+          "byte_end": 2101,
+          "start_line": 82,
+          "start_column": 1,
+          "end_line": 86,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "chi_response_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1902,
+      "byte_end": 2101,
+      "start_line": 82,
+      "start_column": 1,
+      "end_line": 86,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_json_encode_response"
+    },
+    "extraction_reason": "chi_json_encode_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0052",
+    "adapter_id": "go/chi",
+    "route_id": "route-0013",
+    "handler": "deleteProject",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2103,
+      "byte_end": 2232,
+      "start_line": 88,
+      "start_column": 1,
+      "end_line": 91,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0055",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "handler": "echo",
+    "status": "500",
+    "description": "Internal Server Error",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2822,
+      "byte_end": 3169,
+      "start_line": 116,
+      "start_column": 1,
+      "end_line": 127,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_http_error_response"
+    },
+    "extraction_reason": "chi_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0056",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "handler": "echo",
+    "status": "500",
+    "description": "Internal Server Error",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2822,
+      "byte_end": 3169,
+      "start_line": 116,
+      "start_column": 1,
+      "end_line": 127,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_http_error_response"
+    },
+    "extraction_reason": "chi_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0057",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "handler": "echo",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "boolean",
+                "format": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2822,
+      "byte_end": 3169,
+      "start_line": 116,
+      "start_column": 1,
+      "end_line": 127,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_json_encode_response"
+    },
+    "extraction_reason": "chi_json_encode_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0062",
+    "adapter_id": "go/chi",
+    "route_id": "route-0018",
+    "handler": "patchProject",
+    "status": "202",
+    "description": "Accepted",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2234,
+      "byte_end": 2450,
+      "start_line": 93,
+      "start_column": 1,
+      "end_line": 100,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0066",
+    "adapter_id": "go/chi",
+    "route_id": "route-0020",
+    "handler": "updateProject",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2452,
+      "byte_end": 2708,
+      "start_line": 102,
+      "start_column": 1,
+      "end_line": 109,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0067",
+    "adapter_id": "go/chi",
+    "route_id": "route-0020",
+    "handler": "updateProject",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2452,
+      "byte_end": 2708,
+      "start_line": 102,
+      "start_column": 1,
+      "end_line": 109,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_http_error_response"
+    },
+    "extraction_reason": "chi_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0069",
+    "adapter_id": "go/chi",
+    "route_id": "route-0022",
+    "handler": "legacyRedirect",
+    "status": "302",
+    "description": "Found",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [
+      {
+        "name": "Location",
+        "value": "/health",
+        "source_span": {
+          "file": "main.go",
+          "byte_start": 3510,
+          "byte_end": 3623,
+          "start_line": 143,
+          "start_column": 1,
+          "end_line": 145,
+          "end_column": 2,
+          "node_kind": "function_declaration",
+          "extraction_reason": "chi_http_redirect_location_header"
+        }
+      }
+    ],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3510,
+      "byte_end": 3623,
+      "start_line": 143,
+      "start_column": 1,
+      "end_line": 145,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_http_redirect_response"
+    },
+    "extraction_reason": "chi_http_redirect_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0072",
+    "adapter_id": "go/chi",
+    "route_id": "route-0024",
+    "handler": "metrics",
+    "status": "200",
+    "description": "OK",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2710,
+      "byte_end": 2820,
+      "start_line": 111,
+      "start_column": 1,
+      "end_line": 114,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_raw_write_response"
+    },
+    "extraction_reason": "chi_raw_write_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0077",
+    "adapter_id": "go/chi",
+    "route_id": "route-0027",
+    "handler": "uploadFile",
+    "status": "201",
+    "description": "Created",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3171,
+      "byte_end": 3508,
+      "start_line": 129,
+      "start_column": 1,
+      "end_line": 141,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_write_header_response"
+    },
+    "extraction_reason": "chi_write_header_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0078",
+    "adapter_id": "go/chi",
+    "route_id": "route-0027",
+    "handler": "uploadFile",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3171,
+      "byte_end": 3508,
+      "start_line": 129,
+      "start_column": 1,
+      "end_line": 141,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_http_error_response"
+    },
+    "extraction_reason": "chi_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0079",
+    "adapter_id": "go/chi",
+    "route_id": "route-0015",
+    "handler": "echo",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3884,
+      "byte_end": 4173,
+      "start_line": 157,
+      "start_column": 1,
+      "end_line": 166,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_middleware_http_error_response"
+    },
+    "extraction_reason": "chi_middleware_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0080",
+    "adapter_id": "go/chi",
+    "route_id": "route-0024",
+    "handler": "metrics",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 3884,
+      "byte_end": 4173,
+      "start_line": 157,
+      "start_column": 1,
+      "end_line": 166,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "chi_middleware_http_error_response"
+    },
+    "extraction_reason": "chi_middleware_http_error_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0029",
+    "adapter_id": "go/chi",
+    "name": "ProjectRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 102,
+            "byte_end": 154,
+            "start_line": 12,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 102,
+      "byte_end": 154,
+      "start_line": 12,
+      "start_column": 6,
+      "end_line": 14,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "chi_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0030",
+    "adapter_id": "go/chi",
+    "name": "ProjectResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 161,
+            "byte_end": 239,
+            "start_line": 16,
+            "start_column": 6,
+            "end_line": 19,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 161,
+            "byte_end": 239,
+            "start_line": 16,
+            "start_column": 6,
+            "end_line": 19,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 161,
+      "byte_end": 239,
+      "start_line": 16,
+      "start_column": 6,
+      "end_line": 19,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "chi_type_schema"
+  }
+]

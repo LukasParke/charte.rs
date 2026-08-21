@@ -1,0 +1,1404 @@
+{
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/docs/{version}": {
+      "get": {
+        "operationId": "GET_apidocsversion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 132,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 5,
+                "extraction_reason": "path_template_parameter:route-0007:GET /api/docs/[[version]]",
+                "file": "src/routes/api/docs/[[version]]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 3
+              },
+              {
+                "byte_end": 132,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 5,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/docs/[[version]]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 3
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "version": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 126,
+                          "byte_start": 95,
+                          "end_column": 48,
+                          "end_line": 4,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 4
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "version"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/docs/[[version]]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 132,
+            "byte_start": 46,
+            "end_column": 2,
+            "end_line": 5,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/docs/[[version]]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 3
+          }
+        ]
+      },
+      "head": {
+        "operationId": "HEAD_apidocsversion",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 219,
+                "byte_start": 189,
+                "end_column": 48,
+                "end_line": 8,
+                "extraction_reason": "sveltekit_query_param",
+                "file": "src/routes/api/docs/[[version]]/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 18,
+                "start_line": 8
+              }
+            ]
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 347,
+                "byte_start": 141,
+                "end_column": 2,
+                "end_line": 13,
+                "extraction_reason": "path_template_parameter:route-0010:HEAD /api/docs/[[version]]",
+                "file": "src/routes/api/docs/[[version]]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 7
+              },
+              {
+                "byte_end": 347,
+                "byte_start": 141,
+                "end_column": 2,
+                "end_line": 13,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/docs/[[version]]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 7
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "HEAD /api/docs/[[version]]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 347,
+            "byte_start": 141,
+            "end_column": 2,
+            "end_line": 13,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/docs/[[version]]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 7
+          }
+        ]
+      }
+    },
+    "/api/files/{path}": {
+      "get": {
+        "operationId": "path_get_api_files_path",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 426,
+                "byte_start": 360,
+                "end_column": 2,
+                "end_line": 18,
+                "extraction_reason": "path_template_parameter:route-0019:GET /api/files/[...path]",
+                "file": "src/routes/api/files/[...path]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 16
+              },
+              {
+                "byte_end": 426,
+                "byte_start": 360,
+                "end_column": 2,
+                "end_line": 18,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/files/[...path]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 16
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "path": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 420,
+                          "byte_start": 403,
+                          "end_column": 34,
+                          "end_line": 17,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 17
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/files/[...path]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 426,
+            "byte_start": 360,
+            "end_column": 2,
+            "end_line": 18,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/files/[...path]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 16
+          }
+        ]
+      },
+      "post": {
+        "operationId": "path_post_api_files_path",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 14,
+                "extraction_reason": "path_template_parameter:route-0015:POST /api/files/[...path]",
+                "file": "src/routes/api/files/[...path]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 3
+              },
+              {
+                "byte_end": 351,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 14,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/files/[...path]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 3
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "x-charte.rs-provenance": [
+                      {
+                        "byte_end": 120,
+                        "byte_start": 96,
+                        "end_column": 46,
+                        "end_line": 4,
+                        "extraction_reason": "sveltekit_form_field",
+                        "file": "",
+                        "node_kind": "call_expression",
+                        "start_column": 22,
+                        "start_line": 4
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 120,
+              "byte_start": 96,
+              "end_column": 46,
+              "end_line": 4,
+              "extraction_reason": "sveltekit_request_form_data",
+              "file": "src/routes/api/files/[...path]/+server.ts",
+              "node_kind": "call_expression",
+              "start_column": 22,
+              "start_line": 4
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "name": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 224,
+                          "byte_start": 220,
+                          "end_column": 69,
+                          "end_line": 7,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 65,
+                          "start_line": 7
+                        }
+                      ]
+                    },
+                    "path": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 218,
+                          "byte_start": 195,
+                          "end_column": 63,
+                          "end_line": 7,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 40,
+                          "start_line": 7
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "name"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "Content-Type": {
+                "schema": {
+                  "const": "application/json",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 303,
+                    "byte_start": 269,
+                    "end_column": 41,
+                    "end_line": 10,
+                    "extraction_reason": "sveltekit_header_pair",
+                    "file": "",
+                    "node_kind": "pair",
+                    "start_column": 7,
+                    "start_line": 10
+                  }
+                ]
+              },
+              "X-Fixture": {
+                "schema": {
+                  "const": "sveltekit",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 335,
+                    "byte_start": 311,
+                    "end_column": 31,
+                    "end_line": 11,
+                    "extraction_reason": "sveltekit_header_pair",
+                    "file": "",
+                    "node_kind": "pair",
+                    "start_column": 7,
+                    "start_line": 11
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST /api/files/[...path]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 351,
+            "byte_start": 46,
+            "end_column": 2,
+            "end_line": 14,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/files/[...path]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 3
+          }
+        ]
+      }
+    },
+    "/api/notes": {
+      "patch": {
+        "operationId": "PATCH_apinotes",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "theme",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 348,
+                "byte_start": 322,
+                "end_column": 43,
+                "end_line": 8,
+                "extraction_reason": "sveltekit_cookie_param",
+                "file": "src/routes/api/notes/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 17,
+                "start_line": 8
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "verbose",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 304,
+                "byte_start": 267,
+                "end_column": 56,
+                "end_line": 7,
+                "extraction_reason": "sveltekit_query_param",
+                "file": "src/routes/api/notes/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 19,
+                "start_line": 7
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-author",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 247,
+                "byte_start": 210,
+                "end_column": 55,
+                "end_line": 6,
+                "extraction_reason": "sveltekit_header_param",
+                "file": "src/routes/api/notes/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 18,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 191,
+              "byte_start": 171,
+              "end_column": 42,
+              "end_line": 5,
+              "extraction_reason": "sveltekit_request_json",
+              "file": "src/routes/api/notes/+server.ts",
+              "node_kind": "call_expression",
+              "start_column": 22,
+              "start_line": 5
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "author": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 432,
+                          "byte_start": 426,
+                          "end_column": 29,
+                          "end_line": 14,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 23,
+                          "start_line": 14
+                        }
+                      ]
+                    },
+                    "note": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 424,
+                          "byte_start": 420,
+                          "end_column": 21,
+                          "end_line": 14,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 17,
+                          "start_line": 14
+                        }
+                      ]
+                    },
+                    "theme": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 448,
+                          "byte_start": 443,
+                          "end_column": 45,
+                          "end_line": 14,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 40,
+                          "start_line": 14
+                        }
+                      ]
+                    },
+                    "verbose": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 441,
+                          "byte_start": 434,
+                          "end_column": 38,
+                          "end_line": 14,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 31,
+                          "start_line": 14
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "note",
+                    "author",
+                    "verbose",
+                    "theme"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "note required"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "PATCH /api/notes",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 472,
+            "byte_start": 101,
+            "end_column": 3,
+            "end_line": 15,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/notes/+server.ts",
+            "node_kind": "lexical_declaration",
+            "start_column": 8,
+            "start_line": 4
+          }
+        ]
+      }
+    },
+    "/api/posts/{page}": {
+      "get": {
+        "operationId": "GET_apipostspageinteger",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 247,
+                "byte_start": 94,
+                "end_column": 3,
+                "end_line": 7,
+                "extraction_reason": "path_template_parameter:route-0029:GET /api/posts/[page=integer]",
+                "file": "src/routes/api/posts/[page=integer]/+server.ts",
+                "node_kind": "lexical_declaration",
+                "start_column": 8,
+                "start_line": 4
+              },
+              {
+                "byte_end": 247,
+                "byte_start": 94,
+                "end_column": 3,
+                "end_line": 7,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/posts/[page=integer]/+server.ts",
+                "node_kind": "lexical_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 192,
+                "byte_start": 165,
+                "end_column": 42,
+                "end_line": 5,
+                "extraction_reason": "sveltekit_query_param",
+                "file": "src/routes/api/posts/[page=integer]/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 15,
+                "start_line": 5
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "page": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 235,
+                          "byte_start": 210,
+                          "end_column": 42,
+                          "end_line": 6,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 6
+                        }
+                      ]
+                    },
+                    "tag": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 240,
+                          "byte_start": 237,
+                          "end_column": 47,
+                          "end_line": 6,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 44,
+                          "start_line": 6
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "page",
+                    "tag"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/posts/[page=integer]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 247,
+            "byte_start": 94,
+            "end_column": 3,
+            "end_line": 7,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/posts/[page=integer]/+server.ts",
+            "node_kind": "lexical_declaration",
+            "start_column": 8,
+            "start_line": 4
+          }
+        ]
+      }
+    },
+    "/api/status": {
+      "get": {
+        "operationId": "GET_apistatus",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "fallback",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 258,
+                "byte_start": 226,
+                "end_column": 59,
+                "end_line": 10,
+                "extraction_reason": "sveltekit_query_param",
+                "file": "src/routes/api/status/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 27,
+                "start_line": 10
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 129,
+                "byte_start": 101,
+                "end_column": 44,
+                "end_line": 4,
+                "extraction_reason": "sveltekit_query_param",
+                "file": "src/routes/api/status/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 16,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "307": {
+            "description": "",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "const": "/api/status",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 193,
+                    "byte_start": 165,
+                    "end_column": 33,
+                    "end_line": 7,
+                    "extraction_reason": "sveltekit_redirect_location",
+                    "file": "",
+                    "node_kind": "call_expression",
+                    "start_column": 5,
+                    "start_line": 7
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/status",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 317,
+            "byte_start": 56,
+            "end_column": 2,
+            "end_line": 13,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/status/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 3
+          }
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "delete": {
+        "operationId": "DELETE_apiusersid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 826,
+                "byte_start": 733,
+                "end_column": 2,
+                "end_line": 29,
+                "extraction_reason": "path_template_parameter:route-0049:DELETE /api/users/[id]",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 27
+              },
+              {
+                "byte_end": 826,
+                "byte_start": 733,
+                "end_column": 2,
+                "end_line": 29,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 27
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {
+              "text/plain": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "DELETE /api/users/[id]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 826,
+            "byte_start": 733,
+            "end_column": 2,
+            "end_line": 29,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/users/[id]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 27
+          }
+        ]
+      },
+      "get": {
+        "operationId": "GET_apiusersid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 575,
+                "byte_start": 117,
+                "end_column": 3,
+                "end_line": 20,
+                "extraction_reason": "path_template_parameter:route-0037:GET /api/users/[id]",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "lexical_declaration",
+                "start_column": 8,
+                "start_line": 4
+              },
+              {
+                "byte_end": 575,
+                "byte_start": 117,
+                "end_column": 3,
+                "end_line": 20,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "lexical_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 253,
+                "byte_start": 222,
+                "end_column": 50,
+                "end_line": 5,
+                "extraction_reason": "sveltekit_query_param",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 19,
+                "start_line": 5
+              }
+            ]
+          },
+          {
+            "in": "cookie",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 348,
+                "byte_start": 326,
+                "end_column": 41,
+                "end_line": 7,
+                "extraction_reason": "sveltekit_cookie_param",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 19,
+                "start_line": 7
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 306,
+                "byte_start": 273,
+                "end_column": 52,
+                "end_line": 6,
+                "extraction_reason": "sveltekit_header_param",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "call_expression",
+                "start_column": 19,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 559,
+                          "byte_start": 546,
+                          "end_column": 30,
+                          "end_line": 19,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 19
+                        }
+                      ]
+                    },
+                    "include": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 568,
+                          "byte_start": 561,
+                          "end_column": 39,
+                          "end_line": 19,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 32,
+                          "start_line": 19
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "include"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          },
+          "302": {
+            "description": "",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "const": "/login",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 451,
+                    "byte_start": 428,
+                    "end_column": 28,
+                    "end_line": 12,
+                    "extraction_reason": "sveltekit_redirect_location",
+                    "file": "",
+                    "node_kind": "call_expression",
+                    "start_column": 5,
+                    "start_line": 12
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "user not found"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /api/users/[id]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 575,
+            "byte_start": 117,
+            "end_column": 3,
+            "end_line": 20,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/users/[id]/+server.ts",
+            "node_kind": "lexical_declaration",
+            "start_column": 8,
+            "start_line": 4
+          }
+        ]
+      },
+      "put": {
+        "operationId": "PUT_apiusersid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 724,
+                "byte_start": 584,
+                "end_column": 2,
+                "end_line": 25,
+                "extraction_reason": "path_template_parameter:route-0045:PUT /api/users/[id]",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 22
+              },
+              {
+                "byte_end": 724,
+                "byte_start": 584,
+                "end_column": 2,
+                "end_line": 25,
+                "extraction_reason": "sveltekit_fs_segment",
+                "file": "src/routes/api/users/[id]/+server.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 22
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 661,
+              "byte_start": 647,
+              "end_column": 36,
+              "end_line": 23,
+              "extraction_reason": "sveltekit_request_json",
+              "file": "src/routes/api/users/[id]/+server.ts",
+              "node_kind": "call_expression",
+              "start_column": 22,
+              "start_line": 23
+            }
+          ]
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 692,
+                          "byte_start": 679,
+                          "end_column": 30,
+                          "end_line": 24,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 24
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "PUT /api/users/[id]",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 724,
+            "byte_start": 584,
+            "end_column": 2,
+            "end_line": 25,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/api/users/[id]/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 22
+          }
+        ]
+      }
+    },
+    "/settings": {
+      "get": {
+        "operationId": "GET_dashboardsettings",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "properties": {
+                    "settings": {
+                      "type": "boolean",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 105,
+                          "byte_start": 91,
+                          "end_column": 31,
+                          "end_line": 4,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 17,
+                          "start_line": 4
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "settings"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET /(dashboard)/settings",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 111,
+            "byte_start": 52,
+            "end_column": 2,
+            "end_line": 5,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/(dashboard)/settings/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 3
+          }
+        ]
+      },
+      "options": {
+        "operationId": "OPTIONS_dashboardsettings",
+        "responses": {
+          "204": {
+            "description": "",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "const": "GET, POST, OPTIONS",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 301,
+                    "byte_start": 274,
+                    "end_column": 43,
+                    "end_line": 14,
+                    "extraction_reason": "sveltekit_header_pair",
+                    "file": "",
+                    "node_kind": "pair",
+                    "start_column": 16,
+                    "start_line": 14
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "OPTIONS /(dashboard)/settings",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 312,
+            "byte_start": 191,
+            "end_column": 2,
+            "end_line": 16,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/(dashboard)/settings/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 11
+          }
+        ]
+      },
+      "post": {
+        "operationId": "POST_dashboardsettings",
+        "responses": {
+          "202": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST /(dashboard)/settings",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 182,
+            "byte_start": 120,
+            "end_column": 2,
+            "end_line": 9,
+            "extraction_reason": "sveltekit_server_route",
+            "file": "src/routes/(dashboard)/settings/+server.ts",
+            "node_kind": "function_declaration",
+            "start_column": 8,
+            "start_line": 7
+          }
+        ]
+      }
+    }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "typescript/sveltekit",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_SVELTEKIT_REST_SEGMENT",
+      "message": "SvelteKit rest segment `[...path]` matches any number of trailing segments but is rendered as the single-segment path parameter `{path}`.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 427,
+        "byte_start": 0,
+        "end_column": 1,
+        "end_line": 19,
+        "extraction_reason": "sveltekit_rest_segment",
+        "file": "src/routes/api/files/[...path]/+server.ts",
+        "node_kind": "program",
+        "start_column": 1,
+        "start_line": 1
+      }
+    },
+    {
+      "adapter_id": "typescript/sveltekit",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_SVELTEKIT_DYNAMIC_RESPONSE",
+      "message": "SvelteKit response construction is partially unsupported: response status could not be resolved to a literal; the response was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 314,
+        "byte_start": 278,
+        "end_column": 46,
+        "end_line": 12,
+        "extraction_reason": "sveltekit_dynamic_response",
+        "file": "src/routes/api/status/+server.ts",
+        "node_kind": "call_expression",
+        "start_column": 10,
+        "start_line": 12
+      }
+    }
+  ]
+}

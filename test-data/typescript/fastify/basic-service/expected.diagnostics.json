@@ -1,0 +1,59 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_FASTIFY_UNSUPPORTED_SCHEMA_REF",
+    "severity": "warning",
+    "message": "`addSchema` shared schema registrations are not supported; the schema was skipped.",
+    "adapter_id": "typescript/fastify",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3064,
+      "byte_end": 3170,
+      "start_line": 125,
+      "start_column": 1,
+      "end_line": 131,
+      "end_column": 3,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_unsupported_schema"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_FASTIFY_UNSUPPORTED_SCHEMA_REF",
+    "severity": "warning",
+    "message": "`$ref` schema references are not supported; the schema slot was left unknown.",
+    "adapter_id": "typescript/fastify",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3300,
+      "byte_end": 3317,
+      "start_line": 137,
+      "start_column": 12,
+      "end_line": 137,
+      "end_column": 29,
+      "node_kind": "object",
+      "extraction_reason": "fastify_unsupported_schema"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_FASTIFY_UNSUPPORTED_SCHEMA_REF",
+    "severity": "warning",
+    "message": "Schema expressions such as `addSchema` references or fluent-json-schema builder chains are not supported; the schema slot was left unknown.",
+    "adapter_id": "typescript/fastify",
+    "source_span": {
+      "file": "src/server.ts",
+      "byte_start": 3483,
+      "byte_end": 3518,
+      "start_line": 145,
+      "start_column": 11,
+      "end_line": 145,
+      "end_column": 46,
+      "node_kind": "call_expression",
+      "extraction_reason": "fastify_unsupported_schema"
+    },
+    "affects_output_validity": false
+  }
+]

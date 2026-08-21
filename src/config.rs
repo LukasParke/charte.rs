@@ -14,7 +14,6 @@ pub enum ResolverMode {
 #[serde(rename_all = "kebab-case")]
 pub enum GoAnalyzerMode {
     Legacy,
-    SemanticShadow,
     Semantic,
 }
 
@@ -53,6 +52,18 @@ pub enum GeneratedSourcePolicy {
     Exclude,
 }
 
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize, ValueEnum)]
+#[serde(rename_all = "kebab-case")]
+pub enum OutputFormat {
+    Json,
+    Yaml,
+}
+
+impl Default for OutputFormat {
+    fn default() -> Self {
+        Self::Json
+    }
+}
 impl Default for GeneratedSourcePolicy {
     fn default() -> Self {
         Self::Include

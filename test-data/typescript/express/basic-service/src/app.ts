@@ -5,6 +5,7 @@ const router = express.Router();
 const adminRouter = express.Router();
 
 app.use(express.json());
+app.use(requestLogger);
 
 app.get('/health', (_req: Request, res: Response) => {
   res.status(204).end();
@@ -18,6 +19,7 @@ app
   })
   .post((req, res) => {
     const name = req.body.name;
+    res.location('/users/u_456');
     res.status(201).json({ id: 'u_456', name });
   });
 
@@ -36,6 +38,23 @@ adminRouter.post('/reports/:reportId', (req, res) => {
   const session = (req as Request & { cookies?: Record<string, string> }).cookies?.session;
   res.type('application/json').status(202).send({ reportID, session });
 });
+
+router.get('/users/:id/audit', requireAdmin, (req, res) => {
+  res.json({ audit: req.params.id });
+});
+
+app.get(['/one', '/two'], (_req: Request, res: Response) => {
+  res.send('pick one');
+});
+
+function requestLogger(_req: Request, res: Response, next: () => void) {
+  res.setHeader('X-Logged', 'yes');
+  next();
+}
+
+function requireAdmin(_req: Request, _res: Response, next: () => void) {
+  next();
+}
 
 app.use('/api/v1', router);
 router.use('/admin', adminRouter);

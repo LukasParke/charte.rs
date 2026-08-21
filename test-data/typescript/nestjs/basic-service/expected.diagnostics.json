@@ -1,0 +1,21 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_NESTJS_DYNAMIC_PATH",
+    "severity": "warning",
+    "message": "NestJS dynamic (non-literal) route path is not supported; the route was skipped.",
+    "adapter_id": "typescript/nestjs",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 1762,
+      "byte_end": 1773,
+      "start_line": 106,
+      "start_column": 8,
+      "end_line": 106,
+      "end_column": 19,
+      "node_kind": "template_string",
+      "extraction_reason": "nestjs_dynamic_path"
+    },
+    "affects_output_validity": false
+  }
+]

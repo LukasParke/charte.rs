@@ -1,0 +1,861 @@
+{
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/admin/reports/{reportId}": {
+      "post": {
+        "operationId": "post_reports_reportid",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reportId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1103,
+                "byte_start": 842,
+                "end_column": 3,
+                "end_line": 40,
+                "extraction_reason": "express_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 36
+              },
+              {
+                "byte_end": 1103,
+                "byte_start": 842,
+                "end_column": 3,
+                "end_line": 40,
+                "extraction_reason": "path_template_parameter:route-0022:post_reports_reportid",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 36
+              }
+            ]
+          },
+          {
+            "in": "cookie",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1027,
+                "byte_start": 955,
+                "end_column": 91,
+                "end_line": 38,
+                "extraction_reason": "express_cookie_param",
+                "file": "src/app.ts",
+                "node_kind": "member_expression",
+                "start_column": 19,
+                "start_line": 38
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "reportID": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1087,
+                          "byte_start": 1079,
+                          "end_column": 59,
+                          "end_line": 39,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 51,
+                          "start_line": 39
+                        }
+                      ]
+                    },
+                    "session": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1096,
+                          "byte_start": 1089,
+                          "end_column": 68,
+                          "end_line": 39,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 61,
+                          "start_line": 39
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "reportID",
+                    "session"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_reports_reportid",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1103,
+            "byte_start": 842,
+            "end_column": 3,
+            "end_line": 40,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 36
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{id}": {
+      "delete": {
+        "operationId": "delete_users_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 839,
+                "byte_start": 750,
+                "end_column": 3,
+                "end_line": 34,
+                "extraction_reason": "express_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 31
+              },
+              {
+                "byte_end": 839,
+                "byte_start": 750,
+                "end_column": 3,
+                "end_line": 34,
+                "extraction_reason": "path_template_parameter:route-0019:delete_users_id",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 31
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "delete_users_id",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 839,
+            "byte_start": 750,
+            "end_column": 3,
+            "end_line": 34,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 31
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_users_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 747,
+                "byte_start": 585,
+                "end_column": 3,
+                "end_line": 29,
+                "extraction_reason": "express_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 26
+              },
+              {
+                "byte_end": 747,
+                "byte_start": 585,
+                "end_column": 3,
+                "end_line": 29,
+                "extraction_reason": "path_template_parameter:route-0015:get_users_id",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 26
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 665,
+                "byte_start": 644,
+                "end_column": 40,
+                "end_line": 27,
+                "extraction_reason": "express_header_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 19,
+                "start_line": 27
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 740,
+                          "byte_start": 723,
+                          "end_column": 74,
+                          "end_line": 28,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 57,
+                          "start_line": 28
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "X-Trace-ID": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 715,
+                    "byte_start": 669,
+                    "end_column": 49,
+                    "end_line": 28,
+                    "extraction_reason": "express_response_header",
+                    "file": "src/app.ts",
+                    "node_kind": "call_expression",
+                    "start_column": 3,
+                    "start_line": 28
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_users_id",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 747,
+            "byte_start": 585,
+            "end_column": 3,
+            "end_line": 29,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 26
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{id}/audit": {
+      "get": {
+        "operationId": "get_users_id_audit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1207,
+                "byte_start": 1106,
+                "end_column": 3,
+                "end_line": 44,
+                "extraction_reason": "express_path_param",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 42
+              },
+              {
+                "byte_end": 1207,
+                "byte_start": 1106,
+                "end_column": 3,
+                "end_line": 44,
+                "extraction_reason": "path_template_parameter:route-0026:get_users_id_audit",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 1,
+                "start_line": 42
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "audit": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 1200,
+                          "byte_start": 1180,
+                          "end_column": 34,
+                          "end_line": 43,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 14,
+                          "start_line": 43
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "audit"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_users_id_audit",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requireAdmin",
+            "order": 0,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1149,
+                "byte_start": 1137,
+                "end_column": 44,
+                "end_line": 42,
+                "extraction_reason": "express_handler_middleware",
+                "file": "src/app.ts",
+                "node_kind": "identifier",
+                "start_column": 32,
+                "start_line": 42
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1207,
+            "byte_start": 1106,
+            "end_column": 3,
+            "end_line": 44,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 42
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "get_health",
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_health",
+        "x-charte.rs-middleware": [
+          {
+            "name": "express.json()",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 172,
+                "byte_start": 158,
+                "end_column": 23,
+                "end_line": 7,
+                "extraction_reason": "express_router_middleware",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 9,
+                "start_line": 7
+              }
+            ]
+          },
+          {
+            "name": "requestLogger",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 196,
+                "byte_start": 183,
+                "end_column": 22,
+                "end_line": 8,
+                "extraction_reason": "express_router_middleware",
+                "file": "src/app.ts",
+                "node_kind": "identifier",
+                "start_column": 9,
+                "start_line": 8
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 282,
+            "byte_start": 200,
+            "end_column": 3,
+            "end_line": 12,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 10
+          }
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "get_users",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 364,
+                "byte_start": 349,
+                "end_column": 34,
+                "end_line": 17,
+                "extraction_reason": "express_query_param",
+                "file": "src/app.ts",
+                "node_kind": "member_expression",
+                "start_column": 19,
+                "start_line": 17
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "x-charte.rs-provenance": [
+                          {
+                            "byte_end": 421,
+                            "byte_start": 410,
+                            "end_column": 56,
+                            "end_line": 18,
+                            "extraction_reason": "js_object_property",
+                            "file": "",
+                            "node_kind": "pair",
+                            "start_column": 45,
+                            "start_line": 18
+                          }
+                        ]
+                      },
+                      "limit": {
+                        "x-charte.rs-provenance": [
+                          {
+                            "byte_end": 428,
+                            "byte_start": 423,
+                            "end_column": 63,
+                            "end_line": 18,
+                            "extraction_reason": "js_object_property",
+                            "file": "",
+                            "node_kind": "shorthand_property_identifier",
+                            "start_column": 58,
+                            "start_line": 18
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "limit"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "X-Fixture": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 401,
+                    "byte_start": 370,
+                    "end_column": 36,
+                    "end_line": 18,
+                    "extraction_reason": "express_response_header",
+                    "file": "src/app.ts",
+                    "node_kind": "call_expression",
+                    "start_column": 5,
+                    "start_line": 18
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_users",
+        "x-charte.rs-middleware": [
+          {
+            "name": "express.json()",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 172,
+                "byte_start": 158,
+                "end_column": 23,
+                "end_line": 7,
+                "extraction_reason": "express_router_middleware",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 9,
+                "start_line": 7
+              }
+            ]
+          },
+          {
+            "name": "requestLogger",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 196,
+                "byte_start": 183,
+                "end_column": 22,
+                "end_line": 8,
+                "extraction_reason": "express_router_middleware",
+                "file": "src/app.ts",
+                "node_kind": "identifier",
+                "start_column": 9,
+                "start_line": 8
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 438,
+            "byte_start": 285,
+            "end_column": 5,
+            "end_line": 19,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 14
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_users",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "x-charte.rs-provenance": [
+                      {
+                        "byte_end": 582,
+                        "byte_start": 285,
+                        "end_column": 5,
+                        "end_line": 24,
+                        "extraction_reason": "express_body_field",
+                        "file": "src/app.ts",
+                        "node_kind": "call_expression",
+                        "start_column": 1,
+                        "start_line": 14
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 493,
+              "byte_start": 480,
+              "end_column": 31,
+              "end_line": 21,
+              "extraction_reason": "express_request_body",
+              "file": "src/app.ts",
+              "node_kind": "member_expression",
+              "start_column": 18,
+              "start_line": 21
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 567,
+                          "byte_start": 556,
+                          "end_column": 39,
+                          "end_line": 23,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "pair",
+                          "start_column": 28,
+                          "start_line": 23
+                        }
+                      ]
+                    },
+                    "name": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 573,
+                          "byte_start": 569,
+                          "end_column": 45,
+                          "end_line": 23,
+                          "extraction_reason": "js_object_property",
+                          "file": "",
+                          "node_kind": "shorthand_property_identifier",
+                          "start_column": 41,
+                          "start_line": 23
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 527,
+                    "byte_start": 499,
+                    "end_column": 33,
+                    "end_line": 22,
+                    "extraction_reason": "express_response_header",
+                    "file": "src/app.ts",
+                    "node_kind": "call_expression",
+                    "start_column": 5,
+                    "start_line": 22
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_users",
+        "x-charte.rs-middleware": [
+          {
+            "name": "express.json()",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 172,
+                "byte_start": 158,
+                "end_column": 23,
+                "end_line": 7,
+                "extraction_reason": "express_router_middleware",
+                "file": "src/app.ts",
+                "node_kind": "call_expression",
+                "start_column": 9,
+                "start_line": 7
+              }
+            ]
+          },
+          {
+            "name": "requestLogger",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 196,
+                "byte_start": 183,
+                "end_column": 22,
+                "end_line": 8,
+                "extraction_reason": "express_router_middleware",
+                "file": "src/app.ts",
+                "node_kind": "identifier",
+                "start_column": 9,
+                "start_line": 8
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 582,
+            "byte_start": 285,
+            "end_column": 5,
+            "end_line": 24,
+            "extraction_reason": "express_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 14
+          }
+        ]
+      }
+    }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "typescript/express",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_EXPRESS_UNSUPPORTED_PATH_ARRAY",
+      "message": "Express route path arrays are not supported; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1234,
+        "byte_start": 1218,
+        "end_column": 25,
+        "end_line": 46,
+        "extraction_reason": "express_path_array",
+        "file": "src/app.ts",
+        "node_kind": "array",
+        "start_column": 9,
+        "start_line": 46
+      }
+    },
+    {
+      "adapter_id": "typescript/express",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_EXPRESS_UNSUPPORTED_REGEX_ROUTE",
+      "message": "Express regex route path is not supported; the route was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1600,
+        "byte_start": 1581,
+        "end_column": 28,
+        "end_line": 62,
+        "extraction_reason": "express_regex_route",
+        "file": "src/app.ts",
+        "node_kind": "regex",
+        "start_column": 9,
+        "start_line": 62
+      }
+    }
+  ]
+}
