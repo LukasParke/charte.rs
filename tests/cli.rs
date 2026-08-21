@@ -91,6 +91,37 @@ fn cli_defaults_to_json_output() {
 }
 
 #[test]
+fn cli_base_path_prefixes_paths_and_emits_server() {
+    let exe = env!("CARGO_BIN_EXE_charte-rs");
+    let out = temp_out("base-path");
+    let openapi = out.join("openapi.json");
+
+    let status = Command::new(exe)
+        .args([
+            "generate",
+            &fixture(),
+            "--output",
+            openapi.to_str().unwrap(),
+            "--base-path",
+            "/api/v2",
+        ])
+        .status()
+        .expect("run charte-rs binary");
+    assert!(status.success(), "generate exited with {status}");
+
+    let json: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&openapi).unwrap()).expect("OpenAPI JSON");
+    let paths = json["paths"].as_object().expect("paths object");
+    assert!(
+        paths.keys().all(|path| path.starts_with("/api/v2/")),
+        "every path must carry the base path: {paths:?}"
+    );
+    assert_eq!(json["servers"][0]["url"], "/api/v2");
+
+    let _ = fs::remove_dir_all(&out);
+}
+
+#[test]
 fn cli_rejects_missing_arguments() {
     let exe = env!("CARGO_BIN_EXE_charte-rs");
     let status = Command::new(exe).args(["generate"]).output().expect("run");
