@@ -6,9 +6,10 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact,
+        SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SecurityFact,
+        SecuritySchemeFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -49,10 +50,13 @@ impl FrameworkAdapter for FlaskAdapter {
             .collect();
 
         let prefixes = build_blueprint_prefixes(&py_files);
+        let (blueprint_names, blueprint_parents) = blueprint_graph(&py_files);
+        let blueprints: BTreeSet<String> = blueprint_names.into_keys().collect();
+        let hooks = collect_before_request_hooks(&py_files);
         let functions = collect_functions(&py_files);
         let models = collect_models(&py_files);
-        let mut allocator = FactIdAllocator::new(facts.len());
 
+        let mut allocator = FactIdAllocator::new(facts.len());
         for (index, file) in py_files.iter().enumerate() {
             if !uses_flask(&file.source) {
                 continue;
@@ -64,6 +68,9 @@ impl FrameworkAdapter for FlaskAdapter {
                 &prefixes,
                 &functions,
                 &models,
+                &hooks,
+                &blueprints,
+                &blueprint_parents,
                 &mut allocator,
                 facts,
                 diagnostics,
@@ -90,6 +97,9 @@ fn extract_file<'a>(
     prefixes: &BTreeMap<String, String>,
     functions: &BTreeMap<String, (usize, Node<'a>)>,
     models: &BTreeSet<String>,
+    hooks: &[HookEvidence<'_>],
+    blueprints: &BTreeSet<String>,
+    blueprint_parents: &BlueprintParents,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
     diagnostics: &mut Vec<Diagnostic>,
@@ -111,6 +121,77 @@ fn extract_file<'a>(
             extraction_reason: route.reason.to_string(),
         }));
         emit_sub_facts(files, &route, &id, &rel, models, allocator, facts);
+        emit_hook_facts(
+            files,
+            &route,
+            &id,
+            hooks,
+            blueprints,
+            blueprint_parents,
+            allocator,
+            facts,
+        );
+    }
+}
+
+/// Emits the before_request hook facts for one route: a `MiddlewareFact` per
+/// applicable hook in source order, plus a `SecurityFact` for hooks whose
+/// name matches the auth heuristic (Flask session-cookie scheme named after
+/// the hook function).
+#[allow(clippy::too_many_arguments)]
+fn emit_hook_facts<'a>(
+    files: &[&'a ParsedFile],
+    route: &DetectedRoute<'a>,
+    route_id: &str,
+    hooks: &[HookEvidence<'a>],
+    blueprints: &BTreeSet<String>,
+    blueprint_parents: &BlueprintParents,
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    let applicable: Vec<&HookEvidence> = hooks
+        .iter()
+        .filter(|hook| hook_applies(&hook.owner, &route.router, blueprints, blueprint_parents))
+        .collect();
+    for (order, hook) in applicable.iter().enumerate() {
+        let hook_rel = files[hook.file_index].source_file.relative_path.clone();
+        facts.push(ExtractionFact::Middleware(MiddlewareFact {
+            schema_version: 1,
+            id: allocator.next_id("middleware"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            router: hook.owner.clone(),
+            middleware: hook.name.clone(),
+            order,
+            confidence: Confidence::Exact,
+            source_span: SourceSpan::from_node(
+                hook_rel.clone(),
+                hook.decorator,
+                "flask_before_request",
+            ),
+            extraction_reason: "flask_before_request".to_string(),
+        }));
+        if name_has_auth_hint(&hook.name) {
+            facts.push(ExtractionFact::Security(SecurityFact {
+                schema_version: 1,
+                id: allocator.next_id("security"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.to_string(),
+                scheme_name: hook.name.clone(),
+                scheme: SecuritySchemeFact::ApiKey {
+                    name: "session".to_string(),
+                    location: ParameterLocation::Cookie,
+                },
+                metadata: None,
+                confidence: Confidence::Inferred,
+                source_span: SourceSpan::from_node(
+                    hook_rel,
+                    hook.decorator,
+                    "flask_before_request_auth_hint",
+                ),
+                extraction_reason: "flask_before_request_auth_hint".to_string(),
+            }));
+        }
     }
 }
 
@@ -564,6 +645,26 @@ fn normalize_flask_path(path: &str) -> String {
 /// other blueprints accumulate their parents' prefixes; the first registration
 /// of a blueprint wins so repeated mounts stay deterministic.
 fn build_blueprint_prefixes(files: &[&ParsedFile]) -> BTreeMap<String, String> {
+    let (own_prefixes, parents) = blueprint_graph(files);
+    let mut memo: BTreeMap<String, String> = BTreeMap::new();
+    for name in own_prefixes.keys().cloned().collect::<Vec<_>>() {
+        resolve_blueprint_prefix(
+            &name,
+            &own_prefixes,
+            &parents,
+            &mut memo,
+            &mut BTreeSet::new(),
+        );
+    }
+    memo
+}
+
+/// Blueprint variables (`name = Blueprint(...)`) and the first registration
+/// target of each blueprint (`<target>.register_blueprint(name, ...)`),
+/// shared by URL-prefix composition and before-request hook scoping.
+type BlueprintParents = BTreeMap<String, (String, String)>;
+
+fn blueprint_graph(files: &[&ParsedFile]) -> (BTreeMap<String, String>, BlueprintParents) {
     let mut own_prefixes: BTreeMap<String, String> = BTreeMap::new();
     let mut mounts: Vec<(usize, String, String, String)> = Vec::new();
 
@@ -602,24 +703,140 @@ fn build_blueprint_prefixes(files: &[&ParsedFile]) -> BTreeMap<String, String> {
 
     mounts.sort_by_key(|(byte, _, _, _)| *byte);
     // First registration wins: `parent[blueprint] = (mounted-onto, prefix)`.
-    let mut parents: BTreeMap<String, (String, String)> = BTreeMap::new();
+    let mut parents: BlueprintParents = BTreeMap::new();
     for (_, target, blueprint_var, register_prefix) in mounts {
         parents
             .entry(blueprint_var)
             .or_insert((target, register_prefix));
     }
+    (own_prefixes, parents)
+}
 
-    let mut memo: BTreeMap<String, String> = BTreeMap::new();
-    for name in own_prefixes.keys().cloned().collect::<Vec<_>>() {
-        resolve_blueprint_prefix(
-            &name,
-            &own_prefixes,
-            &parents,
-            &mut memo,
-            &mut BTreeSet::new(),
-        );
+// ---------------------------------------------------------------------------
+// Before-request hooks (middleware + security hints)
+// ---------------------------------------------------------------------------
+
+/// One `@<owner>.before_request` (or `@<owner>.before_request()`) decorated
+/// function. `owner` is the app or blueprint variable the hook is registered
+/// on.
+struct HookEvidence<'a> {
+    owner: String,
+    name: String,
+    decorator: Node<'a>,
+    file_index: usize,
+}
+
+/// Collects every before_request hook across the workspace in source order
+/// (file order, then byte position), which becomes the middleware `order`.
+fn collect_before_request_hooks<'a>(files: &[&'a ParsedFile]) -> Vec<HookEvidence<'a>> {
+    let mut hooks: Vec<(usize, usize, HookEvidence)> = Vec::new();
+    for (file_index, file) in files.iter().enumerate() {
+        let source = &file.source;
+        for_each_node(file, |node| {
+            if node.kind() != "decorated_definition" {
+                return;
+            }
+            let Some(definition) = node.child_by_field_name("definition") else {
+                return;
+            };
+            if definition.kind() != "function_definition" {
+                return;
+            }
+            let mut cursor = node.walk();
+            for child in node.children(&mut cursor) {
+                if child.kind() != "decorator" {
+                    continue;
+                }
+                let Some(owner) = before_request_owner(child, source) else {
+                    continue;
+                };
+                let Some(name) = definition.child_by_field_name("name") else {
+                    continue;
+                };
+                hooks.push((
+                    file_index,
+                    child.start_byte(),
+                    HookEvidence {
+                        owner,
+                        name: node_text(source, name).to_string(),
+                        decorator: child,
+                        file_index,
+                    },
+                ));
+            }
+        });
     }
-    memo
+    hooks.sort_by_key(|(file_index, byte, _)| (*file_index, *byte));
+    hooks.into_iter().map(|(_, _, evidence)| evidence).collect()
+}
+
+/// The `<owner>` identifier of a `@<owner>.before_request` decorator,
+/// accepting both the bare attribute form and the call form
+/// `@<owner>.before_request()`. Any other decorator yields `None`.
+fn before_request_owner(decorator: Node<'_>, source: &str) -> Option<String> {
+    let expr = decorator.named_child(0)?;
+    let attribute = match expr.kind() {
+        "attribute" => &expr,
+        "call" => &expr.child_by_field_name("function")?,
+        _ => return None,
+    };
+    if attribute.kind() != "attribute" {
+        return None;
+    }
+    if node_text(source, attribute.child_by_field_name("attribute")?) != "before_request" {
+        return None;
+    }
+    let object = attribute.child_by_field_name("object")?;
+    if object.kind() != "identifier" {
+        return None;
+    }
+    Some(node_text(source, object).to_string())
+}
+
+/// True when a before_request hook applies to a route registered on
+/// `router`. App hooks apply to every route whose registration root is that
+/// app (including blueprint-mounted routes); blueprint hooks apply only to
+/// routes on that blueprint or on blueprints mounted beneath it.
+fn hook_applies(
+    owner: &str,
+    router: &str,
+    blueprints: &BTreeSet<String>,
+    parents: &BlueprintParents,
+) -> bool {
+    if owner == router {
+        return true;
+    }
+    // Walk the mount chain from the route's router towards its root,
+    // recording blueprint ancestors and stopping at the owning app.
+    let mut current = router.to_string();
+    loop {
+        if !blueprints.contains(&current) {
+            // `current` is an app: app hooks apply to all of its routes.
+            return owner == current;
+        }
+        match parents.get(&current) {
+            Some((target, _)) => {
+                if target == owner {
+                    return true;
+                }
+                current = target.clone();
+            }
+            None => return false,
+        }
+    }
+}
+
+/// Name-heuristic authentication promotion: a hook whose name contains any
+/// auth hint (case-insensitive) marks the affected routes as secured. This
+/// is a documented heuristic, not explicit metadata.
+fn name_has_auth_hint(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    lower.contains("auth")
+        || lower.contains("login_required")
+        || lower.contains("permission")
+        || lower.contains("token")
+        || lower.contains("jwt")
+        || lower.contains("api_key")
 }
 
 /// Effective prefix of one blueprint: registration prefix composed with the
@@ -713,6 +930,8 @@ struct DetectedRoute<'a> {
     method: String,
     path: String,
     handler: String,
+    /// Name of the app/blueprint object the route is registered on.
+    router: String,
     decl_node: Node<'a>,
     handler_file: usize,
     handler_node: Option<Node<'a>>,
@@ -842,6 +1061,7 @@ fn collect_decorator_route<'a>(
             method,
             path: path.clone(),
             handler: handler.clone(),
+            router: node_text(source, object).to_string(),
             decl_node: call,
             handler_file: file_index,
             handler_node: Some(definition),
@@ -963,6 +1183,7 @@ fn collect_add_url_rule_routes<'a>(
             method,
             path: path.clone(),
             handler: handler.clone(),
+            router: node_text(source, object).to_string(),
             decl_node: call,
             handler_file,
             handler_node,

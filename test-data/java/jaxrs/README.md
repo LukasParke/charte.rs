@@ -44,6 +44,30 @@ adapter.
   the operation `description` (`jaxrs_doc_comment`); markers are stripped and
   non-empty lines join with single spaces. Plain `//` comments above methods
   are internal notes and are not lifted.
+- MicroProfile OpenAPI `@Tag(name = "x")` (`org.eclipse.microprofile.openapi.annotations.tags.Tag`)
+  on resource classes and methods lifts into `TagFact`s (`jaxrs_mp_tag`).
+  Class-level tags apply to every route of the resource; method-level tags
+  add on top, and multiple `@Tag`s expand. Non-literal tag names emit
+  `CHARTE_RS_JAXRS_TAG_NAME_MISSING` and skip only the tag (locked by the
+  `dynamicTag` method).
+- JSR-250 security annotations `@RolesAllowed({...})` / `@PermitAll` /
+  `@DenyAll` on resource classes and methods emit a
+  `RouteConstraintKind::CustomMatcher` (`jaxrs_roles:<ROLES>` joined sorted
+  and comma-separated; `jaxrs_permit_all` / `jaxrs_deny_all` for the
+  markers). Method-level annotations override class-level ones, matching
+  JAX-RS inheritance semantics. HEURISTIC: when any role name contains
+  `admin`, `auth`, or `user` (case-insensitive), the route additionally gets
+  an HTTP bearer `SecurityFact` named `jaxrs-roles` — this is name-based
+  promotion, not something the annotations declare.
+- `@Provider` classes implementing `ContainerRequestFilter` whose simple
+  class name hints at auth (`auth`/`bearer`/`apikey`/`api_key`/`api-key`/
+  `token`/`passport`/`jwt`, case-insensitive) emit ONE `MiddlewareFact` per
+  route (name = filter class name, `router: "application"`, order by sorted
+  class name) plus an HTTP bearer `SecurityFact` named `jaxrs-filter`.
+  COARSE SCOPE: JAX-RS wires filters through deployment, which cannot be
+  recovered statically, so the filter is treated as applying to every route
+  in the scanned set. Filters without an auth-hinted name (e.g.
+  `LoggingFilter`) produce no facts (locked negative case).
 
 ## Known Unsupported Or Partial Cases
 

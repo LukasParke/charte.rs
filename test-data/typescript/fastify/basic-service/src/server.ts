@@ -4,6 +4,10 @@ import { teamSchema, userSchema } from './schemas';
 
 const fastify = Fastify();
 
+// instance-hooks: a register-level onRequest hook applies to every route in
+// this scope, including routes declared inside plugins registered below.
+fastify.addHook('onRequest', setRequestContext);
+
 
 // route-object: fastify.route({ method, url, schema, handler }).
 
@@ -101,13 +105,41 @@ fastify.patch(
   },
 );
 
-// plugins-prefixes: inline plugin scope with a prefix.
+// plugins-prefixes + instance-hooks: a hook registered on the plugin scope
+// applies to its own routes only, layered after inherited scope hooks.
 fastify.register(async (api) => {
+  api.addHook('preHandler', requireAdmin);
   api.delete('/users/:id', async (request, reply) => {
     request.params;
     return reply.code(204).send();
   });
 }, { prefix: '/api/v1' });
+
+// route-hooks: identifier arrays surface one middleware fact per element in
+// source order; auth-hinted names additionally promote a bearer security
+// requirement keyed by the hook name.
+fastify.get('/sessions', {
+  preHandler: [verifyToken, loadUser],
+}, async () => ({ sessions: [] }));
+
+// route-hooks: route-object form with a single identifier hook that has no
+// auth hint — middleware evidence only, no security requirement.
+fastify.route({
+  method: 'GET',
+  url: '/metrics',
+  preHandler: rateLimit,
+  handler: async () => ({ uptime: 1 }),
+});
+
+// route-hooks-negative: inline arrow hooks and hook factory calls carry no
+// stable name and are deliberately skipped (no middleware/auth evidence).
+fastify.get('/open', {
+  onRequest: async (request) => {
+    request.marked = true;
+  },
+  preHandler: makeLimiter('shared'),
+}, async () => ({ ok: true }));
+
 
 // plugins-prefixes: named plugin function resolved across files by import.
 fastify.register(adminRoutes, { prefix: '/admin' });
@@ -193,5 +225,33 @@ fastify.route({
 // docs-named-handler: the JSDoc above a named, locally-defined handler is
 // lifted into the operation description.
 fastify.get('/users-list', listUsersHandler);
+
+// hook-helpers: named hook implementations referenced by the route and
+// instance hook registrations above.
+function setRequestContext(request) {
+  request.contextId = 'basic-service';
+}
+
+function verifyToken(request) {
+  request.verified = Boolean(request.headers.authorization);
+}
+
+function loadUser(request) {
+  request.user = { id: 'u_1' };
+}
+
+function requireAdmin(request) {
+  request.admin = request.user?.id === 'u_1';
+}
+
+function rateLimit() {
+  return { limited: false };
+}
+
+function makeLimiter(name) {
+  return (request) => {
+    request.limiter = name;
+  };
+}
 
 export default fastify;

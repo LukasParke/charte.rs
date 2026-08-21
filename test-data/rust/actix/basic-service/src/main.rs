@@ -39,7 +39,11 @@ struct SearchResponse {
     matched_ids: Vec<String>,
 }
 
-#[get("/health")]
+struct AuthMiddleware;
+
+struct AdminGuard;
+
+ #[get("/health")]
 async fn health() -> impl Responder {
     HttpResponse::NoContent().finish()
 }
@@ -105,6 +109,11 @@ async fn admin_stats() -> HttpResponse {
     HttpResponse::build(StatusCode::CONFLICT).finish()
 }
 
+#[get("/admin-summary")]
+async fn admin_summary(_guard: AdminGuard) -> impl Responder {
+    HttpResponse::Ok().finish()
+}
+
 #[actix_web::route("/docs/{page}", method = "GET", method = "HEAD")]
 async fn docs_page(path: Path<String>) -> impl Responder {
     HttpResponse::Ok().json(SearchResponse {
@@ -136,7 +145,7 @@ async fn main() -> std::io::Result<()> {
         .wrap(DefaultHeaders::new())
         .service(web::resource("/teams").route(web::get().to(list_teams)))
         .route("/teams/{id}", web::delete().to(delete_team))
-        .service(web::scope("/admin").route("/stats", web::get().to(admin_stats)))
+        .service(web::scope("/admin").wrap(AuthMiddleware).route("/stats", web::get().to(admin_stats)))
         .service(web::redirect("/old-admin", "/new-admin"));
 
     HttpServer::new(|| {
@@ -150,6 +159,7 @@ async fn main() -> std::io::Result<()> {
             .service(delete_user)
             .service(docs_page)
             .service(legacy_login)
+            .service(admin_summary)
             .service(api_scope)
             .service(web::redirect("/old-wiki", "/wiki"))
             .service(web::resource(dynamic_resource_path()).route(web::post().to(create_user)))

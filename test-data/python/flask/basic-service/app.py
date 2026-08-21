@@ -1,4 +1,4 @@
-from flask import Blueprint, Flask, Response, abort, jsonify, make_response, redirect, request
+from flask import Blueprint, Flask, Response, abort, jsonify, make_response, redirect, request, session
 
 from models import Item, Order, User, UserEnvelope
 
@@ -8,6 +8,29 @@ admin = Blueprint("admin", __name__, url_prefix="/admin")
 inner = Blueprint("inner", __name__, url_prefix="/inner")
 
 DYNAMIC_PREFIX = "/dynamic"
+
+
+@app.before_request
+def logging_hook():
+    request.headers.get("X-Request-Id")
+    return None
+
+
+@app.before_request
+def login_required():
+    if not session.get("user"):
+        return redirect("/login")
+
+
+@api.before_request
+def api_key_guard():
+    if not request.headers.get("X-API-Key"):
+        return jsonify({"error": "forbidden"}), 403
+
+
+@admin.before_request
+def audit_hook():
+    return None
 
 
 @app.route("/health")

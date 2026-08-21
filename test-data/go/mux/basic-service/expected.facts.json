@@ -813,11 +813,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1145,
-      "byte_end": 1519,
-      "start_line": 45,
+      "byte_start": 1220,
+      "byte_end": 1594,
+      "start_line": 46,
       "start_column": 1,
-      "end_line": 55,
+      "end_line": 56,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
@@ -827,18 +827,18 @@
   {
     "kind": "handler",
     "schema_version": 1,
-    "id": "handler-0045",
+    "id": "handler-0046",
     "adapter_id": "go/mux",
     "handler": "getUser",
     "package": "main",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1521,
-      "byte_end": 1742,
-      "start_line": 57,
+      "byte_start": 1727,
+      "byte_end": 1948,
+      "start_line": 60,
       "start_column": 1,
-      "end_line": 62,
+      "end_line": 65,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
@@ -848,18 +848,18 @@
   {
     "kind": "handler",
     "schema_version": 1,
-    "id": "handler-0050",
+    "id": "handler-0052",
     "adapter_id": "go/mux",
     "handler": "deleteUser",
     "package": "main",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1744,
-      "byte_end": 1863,
-      "start_line": 64,
+      "byte_start": 1950,
+      "byte_end": 2069,
+      "start_line": 67,
       "start_column": 1,
-      "end_line": 67,
+      "end_line": 70,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
@@ -869,18 +869,18 @@
   {
     "kind": "handler",
     "schema_version": 1,
-    "id": "handler-0054",
+    "id": "handler-0056",
     "adapter_id": "go/mux",
     "handler": "getReport",
     "package": "main",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1865,
-      "byte_end": 2000,
-      "start_line": 69,
+      "byte_start": 2129,
+      "byte_end": 2264,
+      "start_line": 73,
       "start_column": 1,
-      "end_line": 72,
+      "end_line": 76,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
@@ -890,44 +890,23 @@
   {
     "kind": "handler",
     "schema_version": 1,
-    "id": "handler-0058",
+    "id": "handler-0061",
     "adapter_id": "go/mux",
     "handler": "createExport",
     "package": "main",
     "confidence": "exact",
     "source_span": {
       "file": "main.go",
-      "byte_start": 2002,
-      "byte_end": 2256,
-      "start_line": 74,
+      "byte_start": 2266,
+      "byte_end": 2520,
+      "start_line": 78,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 87,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_function_declaration"
     },
     "extraction_reason": "go_handler_resolution"
-  },
-  {
-    "kind": "handler",
-    "schema_version": 1,
-    "id": "handler-0064",
-    "adapter_id": "go/mux",
-    "handler": "__static_file_server_c791b3d5c4b85cec",
-    "package": "main",
-    "confidence": "partial",
-    "source_span": {
-      "file": "main.go",
-      "byte_start": 714,
-      "byte_end": 785,
-      "start_line": 33,
-      "start_column": 2,
-      "end_line": 33,
-      "end_column": 73,
-      "node_kind": "expression_statement",
-      "extraction_reason": "mux_path_prefix_handler_route"
-    },
-    "extraction_reason": "go_prefix_handler_synthetic"
   },
   {
     "kind": "handler",
@@ -1060,21 +1039,21 @@
     "schema_version": 1,
     "id": "handler-0085",
     "adapter_id": "go/mux",
-    "handler": "listUsers",
+    "handler": "__static_file_server_c791b3d5c4b85cec",
     "package": "main",
-    "confidence": "exact",
+    "confidence": "partial",
     "source_span": {
       "file": "main.go",
-      "byte_start": 900,
-      "byte_end": 1143,
-      "start_line": 39,
-      "start_column": 1,
-      "end_line": 43,
-      "end_column": 2,
-      "node_kind": "function_declaration",
-      "extraction_reason": "go_function_declaration"
+      "byte_start": 714,
+      "byte_end": 785,
+      "start_line": 33,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 73,
+      "node_kind": "expression_statement",
+      "extraction_reason": "mux_path_prefix_handler_route"
     },
-    "extraction_reason": "go_handler_resolution"
+    "extraction_reason": "go_prefix_handler_synthetic"
   },
   {
     "kind": "handler",
@@ -1203,6 +1182,27 @@
     "extraction_reason": "go_handler_resolution"
   },
   {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0106",
+    "adapter_id": "go/mux",
+    "handler": "listUsers",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 900,
+      "byte_end": 1143,
+      "start_line": 39,
+      "start_column": 1,
+      "end_line": 43,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "go_handler_resolution"
+  },
+  {
     "kind": "parameter",
     "schema_version": 1,
     "id": "parameter-0038",
@@ -1238,7 +1238,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0046",
+    "id": "parameter-0048",
     "adapter_id": "go/mux",
     "route_id": "route-0003",
     "handler": "getUser",
@@ -1271,7 +1271,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0047",
+    "id": "parameter-0049",
     "adapter_id": "go/mux",
     "route_id": "route-0003",
     "handler": "getUser",
@@ -1290,11 +1290,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1521,
-      "byte_end": 1742,
-      "start_line": 57,
+      "byte_start": 1727,
+      "byte_end": 1948,
+      "start_line": 60,
       "start_column": 1,
-      "end_line": 62,
+      "end_line": 65,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_header_parameter_usage"
@@ -1304,7 +1304,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0048",
+    "id": "parameter-0050",
     "adapter_id": "go/mux",
     "route_id": "route-0003",
     "handler": "getUser",
@@ -1323,11 +1323,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1521,
-      "byte_end": 1742,
-      "start_line": 57,
+      "byte_start": 1727,
+      "byte_end": 1948,
+      "start_line": 60,
       "start_column": 1,
-      "end_line": 62,
+      "end_line": 65,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_mux_vars_parameter_usage"
@@ -1337,7 +1337,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0051",
+    "id": "parameter-0053",
     "adapter_id": "go/mux",
     "route_id": "route-0004",
     "handler": "deleteUser",
@@ -1370,7 +1370,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0052",
+    "id": "parameter-0054",
     "adapter_id": "go/mux",
     "route_id": "route-0004",
     "handler": "deleteUser",
@@ -1389,11 +1389,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1744,
-      "byte_end": 1863,
-      "start_line": 64,
+      "byte_start": 1950,
+      "byte_end": 2069,
+      "start_line": 67,
       "start_column": 1,
-      "end_line": 67,
+      "end_line": 70,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_mux_vars_parameter_usage"
@@ -1403,7 +1403,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0055",
+    "id": "parameter-0058",
     "adapter_id": "go/mux",
     "route_id": "route-0005",
     "handler": "getReport",
@@ -1436,7 +1436,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0056",
+    "id": "parameter-0059",
     "adapter_id": "go/mux",
     "route_id": "route-0005",
     "handler": "getReport",
@@ -1455,11 +1455,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1865,
-      "byte_end": 2000,
-      "start_line": 69,
+      "byte_start": 2129,
+      "byte_end": 2264,
+      "start_line": 73,
       "start_column": 1,
-      "end_line": 72,
+      "end_line": 76,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_mux_vars_parameter_usage"
@@ -1469,7 +1469,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0059",
+    "id": "parameter-0062",
     "adapter_id": "go/mux",
     "route_id": "route-0006",
     "handler": "createExport",
@@ -1488,11 +1488,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 2002,
-      "byte_end": 2256,
-      "start_line": 74,
+      "byte_start": 2266,
+      "byte_end": 2520,
+      "start_line": 78,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 87,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_cookie_parameter_usage"
@@ -1502,7 +1502,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0065",
+    "id": "parameter-0068",
     "adapter_id": "go/mux",
     "route_id": "route-0007",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1535,7 +1535,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0068",
+    "id": "parameter-0071",
     "adapter_id": "go/mux",
     "route_id": "route-0009",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1568,7 +1568,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0071",
+    "id": "parameter-0074",
     "adapter_id": "go/mux",
     "route_id": "route-0011",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1601,7 +1601,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0074",
+    "id": "parameter-0077",
     "adapter_id": "go/mux",
     "route_id": "route-0013",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1634,7 +1634,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0077",
+    "id": "parameter-0080",
     "adapter_id": "go/mux",
     "route_id": "route-0015",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1667,7 +1667,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0080",
+    "id": "parameter-0083",
     "adapter_id": "go/mux",
     "route_id": "route-0017",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1700,7 +1700,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0083",
+    "id": "parameter-0086",
     "adapter_id": "go/mux",
     "route_id": "route-0019",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -1733,7 +1733,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0086",
+    "id": "parameter-0089",
     "adapter_id": "go/mux",
     "route_id": "route-0021",
     "handler": "listUsers",
@@ -1766,7 +1766,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0089",
+    "id": "parameter-0092",
     "adapter_id": "go/mux",
     "route_id": "route-0023",
     "handler": "listUsers",
@@ -1799,7 +1799,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0092",
+    "id": "parameter-0095",
     "adapter_id": "go/mux",
     "route_id": "route-0025",
     "handler": "listUsers",
@@ -1832,7 +1832,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0095",
+    "id": "parameter-0098",
     "adapter_id": "go/mux",
     "route_id": "route-0027",
     "handler": "listUsers",
@@ -1865,7 +1865,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0098",
+    "id": "parameter-0101",
     "adapter_id": "go/mux",
     "route_id": "route-0029",
     "handler": "listUsers",
@@ -1898,7 +1898,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0101",
+    "id": "parameter-0104",
     "adapter_id": "go/mux",
     "route_id": "route-0031",
     "handler": "listUsers",
@@ -1931,7 +1931,7 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0104",
+    "id": "parameter-0107",
     "adapter_id": "go/mux",
     "route_id": "route-0033",
     "handler": "listUsers",
@@ -1964,7 +1964,7 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0041",
+    "id": "request-body-0042",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
     "handler": "createUser",
@@ -1978,11 +1978,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1145,
-      "byte_end": 1519,
-      "start_line": 45,
+      "byte_start": 1220,
+      "byte_end": 1594,
+      "start_line": 46,
       "start_column": 1,
-      "end_line": 55,
+      "end_line": 56,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_json_decode_request_body"
@@ -2045,7 +2045,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0042",
+    "id": "response-0043",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
     "handler": "createUser",
@@ -2059,11 +2059,11 @@
         "value": "mux-fixture",
         "source_span": {
           "file": "main.go",
-          "byte_start": 1145,
-          "byte_end": 1519,
-          "start_line": 45,
+          "byte_start": 1220,
+          "byte_end": 1594,
+          "start_line": 46,
           "start_column": 1,
-          "end_line": 55,
+          "end_line": 56,
           "end_column": 2,
           "node_kind": "function_declaration",
           "extraction_reason": "go_response_header"
@@ -2073,11 +2073,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1145,
-      "byte_end": 1519,
-      "start_line": 45,
+      "byte_start": 1220,
+      "byte_end": 1594,
+      "start_line": 46,
       "start_column": 1,
-      "end_line": 55,
+      "end_line": 56,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_write_header_response"
@@ -2087,7 +2087,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0043",
+    "id": "response-0044",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
     "handler": "createUser",
@@ -2107,11 +2107,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1145,
-      "byte_end": 1519,
-      "start_line": 45,
+      "byte_start": 1220,
+      "byte_end": 1594,
+      "start_line": 46,
       "start_column": 1,
-      "end_line": 55,
+      "end_line": 56,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_http_error_response"
@@ -2121,7 +2121,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0044",
+    "id": "response-0045",
     "adapter_id": "go/mux",
     "route_id": "route-0002",
     "handler": "createUser",
@@ -2139,11 +2139,11 @@
         "value": "mux-fixture",
         "source_span": {
           "file": "main.go",
-          "byte_start": 1145,
-          "byte_end": 1519,
-          "start_line": 45,
+          "byte_start": 1220,
+          "byte_end": 1594,
+          "start_line": 46,
           "start_column": 1,
-          "end_line": 55,
+          "end_line": 56,
           "end_column": 2,
           "node_kind": "function_declaration",
           "extraction_reason": "go_response_header"
@@ -2153,11 +2153,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1145,
-      "byte_end": 1519,
-      "start_line": 45,
+      "byte_start": 1220,
+      "byte_end": 1594,
+      "start_line": 46,
       "start_column": 1,
-      "end_line": 55,
+      "end_line": 56,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_json_encode_response"
@@ -2167,7 +2167,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0049",
+    "id": "response-0051",
     "adapter_id": "go/mux",
     "route_id": "route-0003",
     "handler": "getUser",
@@ -2185,11 +2185,11 @@
         "value": null,
         "source_span": {
           "file": "main.go",
-          "byte_start": 1521,
-          "byte_end": 1742,
-          "start_line": 57,
+          "byte_start": 1727,
+          "byte_end": 1948,
+          "start_line": 60,
           "start_column": 1,
-          "end_line": 62,
+          "end_line": 65,
           "end_column": 2,
           "node_kind": "function_declaration",
           "extraction_reason": "go_response_header"
@@ -2199,11 +2199,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1521,
-      "byte_end": 1742,
-      "start_line": 57,
+      "byte_start": 1727,
+      "byte_end": 1948,
+      "start_line": 60,
       "start_column": 1,
-      "end_line": 62,
+      "end_line": 65,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_json_encode_response"
@@ -2213,7 +2213,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0053",
+    "id": "response-0055",
     "adapter_id": "go/mux",
     "route_id": "route-0004",
     "handler": "deleteUser",
@@ -2225,11 +2225,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1744,
-      "byte_end": 1863,
-      "start_line": 64,
+      "byte_start": 1950,
+      "byte_end": 2069,
+      "start_line": 67,
       "start_column": 1,
-      "end_line": 67,
+      "end_line": 70,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_write_header_response"
@@ -2239,7 +2239,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0057",
+    "id": "response-0060",
     "adapter_id": "go/mux",
     "route_id": "route-0005",
     "handler": "getReport",
@@ -2259,11 +2259,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1865,
-      "byte_end": 2000,
-      "start_line": 69,
+      "byte_start": 2129,
+      "byte_end": 2264,
+      "start_line": 73,
       "start_column": 1,
-      "end_line": 72,
+      "end_line": 76,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_fmt_text_response"
@@ -2273,7 +2273,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0060",
+    "id": "response-0063",
     "adapter_id": "go/mux",
     "route_id": "route-0006",
     "handler": "createExport",
@@ -2285,11 +2285,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 2002,
-      "byte_end": 2256,
-      "start_line": 74,
+      "byte_start": 2266,
+      "byte_end": 2520,
+      "start_line": 78,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 87,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_write_header_response"
@@ -2299,7 +2299,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0061",
+    "id": "response-0064",
     "adapter_id": "go/mux",
     "route_id": "route-0006",
     "handler": "createExport",
@@ -2313,11 +2313,11 @@
         "value": "/login",
         "source_span": {
           "file": "main.go",
-          "byte_start": 2002,
-          "byte_end": 2256,
-          "start_line": 74,
+          "byte_start": 2266,
+          "byte_end": 2520,
+          "start_line": 78,
           "start_column": 1,
-          "end_line": 83,
+          "end_line": 87,
           "end_column": 2,
           "node_kind": "function_declaration",
           "extraction_reason": "go_http_redirect_location_header"
@@ -2327,11 +2327,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 2002,
-      "byte_end": 2256,
-      "start_line": 74,
+      "byte_start": 2266,
+      "byte_end": 2520,
+      "start_line": 78,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 87,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_http_redirect_response"
@@ -2341,7 +2341,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0062",
+    "id": "response-0065",
     "adapter_id": "go/mux",
     "route_id": "route-0006",
     "handler": "createExport",
@@ -2387,11 +2387,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 2002,
-      "byte_end": 2256,
-      "start_line": 74,
+      "byte_start": 2266,
+      "byte_end": 2520,
+      "start_line": 78,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 87,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_raw_json_write_response"
@@ -2401,7 +2401,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0063",
+    "id": "response-0066",
     "adapter_id": "go/mux",
     "route_id": "route-0006",
     "handler": "createExport",
@@ -2413,11 +2413,11 @@
     "confidence": "inferred",
     "source_span": {
       "file": "main.go",
-      "byte_start": 2002,
-      "byte_end": 2256,
-      "start_line": 74,
+      "byte_start": 2266,
+      "byte_end": 2520,
+      "start_line": 78,
       "start_column": 1,
-      "end_line": 83,
+      "end_line": 87,
       "end_column": 2,
       "node_kind": "function_declaration",
       "extraction_reason": "go_raw_write_response"
@@ -2427,7 +2427,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0066",
+    "id": "response-0069",
     "adapter_id": "go/mux",
     "route_id": "route-0007",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2453,7 +2453,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0069",
+    "id": "response-0072",
     "adapter_id": "go/mux",
     "route_id": "route-0009",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2479,7 +2479,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0072",
+    "id": "response-0075",
     "adapter_id": "go/mux",
     "route_id": "route-0011",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2505,7 +2505,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0075",
+    "id": "response-0078",
     "adapter_id": "go/mux",
     "route_id": "route-0013",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2531,7 +2531,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0078",
+    "id": "response-0081",
     "adapter_id": "go/mux",
     "route_id": "route-0015",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2557,7 +2557,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0081",
+    "id": "response-0084",
     "adapter_id": "go/mux",
     "route_id": "route-0017",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2583,7 +2583,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0084",
+    "id": "response-0087",
     "adapter_id": "go/mux",
     "route_id": "route-0019",
     "handler": "__static_file_server_c791b3d5c4b85cec",
@@ -2609,7 +2609,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0087",
+    "id": "response-0090",
     "adapter_id": "go/mux",
     "route_id": "route-0021",
     "handler": "listUsers",
@@ -2662,7 +2662,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0090",
+    "id": "response-0093",
     "adapter_id": "go/mux",
     "route_id": "route-0023",
     "handler": "listUsers",
@@ -2715,7 +2715,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0093",
+    "id": "response-0096",
     "adapter_id": "go/mux",
     "route_id": "route-0025",
     "handler": "listUsers",
@@ -2768,7 +2768,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0096",
+    "id": "response-0099",
     "adapter_id": "go/mux",
     "route_id": "route-0027",
     "handler": "listUsers",
@@ -2821,7 +2821,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0099",
+    "id": "response-0102",
     "adapter_id": "go/mux",
     "route_id": "route-0029",
     "handler": "listUsers",
@@ -2874,7 +2874,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0102",
+    "id": "response-0105",
     "adapter_id": "go/mux",
     "route_id": "route-0031",
     "handler": "listUsers",
@@ -2927,7 +2927,7 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0105",
+    "id": "response-0108",
     "adapter_id": "go/mux",
     "route_id": "route-0033",
     "handler": "listUsers",
@@ -3126,5 +3126,65 @@
       "extraction_reason": "go_type_declaration"
     },
     "extraction_reason": "go_type_schema"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0041",
+    "adapter_id": "go/mux",
+    "route_id": "route-0002",
+    "text": "createUser registers a new user account and returns the created record.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1145,
+      "byte_end": 1219,
+      "start_line": 45,
+      "start_column": 1,
+      "end_line": 45,
+      "end_column": 75,
+      "node_kind": "comment",
+      "extraction_reason": "mux_doc_comment"
+    },
+    "extraction_reason": "mux_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0047",
+    "adapter_id": "go/mux",
+    "route_id": "route-0003",
+    "text": "getUser fetches a single user by its route identifier and echoes back the\nx-trace-id request header for distributed tracing.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1596,
+      "byte_end": 1672,
+      "start_line": 58,
+      "start_column": 1,
+      "end_line": 58,
+      "end_column": 77,
+      "node_kind": "comment",
+      "extraction_reason": "mux_doc_comment"
+    },
+    "extraction_reason": "mux_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0057",
+    "adapter_id": "go/mux",
+    "route_id": "route-0005",
+    "text": "getReport renders a plain-text summary for one report.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2071,
+      "byte_end": 2128,
+      "start_line": 72,
+      "start_column": 1,
+      "end_line": 72,
+      "end_column": 58,
+      "node_kind": "comment",
+      "extraction_reason": "mux_doc_comment"
+    },
+    "extraction_reason": "mux_doc_comment"
   }
 ]

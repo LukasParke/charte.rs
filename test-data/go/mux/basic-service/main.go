@@ -42,6 +42,7 @@ func listUsers(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode([]UserResponse{{ID: "u_123", Name: fmt.Sprintf("limit=%s", limit)}})
 }
 
+// createUser registers a new user account and returns the created record.
 func createUser(w http.ResponseWriter, r *http.Request) {
 	var input CreateUserRequest
 	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
@@ -54,6 +55,8 @@ func createUser(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(UserResponse{ID: "u_456", Name: input.Name})
 }
 
+// getUser fetches a single user by its route identifier and echoes back the
+// x-trace-id request header for distributed tracing.
 func getUser(w http.ResponseWriter, r *http.Request) {
 	id := mux.Vars(r)["id"]
 	traceID := r.Header.Get("x-trace-id")
@@ -66,6 +69,7 @@ func deleteUser(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// getReport renders a plain-text summary for one report.
 func getReport(w http.ResponseWriter, r *http.Request) {
 	reportID := mux.Vars(r)["report_id"]
 	fmt.Fprintf(w, "report %s", reportID)

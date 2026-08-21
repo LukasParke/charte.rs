@@ -207,6 +207,12 @@
           }
         ]
       }
+    },
+    "securitySchemes": {
+      "spring-security": {
+        "scheme": "bearer",
+        "type": "http"
+      }
     }
   },
   "info": {
@@ -215,6 +221,467 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/admin/status": {
+      "get": {
+        "description": "Negative case: an IP restriction is a constraint only — the expression carries no admin/auth/role hint, so no SecurityFact is promoted.",
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "admin",
+          "audit",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminController.status",
+        "x-charte.rs-middleware": [
+          {
+            "name": "AuditInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 685,
+                "byte_start": 638,
+                "end_column": 56,
+                "end_line": 18,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 18
+              }
+            ]
+          },
+          {
+            "name": "RateLimitInterceptor",
+            "order": 1,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1732,
+            "byte_start": 1723,
+            "end_column": 26,
+            "end_line": 49,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "node_kind": "string_literal",
+            "start_column": 17,
+            "start_line": 49
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "spring_auth:hasIpAddress('192.168.1.0/24')"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1706,
+                "byte_start": 1659,
+                "end_column": 52,
+                "end_line": 48,
+                "extraction_reason": "spring_security_annotation",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "annotation",
+                "start_column": 5,
+                "start_line": 48
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/users/{id}": {
+      "delete": {
+        "operationId": "removeUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1403,
+                "byte_start": 1390,
+                "end_column": 33,
+                "end_line": 39,
+                "extraction_reason": "path_template_parameter:route-0027:AdminController.removeUser",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "string_literal",
+                "start_column": 20,
+                "start_line": 39
+              },
+              {
+                "byte_end": 1457,
+                "byte_start": 1434,
+                "end_column": 53,
+                "end_line": 40,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 30,
+                "start_line": 40
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "spring-security": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "audit",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminController.removeUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1403,
+            "byte_start": 1390,
+            "end_column": 33,
+            "end_line": 39,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "node_kind": "string_literal",
+            "start_column": 20,
+            "start_line": 39
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "spring_auth:ADMIN"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1370,
+                "byte_start": 1348,
+                "end_column": 27,
+                "end_line": 38,
+                "extraction_reason": "spring_security_annotation",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "annotation",
+                "start_column": 5,
+                "start_line": 38
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/users/{id}/lock": {
+      "post": {
+        "operationId": "lockUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1262,
+                "byte_start": 1244,
+                "end_column": 36,
+                "end_line": 33,
+                "extraction_reason": "path_template_parameter:route-0016:AdminController.lockUser",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "string_literal",
+                "start_column": 18,
+                "start_line": 33
+              },
+              {
+                "byte_end": 1314,
+                "byte_start": 1291,
+                "end_column": 51,
+                "end_line": 34,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 28,
+                "start_line": 34
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "spring-security": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "audit",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminController.lockUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1262,
+            "byte_start": 1244,
+            "end_column": 36,
+            "end_line": 33,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "node_kind": "string_literal",
+            "start_column": 18,
+            "start_line": 33
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "spring_auth:ROLE_ADMIN,ROLE_AUDITOR"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1226,
+                "byte_start": 1186,
+                "end_column": 45,
+                "end_line": 32,
+                "extraction_reason": "spring_security_annotation",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "annotation",
+                "start_column": 5,
+                "start_line": 32
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/users/{id}/roles": {
+      "get": {
+        "description": "Promotes a user to an administrative role.",
+        "operationId": "grantRole",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1099,
+                "byte_start": 1080,
+                "end_column": 36,
+                "end_line": 27,
+                "extraction_reason": "path_template_parameter:route-0004:AdminController.grantRole",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "string_literal",
+                "start_column": 17,
+                "start_line": 27
+              },
+              {
+                "byte_end": 1152,
+                "byte_start": 1129,
+                "end_column": 52,
+                "end_line": 28,
+                "extraction_reason": "path_variable",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "formal_parameter",
+                "start_column": 29,
+                "start_line": 28
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "spring-security": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "audit",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminController.grantRole",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1099,
+            "byte_start": 1080,
+            "end_column": 36,
+            "end_line": 27,
+            "extraction_reason": "spring_mapping_annotation",
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "node_kind": "string_literal",
+            "start_column": 17,
+            "start_line": 27
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "spring_auth:hasRole('ADMIN')"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1063,
+                "byte_start": 1030,
+                "end_column": 38,
+                "end_line": 26,
+                "extraction_reason": "spring_security_annotation",
+                "file": "src/main/java/com/example/api/AdminController.java",
+                "node_kind": "annotation",
+                "start_column": 5,
+                "start_line": 26
+              }
+            ]
+          }
+        ]
+      }
+    },
     "/orders": {
       "get": {
         "description": "Lists one page of orders for the authenticated tenant. Page size is capped by server configuration.",
@@ -281,6 +748,46 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.listOrders",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          },
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2207,
@@ -371,6 +878,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.createOrder",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2556,
@@ -404,7 +932,7 @@
                 "byte_start": 3775,
                 "end_column": 30,
                 "end_line": 98,
-                "extraction_reason": "path_template_parameter:route-0042:OrderController.getOrderAsync",
+                "extraction_reason": "path_template_parameter:route-0095:OrderController.getOrderAsync",
                 "file": "src/main/java/com/example/api/OrderController.java",
                 "node_kind": "string_literal",
                 "start_column": 17,
@@ -438,6 +966,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.getOrderAsync",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 3788,
@@ -471,6 +1020,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.envelope",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 4072,
@@ -503,6 +1073,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.profile",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 3575,
@@ -559,6 +1150,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.search",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2922,
@@ -594,6 +1206,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.streamOrders",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 3959,
@@ -627,7 +1260,7 @@
                 "byte_start": 2759,
                 "end_column": 27,
                 "end_line": 62,
-                "extraction_reason": "path_template_parameter:route-0026:OrderController.deleteOrder",
+                "extraction_reason": "path_template_parameter:route-0075:OrderController.deleteOrder",
                 "file": "src/main/java/com/example/api/OrderController.java",
                 "node_kind": "string_literal",
                 "start_column": 20,
@@ -654,6 +1287,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.deleteOrder",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2766,
@@ -685,7 +1339,7 @@
                 "byte_start": 2574,
                 "end_column": 24,
                 "end_line": 57,
-                "extraction_reason": "path_template_parameter:route-0021:OrderController.getOrder",
+                "extraction_reason": "path_template_parameter:route-0069:OrderController.getOrder",
                 "file": "src/main/java/com/example/api/OrderController.java",
                 "node_kind": "string_literal",
                 "start_column": 17,
@@ -719,6 +1373,27 @@
         },
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "OrderController.getOrder",
+        "x-charte.rs-middleware": [
+          {
+            "name": "RateLimitInterceptor",
+            "order": 0,
+            "router": "SecurityConfig",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 779,
+                "byte_start": 728,
+                "end_column": 60,
+                "end_line": 19,
+                "extraction_reason": "spring_add_interceptor",
+                "file": "src/main/java/com/example/api/SecurityConfig.java",
+                "node_kind": "method_invocation",
+                "start_column": 9,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2581,
@@ -735,6 +1410,17 @@
       }
     }
   },
+  "tags": [
+    {
+      "name": "admin"
+    },
+    {
+      "name": "audit"
+    },
+    {
+      "name": "ops"
+    }
+  ],
   "x-charte.rs-diagnostics": [
     {
       "adapter_id": null,

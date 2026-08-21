@@ -9,8 +9,8 @@ use crate::{
     },
     diagnostics::Diagnostic,
     facts::{
-        Confidence, ExtractionFact, HandlerFact, MiddlewareFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteConstraintFact,
+        Confidence, DescriptionFact, ExtractionFact, HandlerFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteConstraintFact,
         RouteConstraintKind, RouteFact, SchemaDiscriminatorFact, SchemaFact, SchemaFactShape,
         SchemaPropertyFact, SchemaRefFact, SecurityFact, SecurityMetadataFact, SecuritySchemeFact,
         SourceSpan, TokenSourceFact, node_text,
@@ -38,6 +38,7 @@ impl ChiAdapter {
     ) {
         let mut context = ExtractionContext::new(parsed, facts.len());
         visit_program(parsed.tree.root_node(), parsed, &mut context);
+        collect_handler_docs(parsed, &mut context);
         emit_routes(&mut context);
         extract_handler_facts(&mut context, go_index);
         facts.extend(context.facts);
@@ -94,6 +95,7 @@ struct ExtractionContext<'a> {
     ids: FactIdAllocator,
     string_values: BTreeMap<String, String>,
     synthetic_handlers: BTreeMap<String, FunctionDecl>,
+    handler_docs: BTreeMap<String, (String, SourceSpan)>,
     route_records: Vec<RouteRecord>,
     mount_edges: Vec<MountEdge>,
     facts: Vec<ExtractionFact>,
@@ -106,6 +108,7 @@ impl<'a> ExtractionContext<'a> {
             parsed,
             ids: FactIdAllocator::new(existing_fact_count),
             string_values: parse_string_constants(&parsed.source),
+            handler_docs: BTreeMap::new(),
             synthetic_handlers: BTreeMap::new(),
             route_records: Vec::new(),
             mount_edges: Vec::new(),
@@ -672,6 +675,51 @@ fn push_chi_route(context: &mut ExtractionContext<'_>, emission: Emission) {
     }
 }
 
+/// Lifts `//` comment runs directly above top-level function declarations in
+/// the currently parsed file, keyed by function name, so route handlers
+/// defined here can contribute DescriptionFacts. Only contiguous comment
+/// lines count; any intervening code breaks the run.
+fn collect_handler_docs(parsed: &ParsedGoFile, context: &mut ExtractionContext<'_>) {
+    let root = parsed.tree.root_node();
+    for child in root.children(&mut root.walk()) {
+        if child.kind() != "function_declaration" {
+            continue;
+        }
+        let Some(name_node) = child.child_by_field_name("name") else {
+            continue;
+        };
+        let mut comments: Vec<Node<'_>> = Vec::new();
+        let mut node = child;
+        while let Some(prev) = node.prev_sibling().filter(|prev| prev.kind() == "comment") {
+            comments.push(prev);
+            node = prev;
+        }
+        comments.reverse();
+        let mut lines: Vec<String> = Vec::new();
+        for comment in &comments {
+            for line in node_text(&parsed.source, *comment).lines() {
+                let line = line.trim().trim_start_matches("//").trim();
+                if !line.is_empty() {
+                    lines.push(line.to_string());
+                }
+            }
+        }
+        let joined = lines.join("\n");
+        if joined.is_empty() {
+            continue;
+        }
+        let span = SourceSpan::from_node(
+            parsed.source_file.relative_path.clone(),
+            comments[0],
+            "chi_doc_comment".to_string(),
+        );
+        context.handler_docs.insert(
+            node_text(&parsed.source, name_node).to_string(),
+            (joined, span),
+        );
+    }
+}
+
 fn extract_handler_facts(context: &mut ExtractionContext<'_>, go_index: &GoIndex) {
     extract_schema_facts(context, go_index);
 
@@ -745,6 +793,22 @@ fn extract_handler_facts(context: &mut ExtractionContext<'_>, go_index: &GoIndex
             source_span: function.source_span.clone(),
             extraction_reason: "chi_handler_resolution".to_string(),
         }));
+        if function.source_span.file == context.parsed.source_file.relative_path
+            && let Some((text, doc_span)) = context.handler_docs.get(&function.name)
+        {
+            let id = context.ids.next_id("description");
+            context
+                .facts
+                .push(ExtractionFact::Description(DescriptionFact {
+                    schema_version: 1,
+                    id,
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: route.id.clone(),
+                    text: text.clone(),
+                    source_span: doc_span.clone(),
+                    extraction_reason: "chi_doc_comment".to_string(),
+                }));
+        }
 
         extract_route_template_parameters(context, &route);
         extract_handler_parameters(context, &route, function);

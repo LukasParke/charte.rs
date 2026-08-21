@@ -44,11 +44,29 @@ adapter.
   metadata map to OpenAPI keywords: `gt/ge/lt/le` ->
   `exclusiveMinimum`/`minimum`/`exclusiveMaximum`/`maximum`,
   `min_length/max_length` -> `minLength`/`maxLength`, `regex` -> `pattern`.
+- Route/router dependencies: `dependencies=[Depends(fn)]` on
+  `APIRouter(...)` / `FastAPI(...)` / route decorators and
+  `include_router(..., dependencies=...)` emit a `middleware` fact per
+  dependency callable (`fastapi_dependency`, name = callee identifier,
+  order = list position); router-level dependencies are inherited down
+  include chains like tags.
+- Security dependencies: module-level `fastapi.security` instances —
+  `OAuth2PasswordBearer`/`OAuth2AuthorizationCodeBearer`/`HTTPBearer` ->
+  HTTP bearer scheme, `HTTPBasic` -> HTTP basic scheme, `APIKeyHeader` ->
+  apiKey header scheme (explicit `name=` argument, falling back to the
+  variable name) — used as `param = Depends(scheme_var)`,
+  `param = Depends(Security(scheme_var))`, or
+  `param = Security(scheme_var)` emit a `security` fact named after the
+  variable (`fastapi_security_dependency`); the parameter itself is
+  excluded from the operation's parameter list.
+- Any other `Depends(...)` handler parameter stays injection wiring: it
+  produces neither a parameter nor a security fact.
 
 ## Known Unsupported Or Partial Cases
 
 - Dynamic path expressions (`f"/x/{var}"`, variables) are skipped with
   `CHARTE_RS_FASTAPI_DYNAMIC_PATH`; exercised by the negative case in
   `basic-service`.
-- `Depends(...)` dependencies are skipped silently (no request-body impact);
-  documented as out of scope.
+- Non-security `Depends(...)` handler parameters produce no request-body
+  impact and no API surface (locked by the negative case in
+  `basic-service`).

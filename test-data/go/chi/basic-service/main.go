@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 )
@@ -40,6 +41,10 @@ func main() {
 		api.Use(requireAdmin)
 		api.Post("/echo", echo)
 	})
+	r.Group(func(secured chi.Router) {
+		secured.Use(authMiddleware)
+		secured.Get("/secure/ping", securePing)
+	})
 	r.MethodFunc("PATCH", "/projects/{projectID}", patchProject)
 	r.Put("/projects/{projectID}", updateProject)
 	r.Get("/legacy", legacyRedirect)
@@ -54,14 +59,16 @@ func main() {
 
 	pages := fmt.Sprintf("/%s", "pages")
 	r.Get(pages, notAnalyzed)
-
 	http.ListenAndServe(":8080", r)
 }
 
+// health reports service readiness with an empty 204 response.
 func health(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// listProjects returns every project known to the service, optionally
+// filtered by the status query parameter.
 func listProjects(w http.ResponseWriter, r *http.Request) {
 	status := r.URL.Query().Get("status")
 	w.Header().Set("Content-Type", "application/json")
@@ -158,6 +165,23 @@ func requireAdmin(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if _, err := r.Cookie("admin_session"); err != nil {
 			http.Error(w, "missing admin session", http.StatusUnauthorized)
+			return
+		}
+
+		next.ServeHTTP(w, r)
+	})
+}
+
+func securePing(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain")
+	fmt.Fprintf(w, "secure pong")
+}
+
+func authMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		auth := r.Header.Get("Authorization")
+		if !strings.HasPrefix(auth, "Bearer ") {
+			http.Error(w, "missing bearer token", http.StatusUnauthorized)
 			return
 		}
 

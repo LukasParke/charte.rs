@@ -7,11 +7,11 @@
     "adapter_id": "rust/actix",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 3038,
-      "byte_end": 3047,
-      "start_line": 117,
+      "byte_start": 3206,
+      "byte_end": 3215,
+      "start_line": 126,
       "start_column": 52,
-      "end_line": 117,
+      "end_line": 126,
       "end_column": 61,
       "node_kind": "string_literal",
       "extraction_reason": "actix_unknown_method"
@@ -26,11 +26,11 @@
     "adapter_id": "rust/actix",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 4267,
-      "byte_end": 4290,
-      "start_line": 155,
+      "byte_start": 4492,
+      "byte_end": 4515,
+      "start_line": 165,
       "start_column": 36,
-      "end_line": 155,
+      "end_line": 165,
       "end_column": 59,
       "node_kind": "call_expression",
       "extraction_reason": "actix_dynamic_path"
@@ -45,11 +45,11 @@
     "adapter_id": "rust/actix",
     "source_span": {
       "file": "src/main.rs",
-      "byte_start": 4349,
-      "byte_end": 4364,
-      "start_line": 156,
+      "byte_start": 4574,
+      "byte_end": 4589,
+      "start_line": 166,
       "start_column": 22,
-      "end_line": 156,
+      "end_line": 166,
       "end_column": 37,
       "node_kind": "identifier",
       "extraction_reason": "actix_unresolved_scope"

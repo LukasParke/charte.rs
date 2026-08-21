@@ -2,7 +2,95 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0005",
+    "id": "route-0004",
+    "adapter_id": "java/spring",
+    "method": "get",
+    "path": "/admin/users/{id}/roles",
+    "handler": "AdminController.grantRole",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1080,
+      "byte_end": 1099,
+      "start_line": 27,
+      "start_column": 17,
+      "end_line": 27,
+      "end_column": 36,
+      "node_kind": "string_literal",
+      "extraction_reason": "spring_mapping_annotation"
+    },
+    "extraction_reason": "spring_mapping_annotation"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0016",
+    "adapter_id": "java/spring",
+    "method": "post",
+    "path": "/admin/users/{id}/lock",
+    "handler": "AdminController.lockUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1244,
+      "byte_end": 1262,
+      "start_line": 33,
+      "start_column": 18,
+      "end_line": 33,
+      "end_column": 36,
+      "node_kind": "string_literal",
+      "extraction_reason": "spring_mapping_annotation"
+    },
+    "extraction_reason": "spring_mapping_annotation"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0027",
+    "adapter_id": "java/spring",
+    "method": "delete",
+    "path": "/admin/users/{id}",
+    "handler": "AdminController.removeUser",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1390,
+      "byte_end": 1403,
+      "start_line": 39,
+      "start_column": 20,
+      "end_line": 39,
+      "end_column": 33,
+      "node_kind": "string_literal",
+      "extraction_reason": "spring_mapping_annotation"
+    },
+    "extraction_reason": "spring_mapping_annotation"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0038",
+    "adapter_id": "java/spring",
+    "method": "get",
+    "path": "/admin/status",
+    "handler": "AdminController.status",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1723,
+      "byte_end": 1732,
+      "start_line": 49,
+      "start_column": 17,
+      "end_line": 49,
+      "end_column": 26,
+      "node_kind": "string_literal",
+      "extraction_reason": "spring_mapping_annotation"
+    },
+    "extraction_reason": "spring_mapping_annotation"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0051",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders",
@@ -24,7 +112,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0014",
+    "id": "route-0061",
     "adapter_id": "java/spring",
     "method": "post",
     "path": "/orders",
@@ -46,7 +134,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0021",
+    "id": "route-0069",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders/{id}",
@@ -68,7 +156,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0026",
+    "id": "route-0075",
     "adapter_id": "java/spring",
     "method": "delete",
     "path": "/orders/{id}",
@@ -90,7 +178,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0031",
+    "id": "route-0081",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders/search",
@@ -112,7 +200,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0035",
+    "id": "route-0086",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders",
@@ -134,7 +222,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0038",
+    "id": "route-0090",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders/profile",
@@ -156,7 +244,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0042",
+    "id": "route-0095",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders/async/{id}",
@@ -178,7 +266,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0046",
+    "id": "route-0100",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders/stream",
@@ -200,7 +288,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0049",
+    "id": "route-0104",
     "adapter_id": "java/spring",
     "method": "get",
     "path": "/orders/envelope",
@@ -220,11 +308,641 @@
     "extraction_reason": "spring_mapping_annotation"
   },
   {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0011",
+    "adapter_id": "java/spring",
+    "route_id": "route-0004",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "spring_auth:hasRole('ADMIN')"
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1030,
+      "byte_end": 1063,
+      "start_line": 26,
+      "start_column": 5,
+      "end_line": 26,
+      "end_column": 38,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_pre_authorize"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0022",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "spring_auth:ROLE_ADMIN,ROLE_AUDITOR"
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1186,
+      "byte_end": 1226,
+      "start_line": 32,
+      "start_column": 5,
+      "end_line": 32,
+      "end_column": 45,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_secured"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0033",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "spring_auth:ADMIN"
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1348,
+      "byte_end": 1370,
+      "start_line": 38,
+      "start_column": 5,
+      "end_line": 38,
+      "end_column": 27,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_roles_allowed"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0044",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "spring_auth:hasIpAddress('192.168.1.0/24')"
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1659,
+      "byte_end": 1706,
+      "start_line": 48,
+      "start_column": 5,
+      "end_line": 48,
+      "end_column": 52,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_pre_authorize"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0012",
+    "adapter_id": "java/spring",
+    "route_id": "route-0004",
+    "scheme_name": "spring-security",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1030,
+      "byte_end": 1063,
+      "start_line": 26,
+      "start_column": 5,
+      "end_line": 26,
+      "end_column": 38,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_pre_authorize; heuristic bearer promotion (auth-ish expression)"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0023",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "scheme_name": "spring-security",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1186,
+      "byte_end": 1226,
+      "start_line": 32,
+      "start_column": 5,
+      "end_line": 32,
+      "end_column": 45,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_secured; heuristic bearer promotion (auth-ish expression)"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0034",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "scheme_name": "spring-security",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1348,
+      "byte_end": 1370,
+      "start_line": 38,
+      "start_column": 5,
+      "end_line": 38,
+      "end_column": 27,
+      "node_kind": "annotation",
+      "extraction_reason": "spring_security_annotation"
+    },
+    "extraction_reason": "spring_roles_allowed; heuristic bearer promotion (auth-ish expression)"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0013",
+    "adapter_id": "java/spring",
+    "route_id": "route-0004",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0024",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0035",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0045",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "router": "SecurityConfig",
+    "middleware": "AuditInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 638,
+      "byte_end": 685,
+      "start_line": 18,
+      "start_column": 9,
+      "end_line": 18,
+      "end_column": 56,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0046",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0056",
+    "adapter_id": "java/spring",
+    "route_id": "route-0051",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0066",
+    "adapter_id": "java/spring",
+    "route_id": "route-0061",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0072",
+    "adapter_id": "java/spring",
+    "route_id": "route-0069",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0078",
+    "adapter_id": "java/spring",
+    "route_id": "route-0075",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0084",
+    "adapter_id": "java/spring",
+    "route_id": "route-0081",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0088",
+    "adapter_id": "java/spring",
+    "route_id": "route-0086",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0092",
+    "adapter_id": "java/spring",
+    "route_id": "route-0090",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0098",
+    "adapter_id": "java/spring",
+    "route_id": "route-0095",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0102",
+    "adapter_id": "java/spring",
+    "route_id": "route-0100",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0106",
+    "adapter_id": "java/spring",
+    "route_id": "route-0104",
+    "router": "SecurityConfig",
+    "middleware": "RateLimitInterceptor",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/main/java/com/example/api/SecurityConfig.java",
+      "byte_start": 728,
+      "byte_end": 779,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 60,
+      "node_kind": "method_invocation",
+      "extraction_reason": "spring_add_interceptor"
+    },
+    "extraction_reason": "spring_add_interceptor"
+  },
+  {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0006",
+    "id": "parameter-0005",
     "adapter_id": "java/spring",
-    "route_id": "route-0005",
+    "route_id": "route-0004",
+    "handler": "AdminController.grantRole",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "constrained",
+          "schema": {
+            "type": "primitive",
+            "name": "string",
+            "format": null
+          },
+          "constraints": {}
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1129,
+      "byte_end": 1152,
+      "start_line": 28,
+      "start_column": 29,
+      "end_line": 28,
+      "end_column": 52,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "path_variable"
+    },
+    "extraction_reason": "spring_path_variable"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0017",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "handler": "AdminController.lockUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "constrained",
+          "schema": {
+            "type": "primitive",
+            "name": "string",
+            "format": null
+          },
+          "constraints": {}
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1291,
+      "byte_end": 1314,
+      "start_line": 34,
+      "start_column": 28,
+      "end_line": 34,
+      "end_column": 51,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "path_variable"
+    },
+    "extraction_reason": "spring_path_variable"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0028",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "handler": "AdminController.removeUser",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "constrained",
+          "schema": {
+            "type": "primitive",
+            "name": "string",
+            "format": null
+          },
+          "constraints": {}
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1434,
+      "byte_end": 1457,
+      "start_line": 40,
+      "start_column": 30,
+      "end_line": 40,
+      "end_column": 53,
+      "node_kind": "formal_parameter",
+      "extraction_reason": "path_variable"
+    },
+    "extraction_reason": "spring_path_variable"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0052",
+    "adapter_id": "java/spring",
+    "route_id": "route-0051",
     "handler": "OrderController.listOrders",
     "name": "pageSize",
     "location": "query",
@@ -261,9 +979,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0007",
+    "id": "parameter-0053",
     "adapter_id": "java/spring",
-    "route_id": "route-0005",
+    "route_id": "route-0051",
     "handler": "OrderController.listOrders",
     "name": "x-trace-id",
     "location": "header",
@@ -298,9 +1016,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0015",
+    "id": "parameter-0062",
     "adapter_id": "java/spring",
-    "route_id": "route-0014",
+    "route_id": "route-0061",
     "handler": "OrderController.createOrder",
     "name": "session",
     "location": "cookie",
@@ -335,9 +1053,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0022",
+    "id": "parameter-0070",
     "adapter_id": "java/spring",
-    "route_id": "route-0021",
+    "route_id": "route-0069",
     "handler": "OrderController.getOrder",
     "name": "id",
     "location": "path",
@@ -372,9 +1090,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0027",
+    "id": "parameter-0076",
     "adapter_id": "java/spring",
-    "route_id": "route-0026",
+    "route_id": "route-0075",
     "handler": "OrderController.deleteOrder",
     "name": "id",
     "location": "path",
@@ -409,9 +1127,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0043",
+    "id": "parameter-0096",
     "adapter_id": "java/spring",
-    "route_id": "route-0042",
+    "route_id": "route-0095",
     "handler": "OrderController.getOrderAsync",
     "name": "id",
     "location": "path",
@@ -446,9 +1164,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0016",
+    "id": "request-body-0063",
     "adapter_id": "java/spring",
-    "route_id": "route-0014",
+    "route_id": "route-0061",
     "handler": "OrderController.createOrder",
     "media_type": "application/json",
     "schema": {
@@ -474,9 +1192,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0032",
+    "id": "request-body-0082",
     "adapter_id": "java/spring",
-    "route_id": "route-0031",
+    "route_id": "route-0081",
     "handler": "OrderController.search",
     "media_type": "application/x-www-form-urlencoded",
     "schema": {
@@ -502,9 +1220,145 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0008",
+    "id": "response-0006",
     "adapter_id": "java/spring",
-    "route_id": "route-0005",
+    "route_id": "route-0004",
+    "handler": "AdminController.grantRole",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1030,
+      "byte_end": 1180,
+      "start_line": 26,
+      "start_column": 5,
+      "end_line": 30,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "spring_response_type"
+    },
+    "extraction_reason": "spring_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0018",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "handler": "AdminController.lockUser",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1186,
+      "byte_end": 1342,
+      "start_line": 32,
+      "start_column": 5,
+      "end_line": 36,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "spring_response_type"
+    },
+    "extraction_reason": "spring_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0029",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "handler": "AdminController.removeUser",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1348,
+      "byte_end": 1485,
+      "start_line": 38,
+      "start_column": 5,
+      "end_line": 42,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "spring_response_type"
+    },
+    "extraction_reason": "spring_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0039",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "handler": "AdminController.status",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1659,
+      "byte_end": 1789,
+      "start_line": 48,
+      "start_column": 5,
+      "end_line": 52,
+      "end_column": 6,
+      "node_kind": "method_declaration",
+      "extraction_reason": "spring_response_type"
+    },
+    "extraction_reason": "spring_return_type"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0054",
+    "adapter_id": "java/spring",
+    "route_id": "route-0051",
     "handler": "OrderController.listOrders",
     "status": "200",
     "description": "",
@@ -532,9 +1386,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0017",
+    "id": "response-0064",
     "adapter_id": "java/spring",
-    "route_id": "route-0014",
+    "route_id": "route-0061",
     "handler": "OrderController.createOrder",
     "status": "201",
     "description": "",
@@ -562,9 +1416,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0023",
+    "id": "response-0071",
     "adapter_id": "java/spring",
-    "route_id": "route-0021",
+    "route_id": "route-0069",
     "handler": "OrderController.getOrder",
     "status": "200",
     "description": "",
@@ -592,9 +1446,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0028",
+    "id": "response-0077",
     "adapter_id": "java/spring",
-    "route_id": "route-0026",
+    "route_id": "route-0075",
     "handler": "OrderController.deleteOrder",
     "status": "204",
     "description": "",
@@ -618,9 +1472,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0033",
+    "id": "response-0083",
     "adapter_id": "java/spring",
-    "route_id": "route-0031",
+    "route_id": "route-0081",
     "handler": "OrderController.search",
     "status": "200",
     "description": "",
@@ -648,9 +1502,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0036",
+    "id": "response-0087",
     "adapter_id": "java/spring",
-    "route_id": "route-0035",
+    "route_id": "route-0086",
     "handler": "OrderController.audit",
     "status": "200",
     "description": "",
@@ -678,9 +1532,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0039",
+    "id": "response-0091",
     "adapter_id": "java/spring",
-    "route_id": "route-0038",
+    "route_id": "route-0090",
     "handler": "OrderController.profile",
     "status": "200",
     "description": "",
@@ -708,9 +1562,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0044",
+    "id": "response-0097",
     "adapter_id": "java/spring",
-    "route_id": "route-0042",
+    "route_id": "route-0095",
     "handler": "OrderController.getOrderAsync",
     "status": "200",
     "description": "",
@@ -738,9 +1592,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0047",
+    "id": "response-0101",
     "adapter_id": "java/spring",
-    "route_id": "route-0046",
+    "route_id": "route-0100",
     "handler": "OrderController.streamOrders",
     "status": "200",
     "description": "",
@@ -775,9 +1629,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0050",
+    "id": "response-0105",
     "adapter_id": "java/spring",
-    "route_id": "route-0049",
+    "route_id": "route-0104",
     "handler": "OrderController.envelope",
     "status": "200",
     "description": "",
@@ -808,7 +1662,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0051",
+    "id": "schema-0107",
     "adapter_id": "java/spring",
     "name": "CreateOrderRequest",
     "schema": {
@@ -865,7 +1719,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0052",
+    "id": "schema-0108",
     "adapter_id": "java/spring",
     "name": "OrderListResponse",
     "schema": {
@@ -916,7 +1770,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0053",
+    "id": "schema-0109",
     "adapter_id": "java/spring",
     "name": "OrderResponse",
     "schema": {
@@ -1015,7 +1869,7 @@
   {
     "kind": "schema",
     "schema_version": 1,
-    "id": "schema-0054",
+    "id": "schema-0110",
     "adapter_id": "java/spring",
     "name": "OrderSearch",
     "schema": {
@@ -1088,11 +1942,303 @@
     "extraction_reason": "spring_record_dto"
   },
   {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0008",
+    "adapter_id": "java/spring",
+    "route_id": "route-0004",
+    "name": "admin",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 827,
+      "byte_end": 847,
+      "start_line": 19,
+      "start_column": 1,
+      "end_line": 19,
+      "end_column": 21,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0009",
+    "adapter_id": "java/spring",
+    "route_id": "route-0004",
+    "name": "audit",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 855,
+      "byte_end": 875,
+      "start_line": 20,
+      "start_column": 8,
+      "end_line": 20,
+      "end_column": 28,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0010",
+    "adapter_id": "java/spring",
+    "route_id": "route-0004",
+    "name": "ops",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 877,
+      "byte_end": 895,
+      "start_line": 20,
+      "start_column": 30,
+      "end_line": 20,
+      "end_column": 48,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0019",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "name": "admin",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 827,
+      "byte_end": 847,
+      "start_line": 19,
+      "start_column": 1,
+      "end_line": 19,
+      "end_column": 21,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0020",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "name": "audit",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 855,
+      "byte_end": 875,
+      "start_line": 20,
+      "start_column": 8,
+      "end_line": 20,
+      "end_column": 28,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0021",
+    "adapter_id": "java/spring",
+    "route_id": "route-0016",
+    "name": "ops",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 877,
+      "byte_end": 895,
+      "start_line": 20,
+      "start_column": 30,
+      "end_line": 20,
+      "end_column": 48,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0030",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "name": "admin",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 827,
+      "byte_end": 847,
+      "start_line": 19,
+      "start_column": 1,
+      "end_line": 19,
+      "end_column": 21,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0031",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "name": "audit",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 855,
+      "byte_end": 875,
+      "start_line": 20,
+      "start_column": 8,
+      "end_line": 20,
+      "end_column": 28,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0032",
+    "adapter_id": "java/spring",
+    "route_id": "route-0027",
+    "name": "ops",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 877,
+      "byte_end": 895,
+      "start_line": 20,
+      "start_column": 30,
+      "end_line": 20,
+      "end_column": 48,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0041",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "name": "admin",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 827,
+      "byte_end": 847,
+      "start_line": 19,
+      "start_column": 1,
+      "end_line": 19,
+      "end_column": 21,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0042",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "name": "audit",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 855,
+      "byte_end": 875,
+      "start_line": 20,
+      "start_column": 8,
+      "end_line": 20,
+      "end_column": 28,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
+    "kind": "tag",
+    "schema_version": 1,
+    "id": "tag-0043",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "name": "ops",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 877,
+      "byte_end": 895,
+      "start_line": 20,
+      "start_column": 30,
+      "end_line": 20,
+      "end_column": 48,
+      "node_kind": "annotation",
+      "extraction_reason": "springdoc_tag"
+    },
+    "extraction_reason": "spring_tag"
+  },
+  {
     "kind": "description",
     "schema_version": 1,
-    "id": "description-0009",
+    "id": "description-0007",
     "adapter_id": "java/spring",
-    "route_id": "route-0005",
+    "route_id": "route-0004",
+    "text": "Promotes a user to an administrative role.",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 976,
+      "byte_end": 1025,
+      "start_line": 25,
+      "start_column": 5,
+      "end_line": 25,
+      "end_column": 54,
+      "node_kind": "block_comment",
+      "extraction_reason": "spring_doc_comment"
+    },
+    "extraction_reason": "spring_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0040",
+    "adapter_id": "java/spring",
+    "route_id": "route-0038",
+    "text": "Negative case: an IP restriction is a constraint only — the expression carries no admin/auth/role hint, so no SecurityFact is promoted.",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminController.java",
+      "byte_start": 1491,
+      "byte_end": 1654,
+      "start_line": 44,
+      "start_column": 5,
+      "end_line": 47,
+      "end_column": 8,
+      "node_kind": "block_comment",
+      "extraction_reason": "spring_doc_comment"
+    },
+    "extraction_reason": "spring_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0055",
+    "adapter_id": "java/spring",
+    "route_id": "route-0051",
     "text": "Lists one page of orders for the authenticated tenant. Page size is capped by server configuration.",
     "source_span": {
       "file": "src/main/java/com/example/api/OrderController.java",
@@ -1110,9 +2256,9 @@
   {
     "kind": "description",
     "schema_version": 1,
-    "id": "description-0018",
+    "id": "description-0065",
     "adapter_id": "java/spring",
-    "route_id": "route-0014",
+    "route_id": "route-0061",
     "text": "Creates a new order and returns its identifier.",
     "source_span": {
       "file": "src/main/java/com/example/api/OrderController.java",

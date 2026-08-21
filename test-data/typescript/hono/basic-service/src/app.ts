@@ -112,6 +112,24 @@ app.get('/scoped/thing', (c) => c.text('scoped'));
 
 app.get('/outside', (c) => c.text('outside'));
 
+// --- Security promotion (auth-hinted middleware names) ---
+
+const authMiddleware = async (_c, next) => {
+  await next();
+};
+
+const loggerMiddleware = async (_c, next) => {
+  await next();
+};
+
+app.use('/secure', authMiddleware);
+
+app.get('/secure/data', (c) => c.json({ secure: true }));
+
+app.use('/audited', loggerMiddleware);
+
+app.get('/audited/log', (c) => c.text('logged'));
+
 // --- Named component schemas (interfaces / type aliases) ---
 
 interface UserProfile {

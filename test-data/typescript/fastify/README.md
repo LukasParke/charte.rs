@@ -27,6 +27,22 @@ The fixture is split across files to prove cross-file resolution:
 - Async handler return values: bare `return <expr>` statements and concise arrow bodies infer response schemas; unresolved expressions become unknown schemas at status 200.
 - Response headers carry the reply status active when each header call happened.
 - Operation descriptions from documentation comments: the JSDoc/`//` comment block attached to a named, locally-defined handler's declaration, and `//` comments attached directly to `fastify.route({...})` registrations. Comment markers are stripped and the lines are joined with single spaces; a blank line between the comment and the code detaches it.
+- Route-level lifecycle hooks in the route options object: `onRequest` and
+  `preHandler`, each an identifier or an array of identifiers, surface one
+  `MiddlewareFact` per hook name (source order, after inherited scope hooks).
+  Inline arrow/function expressions and hook factory calls carry no stable
+  name and are deliberately skipped.
+- Register-level hooks: `instance.addHook('onRequest' | 'preHandler', name)`
+  applies to every route of that instance's encapsulation scope — the
+  instance itself and every plugin scope registered under it — mirroring
+  prefix composition. Only identifier hook values participate; other
+  lifecycle stages (`onSend`, `preValidation`, ...) are not modeled.
+- Security promotion by name heuristic: a hook (route-level or
+  register-level) whose identifier matches auth hints (`auth`, `jwt`,
+  `bearer`, `apikey`/`api_key`/`api-key`, `verifytoken`/`token`,
+  `passport`, case-insensitive) promotes the route to a bearer security
+  requirement with the hook's own identifier as the scheme name. This is a
+  documented name-heuristic promotion, not a verified security declaration.
 
 ## Diagnostics
 
@@ -39,5 +55,8 @@ The fixture is split across files to prove cross-file resolution:
 
 ## Known Unsupported Or Partial Cases
 
-- Fastify hooks (`onRequest`, `preHandler`) and decorators are not modeled. This is deliberate: hooks mutate per-request context (e.g. early replies, decorator assignments) rather than the API's shape, so their bodies carry no reliable body/query/response evidence for OpenAPI extraction. Modeling them would risk false parameters and responses.
+- Hook bodies still do not contribute request/response evidence: hooks
+  mutate per-request context (early replies, decorator assignments) rather
+  than the API's shape, so they surface only as middleware/auth evidence and
+  never alter body or response inference.
 - Namespace imports (`import * as ns from './x'`), `export default` re-exports of schema constants/plugins, and non-relative (bare package) module specifiers are not resolved cross-file.

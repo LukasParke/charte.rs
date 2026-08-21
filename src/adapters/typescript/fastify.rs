@@ -6,9 +6,10 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact,
+        SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SecurityFact,
+        SecuritySchemeFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -87,6 +88,8 @@ impl FrameworkAdapter for FastifyAdapter {
             file_context.collect_registrations();
         }
         let prefixes = build_instance_prefixes(&file_contexts);
+        let hook_scopes = build_instance_scopes(&file_contexts);
+        let instance_hooks = collect_instance_hooks(&file_contexts, &prefixes);
 
         for file_context in &file_contexts {
             emit_add_schema_diagnostics(file_context, &prefixes, diagnostics);
@@ -94,6 +97,8 @@ impl FrameworkAdapter for FastifyAdapter {
                 file_context,
                 &file_contexts,
                 &prefixes,
+                &hook_scopes,
+                &instance_hooks,
                 &mut allocator,
                 &mut emitted_schemas,
                 facts,
@@ -605,15 +610,31 @@ struct DetectedRoute<'a> {
     handler_node: Node<'a>,
     schema_node: Option<Node<'a>>,
     decl_node: Node<'a>,
+    /// Fastify instance the route is registered on (the call's receiver).
+    receiver: String,
+    /// Route-level lifecycle hooks (`onRequest`/`preHandler`) declared in
+    /// the route options object, in source order.
+    hooks: Vec<HookRef<'a>>,
     /// True for `fastify.route({...})` registrations, whose attached `//`
     /// comment participates in description lifting.
     route_object_form: bool,
 }
 
+/// A named route-level hook value: `onRequest: verifyToken` or an element of
+/// `preHandler: [verifyToken, loadUser]`.
+#[derive(Clone)]
+struct HookRef<'a> {
+    name: String,
+    node: Node<'a>,
+}
+
+#[allow(clippy::too_many_arguments)]
 fn extract_file(
     context: &FileContext,
     contexts: &[FileContext],
     prefixes: &BTreeMap<String, String>,
+    hook_scopes: &BTreeMap<String, String>,
+    instance_hooks: &[InstanceHookEvidence<'_>],
     allocator: &mut FactIdAllocator,
     emitted_schemas: &mut BTreeSet<String>,
     facts: &mut Vec<ExtractionFact>,
@@ -699,7 +720,287 @@ fn extract_file(
             facts,
             diagnostics,
         );
+
+        emit_hook_facts(
+            route,
+            &id,
+            &rel,
+            hook_scopes,
+            instance_hooks,
+            allocator,
+            facts,
+        );
     }
+}
+
+/// A register-level hook: `instance.addHook('onRequest', name)` collected
+/// anywhere in the workspace. Applies to every route whose receiver instance
+/// is the hook's instance or a plugin scope registered under it.
+struct InstanceHookEvidence<'a> {
+    instance: String,
+    name: String,
+    node: Node<'a>,
+    rel: String,
+}
+
+/// Emits [`MiddlewareFact`]s and auth-hinted [`SecurityFact`]s for one route:
+/// first the instance-scope hooks inherited through `register` composition
+/// (source order across ancestors), then the route's own `onRequest`/
+/// `preHandler` options hooks in source order. Hook names matching the auth
+/// hints additionally promote the route to a bearer security requirement.
+#[allow(clippy::too_many_arguments)]
+fn emit_hook_facts(
+    route: &DetectedRoute,
+    route_id: &str,
+    rel: &str,
+    hook_scopes: &BTreeMap<String, String>,
+    instance_hooks: &[InstanceHookEvidence<'_>],
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    let mut order = 0usize;
+    let ancestors = instance_ancestors(&route.receiver, hook_scopes);
+    let mut scope_hooks: Vec<&InstanceHookEvidence> = instance_hooks
+        .iter()
+        .filter(|hook| ancestors.contains(&hook.instance))
+        .collect();
+    scope_hooks.sort_by(|a, b| (&a.rel, a.node.start_byte()).cmp(&(&b.rel, b.node.start_byte())));
+    for hook in scope_hooks {
+        facts.push(ExtractionFact::Middleware(MiddlewareFact {
+            schema_version: 1,
+            id: allocator.next_id("middleware"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            router: route.receiver.clone(),
+            middleware: hook.name.clone(),
+            order,
+            confidence: Confidence::Inferred,
+            source_span: SourceSpan::from_node(
+                hook.rel.clone(),
+                hook.node,
+                "fastify_instance_hook",
+            ),
+            extraction_reason: "fastify_instance_hook".to_string(),
+        }));
+        order += 1;
+        if hook_has_auth_hint(&hook.name) {
+            push_hook_security(
+                &hook.name,
+                &SourceSpan::from_node(hook.rel.clone(), hook.node, "fastify_instance_hook"),
+                route_id,
+                allocator,
+                facts,
+            );
+        }
+    }
+    for hook in &route.hooks {
+        facts.push(ExtractionFact::Middleware(MiddlewareFact {
+            schema_version: 1,
+            id: allocator.next_id("middleware"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route_id.to_string(),
+            router: route.receiver.clone(),
+            middleware: hook.name.clone(),
+            order,
+            confidence: Confidence::Exact,
+            source_span: SourceSpan::from_node(rel.to_string(), hook.node, "fastify_route_hook"),
+            extraction_reason: "fastify_route_hook".to_string(),
+        }));
+        order += 1;
+        if hook_has_auth_hint(&hook.name) {
+            push_hook_security(
+                &hook.name,
+                &SourceSpan::from_node(rel.to_string(), hook.node, "fastify_route_hook"),
+                route_id,
+                allocator,
+                facts,
+            );
+        }
+    }
+}
+
+/// Route-level lifecycle hooks from an options object: `onRequest` and
+/// `preHandler`, each an identifier or array of identifiers. Inline arrow/
+/// function expressions and call expressions carry no stable name and are
+/// skipped deliberately — hooks mutate per-request context rather than the
+/// API shape, so only named middleware surfaces as evidence.
+fn options_hooks<'a>(options_node: Option<Node<'a>>, source: &str) -> Vec<HookRef<'a>> {
+    const HOOK_KEYS: &[&str] = &["onRequest", "preHandler"];
+    let Some(options_node) = options_node else {
+        return Vec::new();
+    };
+    if options_node.kind() != "object" {
+        return Vec::new();
+    }
+    let mut hooks = Vec::new();
+    for (key, value) in object_properties(options_node, source) {
+        if !HOOK_KEYS.contains(&key.as_str()) {
+            continue;
+        }
+        hooks.extend(hook_refs_from_value(value, source));
+    }
+    hooks
+}
+
+/// Hook references from one options value: an identifier, or an array of
+/// identifiers. Any other expression shape (inline arrow/function, call) is
+/// skipped — see [`options_hooks`].
+fn hook_refs_from_value<'a>(value: Node<'a>, source: &str) -> Vec<HookRef<'a>> {
+    let mut refs = Vec::new();
+    match value.kind() {
+        "identifier" => refs.push(HookRef {
+            name: node_text(source, value).to_string(),
+            node: value,
+        }),
+        "array" => {
+            let mut cursor = value.walk();
+            for element in value.children(&mut cursor) {
+                if element.kind() == "identifier" {
+                    refs.push(HookRef {
+                        name: node_text(source, element).to_string(),
+                        node: element,
+                    });
+                }
+            }
+        }
+        _ => {}
+    }
+    refs
+}
+
+/// Collects `instance.addHook('onRequest' | 'preHandler', name)` calls
+/// across every parsed file. Only identifier hook values participate; other
+/// hook lifecycle stages (`onSend`, `preValidation`, ...) do not map to
+/// route-level middleware/auth evidence and are ignored.
+fn collect_instance_hooks<'a>(
+    contexts: &[FileContext<'a>],
+    prefixes: &BTreeMap<String, String>,
+) -> Vec<InstanceHookEvidence<'a>> {
+    const HOOK_TYPES: &[&str] = &["onRequest", "preHandler"];
+    let mut hooks = Vec::new();
+    for context in contexts {
+        let file = context.file;
+        let source = &file.source;
+        for_each_node(file, |node| {
+            if node.kind() != "call_expression" {
+                return;
+            }
+            let Some(fn_node) = node.child_by_field_name("function") else {
+                return;
+            };
+            if fn_node.kind() != "member_expression" {
+                return;
+            }
+            let Some(object) = fn_node.child_by_field_name("object") else {
+                return;
+            };
+            if object.kind() != "identifier" || !prefixes.contains_key(node_text(source, object)) {
+                return;
+            }
+            let Some(property) = fn_node.child_by_field_name("property") else {
+                return;
+            };
+            if property.kind() != "property_identifier" || node_text(source, property) != "addHook"
+            {
+                return;
+            }
+            let Some(args) = node.child_by_field_name("arguments") else {
+                return;
+            };
+            let Some(hook_type) = first_argument(args).and_then(|arg| string_content(arg, source))
+            else {
+                return;
+            };
+            if !HOOK_TYPES.contains(&hook_type.as_str()) {
+                return;
+            }
+            let Some(middleware) = argument_at(args, 1) else {
+                return;
+            };
+            if middleware.kind() != "identifier" {
+                return;
+            }
+            hooks.push(InstanceHookEvidence {
+                instance: node_text(source, object).to_string(),
+                name: node_text(source, middleware).to_string(),
+                node,
+                rel: file.source_file.relative_path.clone(),
+            });
+        });
+    }
+    hooks
+}
+
+/// Maps every plugin-scope instance to its registering receiver instance
+/// (`receiver.register(plugin)` where `plugin`'s scope param is the child),
+/// so a hook registered on an ancestor applies to descendant scopes.
+fn build_instance_scopes(contexts: &[FileContext]) -> BTreeMap<String, String> {
+    let mut scopes = BTreeMap::new();
+    for context in contexts {
+        for registration in &context.registrations {
+            if let Some(target) = &registration.target_instance {
+                scopes
+                    .entry(target.clone())
+                    .or_insert_with(|| registration.receiver.clone());
+            }
+        }
+    }
+    scopes
+}
+
+/// The instance itself plus every ancestor reached by walking the
+/// registration parent chain; cycle-safe.
+fn instance_ancestors(instance: &str, scopes: &BTreeMap<String, String>) -> BTreeSet<String> {
+    let mut ancestors = BTreeSet::new();
+    let mut current = Some(instance.to_string());
+    while let Some(name) = current
+        && ancestors.insert(name.clone())
+    {
+        current = scopes.get(&name).cloned();
+    }
+    ancestors
+}
+
+/// True when a hook identifier hints at authentication. Name-heuristic
+/// promotion: documented as such in the fixture README.
+fn hook_has_auth_hint(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    lower.contains("auth")
+        || lower.contains("jwt")
+        || lower.contains("bearer")
+        || lower.contains("apikey")
+        || lower.contains("api_key")
+        || lower.contains("api-key")
+        || lower.contains("verifytoken")
+        || lower.contains("token")
+        || lower.contains("passport")
+}
+
+/// Emits the bearer [`SecurityFact`] promoted from an auth-hinted hook.
+/// The scheme is keyed by the hook's own identifier so distinct hooks keep
+/// distinct security schemes.
+fn push_hook_security(
+    hook_name: &str,
+    span: &SourceSpan,
+    route_id: &str,
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    facts.push(ExtractionFact::Security(SecurityFact {
+        schema_version: 1,
+        id: allocator.next_id("security"),
+        adapter_id: ADAPTER_ID.to_string(),
+        route_id: route_id.to_string(),
+        scheme_name: hook_name.to_string(),
+        scheme: SecuritySchemeFact::Http {
+            scheme: "bearer".to_string(),
+            bearer_format: Some("JWT".to_string()),
+        },
+        metadata: None,
+        confidence: Confidence::Inferred,
+        source_span: span.clone(),
+        extraction_reason: "fastify_hook_auth_hint".to_string(),
+    }));
 }
 
 /// Resolves the documentation lifted into a [`DescriptionFact`] for a route.
@@ -834,6 +1135,7 @@ fn parse_route_object_call<'a>(
     let mut url: Option<String> = None;
     let mut schema_node: Option<Node> = None;
     let mut handler_node: Option<Node> = None;
+    let mut hooks: Vec<HookRef> = Vec::new();
     let mut cursor = options.walk();
     for pair in options.children(&mut cursor) {
         if pair.kind() != "pair" {
@@ -850,6 +1152,7 @@ fn parse_route_object_call<'a>(
             "url" => url = string_content(value, source),
             "schema" => schema_node = Some(value),
             "handler" => handler_node = Some(value),
+            "onRequest" | "preHandler" => hooks.extend(hook_refs_from_value(value, source)),
             _ => {}
         }
     }
@@ -877,6 +1180,7 @@ fn parse_route_object_call<'a>(
                 source,
                 prefixes,
                 true,
+                hooks.clone(),
             )
         })
         .collect()
@@ -930,6 +1234,7 @@ fn parse_shorthand_call<'a>(
         None => return Vec::new(),
     };
     let schema_node = options_node.and_then(|options| object_property(options, "schema", source));
+    let hooks = options_hooks(options_node, source);
     vec![build_detected_route(
         method.to_string(),
         raw_path,
@@ -939,6 +1244,7 @@ fn parse_shorthand_call<'a>(
         source,
         prefixes,
         false,
+        hooks,
     )]
 }
 
@@ -952,6 +1258,7 @@ fn build_detected_route<'a>(
     source: &str,
     prefixes: &BTreeMap<String, String>,
     route_object_form: bool,
+    hooks: Vec<HookRef<'a>>,
 ) -> DetectedRoute<'a> {
     let handler_name = match handler_node.kind() {
         "identifier" => node_text(source, handler_node).to_string(),
@@ -971,6 +1278,8 @@ fn build_detected_route<'a>(
         handler_node,
         schema_node,
         decl_node,
+        receiver,
+        hooks,
         route_object_form,
     }
 }

@@ -1,6 +1,25 @@
 [
   {
     "schema_version": 1,
+    "code": "CHARTE_RS_JAXRS_TAG_NAME_MISSING",
+    "severity": "warning",
+    "message": "MicroProfile @Tag has no literal `name`; the tag was skipped.",
+    "adapter_id": "java/jaxrs",
+    "source_span": {
+      "file": "src/main/java/com/example/api/AdminResource.java",
+      "byte_start": 1390,
+      "byte_end": 1414,
+      "start_line": 56,
+      "start_column": 5,
+      "end_line": 56,
+      "end_column": 29,
+      "node_kind": "annotation",
+      "extraction_reason": "jaxrs_mp_tag"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
     "code": "CHARTE_RS_JAXRS_DYNAMIC_PATH",
     "severity": "warning",
     "message": "JAX-RS @Path value is not a string literal; the route was skipped.",

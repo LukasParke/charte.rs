@@ -273,6 +273,18 @@
           }
         ]
       }
+    },
+    "securitySchemes": {
+      "api_key_guard": {
+        "in": "cookie",
+        "name": "session",
+        "type": "apiKey"
+      },
+      "login_required": {
+        "in": "cookie",
+        "name": "session",
+        "type": "apiKey"
+      }
     }
   },
   "info": {
@@ -296,19 +308,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "envelope",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2942,
-            "byte_start": 2903,
+            "byte_end": 3357,
+            "byte_start": 3318,
             "end_column": 41,
-            "end_line": 117,
+            "end_line": 140,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 117
+            "start_line": 140
           }
         ]
       }
@@ -327,15 +406,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2203,
-                "byte_start": 2157,
+                "byte_end": 2618,
+                "byte_start": 2572,
                 "end_column": 48,
-                "end_line": 86,
-                "extraction_reason": "path_template_parameter:route-0032:get_item",
+                "end_line": 109,
+                "extraction_reason": "path_template_parameter:route-0079:get_item",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 2,
-                "start_line": 86
+                "start_line": 109
               }
             ]
           }
@@ -352,19 +431,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "get_item",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2203,
-            "byte_start": 2157,
+            "byte_end": 2618,
+            "byte_start": 2572,
             "end_column": 48,
-            "end_line": 86,
+            "end_line": 109,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 86
+            "start_line": 109
           }
         ]
       }
@@ -383,34 +529,101 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 1702,
-                    "byte_start": 1667,
+                    "byte_end": 2117,
+                    "byte_start": 2082,
                     "end_column": 47,
-                    "end_line": 61,
+                    "end_line": 84,
                     "extraction_reason": "flask_response_header",
                     "file": "app.py",
                     "node_kind": "call",
                     "start_column": 12,
-                    "start_line": 61
+                    "start_line": 84
                   }
                 ]
               }
             }
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "legacy",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1641,
-            "byte_start": 1621,
+            "byte_end": 2056,
+            "byte_start": 2036,
             "end_column": 22,
-            "end_line": 59,
+            "end_line": 82,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 59
+            "start_line": 82
           }
         ]
       }
@@ -428,15 +641,15 @@
                       "type": "boolean",
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 2151,
-                          "byte_start": 2139,
+                          "byte_end": 2566,
+                          "byte_start": 2554,
                           "end_column": 33,
-                          "end_line": 83,
+                          "end_line": 106,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 21,
-                          "start_line": 83
+                          "start_line": 106
                         }
                       ]
                     }
@@ -451,19 +664,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "inner_ping",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2100,
-            "byte_start": 2080,
+            "byte_end": 2515,
+            "byte_start": 2495,
             "end_column": 22,
-            "end_line": 81,
+            "end_line": 104,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 81
+            "start_line": 104
           }
         ]
       }
@@ -482,15 +762,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2333,
-                "byte_start": 2285,
+                "byte_end": 2748,
+                "byte_start": 2700,
                 "end_column": 50,
-                "end_line": 91,
-                "extraction_reason": "path_template_parameter:route-0034:get_order",
+                "end_line": 114,
+                "extraction_reason": "path_template_parameter:route-0086:get_order",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 2,
-                "start_line": 91
+                "start_line": 114
               }
             ]
           }
@@ -507,19 +787,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "get_order",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2333,
-            "byte_start": 2285,
+            "byte_end": 2748,
+            "byte_start": 2700,
             "end_column": 50,
-            "end_line": 91,
+            "end_line": 114,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 91
+            "start_line": 114
           }
         ]
       }
@@ -539,15 +886,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 2826,
-              "byte_start": 2808,
+              "byte_end": 3241,
+              "byte_start": 3223,
               "end_column": 47,
-              "end_line": 109,
+              "end_line": 132,
               "extraction_reason": "flask_json_body",
               "file": "app.py",
               "node_kind": "call",
               "start_column": 29,
-              "start_line": 109
+              "start_line": 132
             }
           ]
         },
@@ -563,19 +910,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "update_profile",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2741,
-            "byte_start": 2701,
+            "byte_end": 3156,
+            "byte_start": 3116,
             "end_column": 42,
-            "end_line": 107,
+            "end_line": 130,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 107
+            "start_line": 130
           }
         ]
       }
@@ -594,15 +1008,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1894,
-                "byte_start": 1873,
+                "byte_end": 2309,
+                "byte_start": 2288,
                 "end_column": 34,
-                "end_line": 72,
+                "end_line": 95,
                 "extraction_reason": "flask_query_param",
                 "file": "app.py",
                 "node_kind": "subscript",
                 "start_column": 13,
-                "start_line": 72
+                "start_line": 95
               }
             ]
           }
@@ -615,15 +1029,15 @@
                   "name": {
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 1813,
-                        "byte_start": 1775,
+                        "byte_end": 2228,
+                        "byte_start": 2190,
                         "end_column": 40,
-                        "end_line": 69,
+                        "end_line": 92,
                         "extraction_reason": "flask_form_field",
                         "file": "app.py",
                         "node_kind": "call",
                         "start_column": 2,
-                        "start_line": 69
+                        "start_line": 92
                       }
                     ]
                   }
@@ -639,15 +1053,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1813,
-              "byte_start": 1775,
+              "byte_end": 2228,
+              "byte_start": 2190,
               "end_column": 40,
-              "end_line": 69,
+              "end_line": 92,
               "extraction_reason": "flask_form_body",
               "file": "app.py",
               "node_kind": "call",
               "start_column": 2,
-              "start_line": 69
+              "start_line": 92
             }
           ]
         },
@@ -660,45 +1074,45 @@
                     "limit": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1983,
-                          "byte_start": 1969,
+                          "byte_end": 2398,
+                          "byte_start": 2384,
                           "end_column": 53,
-                          "end_line": 74,
+                          "end_line": 97,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 39,
-                          "start_line": 74
+                          "start_line": 97
                         }
                       ]
                     },
                     "name": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1997,
-                          "byte_start": 1985,
+                          "byte_end": 2412,
+                          "byte_start": 2400,
                           "end_column": 67,
-                          "end_line": 74,
+                          "end_line": 97,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 55,
-                          "start_line": 74
+                          "start_line": 97
                         }
                       ]
                     },
                     "query": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1967,
-                          "byte_start": 1951,
+                          "byte_end": 2382,
+                          "byte_start": 2366,
                           "end_column": 37,
-                          "end_line": 74,
+                          "end_line": 97,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 21,
-                          "start_line": 74
+                          "start_line": 97
                         }
                       ]
                     }
@@ -715,19 +1129,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "search",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1813,
-            "byte_start": 1775,
+            "byte_end": 2228,
+            "byte_start": 2190,
             "end_column": 40,
-            "end_line": 69,
+            "end_line": 92,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 69
+            "start_line": 92
           }
         ]
       }
@@ -743,30 +1224,30 @@
                   "file": {
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 1450,
-                        "byte_start": 1411,
+                        "byte_end": 1865,
+                        "byte_start": 1826,
                         "end_column": 41,
-                        "end_line": 52,
+                        "end_line": 75,
                         "extraction_reason": "flask_form_field",
                         "file": "app.py",
                         "node_kind": "call",
                         "start_column": 2,
-                        "start_line": 52
+                        "start_line": 75
                       }
                     ]
                   },
                   "name": {
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 1450,
-                        "byte_start": 1411,
+                        "byte_end": 1865,
+                        "byte_start": 1826,
                         "end_column": 41,
-                        "end_line": 52,
+                        "end_line": 75,
                         "extraction_reason": "flask_form_field",
                         "file": "app.py",
                         "node_kind": "call",
                         "start_column": 2,
-                        "start_line": 52
+                        "start_line": 75
                       }
                     ]
                   }
@@ -783,15 +1264,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1450,
-              "byte_start": 1411,
+              "byte_end": 1865,
+              "byte_start": 1826,
               "end_column": 41,
-              "end_line": 52,
+              "end_line": 75,
               "extraction_reason": "flask_multipart_body",
               "file": "app.py",
               "node_kind": "call",
               "start_column": 2,
-              "start_line": 52
+              "start_line": 75
             }
           ]
         },
@@ -804,30 +1285,30 @@
                     "file": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1568,
-                          "byte_start": 1547,
+                          "byte_end": 1983,
+                          "byte_start": 1962,
                           "end_column": 34,
-                          "end_line": 56,
+                          "end_line": 79,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 13,
-                          "start_line": 56
+                          "start_line": 79
                         }
                       ]
                     },
                     "name": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1587,
-                          "byte_start": 1570,
+                          "byte_end": 2002,
+                          "byte_start": 1985,
                           "end_column": 53,
-                          "end_line": 56,
+                          "end_line": 79,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 36,
-                          "start_line": 56
+                          "start_line": 79
                         }
                       ]
                     }
@@ -849,34 +1330,101 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 1616,
-                    "byte_start": 1596,
+                    "byte_end": 2031,
+                    "byte_start": 2011,
                     "end_column": 82,
-                    "end_line": 56,
+                    "end_line": 79,
                     "extraction_reason": "flask_response_header",
                     "file": "app.py",
                     "node_kind": "pair",
                     "start_column": 62,
-                    "start_line": 56
+                    "start_line": 79
                   }
                 ]
               }
             }
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "upload",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1450,
-            "byte_start": 1411,
+            "byte_end": 1865,
+            "byte_start": 1826,
             "end_column": 41,
-            "end_line": 52,
+            "end_line": 75,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 52
+            "start_line": 75
           }
         ]
       }
@@ -896,15 +1444,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 568,
-                "byte_start": 543,
+                "byte_end": 983,
+                "byte_start": 958,
                 "end_column": 38,
-                "end_line": 21,
+                "end_line": 44,
                 "extraction_reason": "flask_query_param",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 13,
-                "start_line": 21
+                "start_line": 44
               }
             ]
           },
@@ -918,15 +1466,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 617,
-                "byte_start": 584,
+                "byte_end": 1032,
+                "byte_start": 999,
                 "end_column": 49,
-                "end_line": 22,
+                "end_line": 45,
                 "extraction_reason": "flask_header_param",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 16,
-                "start_line": 22
+                "start_line": 45
               }
             ]
           }
@@ -942,30 +1490,30 @@
                         "type": "string",
                         "x-charte.rs-provenance": [
                           {
-                            "byte_end": 656,
-                            "byte_start": 643,
+                            "byte_end": 1071,
+                            "byte_start": 1058,
                             "end_column": 39,
-                            "end_line": 23,
+                            "end_line": 46,
                             "extraction_reason": "flask_dict_property",
                             "file": "",
                             "node_kind": "pair",
                             "start_column": 26,
-                            "start_line": 23
+                            "start_line": 46
                           }
                         ]
                       },
                       "limit": {
                         "x-charte.rs-provenance": [
                           {
-                            "byte_end": 672,
-                            "byte_start": 658,
+                            "byte_end": 1087,
+                            "byte_start": 1073,
                             "end_column": 55,
-                            "end_line": 23,
+                            "end_line": 46,
                             "extraction_reason": "flask_dict_property",
                             "file": "",
                             "node_kind": "pair",
                             "start_column": 41,
-                            "start_line": 23
+                            "start_line": 46
                           }
                         ]
                       }
@@ -988,34 +1536,101 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 710,
-                    "byte_start": 680,
+                    "byte_end": 1125,
+                    "byte_start": 1095,
                     "end_column": 35,
-                    "end_line": 24,
+                    "end_line": 47,
                     "extraction_reason": "flask_response_header",
                     "file": "app.py",
                     "node_kind": "subscript",
                     "start_column": 5,
-                    "start_line": 24
+                    "start_line": 47
                   }
                 ]
               }
             }
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "list_users",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 466,
-            "byte_start": 430,
+            "byte_end": 881,
+            "byte_start": 845,
             "end_column": 38,
-            "end_line": 18,
+            "end_line": 41,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 18
+            "start_line": 41
           }
         ]
       },
@@ -1032,15 +1647,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 889,
-                "byte_start": 859,
+                "byte_end": 1304,
+                "byte_start": 1274,
                 "end_column": 45,
-                "end_line": 31,
+                "end_line": 54,
                 "extraction_reason": "flask_cookie_param",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 15,
-                "start_line": 31
+                "start_line": 54
               }
             ]
           }
@@ -1055,15 +1670,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 844,
-              "byte_start": 826,
+              "byte_end": 1259,
+              "byte_start": 1241,
               "end_column": 30,
-              "end_line": 30,
+              "end_line": 53,
               "extraction_reason": "flask_json_body",
               "file": "app.py",
               "node_kind": "call",
               "start_column": 12,
-              "start_line": 30
+              "start_line": 53
             }
           ]
         },
@@ -1077,45 +1692,45 @@
                       "type": "string",
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 923,
-                          "byte_start": 910,
+                          "byte_end": 1338,
+                          "byte_start": 1325,
                           "end_column": 34,
-                          "end_line": 32,
+                          "end_line": 55,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 21,
-                          "start_line": 32
+                          "start_line": 55
                         }
                       ]
                     },
                     "name": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 945,
-                          "byte_start": 925,
+                          "byte_end": 1360,
+                          "byte_start": 1340,
                           "end_column": 56,
-                          "end_line": 32,
+                          "end_line": 55,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 36,
-                          "start_line": 32
+                          "start_line": 55
                         }
                       ]
                     },
                     "session": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 965,
-                          "byte_start": 947,
+                          "byte_end": 1380,
+                          "byte_start": 1362,
                           "end_column": 76,
-                          "end_line": 32,
+                          "end_line": 55,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 58,
-                          "start_line": 32
+                          "start_line": 55
                         }
                       ]
                     }
@@ -1132,19 +1747,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "create_user",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 795,
-            "byte_start": 758,
+            "byte_end": 1210,
+            "byte_start": 1173,
             "end_column": 39,
-            "end_line": 28,
+            "end_line": 51,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 28
+            "start_line": 51
           }
         ]
       }
@@ -1167,19 +1849,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "list_all_users",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2511,
-            "byte_start": 2471,
+            "byte_end": 2926,
+            "byte_start": 2886,
             "end_column": 42,
-            "end_line": 97,
+            "end_line": 120,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 97
+            "start_line": 120
           }
         ]
       }
@@ -1198,26 +1947,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1311,
-                "byte_start": 1262,
+                "byte_end": 1726,
+                "byte_start": 1677,
                 "end_column": 51,
-                "end_line": 46,
-                "extraction_reason": "path_template_parameter:route-0015:delete_user",
+                "end_line": 69,
+                "extraction_reason": "path_template_parameter:route-0033:delete_user",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 2,
-                "start_line": 46
+                "start_line": 69
               },
               {
-                "byte_end": 1375,
-                "byte_start": 1347,
+                "byte_end": 1790,
+                "byte_start": 1762,
                 "end_column": 33,
-                "end_line": 48,
+                "end_line": 71,
                 "extraction_reason": "flask_view_args_param",
                 "file": "app.py",
                 "node_kind": "subscript",
                 "start_column": 5,
-                "start_line": 48
+                "start_line": 71
               }
             ]
           }
@@ -1227,19 +1976,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "delete_user",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1311,
-            "byte_start": 1262,
+            "byte_end": 1726,
+            "byte_start": 1677,
             "end_column": 51,
-            "end_line": 46,
+            "end_line": 69,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 46
+            "start_line": 69
           }
         ]
       },
@@ -1257,15 +2073,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1022,
-                "byte_start": 976,
+                "byte_end": 1437,
+                "byte_start": 1391,
                 "end_column": 48,
-                "end_line": 35,
-                "extraction_reason": "path_template_parameter:route-0012:get_user",
+                "end_line": 58,
+                "extraction_reason": "path_template_parameter:route-0025:get_user",
                 "file": "app.py",
                 "node_kind": "call",
                 "start_column": 2,
-                "start_line": 35
+                "start_line": 58
               }
             ]
           }
@@ -1279,15 +2095,15 @@
                     "id": {
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1235,
-                          "byte_start": 1222,
+                          "byte_end": 1650,
+                          "byte_start": 1637,
                           "end_column": 48,
-                          "end_line": 43,
+                          "end_line": 66,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 35,
-                          "start_line": 43
+                          "start_line": 66
                         }
                       ]
                     },
@@ -1295,15 +2111,15 @@
                       "type": "string",
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 1250,
-                          "byte_start": 1237,
+                          "byte_end": 1665,
+                          "byte_start": 1652,
                           "end_column": 63,
-                          "end_line": 43,
+                          "end_line": 66,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 50,
-                          "start_line": 43
+                          "start_line": 66
                         }
                       ]
                     }
@@ -1319,19 +2135,86 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "api_key_guard": []
+          },
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "get_user",
+        "x-charte.rs-middleware": [
+          {
+            "name": "api_key_guard",
+            "order": 2,
+            "router": "api",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 608,
+                "byte_start": 589,
+                "end_column": 20,
+                "end_line": 25,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 25
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1022,
-            "byte_start": 976,
+            "byte_end": 1437,
+            "byte_start": 1391,
             "end_column": 48,
-            "end_line": 35,
+            "end_line": 58,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 35
+            "start_line": 58
           }
         ]
       }
@@ -1344,19 +2227,64 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "health",
+        "x-charte.rs-middleware": [
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 393,
-            "byte_start": 373,
+            "byte_end": 808,
+            "byte_start": 788,
             "end_column": 22,
-            "end_line": 13,
+            "end_line": 36,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 13
+            "start_line": 36
           }
         ]
       }
@@ -1374,15 +2302,15 @@
                       "type": "integer",
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 2075,
-                          "byte_start": 2064,
+                          "byte_end": 2490,
+                          "byte_start": 2479,
                           "end_column": 32,
-                          "end_line": 79,
+                          "end_line": 102,
                           "extraction_reason": "flask_dict_property",
                           "file": "",
                           "node_kind": "pair",
                           "start_column": 21,
-                          "start_line": 79
+                          "start_line": 102
                         }
                       ]
                     }
@@ -1397,19 +2325,83 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "admin_stats",
+        "x-charte.rs-middleware": [
+          {
+            "name": "audit_hook",
+            "order": 2,
+            "router": "admin",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 750,
+                "byte_start": 729,
+                "end_column": 22,
+                "end_line": 31,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 31
+              }
+            ]
+          },
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2024,
-            "byte_start": 2003,
+            "byte_end": 2439,
+            "byte_start": 2418,
             "end_column": 23,
-            "end_line": 77,
+            "end_line": 100,
             "extraction_reason": "flask_route",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 77
+            "start_line": 100
           }
         ]
       }
@@ -1422,19 +2414,64 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "login_required": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "health",
+        "x-charte.rs-middleware": [
+          {
+            "name": "logging_hook",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 400,
+                "byte_start": 381,
+                "end_column": 20,
+                "end_line": 13,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 13
+              }
+            ]
+          },
+          {
+            "name": "login_required",
+            "order": 1,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 498,
+                "byte_start": 479,
+                "end_column": 20,
+                "end_line": 19,
+                "extraction_reason": "flask_before_request",
+                "file": "app.py",
+                "node_kind": "decorator",
+                "start_column": 1,
+                "start_line": 19
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 3075,
-            "byte_start": 3013,
+            "byte_end": 3490,
+            "byte_start": 3428,
             "end_column": 63,
-            "end_line": 122,
+            "end_line": 145,
             "extraction_reason": "flask_add_url_rule",
             "file": "app.py",
             "node_kind": "call",
             "start_column": 1,
-            "start_line": 122
+            "start_line": 145
           }
         ]
       }
@@ -1449,15 +2486,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 1730,
-        "byte_start": 1716,
+        "byte_end": 2145,
+        "byte_start": 2131,
         "end_column": 26,
-        "end_line": 64,
+        "end_line": 87,
         "extraction_reason": "flask_dynamic_rule",
         "file": "app.py",
         "node_kind": "identifier",
         "start_column": 12,
-        "start_line": 64
+        "start_line": 87
       }
     }
   ]

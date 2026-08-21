@@ -73,7 +73,16 @@ fn routes_suffix(relative_path: &str) -> Option<&str> {
 }
 
 fn is_server_module(suffix: &str) -> bool {
-    suffix == "+server.ts" || suffix.ends_with("/+server.ts")
+    suffix == "+server.ts"
+        || suffix.ends_with("/+server.ts")
+        || suffix == "+page.server.ts"
+        || suffix.ends_with("/+page.server.ts")
+}
+
+/// True for `+page.server.ts` route modules, which carry form `actions`
+/// instead of exported HTTP method handlers.
+fn is_page_server_module(suffix: &str) -> bool {
+    suffix == "+page.server.ts" || suffix.ends_with("/+page.server.ts")
 }
 
 // ---------------------------------------------------------------------------
@@ -93,7 +102,7 @@ struct PathSegmentParam {
 }
 
 /// Derives the OpenAPI path and its parameters from the directory segments of
-/// a `+server.ts` file relative to `src/routes/`.
+/// a `+server.ts` or `+page.server.ts` file relative to `src/routes/`.
 ///
 /// - static segments stay literal
 /// - `[id]` becomes `{id}` (required)
@@ -102,7 +111,9 @@ struct PathSegmentParam {
 /// - `[id=integer]` matcher suffixes are stripped (`{id}`)
 /// - `(group)` segments never appear in the URL and are dropped
 fn openapi_path(suffix: &str) -> Option<(String, Vec<PathSegmentParam>)> {
-    let dir = suffix.strip_suffix("+server.ts")?;
+    let dir = suffix
+        .strip_suffix("+page.server.ts")
+        .or_else(|| suffix.strip_suffix("+server.ts"))?;
     let mut path = String::new();
     let mut params = Vec::new();
 
@@ -158,7 +169,10 @@ fn push_param(path: &mut String, name: &str) {
 /// The raw SvelteKit filesystem path (e.g. `/api/users/[id]`) used in handler
 /// display names.
 fn raw_fs_path(suffix: &str) -> String {
-    match suffix.strip_suffix("+server.ts") {
+    match suffix
+        .strip_suffix("+page.server.ts")
+        .or_else(|| suffix.strip_suffix("+server.ts"))
+    {
         Some(dir) => {
             let trimmed = dir.trim_end_matches('/');
             if trimmed.is_empty() {
@@ -276,6 +290,89 @@ fn request_handler_output_type(declarator: Node<'_>, source: &str) -> Option<Str
 
 fn is_http_method(name: &str) -> bool {
     HTTP_METHODS.contains(&name.to_ascii_lowercase().as_str())
+}
+
+/// Collects the named form actions of a `+page.server.ts` module: the keys of
+/// the object literal exported as `actions`, whether written as arrow
+/// functions (`name: async () => ...`), object methods (`async name() ...`),
+/// or shorthand identifiers, optionally wrapped in `satisfies Actions` /
+/// `as Actions`. Returns the enclosing export statement plus the key names in
+/// source order.
+fn exported_actions<'a>(file: &'a ParsedFile) -> Option<(Node<'a>, Vec<String>)> {
+    let source = &file.source;
+    let root = file.tree.root_node();
+    let mut cursor = root.walk();
+    for statement in root.children(&mut cursor) {
+        if statement.kind() != "export_statement" {
+            continue;
+        }
+        let mut inner = statement.walk();
+        for declaration in statement.children(&mut inner) {
+            if declaration.kind() != "lexical_declaration" {
+                continue;
+            }
+            let mut declarators = declaration.walk();
+            for declarator in declaration.children(&mut declarators) {
+                if declarator.kind() != "variable_declarator" {
+                    continue;
+                }
+                let Some(name_node) = declarator.child_by_field_name("name") else {
+                    continue;
+                };
+                if node_text(source, name_node) != "actions" {
+                    continue;
+                }
+                let Some(value) = declarator.child_by_field_name("value") else {
+                    continue;
+                };
+                let Some(object) = unwrapped_object(value) else {
+                    continue;
+                };
+                let names: Vec<String> = named_children(object)
+                    .into_iter()
+                    .filter_map(|member| action_name(member, source))
+                    .collect();
+                if names.is_empty() {
+                    continue;
+                }
+                return Some((statement, names));
+            }
+        }
+    }
+    None
+}
+
+/// Unwraps `as`/`satisfies`/parenthesis wrappers around an object literal.
+fn unwrapped_object(mut node: Node<'_>) -> Option<Node<'_>> {
+    loop {
+        match node.kind() {
+            "object" => return Some(node),
+            "as_expression" | "satisfies_expression" | "parenthesized_expression" => {
+                node = node.named_child(0)?;
+            }
+            _ => return None,
+        }
+    }
+}
+
+/// The action name declared by one member of the `actions` object literal.
+/// Computed keys and spread/rest members are ignored.
+fn action_name(member: Node<'_>, source: &str) -> Option<String> {
+    match member.kind() {
+        "pair" => {
+            let key = member.child_by_field_name("key")?;
+            match key.kind() {
+                "property_identifier" | "identifier" => Some(node_text(source, key).to_string()),
+                "string" => string_content(key, source),
+                _ => None,
+            }
+        }
+        "method_definition" => member
+            .child_by_field_name("name")
+            .map(|name| node_text(source, name).to_string()),
+        "shorthand_property_identifier" => Some(node_text(source, member).to_string()),
+        _ => None,
+    }
 }
 
 /// Lifts the JSDoc attached to an exported handler declaration into
@@ -640,6 +737,48 @@ fn extract_file(
             facts,
             diagnostics,
         );
+    }
+
+    // SvelteKit form actions (`export const actions` in `+page.server.ts`)
+    // POST to the page path itself, so the module contributes one shared
+    // endpoint whose description names every declared action. No per-action
+    // request or response shape is fabricated.
+    if is_page_server_module(suffix)
+        && let Some((decl_node, names)) = exported_actions(file)
+    {
+        let route_id = allocator.next_id("route");
+        facts.push(ExtractionFact::Route(RouteFact {
+            schema_version: 1,
+            id: route_id.clone(),
+            adapter_id: ADAPTER_ID.to_string(),
+            method: "post".to_string(),
+            path: path.clone(),
+            handler: format!("POST {}", fs_path),
+            confidence: Confidence::Exact,
+            source_span: SourceSpan::from_node(rel.clone(), decl_node, "sveltekit_form_actions"),
+            extraction_reason: "sveltekit_form_actions".to_string(),
+        }));
+        let (span_node, mut text) = match handler_doc_comment(file, decl_node) {
+            Some((comment, doc)) => (comment, doc),
+            None => (decl_node, String::new()),
+        };
+        if !text.is_empty() {
+            text.push(' ');
+        }
+        text.push_str(&format!("Form actions: {}.", names.join(", ")));
+        facts.push(ExtractionFact::Description(DescriptionFact {
+            schema_version: 1,
+            id: allocator.next_id("description"),
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id,
+            text,
+            source_span: SourceSpan::from_node(
+                rel.clone(),
+                span_node,
+                "sveltekit_form_actions_description",
+            ),
+            extraction_reason: "sveltekit_form_actions".to_string(),
+        }));
     }
 }
 

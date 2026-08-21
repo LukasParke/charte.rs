@@ -13,7 +13,7 @@ use crate::{
         Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
         ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteConstraintFact,
         RouteConstraintKind, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
-        SchemaRefFact, SourceSpan, node_text,
+        SchemaRefFact, SecurityFact, SecuritySchemeFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -1126,6 +1126,71 @@ fn middleware_in_scope(scope: &Option<String>, app_path: &str) -> bool {
 }
 
 // ---------------------------------------------------------------------------
+// Security promotion (auth-hinted middleware)
+// ---------------------------------------------------------------------------
+
+/// True when a middleware identifier hints at authentication. Call forms are
+/// reduced to their callee (`withAuth(x)` -> `withAuth`).
+fn middleware_has_auth_hint(middleware: &str) -> bool {
+    let base = middleware_base_name(middleware).to_ascii_lowercase();
+    base.contains("auth")
+        || base.contains("bearer")
+        || base.contains("apikey")
+        || base.contains("api_key")
+        || base.contains("api-key")
+        || base.contains("token")
+        || base.contains("passport")
+        || base.contains("jwt")
+}
+
+fn middleware_base_name(middleware: &str) -> &str {
+    middleware
+        .split_once('(')
+        .map(|(name, _)| name.trim())
+        .unwrap_or_else(|| middleware.trim())
+}
+
+/// Emits the route constraint + security fact pair for an auth-hinted
+/// middleware. The scheme is HTTP bearer/JWT and the scheme name is the
+/// middleware identifier itself, so each promoting middleware becomes its own
+/// OpenAPI security scheme.
+fn push_middleware_security(
+    middleware: &str,
+    span: &SourceSpan,
+    route_id: &str,
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    facts.push(ExtractionFact::RouteConstraint(RouteConstraintFact {
+        schema_version: 1,
+        id: allocator.next_id("route-constraint"),
+        adapter_id: ADAPTER_ID.to_string(),
+        route_id: route_id.to_string(),
+        constraint: RouteConstraintKind::CustomMatcher {
+            name: format!("middleware_auth:{middleware}"),
+        },
+        confidence: Confidence::Partial,
+        source_span: span.clone(),
+        extraction_reason: "hono_middleware_auth_hint".to_string(),
+    }));
+    facts.push(ExtractionFact::Security(SecurityFact {
+        schema_version: 1,
+        id: allocator.next_id("security"),
+        adapter_id: ADAPTER_ID.to_string(),
+        route_id: route_id.to_string(),
+        scheme_name: middleware.to_string(),
+        scheme: SecuritySchemeFact::Http {
+            scheme: "bearer".to_string(),
+            bearer_format: Some("JWT".to_string()),
+        },
+        metadata: None,
+        confidence: Confidence::Inferred,
+        source_span: span.clone(),
+        extraction_reason: "hono_middleware_auth_hint".to_string(),
+    }));
+}
+
+// ---------------------------------------------------------------------------
 // Per-file route + sub-fact extraction
 // ---------------------------------------------------------------------------
 
@@ -1245,6 +1310,30 @@ fn extract_file(
                     extraction_reason: "hono_handler_middleware".to_string(),
                 }));
                 order += 1;
+            }
+            // Security promotion: middleware whose identifier hints at
+            // authentication promotes the route to a bearer security
+            // requirement (mirrors typescript/express).
+            let mut auth_middleware: Vec<(String, SourceSpan)> = Vec::new();
+            if let Some(evidence) = middlewares.get(&route.router) {
+                for entry in evidence {
+                    if middleware_in_scope(&entry.scope, &route.app_path)
+                        && middleware_has_auth_hint(&entry.name)
+                    {
+                        auth_middleware.push((entry.name.clone(), entry.span.clone()));
+                    }
+                }
+            }
+            for (name, node) in &route.middlewares {
+                if middleware_has_auth_hint(name) {
+                    auth_middleware.push((
+                        name.clone(),
+                        SourceSpan::from_node(rel.clone(), *node, "hono_handler_middleware"),
+                    ));
+                }
+            }
+            for (name, span) in auth_middleware {
+                push_middleware_security(&name, &span, &id, allocator, facts);
             }
         }
     }

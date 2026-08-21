@@ -9,15 +9,15 @@
             "type": "integer",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 382,
-                "byte_start": 352,
+                "byte_end": 497,
+                "byte_start": 467,
                 "end_column": 35,
-                "end_line": 11,
+                "end_line": 22,
                 "extraction_reason": "pydantic_model_field",
                 "file": "app/main.py",
                 "node_kind": "assignment",
                 "start_column": 5,
-                "start_line": 11
+                "start_line": 22
               }
             ]
           },
@@ -26,15 +26,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 347,
-                "byte_start": 306,
+                "byte_end": 462,
+                "byte_start": 421,
                 "end_column": 46,
-                "end_line": 10,
+                "end_line": 21,
                 "extraction_reason": "pydantic_model_field",
                 "file": "app/main.py",
                 "node_kind": "assignment",
                 "start_column": 5,
-                "start_line": 10
+                "start_line": 21
               }
             ]
           },
@@ -44,15 +44,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 301,
-                "byte_start": 255,
+                "byte_end": 416,
+                "byte_start": 370,
                 "end_column": 51,
-                "end_line": 9,
+                "end_line": 20,
                 "extraction_reason": "pydantic_model_field",
                 "file": "app/main.py",
                 "node_kind": "assignment",
                 "start_column": 5,
-                "start_line": 9
+                "start_line": 20
               }
             ]
           }
@@ -66,15 +66,15 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 382,
-            "byte_start": 215,
+            "byte_end": 497,
+            "byte_start": 330,
             "end_column": 35,
-            "end_line": 11,
+            "end_line": 22,
             "extraction_reason": "pydantic_base_model",
             "file": "app/main.py",
             "node_kind": "class_definition",
             "start_column": 1,
-            "start_line": 8
+            "start_line": 19
           }
         ]
       },
@@ -84,15 +84,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 427,
-                "byte_start": 420,
+                "byte_end": 542,
+                "byte_start": 535,
                 "end_column": 12,
-                "end_line": 15,
+                "end_line": 26,
                 "extraction_reason": "pydantic_model_field",
                 "file": "app/main.py",
                 "node_kind": "assignment",
                 "start_column": 5,
-                "start_line": 15
+                "start_line": 26
               }
             ]
           },
@@ -100,15 +100,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 441,
-                "byte_start": 432,
+                "byte_end": 556,
+                "byte_start": 547,
                 "end_column": 14,
-                "end_line": 16,
+                "end_line": 27,
                 "extraction_reason": "pydantic_model_field",
                 "file": "app/main.py",
                 "node_kind": "assignment",
                 "start_column": 5,
-                "start_line": 16
+                "start_line": 27
               }
             ]
           }
@@ -121,17 +121,28 @@
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 441,
-            "byte_start": 385,
+            "byte_end": 556,
+            "byte_start": 500,
             "end_column": 14,
-            "end_line": 16,
+            "end_line": 27,
             "extraction_reason": "pydantic_base_model",
             "file": "app/main.py",
             "node_kind": "class_definition",
             "start_column": 1,
-            "start_line": 14
+            "start_line": 25
           }
         ]
+      }
+    },
+    "securitySchemes": {
+      "api_key_header": {
+        "in": "header",
+        "name": "X-API-Key",
+        "type": "apiKey"
+      },
+      "oauth2_scheme": {
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -141,6 +152,84 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api-keys/rotate": {
+      "post": {
+        "operationId": "rotate_api_key",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "\"rotated\"": {
+                      "x-charte.rs-provenance": [
+                        {
+                          "byte_end": 2700,
+                          "byte_start": 2674,
+                          "end_column": 38,
+                          "end_line": 100,
+                          "extraction_reason": "literal_property",
+                          "file": "",
+                          "node_kind": "dictionary",
+                          "start_column": 12,
+                          "start_line": 100
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "\"rotated\""
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "api_key_header": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "rotate_api_key",
+        "x-charte.rs-middleware": [
+          {
+            "name": "require_token",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2958,
+                "byte_start": 2936,
+                "end_column": 51,
+                "end_line": 113,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 29,
+                "start_line": 113
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2596,
+            "byte_start": 2568,
+            "end_column": 30,
+            "end_line": 98,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 98
+          }
+        ]
+      }
+    },
     "/api/v1/users/": {
       "get": {
         "description": "List all known users.\n\nThe result is capped by `limit`.",
@@ -158,15 +247,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 835,
-                "byte_start": 788,
+                "byte_end": 1056,
+                "byte_start": 1009,
                 "end_column": 52,
-                "end_line": 33,
+                "end_line": 48,
                 "extraction_reason": "fastapi_query_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_default_parameter",
                 "start_column": 5,
-                "start_line": 33
+                "start_line": 48
               }
             ]
           },
@@ -181,15 +270,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 888,
-                "byte_start": 841,
+                "byte_end": 1109,
+                "byte_start": 1062,
                 "end_column": 52,
-                "end_line": 34,
+                "end_line": 49,
                 "extraction_reason": "fastapi_cookie_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_default_parameter",
                 "start_column": 5,
-                "start_line": 34
+                "start_line": 49
               }
             ]
           }
@@ -226,15 +315,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 627,
-                "byte_start": 605,
+                "byte_end": 848,
+                "byte_start": 826,
                 "end_column": 41,
-                "end_line": 26,
+                "end_line": 41,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 19,
-                "start_line": 26
+                "start_line": 41
               }
             ]
           },
@@ -245,30 +334,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 761,
-            "byte_start": 689,
+            "byte_end": 982,
+            "byte_start": 910,
             "end_column": 74,
-            "end_line": 31,
+            "end_line": 46,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 31
+            "start_line": 46
           }
         ]
       },
@@ -287,15 +376,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1151,
-              "byte_start": 1128,
+              "byte_end": 1372,
+              "byte_start": 1349,
               "end_column": 46,
-              "end_line": 44,
+              "end_line": 59,
               "extraction_reason": "fastapi_request_body",
               "file": "app/main.py",
               "node_kind": "typed_parameter",
               "start_column": 23,
-              "start_line": 44
+              "start_line": 59
             }
           ]
         },
@@ -328,15 +417,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 627,
-                "byte_start": 605,
+                "byte_end": 848,
+                "byte_start": 826,
                 "end_column": 41,
-                "end_line": 26,
+                "end_line": 41,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 19,
-                "start_line": 26
+                "start_line": 41
               }
             ]
           },
@@ -347,30 +436,236 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1105,
-            "byte_start": 1043,
+            "byte_end": 1326,
+            "byte_start": 1264,
             "end_column": 64,
-            "end_line": 43,
+            "end_line": 58,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 43
+            "start_line": 58
+          }
+        ]
+      }
+    },
+    "/api/v1/users/admin": {
+      "get": {
+        "operationId": "admin_user",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "oauth2_scheme": []
+          }
+        ],
+        "tags": [
+          "users",
+          "v1"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "admin_user",
+        "x-charte.rs-middleware": [
+          {
+            "name": "oauth2_scheme",
+            "order": 3,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2263,
+                "byte_start": 2241,
+                "end_column": 65,
+                "end_line": 87,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 43,
+                "start_line": 87
+              }
+            ]
+          },
+          {
+            "name": "require_token",
+            "order": 0,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 848,
+                "byte_start": 826,
+                "end_column": 41,
+                "end_line": 41,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 19,
+                "start_line": 41
+              }
+            ]
+          },
+          {
+            "name": "require_token",
+            "order": 1,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2958,
+                "byte_start": 2936,
+                "end_column": 51,
+                "end_line": 113,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 29,
+                "start_line": 113
+              }
+            ]
+          },
+          {
+            "name": "require_token",
+            "order": 2,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2239,
+                "byte_start": 2217,
+                "end_column": 41,
+                "end_line": 87,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 19,
+                "start_line": 87
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2267,
+            "byte_start": 2140,
+            "end_column": 2,
+            "end_line": 88,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 84
+          }
+        ]
+      }
+    },
+    "/api/v1/users/profile": {
+      "get": {
+        "operationId": "read_profile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "oauth2_scheme": []
+          }
+        ],
+        "tags": [
+          "users",
+          "v1"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "read_profile",
+        "x-charte.rs-middleware": [
+          {
+            "name": "require_token",
+            "order": 0,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 848,
+                "byte_start": 826,
+                "end_column": 41,
+                "end_line": 41,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 19,
+                "start_line": 41
+              }
+            ]
+          },
+          {
+            "name": "require_token",
+            "order": 1,
+            "router": "router",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2958,
+                "byte_start": 2936,
+                "end_column": 51,
+                "end_line": 113,
+                "extraction_reason": "fastapi_dependency",
+                "file": "app/main.py",
+                "node_kind": "call",
+                "start_column": 29,
+                "start_line": 113
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2429,
+            "byte_start": 2378,
+            "end_column": 53,
+            "end_line": 93,
+            "extraction_reason": "fastapi_route",
+            "file": "app/main.py",
+            "node_kind": "call",
+            "start_column": 2,
+            "start_line": 93
           }
         ]
       }
@@ -390,15 +685,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1675,
-                "byte_start": 1637,
+                "byte_end": 1896,
+                "byte_start": 1858,
                 "end_column": 62,
-                "end_line": 59,
+                "end_line": 74,
                 "extraction_reason": "fastapi_query_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_parameter",
                 "start_column": 24,
-                "start_line": 59
+                "start_line": 74
               }
             ]
           }
@@ -436,15 +731,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 627,
-                "byte_start": 605,
+                "byte_end": 848,
+                "byte_start": 826,
                 "end_column": 41,
-                "end_line": 26,
+                "end_line": 41,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 19,
-                "start_line": 26
+                "start_line": 41
               }
             ]
           },
@@ -455,30 +750,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1613,
-            "byte_start": 1540,
+            "byte_end": 1834,
+            "byte_start": 1761,
             "end_column": 75,
-            "end_line": 58,
+            "end_line": 73,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 58
+            "start_line": 73
           }
         ]
       }
@@ -497,26 +792,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2081,
-                "byte_start": 2020,
+                "byte_end": 2852,
+                "byte_start": 2791,
                 "end_column": 63,
-                "end_line": 75,
-                "extraction_reason": "path_template_parameter:route-0045:delete_user",
+                "end_line": 108,
+                "extraction_reason": "path_template_parameter:route-0067:delete_user",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 2,
-                "start_line": 75
+                "start_line": 108
               },
               {
-                "byte_end": 2116,
-                "byte_start": 2104,
+                "byte_end": 2887,
+                "byte_start": 2875,
                 "end_column": 35,
-                "end_line": 76,
+                "end_line": 109,
                 "extraction_reason": "fastapi_path_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_parameter",
                 "start_column": 23,
-                "start_line": 76
+                "start_line": 109
               }
             ]
           }
@@ -540,15 +835,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 627,
-                "byte_start": 605,
+                "byte_end": 848,
+                "byte_start": 826,
                 "end_column": 41,
-                "end_line": 26,
+                "end_line": 41,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 19,
-                "start_line": 26
+                "start_line": 41
               }
             ]
           },
@@ -559,30 +854,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2081,
-            "byte_start": 2020,
+            "byte_end": 2852,
+            "byte_start": 2791,
             "end_column": 63,
-            "end_line": 75,
+            "end_line": 108,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 75
+            "start_line": 108
           }
         ]
       },
@@ -600,15 +895,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1450,
-                "byte_start": 1404,
+                "byte_end": 1671,
+                "byte_start": 1625,
                 "end_column": 51,
-                "end_line": 53,
+                "end_line": 68,
                 "extraction_reason": "fastapi_query_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_default_parameter",
                 "start_column": 5,
-                "start_line": 53
+                "start_line": 68
               }
             ]
           },
@@ -623,26 +918,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1291,
-                "byte_start": 1238,
+                "byte_end": 1512,
+                "byte_start": 1459,
                 "end_column": 55,
-                "end_line": 49,
+                "end_line": 64,
                 "extraction_reason": "path_template_parameter:route-0022:update_user",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 2,
-                "start_line": 49
+                "start_line": 64
               },
               {
-                "byte_end": 1362,
-                "byte_start": 1319,
+                "byte_end": 1583,
+                "byte_start": 1540,
                 "end_column": 48,
-                "end_line": 51,
+                "end_line": 66,
                 "extraction_reason": "fastapi_path_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_parameter",
                 "start_column": 5,
-                "start_line": 51
+                "start_line": 66
               }
             ]
           }
@@ -660,15 +955,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1398,
-              "byte_start": 1368,
+              "byte_end": 1619,
+              "byte_start": 1589,
               "end_column": 35,
-              "end_line": 52,
+              "end_line": 67,
               "extraction_reason": "fastapi_request_body",
               "file": "app/main.py",
               "node_kind": "typed_parameter",
               "start_column": 5,
-              "start_line": 52
+              "start_line": 67
             }
           ]
         },
@@ -701,15 +996,15 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 627,
-                "byte_start": 605,
+                "byte_end": 848,
+                "byte_start": 826,
                 "end_column": 41,
-                "end_line": 26,
+                "end_line": 41,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 19,
-                "start_line": 26
+                "start_line": 41
               }
             ]
           },
@@ -720,30 +1015,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1291,
-            "byte_start": 1238,
+            "byte_end": 1512,
+            "byte_start": 1459,
             "end_column": 55,
-            "end_line": 49,
+            "end_line": 64,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 49
+            "start_line": 64
           }
         ]
       }
@@ -773,30 +1068,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2303,
-            "byte_start": 2251,
+            "byte_end": 3074,
+            "byte_start": 3022,
             "end_column": 54,
-            "end_line": 84,
+            "end_line": 117,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 84
+            "start_line": 117
           }
         ]
       }
@@ -816,15 +1111,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1833,
-                "byte_start": 1807,
+                "byte_end": 2054,
+                "byte_start": 2028,
                 "end_column": 48,
-                "end_line": 64,
+                "end_line": 79,
                 "extraction_reason": "fastapi_query_parameter",
                 "file": "app/main.py",
                 "node_kind": "typed_default_parameter",
                 "start_column": 22,
-                "start_line": 64
+                "start_line": 79
               }
             ]
           }
@@ -852,30 +1147,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1785,
-            "byte_start": 1727,
+            "byte_end": 2006,
+            "byte_start": 1948,
             "end_column": 60,
-            "end_line": 63,
+            "end_line": 78,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 63
+            "start_line": 78
           }
         ]
       }
@@ -893,15 +1188,15 @@
                       "type": "boolean",
                       "x-charte.rs-provenance": [
                         {
-                          "byte_end": 2430,
-                          "byte_start": 2418,
+                          "byte_end": 3201,
+                          "byte_start": 3189,
                           "end_column": 37,
-                          "end_line": 91,
+                          "end_line": 124,
                           "extraction_reason": "literal_property",
                           "file": "",
                           "node_kind": "dictionary",
                           "start_column": 25,
-                          "start_line": 91
+                          "start_line": 124
                         }
                       ]
                     }
@@ -926,30 +1221,30 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2187,
-                "byte_start": 2165,
+                "byte_end": 2958,
+                "byte_start": 2936,
                 "end_column": 51,
-                "end_line": 80,
+                "end_line": 113,
                 "extraction_reason": "fastapi_dependency",
                 "file": "app/main.py",
                 "node_kind": "call",
                 "start_column": 29,
-                "start_line": 80
+                "start_line": 113
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 2367,
-            "byte_start": 2343,
+            "byte_end": 3138,
+            "byte_start": 3114,
             "end_column": 26,
-            "end_line": 89,
+            "end_line": 122,
             "extraction_reason": "fastapi_route",
             "file": "app/main.py",
             "node_kind": "call",
             "start_column": 2,
-            "start_line": 89
+            "start_line": 122
           }
         ]
       }
@@ -975,15 +1270,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 1957,
-        "byte_start": 1941,
+        "byte_end": 2728,
+        "byte_start": 2712,
         "end_column": 26,
-        "end_line": 70,
+        "end_line": 103,
         "extraction_reason": "fastapi_dynamic_route",
         "file": "app/main.py",
         "node_kind": "string",
         "start_column": 10,
-        "start_line": 70
+        "start_line": 103
       }
     }
   ]

@@ -26,6 +26,8 @@ These fixtures define the current supported surface for the `python/flask` adapt
 - Bare string returns (`return "", 204` becomes a 204 without content; non-empty strings become `text/html`).
 - Unrecognized return values still produce a default response with the tuple status (or 200) and no content.
 - Handler docstrings (the first plain string statement of a named, locally-defined view function, including handlers resolved through `view_func=`) are lifted into the OpenAPI operation `description`; common indentation and outer blank lines are stripped.
+- `@app.before_request` / `@bp.before_request` decorated functions (bare attribute form and call form) become `MiddlewareFact`s applied to every route of their scope: app hooks apply to all routes whose registration root is that app (including routes on blueprints mounted onto it, directly or transitively), blueprint hooks only to routes registered on that blueprint or on blueprints mounted beneath it. Middleware `order` follows source order of the hook declarations, and each fact records the owning app/blueprint as its `router`.
+- Security promotion is a documented NAME HEURISTIC (not explicit metadata): a before-request hook whose function name contains `auth`, `login_required`, `permission`, `token`, `jwt`, or `api_key` (case-insensitive) additionally promotes every affected route with a `SecurityFact` using an implicit session-cookie scheme (`apiKey` type, cookie named `session`) named after the hook function. Hooks without a matching name (e.g. `logging_hook`, `audit_hook`) stay middleware-only.
 
 ## Named Component Schemas
 

@@ -8,11 +8,12 @@ use crate::{
     },
     diagnostics::Diagnostic,
     facts::{
-        ClaimMappingFact, Confidence, ExtractionFact, HandlerFact, MiddlewareFact, ParameterFact,
-        ParameterLocation, RequestBodyFact, RequestSignatureFact, ResponseFact, ResponseHeaderFact,
-        RouteConstraintFact, RouteConstraintKind, RouteFact, SchemaDiscriminatorFact, SchemaFact,
-        SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SecurityFact, SecurityMetadataFact,
-        SecuritySchemeFact, SourceSpan, TokenSourceFact, TokenValidationFact, node_text,
+        ClaimMappingFact, Confidence, DescriptionFact, ExtractionFact, HandlerFact, MiddlewareFact,
+        ParameterFact, ParameterLocation, RequestBodyFact, RequestSignatureFact, ResponseFact,
+        ResponseHeaderFact, RouteConstraintFact, RouteConstraintKind, RouteFact,
+        SchemaDiscriminatorFact, SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact,
+        SecurityFact, SecurityMetadataFact, SecuritySchemeFact, SourceSpan, TokenSourceFact,
+        TokenValidationFact, node_text,
     },
     parser::go::ParsedGoFile,
 };
@@ -417,6 +418,7 @@ fn extract_handler_facts(context: &mut ExtractionContext<'_>, go_index: &GoIndex
             source_span: function.source_span.clone(),
             extraction_reason: "go_handler_resolution".to_string(),
         }));
+        push_handler_description_fact(context, &route, function);
 
         extract_route_template_parameters(context, &route);
         extract_handler_parameters(context, &route, function);
@@ -425,6 +427,96 @@ fn extract_handler_facts(context: &mut ExtractionContext<'_>, go_index: &GoIndex
     }
 
     extract_middleware_effects(context, go_index);
+}
+
+/// Lifts a run of `//` comment lines directly above a named function or
+/// method declaration into a DescriptionFact for routes referencing it.
+fn push_handler_description_fact(
+    context: &mut ExtractionContext<'_>,
+    route: &RouteFact,
+    function: &FunctionDecl,
+) {
+    if function.source_span.file != context.parsed.source_file.relative_path {
+        return;
+    }
+    let Some(declaration) = find_function_decl_node(
+        context.parsed.tree.root_node(),
+        &context.parsed.source,
+        &function.name,
+    ) else {
+        return;
+    };
+    let Some((text, comment_node)) = go_doc_comment_text(declaration, &context.parsed.source)
+    else {
+        return;
+    };
+    let id = context.next_id("description");
+    context
+        .facts
+        .push(ExtractionFact::Description(DescriptionFact {
+            schema_version: 1,
+            id,
+            adapter_id: ADAPTER_ID.to_string(),
+            route_id: route.id.clone(),
+            text,
+            source_span: SourceSpan::from_node(
+                context.parsed.source_file.relative_path.clone(),
+                comment_node,
+                "mux_doc_comment",
+            ),
+            extraction_reason: "mux_doc_comment".to_string(),
+        }));
+}
+
+/// Finds a top-level or method declaration by name in the parsed tree. Go
+/// has no overloads, so the name uniquely identifies the declaration per file.
+fn find_function_decl_node<'tree>(
+    node: Node<'tree>,
+    source: &str,
+    name: &str,
+) -> Option<Node<'tree>> {
+    if matches!(node.kind(), "function_declaration" | "method_declaration")
+        && let Some(identifier) = node.child_by_field_name("name")
+        && node_text(source, identifier) == name
+    {
+        return Some(node);
+    }
+    let mut cursor = node.walk();
+    for child in node.children(&mut cursor) {
+        if let Some(found) = find_function_decl_node(child, source, name) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+/// Collects the run of `//` comments immediately preceding a declaration and
+/// joins their text with newlines. Returns the text and the first comment node.
+fn go_doc_comment_text<'a>(declaration: Node<'a>, source: &'a str) -> Option<(String, Node<'a>)> {
+    let parent = declaration.parent()?;
+    let mut comments: Vec<Node<'_>> = Vec::new();
+    let mut cursor = parent.walk();
+    for child in parent.children(&mut cursor) {
+        if child.id() == declaration.id() {
+            break;
+        }
+        if child.kind() == "comment" {
+            comments.push(child);
+        } else {
+            comments.clear();
+        }
+    }
+    let joined = comments
+        .iter()
+        .filter_map(|comment| source[comment.byte_range()].strip_prefix("//"))
+        .map(|rest| rest.trim().to_string())
+        .collect::<Vec<_>>()
+        .join("\n");
+    if joined.is_empty() {
+        None
+    } else {
+        comments.first().map(|comment| (joined, *comment))
+    }
 }
 
 fn extract_middleware_effects(context: &mut ExtractionContext<'_>, go_index: &GoIndex) {

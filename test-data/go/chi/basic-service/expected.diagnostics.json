@@ -7,11 +7,11 @@
     "adapter_id": "go/chi",
     "source_span": {
       "file": "main.go",
-      "byte_start": 1184,
-      "byte_end": 1209,
-      "start_line": 56,
+      "byte_start": 1307,
+      "byte_end": 1332,
+      "start_line": 61,
       "start_column": 2,
-      "end_line": 56,
+      "end_line": 61,
       "end_column": 27,
       "node_kind": "expression_statement",
       "extraction_reason": "chi_dynamic_path"

@@ -59,6 +59,20 @@ adapter. The `basic-service` fixture is the reference contract for this adapter.
   with spaces; inline anonymous handlers carry no docs.
 - Anonymous handlers get deterministic synthetic names (`<method>_<path>`).
 
+- Security promotion from middleware name hints (documented heuristic):
+  middleware registered with `app.use('/x', mw)` (scoped) or passed as a
+  per-route middleware argument whose identifier matches an auth hint
+  (`auth`, `bearer`, `apikey`, `api-key`, `api_key`, `token`, `passport`,
+  `jwt`, case-insensitive; call forms are reduced to their callee) promotes
+  every affected route to a `Security` fact — an HTTP bearer scheme with
+  `JWT` bearer format whose scheme name is the middleware identifier — plus
+  a `middleware_auth:<name>` custom-matcher route constraint. The fixture
+  locks in `requireAuth` (per-route arg on `/protected`), `authMiddleware`
+  (scoped `app.use('/secure', ...)` covering `/secure/data`), and negative
+  cases: `scopedLogger` and `loggerMiddleware` routes carry middleware facts
+  but no security. Inline arrow middleware has no identifier and is never
+  promoted.
+
 ## Known Unsupported Or Partial Cases
 
 - Dynamic (non-literal) route paths — identifiers, template strings with
@@ -90,4 +104,3 @@ adapter. The `basic-service` fixture is the reference contract for this adapter.
   parsed file set (relative specifiers, `.ts` or `index.ts`); re-exports
   (`export { x } from './y'`), namespace imports, and node_modules specifiers
   are not followed.
-- Security extraction remains out of scope.

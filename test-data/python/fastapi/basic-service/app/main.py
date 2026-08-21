@@ -1,6 +1,17 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Body, Cookie, Depends, FastAPI, Header, Path, Query
+from fastapi import (
+    APIRouter,
+    Body,
+    Cookie,
+    Depends,
+    FastAPI,
+    Header,
+    Path,
+    Query,
+    Security,
+)
+from fastapi.security import APIKeyHeader, OAuth2PasswordBearer
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
@@ -18,6 +29,10 @@ class UserResponse(BaseModel):
 
 def require_token(x_token: Annotated[str, Header()]) -> str:
     return x_token
+
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token")
+api_key_header = APIKeyHeader(name="X-API-Key")
 
 
 router = APIRouter(
@@ -61,10 +76,28 @@ async def search_users(q: Annotated[str, Query(min_length=2)]):
 
 
 @app.get("/maybe-user", response_model=UserResponse | None)
-async def maybe_user(include: str | None = None):
+async def maybe_user(include: str | None = None, user: str = Depends(require_token)):
     if include is None:
         return None
-    return UserResponse(id="u_789", name=include)
+
+
+@router.get(
+    "/admin",
+    response_model=UserResponse,
+    dependencies=[Depends(require_token), Depends(oauth2_scheme)],
+)
+async def admin_user(user: str = Depends(oauth2_scheme)):
+    return UserResponse(id="u_admin", name=user)
+
+
+@router.get("/profile", response_model=UserResponse)
+async def read_profile(token: str = Depends(Security(oauth2_scheme))):
+    return UserResponse(id="u_prof", name=token or "anonymous")
+
+
+@app.post("/api-keys/rotate")
+async def rotate_api_key(api_key: str = Depends(api_key_header)):
+    return {"rotated": bool(api_key)}
 
 
 @app.get(f"/files/{name}")

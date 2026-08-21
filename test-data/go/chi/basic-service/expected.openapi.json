@@ -7,15 +7,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 154,
-                "byte_start": 102,
+                "byte_end": 165,
+                "byte_start": 113,
                 "end_column": 2,
-                "end_line": 14,
+                "end_line": 15,
                 "extraction_reason": "go_struct_field",
                 "file": "main.go",
                 "node_kind": "type_spec",
                 "start_column": 6,
-                "start_line": 12
+                "start_line": 13
               }
             ]
           }
@@ -27,15 +27,15 @@
         "x-charte.rs-confidence": "inferred",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 154,
-            "byte_start": 102,
+            "byte_end": 165,
+            "byte_start": 113,
             "end_column": 2,
-            "end_line": 14,
+            "end_line": 15,
             "extraction_reason": "go_type_declaration",
             "file": "main.go",
             "node_kind": "type_spec",
             "start_column": 6,
-            "start_line": 12
+            "start_line": 13
           }
         ]
       },
@@ -45,15 +45,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 239,
-                "byte_start": 161,
+                "byte_end": 250,
+                "byte_start": 172,
                 "end_column": 2,
-                "end_line": 19,
+                "end_line": 20,
                 "extraction_reason": "go_struct_field",
                 "file": "main.go",
                 "node_kind": "type_spec",
                 "start_column": 6,
-                "start_line": 16
+                "start_line": 17
               }
             ]
           },
@@ -61,15 +61,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 239,
-                "byte_start": 161,
+                "byte_end": 250,
+                "byte_start": 172,
                 "end_column": 2,
-                "end_line": 19,
+                "end_line": 20,
                 "extraction_reason": "go_struct_field",
                 "file": "main.go",
                 "node_kind": "type_spec",
                 "start_column": 6,
-                "start_line": 16
+                "start_line": 17
               }
             ]
           }
@@ -82,17 +82,24 @@
         "x-charte.rs-confidence": "inferred",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 239,
-            "byte_start": 161,
+            "byte_end": 250,
+            "byte_start": 172,
             "end_column": 2,
-            "end_line": 19,
+            "end_line": 20,
             "extraction_reason": "go_type_declaration",
             "file": "main.go",
             "node_kind": "type_spec",
             "start_column": 6,
-            "start_line": 16
+            "start_line": 17
           }
         ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -116,15 +123,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 2820,
-                "byte_start": 2710,
+                "byte_end": 3120,
+                "byte_start": 3010,
                 "end_column": 2,
-                "end_line": 114,
+                "end_line": 121,
                 "extraction_reason": "chi_header_parameter_usage",
                 "file": "main.go",
                 "node_kind": "function_declaration",
                 "start_column": 1,
-                "start_line": 111
+                "start_line": 118
               }
             ]
           }
@@ -154,15 +161,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           },
@@ -173,30 +180,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1019,
-                "byte_start": 970,
+                "byte_end": 1142,
+                "byte_start": 1093,
                 "end_column": 51,
-                "end_line": 48,
+                "end_line": 53,
                 "extraction_reason": "chi_with_middleware",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 48
+                "start_line": 53
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1019,
-            "byte_start": 970,
+            "byte_end": 1142,
+            "byte_start": 1093,
             "end_column": 51,
-            "end_line": 48,
+            "end_line": 53,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 48
+            "start_line": 53
           }
         ]
       }
@@ -217,15 +224,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 3169,
-              "byte_start": 2822,
+              "byte_end": 3469,
+              "byte_start": 3122,
               "end_column": 2,
-              "end_line": 127,
+              "end_line": 134,
               "extraction_reason": "chi_raw_body_read",
               "file": "main.go",
               "node_kind": "function_declaration",
               "start_column": 1,
-              "start_line": 116
+              "start_line": 123
             }
           ]
         },
@@ -274,15 +281,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           },
@@ -293,30 +300,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 768,
-                "byte_start": 747,
+                "byte_end": 779,
+                "byte_start": 758,
                 "end_column": 24,
-                "end_line": 40,
+                "end_line": 41,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 3,
-                "start_line": 40
+                "start_line": 41
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 794,
-            "byte_start": 771,
+            "byte_end": 805,
+            "byte_start": 782,
             "end_column": 26,
-            "end_line": 41,
+            "end_line": 42,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 3,
-            "start_line": 41
+            "start_line": 42
           }
         ]
       }
@@ -335,37 +342,37 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1117,
-                "byte_start": 1074,
+                "byte_end": 1240,
+                "byte_start": 1197,
                 "end_column": 45,
-                "end_line": 52,
+                "end_line": 57,
                 "extraction_reason": "chi_path_template_parameter",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 52
+                "start_line": 57
               },
               {
-                "byte_end": 1117,
-                "byte_start": 1074,
+                "byte_end": 1240,
+                "byte_start": 1197,
                 "end_column": 45,
-                "end_line": 52,
-                "extraction_reason": "path_template_parameter:route-0027:uploadFile",
+                "end_line": 57,
+                "extraction_reason": "path_template_parameter:route-0030:uploadFile",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 52
+                "start_line": 57
               },
               {
-                "byte_end": 3508,
-                "byte_start": 3171,
+                "byte_end": 3808,
+                "byte_start": 3471,
                 "end_column": 2,
-                "end_line": 141,
+                "end_line": 148,
                 "extraction_reason": "chi_url_param_usage",
                 "file": "main.go",
                 "node_kind": "function_declaration",
                 "start_column": 1,
-                "start_line": 129
+                "start_line": 136
               }
             ]
           }
@@ -379,15 +386,15 @@
                     "type": "string",
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 3508,
-                        "byte_start": 3171,
+                        "byte_end": 3808,
+                        "byte_start": 3471,
                         "end_column": 2,
-                        "end_line": 141,
+                        "end_line": 148,
                         "extraction_reason": "chi_form_request_body_field",
                         "file": "main.go",
                         "node_kind": "function_declaration",
                         "start_column": 1,
-                        "start_line": 129
+                        "start_line": 136
                       }
                     ]
                   },
@@ -396,15 +403,15 @@
                     "type": "string",
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 3508,
-                        "byte_start": 3171,
+                        "byte_end": 3808,
+                        "byte_start": 3471,
                         "end_column": 2,
-                        "end_line": 141,
+                        "end_line": 148,
                         "extraction_reason": "chi_form_request_body_field",
                         "file": "main.go",
                         "node_kind": "function_declaration",
                         "start_column": 1,
-                        "start_line": 129
+                        "start_line": 136
                       }
                     ]
                   }
@@ -421,15 +428,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 3508,
-              "byte_start": 3171,
+              "byte_end": 3808,
+              "byte_start": 3471,
               "end_column": 2,
-              "end_line": 141,
+              "end_line": 148,
               "extraction_reason": "chi_form_request_body",
               "file": "main.go",
               "node_kind": "function_declaration",
               "start_column": 1,
-              "start_line": 129
+              "start_line": 136
             }
           ]
         },
@@ -458,36 +465,37 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1117,
-            "byte_start": 1074,
+            "byte_end": 1240,
+            "byte_start": 1197,
             "end_column": 45,
-            "end_line": 52,
+            "end_line": 57,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 52
+            "start_line": 57
           }
         ]
       }
     },
     "/health": {
       "get": {
+        "description": "health reports service readiness with an empty 204 response.",
         "operationId": "health_get_health",
         "responses": {
           "204": {
@@ -504,34 +512,35 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 325,
-            "byte_start": 301,
+            "byte_end": 336,
+            "byte_start": 312,
             "end_column": 26,
-            "end_line": 25,
+            "end_line": 26,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 25
+            "start_line": 26
           }
         ]
       },
       "head": {
+        "description": "health reports service readiness with an empty 204 response.",
         "operationId": "health_head_health",
         "responses": {
           "204": {
@@ -548,30 +557,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 352,
-            "byte_start": 327,
+            "byte_end": 363,
+            "byte_start": 338,
             "end_column": 27,
-            "end_line": 26,
+            "end_line": 27,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 26
+            "start_line": 27
           }
         ]
       }
@@ -590,15 +599,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 3623,
-                    "byte_start": 3510,
+                    "byte_end": 3923,
+                    "byte_start": 3810,
                     "end_column": 2,
-                    "end_line": 145,
+                    "end_line": 152,
                     "extraction_reason": "chi_http_redirect_location_header",
                     "file": "main.go",
                     "node_kind": "function_declaration",
                     "start_column": 1,
-                    "start_line": 143
+                    "start_line": 150
                   }
                 ]
               }
@@ -615,36 +624,37 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 941,
-            "byte_start": 909,
+            "byte_end": 1064,
+            "byte_start": 1032,
             "end_column": 34,
-            "end_line": 45,
+            "end_line": 50,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 45
+            "start_line": 50
           }
         ]
       }
     },
     "/projects": {
       "get": {
+        "description": "listProjects returns every project known to the service, optionally\nfiltered by the status query parameter.",
         "operationId": "listProjects",
         "parameters": [
           {
@@ -657,15 +667,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1568,
-                "byte_start": 1341,
+                "byte_end": 1868,
+                "byte_start": 1641,
                 "end_column": 2,
-                "end_line": 69,
+                "end_line": 76,
                 "extraction_reason": "chi_query_parameter_usage",
                 "file": "main.go",
                 "node_kind": "function_declaration",
                 "start_column": 1,
-                "start_line": 65
+                "start_line": 72
               }
             ]
           }
@@ -691,15 +701,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 1568,
-                    "byte_start": 1341,
+                    "byte_end": 1868,
+                    "byte_start": 1641,
                     "end_column": 2,
-                    "end_line": 69,
+                    "end_line": 76,
                     "extraction_reason": "chi_response_header",
                     "file": "main.go",
                     "node_kind": "function_declaration",
                     "start_column": 1,
-                    "start_line": 65
+                    "start_line": 72
                   }
                 ]
               }
@@ -716,30 +726,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 569,
-            "byte_start": 545,
+            "byte_end": 580,
+            "byte_start": 556,
             "end_column": 27,
-            "end_line": 32,
+            "end_line": 33,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 3,
-            "start_line": 32
+            "start_line": 33
           }
         ]
       },
@@ -757,15 +767,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1900,
-              "byte_start": 1570,
+              "byte_end": 2200,
+              "byte_start": 1870,
               "end_column": 2,
-              "end_line": 80,
+              "end_line": 87,
               "extraction_reason": "chi_json_decode_request_body",
               "file": "main.go",
               "node_kind": "function_declaration",
               "start_column": 1,
-              "start_line": 71
+              "start_line": 78
             }
           ]
         },
@@ -801,30 +811,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 598,
-            "byte_start": 572,
+            "byte_end": 609,
+            "byte_start": 583,
             "end_column": 29,
-            "end_line": 33,
+            "end_line": 34,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 3,
-            "start_line": 33
+            "start_line": 34
           }
         ]
       }
@@ -843,37 +853,37 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 703,
-                "byte_start": 675,
+                "byte_end": 714,
+                "byte_start": 686,
                 "end_column": 32,
-                "end_line": 36,
+                "end_line": 37,
                 "extraction_reason": "chi_path_template_parameter",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 4,
-                "start_line": 36
+                "start_line": 37
               },
               {
-                "byte_end": 703,
-                "byte_start": 675,
+                "byte_end": 714,
+                "byte_start": 686,
                 "end_column": 32,
-                "end_line": 36,
+                "end_line": 37,
                 "extraction_reason": "path_template_parameter:route-0013:deleteProject",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 4,
-                "start_line": 36
+                "start_line": 37
               },
               {
-                "byte_end": 2232,
-                "byte_start": 2103,
+                "byte_end": 2532,
+                "byte_start": 2403,
                 "end_column": 2,
-                "end_line": 91,
+                "end_line": 98,
                 "extraction_reason": "chi_url_param_usage",
                 "file": "main.go",
                 "node_kind": "function_declaration",
                 "start_column": 1,
-                "start_line": 88
+                "start_line": 95
               }
             ]
           }
@@ -893,30 +903,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 703,
-            "byte_start": 675,
+            "byte_end": 714,
+            "byte_start": 686,
             "end_column": 32,
-            "end_line": 36,
+            "end_line": 37,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 4,
-            "start_line": 36
+            "start_line": 37
           }
         ]
       },
@@ -933,37 +943,37 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 671,
-                "byte_start": 649,
+                "byte_end": 682,
+                "byte_start": 660,
                 "end_column": 26,
-                "end_line": 35,
+                "end_line": 36,
                 "extraction_reason": "chi_path_template_parameter",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 4,
-                "start_line": 35
+                "start_line": 36
               },
               {
-                "byte_end": 671,
-                "byte_start": 649,
+                "byte_end": 682,
+                "byte_start": 660,
                 "end_column": 26,
-                "end_line": 35,
+                "end_line": 36,
                 "extraction_reason": "path_template_parameter:route-0011:getProject",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 4,
-                "start_line": 35
+                "start_line": 36
               },
               {
-                "byte_end": 2101,
-                "byte_start": 1902,
+                "byte_end": 2401,
+                "byte_start": 2202,
                 "end_column": 2,
-                "end_line": 86,
+                "end_line": 93,
                 "extraction_reason": "chi_url_param_usage",
                 "file": "main.go",
                 "node_kind": "function_declaration",
                 "start_column": 1,
-                "start_line": 82
+                "start_line": 89
               }
             ]
           }
@@ -985,15 +995,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 2101,
-                    "byte_start": 1902,
+                    "byte_end": 2401,
+                    "byte_start": 2202,
                     "end_column": 2,
-                    "end_line": 86,
+                    "end_line": 93,
                     "extraction_reason": "chi_response_header",
                     "file": "main.go",
                     "node_kind": "function_declaration",
                     "start_column": 1,
-                    "start_line": 82
+                    "start_line": 89
                   }
                 ]
               }
@@ -1010,30 +1020,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 671,
-            "byte_start": 649,
+            "byte_end": 682,
+            "byte_start": 660,
             "end_column": 26,
-            "end_line": 35,
+            "end_line": 36,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 4,
-            "start_line": 35
+            "start_line": 36
           }
         ]
       },
@@ -1050,37 +1060,37 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 860,
-                "byte_start": 800,
+                "byte_end": 983,
+                "byte_start": 923,
                 "end_column": 62,
-                "end_line": 43,
+                "end_line": 48,
                 "extraction_reason": "chi_path_template_parameter",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 43
+                "start_line": 48
               },
               {
-                "byte_end": 860,
-                "byte_start": 800,
+                "byte_end": 983,
+                "byte_start": 923,
                 "end_column": 62,
-                "end_line": 43,
-                "extraction_reason": "path_template_parameter:route-0018:patchProject",
+                "end_line": 48,
+                "extraction_reason": "path_template_parameter:route-0021:patchProject",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 43
+                "start_line": 48
               },
               {
-                "byte_end": 2450,
-                "byte_start": 2234,
+                "byte_end": 2750,
+                "byte_start": 2534,
                 "end_column": 2,
-                "end_line": 100,
+                "end_line": 107,
                 "extraction_reason": "chi_url_param_usage",
                 "file": "main.go",
                 "node_kind": "function_declaration",
                 "start_column": 1,
-                "start_line": 93
+                "start_line": 100
               }
             ]
           }
@@ -1094,15 +1104,15 @@
                     "type": "string",
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 2450,
-                        "byte_start": 2234,
+                        "byte_end": 2750,
+                        "byte_start": 2534,
                         "end_column": 2,
-                        "end_line": 100,
+                        "end_line": 107,
                         "extraction_reason": "chi_form_request_body_field",
                         "file": "main.go",
                         "node_kind": "function_declaration",
                         "start_column": 1,
-                        "start_line": 93
+                        "start_line": 100
                       }
                     ]
                   }
@@ -1118,15 +1128,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 2450,
-              "byte_start": 2234,
+              "byte_end": 2750,
+              "byte_start": 2534,
               "end_column": 2,
-              "end_line": 100,
+              "end_line": 107,
               "extraction_reason": "chi_form_request_body",
               "file": "main.go",
               "node_kind": "function_declaration",
               "start_column": 1,
-              "start_line": 93
+              "start_line": 100
             }
           ]
         },
@@ -1145,30 +1155,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 860,
-            "byte_start": 800,
+            "byte_end": 983,
+            "byte_start": 923,
             "end_column": 62,
-            "end_line": 43,
+            "end_line": 48,
             "extraction_reason": "chi_method_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 43
+            "start_line": 48
           }
         ]
       },
@@ -1185,26 +1195,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 907,
-                "byte_start": 862,
+                "byte_end": 1030,
+                "byte_start": 985,
                 "end_column": 47,
-                "end_line": 44,
+                "end_line": 49,
                 "extraction_reason": "chi_path_template_parameter",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 44
+                "start_line": 49
               },
               {
-                "byte_end": 907,
-                "byte_start": 862,
+                "byte_end": 1030,
+                "byte_start": 985,
                 "end_column": 47,
-                "end_line": 44,
-                "extraction_reason": "path_template_parameter:route-0020:updateProject",
+                "end_line": 49,
+                "extraction_reason": "path_template_parameter:route-0023:updateProject",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 44
+                "start_line": 49
               }
             ]
           }
@@ -1221,15 +1231,15 @@
           "x-charte.rs-confidence": "inferred",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 2708,
-              "byte_start": 2452,
+              "byte_end": 3008,
+              "byte_start": 2752,
               "end_column": 2,
-              "end_line": 109,
+              "end_line": 116,
               "extraction_reason": "chi_json_decode_request_body",
               "file": "main.go",
               "node_kind": "function_declaration",
               "start_column": 1,
-              "start_line": 102
+              "start_line": 109
             }
           ]
         },
@@ -1258,30 +1268,169 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 907,
-            "byte_start": 862,
+            "byte_end": 1030,
+            "byte_start": 985,
             "end_column": 47,
-            "end_line": 44,
+            "end_line": 49,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 44
+            "start_line": 49
+          }
+        ]
+      }
+    },
+    "/secure/ping": {
+      "get": {
+        "operationId": "securePing",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Content-Type": {
+                "schema": {
+                  "const": "text/plain",
+                  "type": "string"
+                },
+                "x-charte.rs-provenance": [
+                  {
+                    "byte_end": 4611,
+                    "byte_start": 4475,
+                    "end_column": 2,
+                    "end_line": 178,
+                    "extraction_reason": "chi_response_header",
+                    "file": "main.go",
+                    "node_kind": "function_declaration",
+                    "start_column": 1,
+                    "start_line": 175
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "securePing",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 1,
+            "router": "secured",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 875,
+                "byte_start": 848,
+                "end_column": 30,
+                "end_line": 45,
+                "extraction_reason": "chi_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 3,
+                "start_line": 45
+              }
+            ]
+          },
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "secured",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 310,
+                "byte_start": 290,
+                "end_column": 22,
+                "end_line": 25,
+                "extraction_reason": "chi_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 25
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 917,
+            "byte_start": 878,
+            "end_column": 42,
+            "end_line": 46,
+            "extraction_reason": "chi_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 3,
+            "start_line": 46
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "middleware_auth:authMiddleware"
+            },
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 875,
+                "byte_start": 848,
+                "end_column": 30,
+                "end_line": 45,
+                "extraction_reason": "chi_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 3,
+                "start_line": 45
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-security": [
+          {
+            "token_source": {
+              "location": "header",
+              "name": "Authorization",
+              "prefix": "Bearer"
+            }
           }
         ]
       }
@@ -1307,15 +1456,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 499,
-                    "byte_start": 354,
+                    "byte_end": 510,
+                    "byte_start": 365,
                     "end_column": 4,
-                    "end_line": 30,
+                    "end_line": 31,
                     "extraction_reason": "chi_response_header",
                     "file": "main.go",
                     "node_kind": "expression_statement",
                     "start_column": 2,
-                    "start_line": 27
+                    "start_line": 28
                   }
                 ]
               }
@@ -1332,30 +1481,30 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 299,
-                "byte_start": 279,
+                "byte_end": 310,
+                "byte_start": 290,
                 "end_column": 22,
-                "end_line": 24,
+                "end_line": 25,
                 "extraction_reason": "chi_middleware_registration",
                 "file": "main.go",
                 "node_kind": "expression_statement",
                 "start_column": 2,
-                "start_line": 24
+                "start_line": 25
               }
             ]
           }
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 499,
-            "byte_start": 354,
+            "byte_end": 510,
+            "byte_start": 365,
             "end_column": 4,
-            "end_line": 30,
+            "end_line": 31,
             "extraction_reason": "chi_route_declaration",
             "file": "main.go",
             "node_kind": "expression_statement",
             "start_column": 2,
-            "start_line": 27
+            "start_line": 28
           }
         ]
       }
@@ -1370,15 +1519,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 1209,
-        "byte_start": 1184,
+        "byte_end": 1332,
+        "byte_start": 1307,
         "end_column": 27,
-        "end_line": 56,
+        "end_line": 61,
         "extraction_reason": "chi_dynamic_path",
         "file": "main.go",
         "node_kind": "expression_statement",
         "start_column": 2,
-        "start_line": 56
+        "start_line": 61
       }
     }
   ]

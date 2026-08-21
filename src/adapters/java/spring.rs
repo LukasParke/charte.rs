@@ -16,9 +16,10 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
-        SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, RouteConstraintFact, RouteConstraintKind,
+        RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SecurityFact,
+        SecuritySchemeFact, SourceSpan, TagFact, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -77,11 +78,13 @@ impl FrameworkAdapter for SpringAdapter {
         let dto_names: BTreeSet<String> = raw_dtos.keys().cloned().collect();
         let dto_shapes = build_dto_shapes(&raw_dtos, &dto_names);
         let mut referenced: BTreeSet<String> = BTreeSet::new();
+        let interceptors = collect_interceptors(&java_files);
 
         for file in &java_files {
             extract_file(
                 file,
                 &dto_names,
+                &interceptors,
                 &mut referenced,
                 &mut allocator,
                 facts,
@@ -941,6 +944,326 @@ fn emit_referenced_schemas(
 }
 
 // ---------------------------------------------------------------------------
+// Springdoc tags + Spring security annotations
+// ---------------------------------------------------------------------------
+
+/// A collected Spring security annotation (`@PreAuthorize`, `@Secured`,
+/// `@RolesAllowed`) reduced to its literal value expression.
+struct SecurityHint<'a> {
+    /// Provenance reason, e.g. `spring_pre_authorize`.
+    reason: &'static str,
+    /// The annotation value; role arrays are joined with `,`.
+    value: String,
+    node: Node<'a>,
+}
+
+const SECURITY_HINT_ANNOTATIONS: &[(&str, &str)] = &[
+    ("PreAuthorize", "spring_pre_authorize"),
+    ("Secured", "spring_secured"),
+    ("RolesAllowed", "spring_roles_allowed"),
+];
+
+/// Collects security annotation values in declaration order. Only string
+/// literals count; non-literal expressions yield no hint (nothing is invented
+/// for values the adapter cannot read).
+fn security_hints<'a>(annotations: &[AnnotationRef<'a>], source: &str) -> Vec<SecurityHint<'a>> {
+    let mut hints = Vec::new();
+    for annotation in annotations {
+        let Some((_, reason)) = SECURITY_HINT_ANNOTATIONS
+            .iter()
+            .find(|(name, _)| *name == annotation.name)
+        else {
+            continue;
+        };
+        let attrs = annotation_attrs(annotation.node, source);
+        let mut values = Vec::new();
+        for value_node in attrs.all("value") {
+            // Role arrays (`@Secured({"A", "B"})`) parse as an
+            // `element_value_array_initializer`, not a plain array.
+            let elements: Vec<Node<'_>> = if value_node.kind() == "array_initializer"
+                || value_node.kind() == "element_value_array_initializer"
+            {
+                named_children(value_node)
+            } else {
+                vec![value_node]
+            };
+            for element in elements {
+                if let Some(value) = string_content(element, source) {
+                    values.push(value);
+                }
+            }
+        }
+        if values.is_empty() {
+            continue;
+        }
+        hints.push(SecurityHint {
+            reason,
+            value: values.join(","),
+            node: annotation.node,
+        });
+    }
+    hints
+}
+
+/// Name-heuristic gate for bearer promotion: an annotation value mentioning
+/// admin/auth/role content reads as authentication evidence. Documented as a
+/// heuristic; the route constraint itself is always emitted regardless.
+fn is_auth_hinted(value: &str) -> bool {
+    let lower = value.to_ascii_lowercase();
+    lower.contains("admin") || lower.contains("auth") || lower.contains("role")
+}
+
+/// Simple (last segment) name of an annotation node's identifier.
+fn annotation_simple_name(annotation: Node<'_>, source: &str) -> Option<String> {
+    let name_node = annotation.child_by_field_name("name")?;
+    let qualified = node_text(source, name_node);
+    Some(
+        qualified
+            .rsplit('.')
+            .next()
+            .unwrap_or(qualified)
+            .to_string(),
+    )
+}
+
+/// springdoc `@Tag(name = ...)` names declared on a controller class,
+/// including the repeatable container form `@Tags({@Tag(...), @Tag(...)})`
+/// whose array elements each expand to their own tag.
+fn class_tags<'a>(annotations: &[AnnotationRef<'a>], source: &str) -> Vec<(String, Node<'a>)> {
+    let mut tags = Vec::new();
+    for annotation in annotations {
+        match annotation.name.as_str() {
+            "Tag" => {
+                let attrs = annotation_attrs(annotation.node, source);
+                if let Some(name) = attrs
+                    .first("name")
+                    .and_then(|node| string_content(node, source))
+                    .filter(|name| !name.is_empty())
+                {
+                    tags.push((name, annotation.node));
+                }
+            }
+            "Tags" => {
+                let attrs = annotation_attrs(annotation.node, source);
+                for element in attrs.all("value") {
+                    let elements: Vec<Node<'_>> = if element.kind() == "array_initializer"
+                        || element.kind() == "element_value_array_initializer"
+                    {
+                        named_children(element)
+                    } else {
+                        vec![element]
+                    };
+                    for nested in elements {
+                        if nested.kind() == "annotation"
+                            && annotation_simple_name(nested, source).as_deref() == Some("Tag")
+                        {
+                            let nested_attrs = annotation_attrs(nested, source);
+                            if let Some(name) = nested_attrs
+                                .first("name")
+                                .and_then(|node| string_content(node, source))
+                                .filter(|name| !name.is_empty())
+                            {
+                                tags.push((name, nested));
+                            }
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    tags
+}
+
+// ---------------------------------------------------------------------------
+// WebMvcConfigurer interceptor registrations
+// ---------------------------------------------------------------------------
+
+/// An interceptor registered via `registry.addInterceptor(new X())` inside a
+/// `WebMvcConfigurer.addInterceptors` implementation.
+struct InterceptorConfig {
+    /// Simple name of the interceptor class, e.g. `AuditInterceptor`.
+    middleware: String,
+    /// Simple name of the configuring class (`router` provenance).
+    router: String,
+    /// Literal `addPathPatterns` patterns; empty means every route.
+    patterns: Vec<String>,
+    /// Literal `excludePathPatterns` patterns.
+    excluded: Vec<String>,
+    span: SourceSpan,
+}
+
+fn collect_interceptors(files: &[&ParsedFile]) -> Vec<InterceptorConfig> {
+    let mut interceptors = Vec::new();
+    for file in files {
+        let source = &file.source;
+        let rel = file.source_file.relative_path.clone();
+        let mut classes: Vec<Node<'_>> = Vec::new();
+        for_each_node_from(file.tree.root_node(), |node| {
+            if node.kind() == "class_declaration" {
+                classes.push(node);
+            }
+        });
+        for class in classes {
+            // The implements clause parses as a `super_interfaces` node and
+            // is not exposed as a named field; scan direct children for it.
+            let mut implements_configurer = false;
+            let mut cursor = class.walk();
+            for child in class.children(&mut cursor) {
+                if child.kind() != "super_interfaces" && child.kind() != "interfaces" {
+                    continue;
+                }
+                for_each_node_from(child, |node| {
+                    if node.kind() == "type_identifier"
+                        && matches!(
+                            node_text(source, node).rsplit('.').next(),
+                            Some("WebMvcConfigurer")
+                        )
+                    {
+                        implements_configurer = true;
+                    }
+                });
+            }
+            if !implements_configurer {
+                continue;
+            }
+            let Some(router_node) = class.child_by_field_name("name") else {
+                continue;
+            };
+            let router = node_text(source, router_node).to_string();
+            let Some(class_body) = class.child_by_field_name("body") else {
+                continue;
+            };
+
+            let mut add_methods: Vec<Node<'_>> = Vec::new();
+            for_each_node_from(class_body, |node| {
+                if node.kind() == "method_declaration"
+                    && node
+                        .child_by_field_name("name")
+                        .is_some_and(|n| node_text(source, n) == "addInterceptors")
+                {
+                    add_methods.push(node);
+                }
+            });
+
+            for add_method in add_methods {
+                let Some(method_body) = add_method.child_by_field_name("body") else {
+                    continue;
+                };
+                let mut registrations: Vec<Node<'_>> = Vec::new();
+                for_each_node_from(method_body, |node| {
+                    if node.kind() == "method_invocation"
+                        && node
+                            .child_by_field_name("name")
+                            .is_some_and(|n| node_text(source, n) == "addInterceptor")
+                    {
+                        registrations.push(node);
+                    }
+                });
+                for registration in registrations {
+                    // Only direct `new X()` interceptors are supported; bean
+                    // or factory-method registrations carry no readable class.
+                    let Some(args) = registration.child_by_field_name("arguments") else {
+                        continue;
+                    };
+                    let Some(first) = named_children(args).first().copied() else {
+                        continue;
+                    };
+                    if first.kind() != "object_creation_expression" {
+                        continue;
+                    }
+                    let Some(type_node) = first.child_by_field_name("type") else {
+                        continue;
+                    };
+                    let type_text = node_text(source, type_node);
+                    let middleware = type_text
+                        .split(['.', '<'])
+                        .next()
+                        .unwrap_or(type_text)
+                        .to_string();
+
+                    let mut patterns = Vec::new();
+                    let mut excluded = Vec::new();
+                    let mut pattern_calls: Vec<(Node<'_>, bool)> = Vec::new();
+                    for_each_node_from(method_body, |node| {
+                        if node.kind() != "method_invocation" {
+                            return;
+                        }
+                        let Some(name_node) = node.child_by_field_name("name") else {
+                            return;
+                        };
+                        let include = match node_text(source, name_node) {
+                            "addPathPatterns" => true,
+                            "excludePathPatterns" => false,
+                            _ => return,
+                        };
+                        if let Some(receiver) = node.child_by_field_name("object")
+                            && receiver_chain_contains(Some(receiver), registration)
+                        {
+                            pattern_calls.push((node, include));
+                        }
+                    });
+                    for (call, include) in pattern_calls {
+                        let target_list = if include {
+                            &mut patterns
+                        } else {
+                            &mut excluded
+                        };
+                        if let Some(call_args) = call.child_by_field_name("arguments") {
+                            for arg in named_children(call_args) {
+                                if let Some(pattern) = string_content(arg, source) {
+                                    target_list.push(pattern);
+                                }
+                            }
+                        }
+                    }
+
+                    interceptors.push(InterceptorConfig {
+                        middleware,
+                        router: router.clone(),
+                        patterns,
+                        excluded,
+                        span: SourceSpan::from_node(
+                            rel.clone(),
+                            registration,
+                            "spring_add_interceptor",
+                        ),
+                    });
+                }
+            }
+        }
+    }
+    interceptors
+}
+
+/// Follows a method-invocation receiver chain looking for the target
+/// registration, so chained `.order(1).addPathPatterns(...)` calls still
+/// attach to their `addInterceptor` origin.
+fn receiver_chain_contains(mut receiver: Option<Node<'_>>, target: Node<'_>) -> bool {
+    while let Some(node) = receiver {
+        if node.byte_range() == target.byte_range() {
+            return true;
+        }
+        receiver = node.child_by_field_name("object");
+    }
+    false
+}
+
+/// Interceptors applicable to a route path, in registration order. Pattern
+/// matching is exact literal equality only: wildcards such as `/admin/**`
+/// never expand and match nothing but a verbatim-equal path. An interceptor
+/// registered without any `addPathPatterns` applies to every route.
+fn matching_interceptors<'a>(
+    interceptors: &'a [InterceptorConfig],
+    path: &'a str,
+) -> impl Iterator<Item = &'a InterceptorConfig> + 'a {
+    interceptors.iter().filter(move |interceptor| {
+        (interceptor.patterns.is_empty() || interceptor.patterns.iter().any(|p| p == path))
+            && !interceptor.excluded.iter().any(|p| p == path)
+    })
+}
+
+// ---------------------------------------------------------------------------
 // Controller + route extraction
 // ---------------------------------------------------------------------------
 
@@ -950,6 +1273,13 @@ struct ControllerInfo<'a> {
     base_path: String,
     produces: Option<String>,
     consumes: Option<String>,
+    /// springdoc `@Tag`/`@Tags` names declared on the controller class,
+    /// applied to every route the controller exposes.
+    tags: Vec<(String, Node<'a>)>,
+    /// Spring security annotations (`@PreAuthorize`, `@Secured`,
+    /// `@RolesAllowed`) declared on the controller class; inherited by every
+    /// handler method.
+    security: Vec<SecurityHint<'a>>,
 }
 
 struct MethodMapping<'a> {
@@ -1073,6 +1403,8 @@ fn find_controllers<'a>(file: &'a ParsedFile) -> (Vec<ControllerInfo<'a>>, Vec<D
             base_path,
             produces,
             consumes,
+            tags: class_tags(&annotations, source),
+            security: security_hints(&annotations, source),
         });
     }
     (controllers, diagnostics)
@@ -1188,6 +1520,7 @@ fn join_paths(base: &str, path: &str) -> String {
 fn extract_file(
     file: &ParsedFile,
     dto_names: &BTreeSet<String>,
+    interceptors: &[InterceptorConfig],
     referenced: &mut BTreeSet<String>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
@@ -1235,6 +1568,7 @@ fn extract_file(
                 &annotations,
                 &mapping,
                 dto_names,
+                interceptors,
                 referenced,
                 doc.as_ref(),
                 allocator,
@@ -1262,6 +1596,7 @@ fn extract_method(
     annotations: &[AnnotationRef<'_>],
     mapping: &MethodMapping<'_>,
     dto_names: &BTreeSet<String>,
+    interceptors: &[InterceptorConfig],
     referenced: &mut BTreeSet<String>,
     doc: Option<&(Node<'_>, String)>,
     allocator: &mut FactIdAllocator,
@@ -1615,6 +1950,10 @@ fn extract_method(
         ));
     }
 
+    // Spring security annotations on the handler method; class-level hints
+    // arrive pre-collected in `controller.security`.
+    let method_security = security_hints(annotations, source);
+
     // Routes: one fact per (path variant, HTTP method) combination.
     let path_nodes = if mapping.path_nodes.is_empty() {
         vec![(String::new(), method)]
@@ -1630,8 +1969,8 @@ fn extract_method(
                 id: route_id.clone(),
                 adapter_id: ADAPTER_ID.to_string(),
                 method: http_method.to_ascii_lowercase(),
-                path,
                 handler: handler.clone(),
+                path: path.clone(),
                 confidence: Confidence::Exact,
                 source_span: SourceSpan::from_node(
                     rel.clone(),
@@ -1669,6 +2008,83 @@ fn extract_method(
                     description.route_id = route_id.clone();
                 }
                 facts.push(cloned);
+            }
+
+            // springdoc `@Tag` metadata from the controller class.
+            for (tag, tag_node) in &controller.tags {
+                facts.push(ExtractionFact::Tag(TagFact {
+                    schema_version: 1,
+                    id: allocator.next_id("tag"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: route_id.clone(),
+                    name: tag.clone(),
+                    confidence: Confidence::Exact,
+                    source_span: SourceSpan::from_node(rel.clone(), *tag_node, "springdoc_tag"),
+                    extraction_reason: "spring_tag".to_string(),
+                }));
+            }
+
+            // Security annotations always record an explicit route
+            // constraint; auth-ish expression content additionally promotes
+            // to a bearer SecurityFact via a documented name heuristic.
+            for hint in method_security.iter().chain(&controller.security) {
+                facts.push(ExtractionFact::RouteConstraint(RouteConstraintFact {
+                    schema_version: 1,
+                    id: allocator.next_id("route-constraint"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: route_id.clone(),
+                    constraint: RouteConstraintKind::CustomMatcher {
+                        name: format!("spring_auth:{}", hint.value),
+                    },
+                    confidence: Confidence::Exact,
+                    source_span: SourceSpan::from_node(
+                        rel.clone(),
+                        hint.node,
+                        "spring_security_annotation",
+                    ),
+                    extraction_reason: hint.reason.to_string(),
+                }));
+                if is_auth_hinted(&hint.value) {
+                    facts.push(ExtractionFact::Security(SecurityFact {
+                        schema_version: 1,
+                        id: allocator.next_id("security"),
+                        adapter_id: ADAPTER_ID.to_string(),
+                        route_id: route_id.clone(),
+                        scheme_name: "spring-security".to_string(),
+                        scheme: SecuritySchemeFact::Http {
+                            scheme: "bearer".to_string(),
+                            bearer_format: None,
+                        },
+                        metadata: None,
+                        confidence: Confidence::Inferred,
+                        source_span: SourceSpan::from_node(
+                            rel.clone(),
+                            hint.node,
+                            "spring_security_annotation",
+                        ),
+                        extraction_reason: format!(
+                            "{}; heuristic bearer promotion (auth-ish expression)",
+                            hint.reason
+                        ),
+                    }));
+                }
+            }
+
+            // WebMvcConfigurer interceptor registrations whose registered
+            // path pattern matches this route verbatim.
+            for (order, interceptor) in matching_interceptors(interceptors, &path).enumerate() {
+                facts.push(ExtractionFact::Middleware(MiddlewareFact {
+                    schema_version: 1,
+                    id: allocator.next_id("middleware"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: route_id.clone(),
+                    router: interceptor.router.clone(),
+                    middleware: interceptor.middleware.clone(),
+                    order,
+                    confidence: Confidence::Inferred,
+                    source_span: interceptor.span.clone(),
+                    extraction_reason: "spring_add_interceptor".to_string(),
+                }));
             }
         }
     }

@@ -111,6 +111,16 @@
           }
         ]
       }
+    },
+    "securitySchemes": {
+      "jaxrs-filter": {
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "jaxrs-roles": {
+        "scheme": "bearer",
+        "type": "http"
+      }
     }
   },
   "info": {
@@ -119,6 +129,472 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/admin/cache": {
+      "delete": {
+        "description": "Purges the admin cache; inherits the class-level roles.",
+        "operationId": "purgeCache",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "jaxrs-filter": []
+          },
+          {
+            "jaxrs-roles": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminResource.purgeCache",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 754,
+            "byte_start": 667,
+            "end_column": 6,
+            "end_line": 25,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 21
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "jaxrs_roles:ADMIN,SUPPORT"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 565,
+                "byte_start": 530,
+                "end_column": 36,
+                "end_line": 17,
+                "extraction_reason": "jaxrs_roles_allowed",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "annotation",
+                "start_column": 1,
+                "start_line": 17
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/dynamic": {
+      "get": {
+        "operationId": "dynamicTag",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "jaxrs-filter": []
+          },
+          {
+            "jaxrs-roles": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminResource.dynamicTag",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1474,
+            "byte_start": 1359,
+            "end_column": 6,
+            "end_line": 59,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 54
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "jaxrs_roles:ADMIN,SUPPORT"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 565,
+                "byte_start": 530,
+                "end_column": 36,
+                "end_line": 17,
+                "extraction_reason": "jaxrs_roles_allowed",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "annotation",
+                "start_column": 1,
+                "start_line": 17
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/ping": {
+      "get": {
+        "operationId": "ping",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminResource.ping",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1041,
+            "byte_start": 947,
+            "end_column": 6,
+            "end_line": 40,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 35
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "jaxrs_permit_all"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 985,
+                "byte_start": 975,
+                "end_column": 15,
+                "end_line": 37,
+                "extraction_reason": "jaxrs_roles_allowed",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "marker_annotation",
+                "start_column": 5,
+                "start_line": 37
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/users/{id}": {
+      "get": {
+        "operationId": "userSnapshot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 941,
+                "byte_start": 760,
+                "end_column": 6,
+                "end_line": 33,
+                "extraction_reason": "path_template_parameter:route-0010:AdminResource.userSnapshot",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "method_declaration",
+                "start_column": 5,
+                "start_line": 27
+              },
+              {
+                "byte_end": 913,
+                "byte_start": 887,
+                "end_column": 58,
+                "end_line": 31,
+                "extraction_reason": "jaxrs_path_param",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "formal_parameter",
+                "start_column": 32,
+                "start_line": 31
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "jaxrs-filter": []
+          },
+          {
+            "jaxrs-roles": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "directory",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminResource.userSnapshot",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 941,
+            "byte_start": 760,
+            "end_column": 6,
+            "end_line": 33,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 27
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "jaxrs_roles:ADMIN,USER"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 855,
+                "byte_start": 823,
+                "end_column": 37,
+                "end_line": 30,
+                "extraction_reason": "jaxrs_roles_allowed",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "annotation",
+                "start_column": 5,
+                "start_line": 30
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/admin/vault": {
+      "get": {
+        "operationId": "vault",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
+        "tags": [
+          "admin",
+          "ops"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "AdminResource.vault",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 1139,
+            "byte_start": 1047,
+            "end_column": 6,
+            "end_line": 47,
+            "extraction_reason": "jaxrs_resource_method",
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "node_kind": "method_declaration",
+            "start_column": 5,
+            "start_line": 42
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "jaxrs_deny_all"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1084,
+                "byte_start": 1076,
+                "end_column": 13,
+                "end_line": 44,
+                "extraction_reason": "jaxrs_roles_allowed",
+                "file": "src/main/java/com/example/api/AdminResource.java",
+                "node_kind": "marker_annotation",
+                "start_column": 5,
+                "start_line": 44
+              }
+            ]
+          }
+        ]
+      }
+    },
     "/users": {
       "get": {
         "description": "Lists users matching the search criteria. The caller's trace identifier is echoed back as a response header.",
@@ -269,8 +745,34 @@
             }
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.listUsers",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 1064,
@@ -367,8 +869,34 @@
             }
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.createUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 1401,
@@ -402,8 +930,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.archivedUsers",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 3210,
@@ -437,8 +991,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.exportUsers",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2711,
@@ -493,8 +1073,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.legacyUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 3509,
@@ -528,8 +1134,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.pagedUsers",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2983,
@@ -610,8 +1242,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.searchUsers",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 2463,
@@ -645,7 +1303,7 @@
                 "byte_start": 1826,
                 "end_column": 6,
                 "end_line": 63,
-                "extraction_reason": "path_template_parameter:route-0021:UserResource.deleteUser",
+                "extraction_reason": "path_template_parameter:route-0070:UserResource.deleteUser",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "method_declaration",
                 "start_column": 5,
@@ -670,8 +1328,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.deleteUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 1964,
@@ -704,7 +1388,7 @@
                 "byte_start": 1455,
                 "end_column": 6,
                 "end_line": 50,
-                "extraction_reason": "path_template_parameter:route-0013:UserResource.getUser",
+                "extraction_reason": "path_template_parameter:route-0058:UserResource.getUser",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "method_declaration",
                 "start_column": 5,
@@ -736,8 +1420,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.getUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 1580,
@@ -769,7 +1479,7 @@
                 "byte_start": 1586,
                 "end_column": 6,
                 "end_line": 57,
-                "extraction_reason": "path_template_parameter:route-0017:UserResource.updateUser",
+                "extraction_reason": "path_template_parameter:route-0064:UserResource.updateUser",
                 "file": "src/main/java/com/example/api/UserResource.java",
                 "node_kind": "method_declaration",
                 "start_column": 5,
@@ -846,8 +1556,34 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "jaxrs-filter": []
+          }
+        ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UserResource.updateUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "TokenAuthFilter",
+            "order": 0,
+            "router": "application",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 919,
+                "byte_start": 458,
+                "end_column": 2,
+                "end_line": 22,
+                "extraction_reason": "jaxrs_provider_filter",
+                "file": "src/main/java/com/example/api/TokenAuthFilter.java",
+                "node_kind": "class_declaration",
+                "start_column": 1,
+                "start_line": 12
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
             "byte_end": 1820,
@@ -864,7 +1600,37 @@
       }
     }
   },
+  "tags": [
+    {
+      "name": "admin"
+    },
+    {
+      "name": "directory"
+    },
+    {
+      "name": "ops"
+    }
+  ],
   "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "java/jaxrs",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_JAXRS_TAG_NAME_MISSING",
+      "message": "MicroProfile @Tag has no literal `name`; the tag was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 1414,
+        "byte_start": 1390,
+        "end_column": 29,
+        "end_line": 56,
+        "extraction_reason": "jaxrs_mp_tag",
+        "file": "src/main/java/com/example/api/AdminResource.java",
+        "node_kind": "annotation",
+        "start_column": 5,
+        "start_line": 56
+      }
+    },
     {
       "adapter_id": "java/jaxrs",
       "affects_output_validity": false,

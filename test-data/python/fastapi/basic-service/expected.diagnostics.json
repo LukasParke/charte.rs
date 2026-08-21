@@ -7,11 +7,11 @@
     "adapter_id": "python/fastapi",
     "source_span": {
       "file": "app/main.py",
-      "byte_start": 1941,
-      "byte_end": 1957,
-      "start_line": 70,
+      "byte_start": 2712,
+      "byte_end": 2728,
+      "start_line": 103,
       "start_column": 10,
-      "end_line": 70,
+      "end_line": 103,
       "end_column": 26,
       "node_kind": "string",
       "extraction_reason": "fastapi_dynamic_route"

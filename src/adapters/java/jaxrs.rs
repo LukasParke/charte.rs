@@ -6,9 +6,10 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteConstraintFact,
+        RouteConstraintKind, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
+        SchemaRefFact, SecurityFact, SecuritySchemeFact, SourceSpan, TagFact, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -185,6 +186,7 @@ impl FrameworkAdapter for JaxrsAdapter {
         });
 
         let types = build_type_index(&java_files);
+        let filters = collect_provider_filters(&java_files);
         let mut allocator = FactIdAllocator::new(facts.len());
         let mut referenced: BTreeSet<String> = BTreeSet::new();
 
@@ -195,6 +197,7 @@ impl FrameworkAdapter for JaxrsAdapter {
             extract_file(
                 file,
                 &types,
+                &filters,
                 &mut allocator,
                 facts,
                 diagnostics,
@@ -391,6 +394,177 @@ fn join_paths(base: &str, path: Option<&str>) -> String {
         return path;
     }
     format!("{}{}", base.trim_end_matches('/'), path)
+}
+
+// ---------------------------------------------------------------------------
+// MicroProfile OpenAPI tags, JSR-250 security annotations, @Provider filters
+// ---------------------------------------------------------------------------
+
+/// Collects `name` values from every `@Tag` annotation on a declaration.
+/// Accepts `@Tag(name = "x")` and the positional shorthand; non-literal
+/// arguments are reported by the caller via `CHARTE_RS_JAXRS_TAG_NAME_MISSING`.
+fn mp_tag_annotations<'a>(
+    modifiers: Option<Node<'a>>,
+    source: &'a str,
+) -> Vec<(Option<String>, Node<'a>)> {
+    let Some(modifiers) = modifiers else {
+        return Vec::new();
+    };
+    named_children(modifiers)
+        .into_iter()
+        .filter(|annotation| {
+            matches!(annotation.kind(), "annotation" | "marker_annotation")
+                && annotation_name(*annotation, source) == "Tag"
+        })
+        .map(|annotation| (tag_name_argument(annotation, source), annotation))
+        .collect()
+}
+
+fn tag_name_argument(annotation: Node<'_>, source: &str) -> Option<String> {
+    let arguments = named_children(annotation)
+        .into_iter()
+        .find(|child| child.kind() == "annotation_argument_list")?;
+    for argument in named_children(arguments) {
+        match argument.kind() {
+            // Positional shorthand: the first literal is the tag name.
+            "string_literal" => return string_literal_text(argument, source),
+            "element_value_pair" => {
+                if let Some(key) = argument.child_by_field_name("key")
+                    && node_text(source, key) == "name"
+                {
+                    return argument
+                        .child_by_field_name("value")
+                        .and_then(|value| string_literal_text(value, source));
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+/// Security evidence from one declaration: role restrictions (`@RolesAllowed`)
+/// or an explicit open/closed marker. The node is the annotation itself, used
+/// for fact provenance spans.
+enum RolesEvidence<'a> {
+    Allowed(Vec<String>, Node<'a>),
+    PermitAll(Node<'a>),
+    DenyAll(Node<'a>),
+}
+
+fn roles_annotation<'a>(modifiers: Option<Node<'a>>, source: &'a str) -> Option<RolesEvidence<'a>> {
+    let modifiers = modifiers?;
+    for annotation in named_children(modifiers) {
+        if !matches!(annotation.kind(), "annotation" | "marker_annotation") {
+            continue;
+        }
+        match annotation_name(annotation, source) {
+            "RolesAllowed" => {
+                let roles = annotation_string_values(annotation, source);
+                return Some(RolesEvidence::Allowed(roles, annotation));
+            }
+            "PermitAll" => return Some(RolesEvidence::PermitAll(annotation)),
+            "DenyAll" => return Some(RolesEvidence::DenyAll(annotation)),
+            _ => {}
+        }
+    }
+    None
+}
+
+/// Every string-literal element of an annotation value, flattening
+/// `{...}` array initializers: `{"ADMIN", "USER"}`, `"ADMIN"`.
+fn annotation_string_values(annotation: Node<'_>, source: &str) -> Vec<String> {
+    let Some(arguments) = named_children(annotation)
+        .into_iter()
+        .find(|child| child.kind() == "annotation_argument_list")
+    else {
+        return Vec::new();
+    };
+    let mut values = Vec::new();
+    for argument in named_children(arguments) {
+        match argument.kind() {
+            "string_literal" => {
+                if let Some(text) = string_literal_text(argument, source) {
+                    values.push(text);
+                }
+            }
+            "element_value_array_initializer" => {
+                for element in named_children(argument) {
+                    if let Some(text) = string_literal_text(element, source) {
+                        values.push(text);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    values.sort();
+    values.dedup();
+    values
+}
+
+/// True when a role name hints at an authenticated/administrative grant.
+/// This is a heuristic promotion and is documented as such in the README.
+fn role_has_security_hint(role: &str) -> bool {
+    let lower = role.to_ascii_lowercase();
+    lower.contains("admin") || lower.contains("auth") || lower.contains("user")
+}
+
+/// True when a class name hints at authentication handling. Call-site-free
+/// variant of the express middleware heuristic applied to filter class names.
+fn class_name_has_auth_hint(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    lower.contains("auth")
+        || lower.contains("bearer")
+        || lower.contains("apikey")
+        || lower.contains("api_key")
+        || lower.contains("api-key")
+        || lower.contains("token")
+        || lower.contains("passport")
+        || lower.contains("jwt")
+}
+
+/// A scanned `@Provider` class implementing `ContainerRequestFilter` whose
+/// name hints at authentication. JAX-RS wires filters through deployment,
+/// which cannot be recovered statically; the coarse application-wide scope is
+/// documented in the fixture README.
+struct FilterEvidence {
+    name: String,
+    span: SourceSpan,
+}
+
+/// Finds auth-hinted `@Provider ContainerRequestFilter` classes across every
+/// scanned file, ordered by class name so emitted facts stay deterministic.
+fn collect_provider_filters(files: &[&ParsedFile]) -> Vec<FilterEvidence> {
+    let mut found: BTreeMap<String, FilterEvidence> = BTreeMap::new();
+    for file in files {
+        let source = &file.source;
+        let rel = &file.source_file.relative_path;
+        for_each_node(file, |node| {
+            if node.kind() != "class_declaration" {
+                return;
+            }
+            let Some(name_node) = node.child_by_field_name("name") else {
+                return;
+            };
+            let class_name = node_text(source, name_node);
+            let has_provider = find_annotation(modifiers_of(node), "Provider", source).is_some();
+            let is_request_filter = node
+                .child_by_field_name("interfaces")
+                .map(|interfaces| node_text(source, interfaces).contains("ContainerRequestFilter"))
+                .unwrap_or(false);
+            if !has_provider || !is_request_filter || !class_name_has_auth_hint(class_name) {
+                return;
+            }
+            found
+                .entry(class_name.to_string())
+                .or_insert_with(|| FilterEvidence {
+                    name: class_name.to_string(),
+                    span: SourceSpan::from_node(rel.clone(), node, "jaxrs_provider_filter"),
+                });
+        });
+    }
+    found.into_values().collect()
 }
 
 // ---------------------------------------------------------------------------
@@ -744,6 +918,7 @@ fn named_reference(
 fn extract_file<'a>(
     file: &'a ParsedFile,
     types: &BTreeMap<String, TypeDecl<'a>>,
+    filters: &[FilterEvidence],
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
     diagnostics: &mut Vec<Diagnostic>,
@@ -801,6 +976,7 @@ fn extract_file<'a>(
                 class_name,
                 method,
                 &base_path,
+                filters,
                 types,
                 allocator,
                 facts,
@@ -818,6 +994,7 @@ fn extract_method<'a>(
     class_name: &str,
     method: Node<'a>,
     base_path: &str,
+    filters: &[FilterEvidence],
     types: &BTreeMap<String, TypeDecl<'a>>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
@@ -882,6 +1059,31 @@ fn extract_method<'a>(
     // Javadoc attached directly above the resource method lifts into the
     // operation description; plain `//` comments are internal notes.
     let javadoc = attached_javadoc(method, source);
+    // Class-level `@Tag`s apply to every route of the resource; method-level
+    // ones add on top. Non-literal names warn once per annotation.
+    let mut tags: Vec<(String, Node)> = Vec::new();
+    for (name, annotation) in mp_tag_annotations(class_modifiers, source)
+        .into_iter()
+        .chain(mp_tag_annotations(modifiers, source))
+    {
+        match name {
+            Some(name) => tags.push((name, annotation)),
+            None => diagnostics.push(Diagnostic::warning(
+                "CHARTE_RS_JAXRS_TAG_NAME_MISSING",
+                "MicroProfile @Tag has no literal `name`; the tag was skipped.",
+                Some(ADAPTER_ID.to_string()),
+                Some(SourceSpan::from_node(
+                    rel.clone(),
+                    annotation,
+                    "jaxrs_mp_tag",
+                )),
+            )),
+        }
+    }
+    // Method-level security annotations override class-level ones, matching
+    // JAX-RS inheritance semantics.
+    let roles =
+        roles_annotation(modifiers, source).or_else(|| roles_annotation(class_modifiers, source));
 
     for (verb, _annotation) in verbs {
         let id = allocator.next_id("route");
@@ -908,6 +1110,50 @@ fn extract_method<'a>(
                 extraction_reason: "jaxrs_doc_comment".to_string(),
             }));
         }
+        for (tag, tag_node) in &tags {
+            facts.push(ExtractionFact::Tag(TagFact {
+                schema_version: 1,
+                id: allocator.next_id("tag"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                name: tag.clone(),
+                confidence: Confidence::Exact,
+                source_span: SourceSpan::from_node(rel.clone(), *tag_node, "jaxrs_mp_tag"),
+                extraction_reason: "jaxrs_mp_tag".to_string(),
+            }));
+        }
+        // Auth-hinted @Provider ContainerRequestFilter classes are wired
+        // application-wide by deployment; that coarse scope is locked here.
+        for (order, filter) in filters.iter().enumerate() {
+            facts.push(ExtractionFact::Middleware(MiddlewareFact {
+                schema_version: 1,
+                id: allocator.next_id("middleware"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                router: "application".to_string(),
+                middleware: filter.name.clone(),
+                order,
+                confidence: Confidence::Inferred,
+                source_span: filter.span.clone(),
+                extraction_reason: "jaxrs_provider_filter".to_string(),
+            }));
+            facts.push(ExtractionFact::Security(SecurityFact {
+                schema_version: 1,
+                id: allocator.next_id("security"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: id.clone(),
+                scheme_name: "jaxrs-filter".to_string(),
+                scheme: SecuritySchemeFact::Http {
+                    scheme: "bearer".to_string(),
+                    bearer_format: None,
+                },
+                metadata: None,
+                confidence: Confidence::Partial,
+                source_span: filter.span.clone(),
+                extraction_reason: "jaxrs_filter_auth_hint".to_string(),
+            }));
+        }
+        emit_roles_facts(roles.as_ref(), &rel, &id, allocator, facts);
         emit_parameter_facts(
             file,
             class_modifiers,
@@ -932,6 +1178,62 @@ fn extract_method<'a>(
             referenced,
         );
     }
+}
+
+/// Emits the JSR-250 security evidence for a route. Every variant records a
+/// custom-matcher constraint; role names hinting at authentication
+/// (`admin`/`auth`/`user` substrings) additionally promote an HTTP bearer
+/// security requirement — a documented heuristic, not a declaration.
+fn emit_roles_facts(
+    roles: Option<&RolesEvidence>,
+    rel: &str,
+    route_id: &str,
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    let Some(roles) = roles else {
+        return;
+    };
+    let (matcher, span, hinted_roles): (String, &Node, &[String]) = match roles {
+        RolesEvidence::Allowed(names, node) => (
+            format!("jaxrs_roles:{}", names.join(",")),
+            node,
+            names.as_slice(),
+        ),
+        RolesEvidence::PermitAll(node) => ("jaxrs_permit_all".to_string(), node, &[] as &[String]),
+        RolesEvidence::DenyAll(node) => ("jaxrs_deny_all".to_string(), node, &[] as &[String]),
+    };
+    facts.push(ExtractionFact::RouteConstraint(RouteConstraintFact {
+        schema_version: 1,
+        id: allocator.next_id("route-constraint"),
+        adapter_id: ADAPTER_ID.to_string(),
+        route_id: route_id.to_string(),
+        constraint: RouteConstraintKind::CustomMatcher { name: matcher },
+        confidence: Confidence::Exact,
+        source_span: SourceSpan::from_node(rel.to_string(), *span, "jaxrs_roles_allowed"),
+        extraction_reason: "jaxrs_roles_allowed".to_string(),
+    }));
+    if hinted_roles.is_empty() {
+        return;
+    }
+    if !hinted_roles.iter().any(|role| role_has_security_hint(role)) {
+        return;
+    }
+    facts.push(ExtractionFact::Security(SecurityFact {
+        schema_version: 1,
+        id: allocator.next_id("security"),
+        adapter_id: ADAPTER_ID.to_string(),
+        route_id: route_id.to_string(),
+        scheme_name: "jaxrs-roles".to_string(),
+        scheme: SecuritySchemeFact::Http {
+            scheme: "bearer".to_string(),
+            bearer_format: None,
+        },
+        metadata: None,
+        confidence: Confidence::Partial,
+        source_span: SourceSpan::from_node(rel.to_string(), *span, "jaxrs_roles_security_hint"),
+        extraction_reason: "jaxrs_roles_security_hint".to_string(),
+    }));
 }
 
 /// Lifts the Javadoc (`/** ... */`) attached directly above a resource method

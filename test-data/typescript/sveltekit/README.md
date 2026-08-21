@@ -20,11 +20,26 @@ These fixtures define the current supported surface for the `typescript/svelteki
 - Payload type annotations naming a type that is not declared in the same module emit `CHARTE_RS_SVELTEKIT_UNKNOWN_TYPE_REF` and fall back to shape inference.
 - `event.locals.*` accesses are deliberately not modeled: no parameter, header, or schema is ever fabricated from them. They surface only through the handler-level `x-charte.rs-provenance` spans already attached to extracted facts.
 - Route groups `(group)` never appear in the URL path, at any nesting depth (locked by both `(dashboard)/settings` and the nested `(marketing)/blog/[slug]`).
+- `+page.server.ts` route modules exporting `actions` (arrow-function pairs, object methods, shorthand keys, optionally wrapped in `satisfies Actions` / `as Actions`) contribute a single `POST` operation at the page path — form actions post back to the same URL — with a description listing every declared action name in source order (`sveltekit_form_actions` facts). A doc comment directly above `export const actions` is prepended to that description.
+- `src/hooks.server.ts` is parsed by the workspace but lies outside `src/routes/`, so it never becomes an endpoint; the fixture locks that its auth-ish `handle()` export produces no facts.
+
+## Deliberately Out Of Scope
+
+SvelteKit has no idiomatic per-route middleware, security-annotation, or tag surface, so none is extracted:
+
+- **No middleware concept.** SvelteKit's only middleware-like construct is `hooks.server.ts`, whose exported `handle()` is runtime-global request plumbing chained across every route — it is not attached to any individual endpoint, so there is no honest per-route middleware fact to emit.
+- **No security annotations or guards.** SvelteKit declares no authorization metadata on route modules; guards live in shared code (`hooks.server.ts`, `locals`) invisible to the route file itself.
+- **No tag syntax.** There is no tag/annotation mechanism on SvelteKit routes to lift.
+
+Fabricating middleware, security, or tag facts from these signals would be unfaithful: the source does not declare them per-route, and heuristics would invent structure the framework does not have.
+
+**If `hooks.server.ts` exists in a scanned file and exports `handle()` with auth-ish content, emit NOTHING.** The fixture includes `basic-service/src/hooks.server.ts` whose `handle()` performs session/bearer checks precisely to lock in that no `SecurityFact`, `MiddlewareFact`, or route is derived from it.
 
 ## Known Unsupported Or Partial Cases
 
 - Rest segments `[...name]` are rendered as a single-segment `{name}` path parameter; wildcard depth semantics are not representable and emit `CHARTE_RS_SVELTEKIT_REST_SEGMENT`.
 - Response constructions whose status cannot be resolved to a numeric literal (variables, calls, expressions) or whose `new Response(...)` body is too dynamic (opaque identifiers/calls) emit `CHARTE_RS_SVELTEKIT_DYNAMIC_RESPONSE` and the affected response is skipped.
 - Optional segments `[[id]]` are emitted as not-required path parameter facts, but the shared IR re-derives path parameters from the `{id}` template and renders them as required in the final OpenAPI document.
+- The form-actions `POST` operation carries only its description and action-name list: per-action request bodies, per-action parameters, and `fail()`/return response shapes are not modeled.
 - Param matchers such as `[page=integer]` are stripped rather than modeled as validation constraints on the parameter schema.
 - Non-literal header values (e.g. `traceID ?? 'missing'`) are listed as headers without concrete values.

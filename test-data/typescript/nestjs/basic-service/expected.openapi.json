@@ -7,15 +7,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 285,
-                "byte_start": 272,
+                "byte_end": 298,
+                "byte_start": 285,
                 "end_column": 16,
-                "end_line": 26,
+                "end_line": 27,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 26
+                "start_line": 27
               }
             ]
           },
@@ -23,15 +23,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 268,
-                "byte_start": 253,
+                "byte_end": 281,
+                "byte_start": 266,
                 "end_column": 18,
-                "end_line": 25,
+                "end_line": 26,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 25
+                "start_line": 26
               }
             ]
           }
@@ -44,15 +44,15 @@
         "x-charte.rs-confidence": "inferred",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 288,
-            "byte_start": 232,
+            "byte_end": 301,
+            "byte_start": 245,
             "end_column": 2,
-            "end_line": 27,
+            "end_line": 28,
             "extraction_reason": "nestjs_dto_class",
             "file": "src/users.controller.ts",
             "node_kind": "class_declaration",
             "start_column": 1,
-            "start_line": 24
+            "start_line": 25
           }
         ]
       },
@@ -62,15 +62,15 @@
             "$ref": "#/components/schemas/AddressDto",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 404,
-                "byte_start": 384,
+                "byte_end": 417,
+                "byte_start": 397,
                 "end_column": 23,
-                "end_line": 34,
+                "end_line": 35,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 34
+                "start_line": 35
               }
             ]
           },
@@ -78,9 +78,25 @@
             "type": "number",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 361,
-                "byte_start": 349,
+                "byte_end": 374,
+                "byte_start": 362,
                 "end_column": 15,
+                "end_line": 33,
+                "extraction_reason": "nestjs_dto_property",
+                "file": "src/users.controller.ts",
+                "node_kind": "public_field_definition",
+                "start_column": 3,
+                "start_line": 33
+              }
+            ]
+          },
+          "email": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 358,
+                "byte_start": 344,
+                "end_column": 17,
                 "end_line": 32,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
@@ -90,35 +106,19 @@
               }
             ]
           },
-          "email": {
+          "name": {
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 345,
-                "byte_start": 331,
-                "end_column": 17,
+                "byte_end": 340,
+                "byte_start": 327,
+                "end_column": 16,
                 "end_line": 31,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
                 "start_line": 31
-              }
-            ]
-          },
-          "name": {
-            "type": "string",
-            "x-charte.rs-provenance": [
-              {
-                "byte_end": 327,
-                "byte_start": 314,
-                "end_column": 16,
-                "end_line": 30,
-                "extraction_reason": "nestjs_dto_property",
-                "file": "src/users.controller.ts",
-                "node_kind": "public_field_definition",
-                "start_column": 3,
-                "start_line": 30
               }
             ]
           },
@@ -129,15 +129,15 @@
             "type": "array",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 380,
-                "byte_start": 365,
+                "byte_end": 393,
+                "byte_start": 378,
                 "end_column": 18,
-                "end_line": 33,
+                "end_line": 34,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 33
+                "start_line": 34
               }
             ]
           }
@@ -152,15 +152,15 @@
         "x-charte.rs-confidence": "inferred",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 407,
-            "byte_start": 290,
+            "byte_end": 420,
+            "byte_start": 303,
             "end_column": 2,
-            "end_line": 35,
+            "end_line": 36,
             "extraction_reason": "nestjs_dto_class",
             "file": "src/users.controller.ts",
             "node_kind": "class_declaration",
             "start_column": 1,
-            "start_line": 29
+            "start_line": 30
           }
         ]
       },
@@ -225,15 +225,15 @@
             "$ref": "#/components/schemas/AddressDto",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 479,
-                "byte_start": 459,
+                "byte_end": 492,
+                "byte_start": 472,
                 "end_column": 23,
-                "end_line": 40,
+                "end_line": 41,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 40
+                "start_line": 41
               }
             ]
           },
@@ -241,15 +241,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 438,
-                "byte_start": 427,
+                "byte_end": 451,
+                "byte_start": 440,
                 "end_column": 14,
-                "end_line": 38,
+                "end_line": 39,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 38
+                "start_line": 39
               }
             ]
           },
@@ -257,15 +257,15 @@
             "type": "string",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 455,
-                "byte_start": 442,
+                "byte_end": 468,
+                "byte_start": 455,
                 "end_column": 16,
-                "end_line": 39,
+                "end_line": 40,
                 "extraction_reason": "nestjs_dto_property",
                 "file": "src/users.controller.ts",
                 "node_kind": "public_field_definition",
                 "start_column": 3,
-                "start_line": 39
+                "start_line": 40
               }
             ]
           }
@@ -278,17 +278,24 @@
         "x-charte.rs-confidence": "inferred",
         "x-charte.rs-provenance": [
           {
-            "byte_end": 482,
-            "byte_start": 409,
+            "byte_end": 495,
+            "byte_start": 422,
             "end_column": 2,
-            "end_line": 41,
+            "end_line": 42,
             "extraction_reason": "nestjs_dto_class",
             "file": "src/users.controller.ts",
             "node_kind": "class_declaration",
             "start_column": 1,
-            "start_line": 37
+            "start_line": 38
           }
         ]
+      }
+    },
+    "securitySchemes": {
+      "AuthGuard": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -349,15 +356,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 762,
-                "byte_start": 748,
+                "byte_end": 800,
+                "byte_start": 786,
                 "end_column": 20,
-                "end_line": 54,
+                "end_line": 56,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 6,
-                "start_line": 54
+                "start_line": 56
               }
             ]
           },
@@ -371,15 +378,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 804,
-                "byte_start": 783,
+                "byte_end": 842,
+                "byte_start": 821,
                 "end_column": 27,
-                "end_line": 55,
+                "end_line": 57,
                 "extraction_reason": "nestjs_header_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 6,
-                "start_line": 55
+                "start_line": 57
               }
             ]
           }
@@ -405,15 +412,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 729,
-                    "byte_start": 700,
+                    "byte_end": 767,
+                    "byte_start": 738,
                     "end_column": 33,
-                    "end_line": 52,
+                    "end_line": 54,
                     "extraction_reason": "nestjs_response_header",
                     "file": "src/users.controller.ts",
                     "node_kind": "call_expression",
                     "start_column": 4,
-                    "start_line": 52
+                    "start_line": 54
                   }
                 ]
               }
@@ -426,17 +433,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.listUsers",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 696,
-            "byte_start": 691,
+            "byte_end": 734,
+            "byte_start": 729,
             "end_column": 9,
-            "end_line": 51,
+            "end_line": 53,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 51
+            "start_line": 53
           }
         ]
       },
@@ -454,15 +482,15 @@
           "x-charte.rs-confidence": "exact",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 965,
-              "byte_start": 959,
+              "byte_end": 1003,
+              "byte_start": 997,
               "end_column": 21,
-              "end_line": 63,
+              "end_line": 65,
               "extraction_reason": "nestjs_request_body",
               "file": "src/users.controller.ts",
               "node_kind": "call_expression",
               "start_column": 15,
-              "start_line": 63
+              "start_line": 65
             }
           ]
         },
@@ -485,17 +513,88 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.createUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 927,
-            "byte_start": 921,
+            "byte_end": 965,
+            "byte_start": 959,
             "end_column": 10,
-            "end_line": 61,
+            "end_line": 63,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 61
+            "start_line": 63
+          }
+        ]
+      }
+    },
+    "/v1/users/guarded-dynamic": {
+      "get": {
+        "operationId": "dynamicGuard",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "portal",
+          "users"
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "UsersController.dynamicGuard",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 2159,
+            "byte_start": 2137,
+            "end_column": 26,
+            "end_line": 125,
+            "extraction_reason": "nestjs_route",
+            "file": "src/users.controller.ts",
+            "node_kind": "call_expression",
+            "start_column": 4,
+            "start_line": 125
           }
         ]
       }
@@ -514,26 +613,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1613,
-                "byte_start": 1597,
+                "byte_end": 1687,
+                "byte_start": 1671,
                 "end_column": 20,
-                "end_line": 95,
-                "extraction_reason": "path_template_parameter:route-0048:UsersController.headUser",
+                "end_line": 98,
+                "extraction_reason": "path_template_parameter:route-0058:UsersController.headUser",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 4,
-                "start_line": 95
+                "start_line": 98
               },
               {
-                "byte_end": 1637,
-                "byte_start": 1626,
+                "byte_end": 1711,
+                "byte_start": 1700,
                 "end_column": 24,
-                "end_line": 96,
+                "end_line": 99,
                 "extraction_reason": "nestjs_path_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 13,
-                "start_line": 96
+                "start_line": 99
               }
             ]
           }
@@ -549,17 +648,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.headUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1613,
-            "byte_start": 1597,
+            "byte_end": 1687,
+            "byte_start": 1671,
             "end_column": 20,
-            "end_line": 95,
+            "end_line": 98,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 95
+            "start_line": 98
           }
         ]
       }
@@ -578,17 +698,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.probeOptions",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1566,
-            "byte_start": 1550,
+            "byte_end": 1640,
+            "byte_start": 1624,
             "end_column": 20,
-            "end_line": 92,
+            "end_line": 95,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 92
+            "start_line": 95
           }
         ]
       }
@@ -607,17 +748,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.rawResponse",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1893,
-            "byte_start": 1883,
+            "byte_end": 1967,
+            "byte_start": 1957,
             "end_column": 14,
-            "end_line": 111,
+            "end_line": 114,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 111
+            "start_line": 114
           }
         ]
       }
@@ -636,15 +798,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -670,17 +832,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       },
@@ -697,15 +880,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -731,17 +914,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       },
@@ -758,15 +962,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -792,17 +996,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       },
@@ -819,15 +1044,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -853,17 +1078,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       },
@@ -880,15 +1126,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -914,17 +1160,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       },
@@ -941,15 +1208,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -975,17 +1242,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       },
@@ -1002,15 +1290,15 @@
             "x-charte.rs-confidence": "inferred",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1723,
-                "byte_start": 1713,
+                "byte_end": 1797,
+                "byte_start": 1787,
                 "end_column": 31,
-                "end_line": 101,
+                "end_line": 104,
                 "extraction_reason": "nestjs_query_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 21,
-                "start_line": 101
+                "start_line": 104
               }
             ]
           }
@@ -1036,17 +1324,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.searchEverywhere",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1692,
-            "byte_start": 1679,
+            "byte_end": 1766,
+            "byte_start": 1753,
             "end_column": 17,
-            "end_line": 100,
+            "end_line": 103,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 100
+            "start_line": 103
           }
         ]
       }
@@ -1065,26 +1374,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1465,
-                "byte_start": 1452,
+                "byte_end": 1539,
+                "byte_start": 1526,
                 "end_column": 17,
-                "end_line": 86,
-                "extraction_reason": "path_template_parameter:route-0039:UsersController.deleteUser",
+                "end_line": 89,
+                "extraction_reason": "path_template_parameter:route-0047:UsersController.deleteUser",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 4,
-                "start_line": 86
+                "start_line": 89
               },
               {
-                "byte_end": 1508,
-                "byte_start": 1497,
+                "byte_end": 1582,
+                "byte_start": 1571,
                 "end_column": 26,
-                "end_line": 88,
+                "end_line": 91,
                 "extraction_reason": "nestjs_path_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 15,
-                "start_line": 88
+                "start_line": 91
               }
             ]
           }
@@ -1100,17 +1409,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.deleteUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1465,
-            "byte_start": 1452,
+            "byte_end": 1539,
+            "byte_start": 1526,
             "end_column": 17,
-            "end_line": 86,
+            "end_line": 89,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 86
+            "start_line": 89
           }
         ]
       },
@@ -1127,26 +1457,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1063,
-                "byte_start": 1051,
+                "byte_end": 1137,
+                "byte_start": 1125,
                 "end_column": 16,
-                "end_line": 67,
-                "extraction_reason": "path_template_parameter:route-0022:UsersController.renameUser",
+                "end_line": 70,
+                "extraction_reason": "path_template_parameter:route-0024:UsersController.renameUser",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 4,
-                "start_line": 67
+                "start_line": 70
               },
               {
-                "byte_end": 1089,
-                "byte_start": 1078,
+                "byte_end": 1163,
+                "byte_start": 1152,
                 "end_column": 26,
-                "end_line": 68,
+                "end_line": 71,
                 "extraction_reason": "nestjs_path_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 15,
-                "start_line": 68
+                "start_line": 71
               }
             ]
           }
@@ -1160,15 +1490,15 @@
                     "type": "string",
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 1115,
-                        "byte_start": 1103,
+                        "byte_end": 1189,
+                        "byte_start": 1177,
                         "end_column": 52,
-                        "end_line": 68,
+                        "end_line": 71,
                         "extraction_reason": "nestjs_inline_body_field",
                         "file": "src/users.controller.ts",
                         "node_kind": "call_expression",
                         "start_column": 40,
-                        "start_line": 68
+                        "start_line": 71
                       }
                     ]
                   }
@@ -1184,15 +1514,15 @@
           "x-charte.rs-confidence": "partial",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1115,
-              "byte_start": 1103,
+              "byte_end": 1189,
+              "byte_start": 1177,
               "end_column": 52,
-              "end_line": 68,
+              "end_line": 71,
               "extraction_reason": "nestjs_body_field",
               "file": "src/users.controller.ts",
               "node_kind": "call_expression",
               "start_column": 40,
-              "start_line": 68
+              "start_line": 71
             }
           ]
         },
@@ -1208,23 +1538,87 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "AuthGuard": []
+          }
+        ],
         "tags": [
           "portal",
           "users"
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.renameUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "AuditGuard",
+            "order": 2,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1121,
+                "byte_start": 1089,
+                "end_column": 36,
+                "end_line": 69,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 69
+              }
+            ]
+          },
+          {
+            "name": "AuthGuard",
+            "order": 1,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1121,
+                "byte_start": 1089,
+                "end_column": 36,
+                "end_line": 69,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 4,
+                "start_line": 69
+              }
+            ]
+          },
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1063,
-            "byte_start": 1051,
+            "byte_end": 1137,
+            "byte_start": 1125,
             "end_column": 16,
-            "end_line": 67,
+            "end_line": 70,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 67
+            "start_line": 70
           }
         ]
       }
@@ -1243,26 +1637,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1305,
-                "byte_start": 1288,
+                "byte_end": 1379,
+                "byte_start": 1362,
                 "end_column": 21,
-                "end_line": 78,
-                "extraction_reason": "path_template_parameter:route-0033:UsersController.uploadAvatar",
+                "end_line": 81,
+                "extraction_reason": "path_template_parameter:route-0040:UsersController.uploadAvatar",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 4,
-                "start_line": 78
+                "start_line": 81
               },
               {
-                "byte_end": 1338,
-                "byte_start": 1327,
+                "byte_end": 1412,
+                "byte_start": 1401,
                 "end_column": 17,
-                "end_line": 80,
+                "end_line": 83,
                 "extraction_reason": "nestjs_path_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 6,
-                "start_line": 80
+                "start_line": 83
               }
             ]
           }
@@ -1277,15 +1671,15 @@
                     "type": "string",
                     "x-charte.rs-provenance": [
                       {
-                        "byte_end": 1370,
-                        "byte_start": 1356,
+                        "byte_end": 1444,
+                        "byte_start": 1430,
                         "end_column": 20,
-                        "end_line": 81,
+                        "end_line": 84,
                         "extraction_reason": "nestjs_inline_body_field",
                         "file": "src/users.controller.ts",
                         "node_kind": "call_expression",
                         "start_column": 6,
-                        "start_line": 81
+                        "start_line": 84
                       }
                     ]
                   }
@@ -1301,15 +1695,15 @@
           "x-charte.rs-confidence": "partial",
           "x-charte.rs-provenance": [
             {
-              "byte_end": 1370,
-              "byte_start": 1356,
+              "byte_end": 1444,
+              "byte_start": 1430,
               "end_column": 20,
-              "end_line": 81,
+              "end_line": 84,
               "extraction_reason": "nestjs_uploaded_file_body",
               "file": "src/users.controller.ts",
               "node_kind": "call_expression",
               "start_column": 6,
-              "start_line": 81
+              "start_line": 84
             }
           ]
         },
@@ -1331,17 +1725,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.uploadAvatar",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1305,
-            "byte_start": 1288,
+            "byte_end": 1379,
+            "byte_start": 1362,
             "end_column": 21,
-            "end_line": 78,
+            "end_line": 81,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 78
+            "start_line": 81
           }
         ]
       }
@@ -1360,26 +1775,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1788,
-                "byte_start": 1771,
+                "byte_end": 1862,
+                "byte_start": 1845,
                 "end_column": 21,
-                "end_line": 105,
-                "extraction_reason": "path_template_parameter:route-0088:UsersController.legacyUser",
+                "end_line": 108,
+                "extraction_reason": "path_template_parameter:route-0106:UsersController.legacyUser",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 4,
-                "start_line": 105
+                "start_line": 108
               },
               {
-                "byte_end": 1841,
-                "byte_start": 1830,
+                "byte_end": 1915,
+                "byte_start": 1904,
                 "end_column": 26,
-                "end_line": 107,
+                "end_line": 110,
                 "extraction_reason": "nestjs_path_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 15,
-                "start_line": 107
+                "start_line": 110
               }
             ]
           }
@@ -1395,15 +1810,15 @@
                 },
                 "x-charte.rs-provenance": [
                   {
-                    "byte_end": 1815,
-                    "byte_start": 1792,
+                    "byte_end": 1889,
+                    "byte_start": 1866,
                     "end_column": 27,
-                    "end_line": 106,
+                    "end_line": 109,
                     "extraction_reason": "nestjs_redirect",
                     "file": "src/users.controller.ts",
                     "node_kind": "call_expression",
                     "start_column": 4,
-                    "start_line": 106
+                    "start_line": 109
                   }
                 ]
               }
@@ -1416,17 +1831,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.legacyUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1788,
-            "byte_start": 1771,
+            "byte_end": 1862,
+            "byte_start": 1845,
             "end_column": 21,
-            "end_line": 105,
+            "end_line": 108,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 105
+            "start_line": 108
           }
         ]
       }
@@ -1445,26 +1881,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 1201,
-                "byte_start": 1191,
+                "byte_end": 1275,
+                "byte_start": 1265,
                 "end_column": 14,
-                "end_line": 73,
-                "extraction_reason": "path_template_parameter:route-0028:UsersController.getUser",
+                "end_line": 76,
+                "extraction_reason": "path_template_parameter:route-0034:UsersController.getUser",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 4,
-                "start_line": 73
+                "start_line": 76
               },
               {
-                "byte_end": 1224,
-                "byte_start": 1213,
+                "byte_end": 1298,
+                "byte_start": 1287,
                 "end_column": 23,
-                "end_line": 74,
+                "end_line": 77,
                 "extraction_reason": "nestjs_path_param",
                 "file": "src/users.controller.ts",
                 "node_kind": "call_expression",
                 "start_column": 12,
-                "start_line": 74
+                "start_line": 77
               }
             ]
           }
@@ -1487,17 +1923,38 @@
         ],
         "x-charte.rs-confidence": "exact",
         "x-charte.rs-handler": "UsersController.getUser",
+        "x-charte.rs-middleware": [
+          {
+            "name": "LoggingGuard",
+            "order": 0,
+            "router": "UsersController",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 584,
+                "byte_start": 561,
+                "end_column": 25,
+                "end_line": 47,
+                "extraction_reason": "nestjs_use_guards",
+                "file": "src/users.controller.ts",
+                "node_kind": "call_expression",
+                "start_column": 2,
+                "start_line": 47
+              }
+            ]
+          }
+        ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 1201,
-            "byte_start": 1191,
+            "byte_end": 1275,
+            "byte_start": 1265,
             "end_column": 14,
-            "end_line": 73,
+            "end_line": 76,
             "extraction_reason": "nestjs_route",
             "file": "src/users.controller.ts",
             "node_kind": "call_expression",
             "start_column": 4,
-            "start_line": 73
+            "start_line": 76
           }
         ]
       }
@@ -1545,15 +2002,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 1984,
-        "byte_start": 1973,
+        "byte_end": 2058,
+        "byte_start": 2047,
         "end_column": 19,
-        "end_line": 116,
+        "end_line": 119,
         "extraction_reason": "nestjs_dynamic_path",
         "file": "src/users.controller.ts",
         "node_kind": "template_string",
         "start_column": 8,
-        "start_line": 116
+        "start_line": 119
       }
     },
     {
@@ -1564,15 +2021,34 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 2031,
-        "byte_start": 2018,
+        "byte_end": 2105,
+        "byte_start": 2092,
         "end_column": 17,
-        "end_line": 119,
+        "end_line": 122,
         "extraction_reason": "nestjs_wildcard_route",
         "file": "src/users.controller.ts",
         "node_kind": "call_expression",
         "start_column": 4,
-        "start_line": 119
+        "start_line": 122
+      }
+    },
+    {
+      "adapter_id": "typescript/nestjs",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_NESTJS_UNRESOLVED_GUARD",
+      "message": "NestJS @UseGuards argument 'makeGuard()' is not a plain guard identifier; the guard was skipped.",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 2184,
+        "byte_start": 2173,
+        "end_column": 25,
+        "end_line": 126,
+        "extraction_reason": "nestjs_unresolved_guard",
+        "file": "src/users.controller.ts",
+        "node_kind": "call_expression",
+        "start_column": 14,
+        "start_line": 126
       }
     }
   ]

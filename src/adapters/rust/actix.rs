@@ -7,8 +7,9 @@ use crate::{
     diagnostics::Diagnostic,
     facts::{
         Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
-        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact,
-        SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SourceSpan, node_text,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteConstraintFact,
+        RouteConstraintKind, RouteFact, SchemaFact, SchemaFactShape, SchemaPropertyFact,
+        SchemaRefFact, SecurityFact, SecuritySchemeFact, SourceSpan, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -1222,7 +1223,6 @@ fn emit_route(
         }
         .to_string(),
     }));
-
     // `.wrap(...)` evidence from the route's root chain, outermost first.
     if let Some(root_key) = candidate.root_key {
         for (order, entry) in extractor.wrap_entries(root_key).into_iter().enumerate() {
@@ -1238,6 +1238,28 @@ fn emit_route(
                 source_span: entry.span.clone(),
                 extraction_reason: "actix_wrap".to_string(),
             }));
+            // Name heuristic: a wrap whose name hints at authentication or
+            // authorization (`Auth`, `JwtAuth`, `RequireAdmin`, ...) promotes
+            // the route to a bearer security requirement named after the
+            // middleware. Non-auth wraps stay middleware-only; see the
+            // fixture README for the limits of this heuristic.
+            if wrap_name_has_auth_hint(&entry.name) {
+                facts.push(ExtractionFact::Security(SecurityFact {
+                    schema_version: 1,
+                    id: allocator.next_id("security"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    route_id: route_id.clone(),
+                    scheme_name: entry.name.clone(),
+                    scheme: SecuritySchemeFact::Http {
+                        scheme: "bearer".to_string(),
+                        bearer_format: None,
+                    },
+                    metadata: None,
+                    confidence: Confidence::Inferred,
+                    source_span: entry.span.clone(),
+                    extraction_reason: "actix_wrap_auth_hint".to_string(),
+                }));
+            }
         }
     }
 
@@ -1364,7 +1386,26 @@ fn extract_sub_facts(
                     facts,
                 );
             }
-            ExtractorKind::HttpRequest | ExtractorKind::Other => {}
+            ExtractorKind::HttpRequest | ExtractorKind::Other => {
+                if let Some(type_name) = guard_extractor_name(param.type_node, source) {
+                    facts.push(ExtractionFact::RouteConstraint(RouteConstraintFact {
+                        schema_version: 1,
+                        id: allocator.next_id("route-constraint"),
+                        adapter_id: ADAPTER_ID.to_string(),
+                        route_id: route_id.to_string(),
+                        constraint: RouteConstraintKind::CustomMatcher {
+                            name: format!("actix_guard:{type_name}"),
+                        },
+                        confidence: Confidence::Partial,
+                        source_span: SourceSpan::from_node(
+                            rel.clone(),
+                            param.node,
+                            "actix_guard_extractor",
+                        ),
+                        extraction_reason: "actix_guard_extractor".to_string(),
+                    }));
+                }
+            }
         }
     }
 
@@ -1560,6 +1601,50 @@ fn extractor_kind<'a>(type_node: Node<'a>, source: &str) -> ExtractorKind<'a> {
         return ExtractorKind::HttpRequest;
     }
     ExtractorKind::Other
+}
+
+/// Extractor types that never carry custom authorization semantics; handler
+/// parameters typed with anything else surface as `actix_guard:<Type>` route
+/// constraints. Anything under the `web::` namespace is treated as standard.
+const KNOWN_EXTRACTORS: &[&str] = &[
+    "Path",
+    "Query",
+    "Json",
+    "Form",
+    "State",
+    "HeaderMap",
+    "HttpRequest",
+];
+
+/// Type name for a handler parameter acting as a custom (guard-style)
+/// extractor, or `None` for the standard extractors whose semantics are
+/// extracted directly.
+fn guard_extractor_name(type_node: Node<'_>, source: &str) -> Option<String> {
+    let text = node_text(source, type_node);
+    if text.starts_with("web::") {
+        return None;
+    }
+    let base = match type_node.kind() {
+        "generic_type" => generic_base_name(type_node, source)?,
+        "type_identifier" | "scoped_type_identifier" => last_path_segment(text),
+        _ => return None,
+    };
+    if KNOWN_EXTRACTORS.contains(&base.as_str()) {
+        return None;
+    }
+    Some(base)
+}
+
+/// Case-insensitive name heuristic for `.wrap(...)` middleware: names
+/// containing an auth/authorization hint promote their routes to bearer
+/// security facts. This is deliberately shallow — see the fixture README.
+fn wrap_name_has_auth_hint(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    [
+        "auth", "jwt", "bearer", "apikey", "api-key", "token", "passport", "admin",
+    ]
+    .iter()
+    .any(|hint| lower.contains(hint))
 }
 
 #[allow(clippy::too_many_arguments)]

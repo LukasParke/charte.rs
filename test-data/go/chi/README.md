@@ -13,7 +13,8 @@ These fixtures define the current supported surface for the `go/chi` adapter.
 - Router middleware evidence from `r.Use(middleware...)`, inherited by nested `Route`/`Group` scopes and by mounted children when the `Use` precedes the `Mount` statement.
 - Per-route middleware evidence from `r.With(middleware...).Get(path, handler)` chains.
 - Middleware short-circuit effects analyzed before the obvious `ServeHTTP` handoff: `WriteHeader` statuses, `http.Error` statuses as `text/plain` responses, and header-only default responses.
-- Bearer-auth promotion from middleware names or middleware source reading `Authorization`/`Bearer` tokens; API-key promotion from middleware that reads an api-key-shaped header.
+- Bearer-auth promotion (heuristic): middleware whose NAME hints at auth (`auth`, `bearer`, `token`, `claim`, ...) or whose source reads `Authorization`/`Bearer` tokens yields `bearerAuth` SecurityFacts; API-key promotion from middleware that reads an api-key-shaped header.
+- Go `//` doc comment runs directly above handler functions lifted into operation descriptions (`chi_doc_comment`); every route referencing a documented handler inherits the text. This is an explicit-comment lift, not a heuristic.
 - Handler usage for `chi.URLParam(r, "id")` (required path parameters), `r.URL.Query().Get("name")`, `r.Header.Get("name")`, and `r.Cookie("name")`.
 - Typed parameter inference from obvious `strconv` conversion calls.
 - JSON request bodies from `json.NewDecoder(r.Body).Decode(&target)` and `json.Unmarshal(..., &target)` when the target variable type is locally resolvable.

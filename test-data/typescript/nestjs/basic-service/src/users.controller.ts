@@ -18,6 +18,7 @@ import {
   Redirect,
   Res,
   UploadedFile,
+  UseGuards,
   Version,
 } from '@nestjs/common';
 
@@ -43,6 +44,7 @@ class UserDto {
 @ApiTags('users', 'portal')
 @Version('1')
 @Controller('users')
+@UseGuards(LoggingGuard)
 export class UsersController {
   /**
    * List users, optionally limited by `limit`.
@@ -64,6 +66,7 @@ export class UsersController {
     return { id: 'u_123', name: body.name };
   }
 
+  @UseGuards(AuthGuard, AuditGuard)
   @Patch(':id')
   renameUser(@Param('id') id: string, @Body('name') name: string): UserDto {
     return { id, name };
@@ -118,4 +121,8 @@ export class UsersController {
 
   @Get('*splat')
   wildcardRoute(): void {}
+
+  @Get('guarded-dynamic')
+  @UseGuards(makeGuard())
+  dynamicGuard(): void {}
 }

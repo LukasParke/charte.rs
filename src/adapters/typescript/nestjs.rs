@@ -6,9 +6,10 @@ use crate::{
     adapters::{AdapterContext, FactIdAllocator, FrameworkAdapter},
     diagnostics::Diagnostic,
     facts::{
-        Confidence, DescriptionFact, ExtractionFact, ParameterFact, ParameterLocation,
-        RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, TagFact, node_text,
+        Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
+        ParameterLocation, RequestBodyFact, ResponseFact, ResponseHeaderFact, RouteFact,
+        SchemaFact, SchemaFactShape, SchemaPropertyFact, SchemaRefFact, SecurityFact,
+        SecuritySchemeFact, SourceSpan, TagFact, node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -272,6 +273,9 @@ struct ControllerDef<'a> {
     tags: Vec<(String, Node<'a>)>,
     /// Static `@Version('1')` value normalized to a `vN` segment.
     version: Option<String>,
+    /// `@UseGuards(...)` guard identifiers on the controller class, in
+    /// declaration order, paired with the backing decorator call node.
+    guards: Vec<(String, Node<'a>)>,
 }
 
 /// A plain class with typed fields, emitted as a named component schema.
@@ -285,11 +289,16 @@ struct RouteEntry<'a> {
     http_method: String,
     path: String,
     handler: String,
+    /// Owning controller class name; the middleware `router` label.
+    router: String,
     verb_call: Node<'a>,
     method_node: Node<'a>,
     /// Deduped `@ApiTags` names (class-level then method-level), paired with
     /// the backing decorator call node.
     tags: Vec<(String, Node<'a>)>,
+    /// Applicable `@UseGuards(...)` guards (class-level first, then
+    /// method-level) in declaration order.
+    guards: Vec<(String, Node<'a>)>,
 }
 
 /// A parsed decorator: its name plus the call expression backing it.
@@ -363,6 +372,7 @@ fn extract_file(
             let handler = format!("{}.{}", controller.name, base_name);
             let decorators = decorator_calls(method, source);
             let method_tags = api_tags(&decorators, source);
+            let method_guards = use_guards(&decorators, source, &rel, diagnostics);
             let method_version = match decorator_version(&decorators, source) {
                 Ok(version) => version,
                 Err(offender) => {
@@ -435,9 +445,16 @@ fn extract_file(
                         http_method: (*http_method).to_string(),
                         path: full.clone(),
                         handler: handler.clone(),
+                        router: controller.name.clone(),
                         verb_call: decorator.call,
                         method_node: method,
                         tags: tag_pairs.clone(),
+                        guards: controller
+                            .guards
+                            .iter()
+                            .chain(method_guards.iter())
+                            .cloned()
+                            .collect(),
                     });
                 }
             }
@@ -485,6 +502,43 @@ fn extract_file(
                 confidence: Confidence::Exact,
                 source_span: SourceSpan::from_node(rel.clone(), *tag_node, "nestjs_api_tags"),
                 extraction_reason: "nestjs_api_tags".to_string(),
+            }));
+        }
+        for (order, (guard, node)) in route.guards.iter().enumerate() {
+            facts.push(ExtractionFact::Middleware(MiddlewareFact {
+                schema_version: 1,
+                id: allocator.next_id("middleware"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.clone(),
+                router: route.router.clone(),
+                middleware: guard.clone(),
+                order,
+                confidence: Confidence::Exact,
+                source_span: SourceSpan::from_node(rel.clone(), *node, "nestjs_use_guards"),
+                extraction_reason: "nestjs_use_guards".to_string(),
+            }));
+        }
+        // Security promotion by name hints is a heuristic: a guard whose name
+        // suggests authentication promotes the route to an HTTP bearer
+        // security requirement; all other guards stay middleware-only.
+        for (guard, node) in &route.guards {
+            if !guard_has_auth_hint(guard) {
+                continue;
+            }
+            facts.push(ExtractionFact::Security(SecurityFact {
+                schema_version: 1,
+                id: allocator.next_id("security"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.clone(),
+                scheme_name: guard.clone(),
+                scheme: SecuritySchemeFact::Http {
+                    scheme: "bearer".to_string(),
+                    bearer_format: Some("JWT".to_string()),
+                },
+                metadata: None,
+                confidence: Confidence::Inferred,
+                source_span: SourceSpan::from_node(rel.clone(), *node, "nestjs_guard_auth_hint"),
+                extraction_reason: "nestjs_guard_auth_hint".to_string(),
             }));
         }
         let meta = method_metadata(route.method_node, source, &rel, diagnostics);
@@ -643,7 +697,61 @@ fn as_controller<'a>(
         prefix,
         tags: api_tags(decorators, source),
         version,
+        guards: use_guards(decorators, source, rel, diagnostics),
     })
+}
+
+/// Collects `@UseGuards(...)` guard identifiers in argument order. Any
+/// non-identifier argument (a call expression, member access, or literal)
+/// cannot be named statically, so it emits `CHARTE_RS_NESTJS_UNRESOLVED_GUARD`
+/// and is skipped.
+fn use_guards<'a>(
+    decorators: &[Decorator<'a>],
+    source: &str,
+    rel: &str,
+    diagnostics: &mut Vec<Diagnostic>,
+) -> Vec<(String, Node<'a>)> {
+    let mut out: Vec<(String, Node<'a>)> = Vec::new();
+    for decorator in decorators.iter().filter(|d| d.name == "UseGuards") {
+        let Some(args) = decorator.args else {
+            continue;
+        };
+        for arg in real_arguments(args) {
+            if arg.kind() == "identifier" {
+                out.push((node_text(source, arg).to_string(), decorator.call));
+            } else {
+                diagnostics.push(Diagnostic::warning(
+                    "CHARTE_RS_NESTJS_UNRESOLVED_GUARD",
+                    format!(
+                        "NestJS @UseGuards argument '{}' is not a plain guard \
+                         identifier; the guard was skipped.",
+                        node_text(source, arg)
+                    ),
+                    Some(ADAPTER_ID.to_string()),
+                    Some(SourceSpan::from_node(
+                        rel.to_string(),
+                        arg,
+                        "nestjs_unresolved_guard",
+                    )),
+                ));
+            }
+        }
+    }
+    out
+}
+
+/// Heuristic: true when a guard identifier hints at authentication. Mirrors
+/// the express.rs middleware promotion hints.
+fn guard_has_auth_hint(guard: &str) -> bool {
+    let lower = guard.to_ascii_lowercase();
+    lower.contains("auth")
+        || lower.contains("bearer")
+        || lower.contains("apikey")
+        || lower.contains("api_key")
+        || lower.contains("api-key")
+        || lower.contains("token")
+        || lower.contains("passport")
+        || lower.contains("jwt")
 }
 
 /// Collects `@ApiTags('a', 'b', ...)` names in declaration order, each paired

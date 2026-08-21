@@ -338,6 +338,32 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/account": {
+      "post": {
+        "description": "Account maintenance endpoints backed by progressive-enhancement forms. Form actions: rename, close, logout.",
+        "operationId": "POST_account",
+        "responses": {
+          "default": {
+            "description": "Response schema unknown"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST /account",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 498,
+            "byte_start": 158,
+            "end_column": 21,
+            "end_line": 20,
+            "extraction_reason": "sveltekit_form_actions",
+            "file": "src/routes/account/+page.server.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 5
+          }
+        ]
+      }
+    },
     "/api/docs/{version}": {
       "get": {
         "operationId": "GET_apidocsversion",
@@ -356,7 +382,7 @@
                 "byte_start": 46,
                 "end_column": 2,
                 "end_line": 5,
-                "extraction_reason": "path_template_parameter:route-0010:GET /api/docs/[[version]]",
+                "extraction_reason": "path_template_parameter:route-0012:GET /api/docs/[[version]]",
                 "file": "src/routes/api/docs/[[version]]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -463,7 +489,7 @@
                 "byte_start": 141,
                 "end_column": 2,
                 "end_line": 13,
-                "extraction_reason": "path_template_parameter:route-0013:HEAD /api/docs/[[version]]",
+                "extraction_reason": "path_template_parameter:route-0015:HEAD /api/docs/[[version]]",
                 "file": "src/routes/api/docs/[[version]]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -526,7 +552,7 @@
                 "byte_start": 360,
                 "end_column": 2,
                 "end_line": 18,
-                "extraction_reason": "path_template_parameter:route-0022:GET /api/files/[...path]",
+                "extraction_reason": "path_template_parameter:route-0024:GET /api/files/[...path]",
                 "file": "src/routes/api/files/[...path]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -611,7 +637,7 @@
                 "byte_start": 46,
                 "end_column": 2,
                 "end_line": 14,
-                "extraction_reason": "path_template_parameter:route-0018:POST /api/files/[...path]",
+                "extraction_reason": "path_template_parameter:route-0020:POST /api/files/[...path]",
                 "file": "src/routes/api/files/[...path]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -1091,7 +1117,7 @@
                 "byte_start": 94,
                 "end_column": 3,
                 "end_line": 7,
-                "extraction_reason": "path_template_parameter:route-0043:GET /api/posts/[page=integer]",
+                "extraction_reason": "path_template_parameter:route-0045:GET /api/posts/[page=integer]",
                 "file": "src/routes/api/posts/[page=integer]/+server.ts",
                 "node_kind": "lexical_declaration",
                 "start_column": 8,
@@ -1362,7 +1388,7 @@
                 "byte_start": 733,
                 "end_column": 2,
                 "end_line": 29,
-                "extraction_reason": "path_template_parameter:route-0066:DELETE /api/users/[id]",
+                "extraction_reason": "path_template_parameter:route-0068:DELETE /api/users/[id]",
                 "file": "src/routes/api/users/[id]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,
@@ -1425,7 +1451,7 @@
                 "byte_start": 117,
                 "end_column": 3,
                 "end_line": 20,
-                "extraction_reason": "path_template_parameter:route-0054:GET /api/users/[id]",
+                "extraction_reason": "path_template_parameter:route-0056:GET /api/users/[id]",
                 "file": "src/routes/api/users/[id]/+server.ts",
                 "node_kind": "lexical_declaration",
                 "start_column": 8,
@@ -1624,7 +1650,7 @@
                 "byte_start": 584,
                 "end_column": 2,
                 "end_line": 25,
-                "extraction_reason": "path_template_parameter:route-0062:PUT /api/users/[id]",
+                "extraction_reason": "path_template_parameter:route-0064:PUT /api/users/[id]",
                 "file": "src/routes/api/users/[id]/+server.ts",
                 "node_kind": "function_declaration",
                 "start_column": 8,

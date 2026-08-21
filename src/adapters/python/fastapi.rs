@@ -8,7 +8,8 @@ use crate::{
     facts::{
         Confidence, DescriptionFact, ExtractionFact, MiddlewareFact, ParameterFact,
         ParameterLocation, RequestBodyFact, ResponseFact, RouteFact, SchemaFact, SchemaFactShape,
-        SchemaPropertyFact, SchemaRefFact, SourceSpan, TagFact, node_text,
+        SchemaPropertyFact, SchemaRefFact, SecurityFact, SecuritySchemeFact, SourceSpan, TagFact,
+        node_text,
     },
     parser::ParsedFile,
     workspace::Language,
@@ -66,13 +67,22 @@ impl FrameworkAdapter for FastapiAdapter {
 
         let models = collect_models(&files);
         let routers = build_router_table(&files);
+        let schemes = collect_security_schemes(&files);
         let mut allocator = FactIdAllocator::new(facts.len());
 
         for file in &files {
             extract_schemas(file, &models, &mut allocator, facts);
         }
         for file in &files {
-            extract_routes(file, &routers, &models, &mut allocator, facts, diagnostics);
+            extract_routes(
+                file,
+                &routers,
+                &models,
+                &schemes,
+                &mut allocator,
+                facts,
+                diagnostics,
+            );
         }
     }
 }
@@ -445,6 +455,121 @@ fn depends_name(node: Node<'_>, source: &str) -> Option<String> {
 }
 
 // ---------------------------------------------------------------------------
+// fastapi.security scheme instances
+// ---------------------------------------------------------------------------
+
+/// A module-level fastapi.security scheme instance (`oauth2_scheme =
+/// OAuth2PasswordBearer(tokenUrl="...")`), keyed by its variable name.
+#[derive(Clone)]
+struct SchemeInfo {
+    scheme: SecuritySchemeFact,
+}
+
+/// Collects `var = <SecurityType>(...)` assignments across all files.
+/// OAuth2*/HTTPBearer map to an HTTP bearer scheme, HTTPBasic to HTTP basic,
+/// and APIKeyHeader to an apiKey header scheme (explicit `name=` argument,
+/// falling back to the variable name).
+fn collect_security_schemes(files: &[&ParsedFile]) -> BTreeMap<String, SchemeInfo> {
+    let mut out: BTreeMap<String, SchemeInfo> = BTreeMap::new();
+    for file in files {
+        let source = &file.source;
+        for_each_node(file, |node| {
+            if node.kind() != "assignment" {
+                return;
+            }
+            let Some(left) = node.child_by_field_name("left") else {
+                return;
+            };
+            if left.kind() != "identifier" {
+                return;
+            }
+            let Some(right) = node.child_by_field_name("right") else {
+                return;
+            };
+            if right.kind() != "call" {
+                return;
+            }
+            let Some(type_name) = call_function_name(right, source) else {
+                return;
+            };
+            let var = node_text(source, left).to_string();
+            let scheme = match type_name.as_str() {
+                "OAuth2PasswordBearer" | "OAuth2AuthorizationCodeBearer" | "HTTPBearer" => {
+                    SecuritySchemeFact::Http {
+                        scheme: "bearer".to_string(),
+                        bearer_format: None,
+                    }
+                }
+                "HTTPBasic" => SecuritySchemeFact::Http {
+                    scheme: "basic".to_string(),
+                    bearer_format: None,
+                },
+                "APIKeyHeader" => SecuritySchemeFact::ApiKey {
+                    name: right
+                        .child_by_field_name("arguments")
+                        .and_then(|args| keyword_argument(args, source, "name"))
+                        .and_then(|v| plain_string(v, source))
+                        .unwrap_or_else(|| var.clone()),
+                    location: ParameterLocation::Header,
+                },
+                _ => return,
+            };
+            out.insert(var, SchemeInfo { scheme });
+        });
+    }
+    out
+}
+
+/// Resolves a handler parameter's dependency to a declared fastapi.security
+/// scheme variable. Recognized forms: `= Depends(oauth2_scheme)`,
+/// `= Depends(Security(oauth2_scheme))`, and `= Security(oauth2_scheme)`.
+fn security_dependency(
+    param: Node<'_>,
+    source: &str,
+    schemes: &BTreeMap<String, SchemeInfo>,
+) -> Option<(String, SecuritySchemeFact)> {
+    let mut found = None;
+    for_each_node_from(param, |node| {
+        if found.is_some() || node.kind() != "call" {
+            return;
+        }
+        let Some(name) = call_function_name(node, source) else {
+            return;
+        };
+        if name != "Depends" && name != "Security" {
+            return;
+        }
+        if let Some(hit) = resolve_security_target(node, source, schemes) {
+            found = Some(hit);
+        }
+    });
+    found
+}
+
+/// Resolves the first positional argument of a `Depends(...)`/`Security(...)`
+/// call to a declared scheme variable, unwrapping a nested `Security(...)`.
+fn resolve_security_target(
+    call: Node<'_>,
+    source: &str,
+    schemes: &BTreeMap<String, SchemeInfo>,
+) -> Option<(String, SecuritySchemeFact)> {
+    let args = call.child_by_field_name("arguments")?;
+    let mut first = positional_arguments(args).first().copied()?;
+    // Unwrap the `Security(...)` wrapper inside `Depends(...)`.
+    if first.kind() == "call" && call_function_name(first, source).as_deref() == Some("Security") {
+        let inner_args = first.child_by_field_name("arguments")?;
+        first = positional_arguments(inner_args).first().copied()?;
+    }
+    if first.kind() != "identifier" {
+        return None;
+    }
+    let var = node_text(source, first);
+    schemes
+        .get(var)
+        .map(|info| (var.to_string(), info.scheme.clone()))
+}
+
+// ---------------------------------------------------------------------------
 // Pydantic models -> schema facts
 // ---------------------------------------------------------------------------
 
@@ -647,6 +772,7 @@ fn extract_routes(
     file: &ParsedFile,
     routers: &BTreeMap<String, EffectiveRouter>,
     models: &BTreeSet<String>,
+    schemes: &BTreeMap<String, SchemeInfo>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
     diagnostics: &mut Vec<Diagnostic>,
@@ -789,7 +915,7 @@ fn extract_routes(
     routes.sort_by_key(|r| r.decl.start_byte());
 
     for route in routes {
-        emit_route(file, &route, routers, models, allocator, facts);
+        emit_route(file, &route, routers, models, schemes, allocator, facts);
     }
 }
 
@@ -814,6 +940,7 @@ fn emit_route(
     route: &DetectedRoute,
     routers: &BTreeMap<String, EffectiveRouter>,
     models: &BTreeSet<String>,
+    schemes: &BTreeMap<String, SchemeInfo>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
 ) {
@@ -881,7 +1008,9 @@ fn emit_route(
                 extraction_reason: "fastapi_tags".to_string(),
             }));
         }
-        emit_parameters_and_bodies(file, route, &id, &full_path, models, allocator, facts);
+        emit_parameters_and_bodies(
+            file, route, &id, &full_path, models, schemes, allocator, facts,
+        );
         emit_dependencies(route, &id, allocator, facts);
         emit_responses(file, route, &id, models, allocator, facts);
     }
@@ -935,12 +1064,14 @@ struct BodyEntry<'a> {
     node: Node<'a>,
 }
 
+#[allow(clippy::too_many_arguments)]
 fn emit_parameters_and_bodies(
     file: &ParsedFile,
     route: &DetectedRoute,
     route_id: &str,
     full_path: &str,
     models: &BTreeSet<String>,
+    schemes: &BTreeMap<String, SchemeInfo>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
 ) {
@@ -982,7 +1113,31 @@ fn emit_parameters_and_bodies(
             continue;
         }
 
-        // Depends(...) parameters are injection wiring, not API surface.
+        // A dependency resolved to a declared fastapi.security scheme
+        // (`= Depends(oauth2_scheme)`, `= Depends(Security(...))`,
+        // `= Security(...)`) is a security requirement, not API surface.
+        if let Some((scheme_var, scheme)) = security_dependency(param, source, schemes) {
+            facts.push(ExtractionFact::Security(SecurityFact {
+                schema_version: 1,
+                id: allocator.next_id("security"),
+                adapter_id: ADAPTER_ID.to_string(),
+                route_id: route_id.to_string(),
+                scheme_name: scheme_var,
+                scheme,
+                metadata: None,
+                confidence: Confidence::Exact,
+                source_span: SourceSpan::from_node(
+                    rel.clone(),
+                    param,
+                    "fastapi_security_dependency",
+                ),
+                extraction_reason: "fastapi_security_dependency".to_string(),
+            }));
+            continue;
+        }
+
+        // Remaining Depends(...) parameters are injection wiring, not API
+        // surface.
         if contains_depends(param, source) {
             continue;
         }

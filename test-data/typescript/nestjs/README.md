@@ -52,9 +52,22 @@ adapter.
 - Swagger decorators such as `@ApiOperation`, `@ApiResponse`, `@ApiBody`,
   `@ApiParam`, and `@ApiQuery` are ignored silently; they only carry
   documentation metadata.
+- `@UseGuards(...)` on controller classes and methods emits one
+  `MiddlewareFact` per route per guard (guard identifiers in argument order;
+  class-level guards first, then method-level), rendered as the
+  `x-charte.rs` middleware extension.
+- Guard name security promotion (heuristic): a guard whose identifier
+  contains `auth`, `jwt`, `bearer`, `apikey`, `api_key`, `api-key`, `token`,
+  or `passport` (case-insensitive) promotes the route to a `SecurityFact`
+  with the guard name as the scheme and an HTTP bearer (JWT) scheme. All
+  other guards stay middleware-only. This is a name heuristic, not a
+  semantic analysis of the guard implementation.
 
 ## Known Unsupported Or Partial Cases
 
+- Dynamic `@UseGuards(...)` arguments (call expressions, member access, or
+  any non-identifier argument) emit `CHARTE_RS_NESTJS_UNRESOLVED_GUARD` and
+  the guard is skipped; the route itself is still extracted.
 - Dynamic route paths (template literals with substitutions or any non-literal
   argument to a verb decorator) emit `CHARTE_RS_NESTJS_DYNAMIC_PATH` and the
   route is skipped.

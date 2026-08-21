@@ -26,11 +26,11 @@
     "adapter_id": "typescript/nestjs",
     "source_span": {
       "file": "src/users.controller.ts",
-      "byte_start": 1973,
-      "byte_end": 1984,
-      "start_line": 116,
+      "byte_start": 2047,
+      "byte_end": 2058,
+      "start_line": 119,
       "start_column": 8,
-      "end_line": 116,
+      "end_line": 119,
       "end_column": 19,
       "node_kind": "template_string",
       "extraction_reason": "nestjs_dynamic_path"
@@ -45,14 +45,33 @@
     "adapter_id": "typescript/nestjs",
     "source_span": {
       "file": "src/users.controller.ts",
-      "byte_start": 2018,
-      "byte_end": 2031,
-      "start_line": 119,
+      "byte_start": 2092,
+      "byte_end": 2105,
+      "start_line": 122,
       "start_column": 4,
-      "end_line": 119,
+      "end_line": 122,
       "end_column": 17,
       "node_kind": "call_expression",
       "extraction_reason": "nestjs_wildcard_route"
+    },
+    "affects_output_validity": false
+  },
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_NESTJS_UNRESOLVED_GUARD",
+    "severity": "warning",
+    "message": "NestJS @UseGuards argument 'makeGuard()' is not a plain guard identifier; the guard was skipped.",
+    "adapter_id": "typescript/nestjs",
+    "source_span": {
+      "file": "src/users.controller.ts",
+      "byte_start": 2173,
+      "byte_end": 2184,
+      "start_line": 126,
+      "start_column": 14,
+      "end_line": 126,
+      "end_column": 25,
+      "node_kind": "call_expression",
+      "extraction_reason": "nestjs_unresolved_guard"
     },
     "affects_output_validity": false
   }

@@ -47,6 +47,8 @@ These fixtures define the current supported surface for the `go/mux` adapter.
 - `tools/charte-go` helper integration in `resolved` mode for package graph type facts, struct fields, tags, embeds, aliases, generics-visible underlying types, and dependency DTOs.
 - Component schema and schema-property provenance in rendered OpenAPI, with public OpenAPI components pruned to schemas transitively reachable from operations.
 
+- Handler `//` doc comment runs directly above named function/method declarations lifted into operation descriptions (`mux_doc_comment`) for routes that resolve the handler; handlers without doc comments emit no description fact.
+
 ## Known Unsupported Or Partial Cases
 
 - Dependency type resolution from the Go module cache is available in `resolved` mode, but source-indexed provenance remains richer than helper-synthesized provenance.

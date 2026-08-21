@@ -45,8 +45,30 @@ adapter.
   a fallback; when both exist, the Javadoc text wins and only the summary is
   recorded in provenance. `@Parameter(name = ..., description = ...,
   required = ...)` on handler parameters refines the emitted parameter and
-  its description lands in the parameter provenance. Class-level
-  `@ApiTags`-style tagging is Springdoc territory and is not modeled.
+  its description lands in the parameter provenance.
+- Springdoc tags: class-level `@Tag(name = "x")` lifts a `TagFact`
+  (`spring_tag`) onto every route of the controller; the repeatable
+  container form `@Tags({@Tag(...), @Tag(...)})` expands each array element
+  into its own tag. Tags render as OpenAPI operation and document tags.
+- Spring security annotations (`@PreAuthorize`, `@Secured`, `@RolesAllowed`)
+  on controller classes or handler methods always record an explicit route
+  constraint `spring_auth:<value>` (`CustomMatcher`; role arrays are joined
+  with `,`, e.g. `spring_auth:ROLE_ADMIN,ROLE_AUDITOR`). Additionally, when
+  the annotation value contains auth-ish content (`admin`, `auth`, `role`,
+  case-insensitive), a `SecurityFact` is promoted with an HTTP bearer scheme
+  named `spring-security`. This promotion is a documented NAME HEURISTIC:
+  expressions without those hints (e.g. `hasIpAddress('192.168.1.0/24')`)
+  produce a constraint only. Only literal string values are read.
+- WebMvcConfigurer interceptors: `registry.addInterceptor(new X())` inside
+  `addInterceptors` becomes a `MiddlewareFact` (`spring_add_interceptor`,
+  router = the configuring class) on every route whose rendered path matches
+  the registered pattern. Pattern matching is EXACT LITERAL equality:
+  wildcards such as `/admin/**` never expand and match nothing but a
+  verbatim-equal path. An interceptor registered without any
+  `addPathPatterns` applies to every route; `excludePathPatterns` values are
+  honored as exact-literal exclusions. Bean/factory-method registrations
+  (anything but a direct `new X()`) carry no readable class name and are
+  skipped.
 
 ## Known Unsupported Or Partial Cases
 
