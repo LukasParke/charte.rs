@@ -171,6 +171,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 16
+          }
         ]
       }
     },
@@ -216,6 +223,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 12
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
           }
         ]
       }

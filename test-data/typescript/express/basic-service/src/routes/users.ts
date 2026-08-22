@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import { User } from '../models';
+import { z } from 'zod';
 import { adminRouter } from './admin';
 
 export const usersRouter = express.Router();
@@ -31,6 +32,19 @@ usersRouter.get('/profile', (_req, res) => {
     tags: ['beta'],
   };
   res.json(profile);
+});
+
+// --- Zod runtime-validator schemas ---
+
+export const loginRequest = z.object({
+  email: z.string(),
+  password: z.string(),
+  remember: z.boolean().optional(),
+});
+
+usersRouter.post('/users/login', (req, res) => {
+  const credentials = loginRequest.parse(req.body);
+  res.json({ ok: true, email: credentials.email });
 });
 
 /**

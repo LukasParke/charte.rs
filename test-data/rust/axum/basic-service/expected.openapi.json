@@ -545,6 +545,13 @@
             "start_column": 17,
             "start_line": 182
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main.rs",
+            "line": 182
+          }
         ]
       }
     },
@@ -620,6 +627,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 15,
+            "file": "src/main.rs",
+            "line": 388
+          }
         ]
       }
     },
@@ -656,6 +670,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       }
@@ -735,6 +756,13 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       }
     },
@@ -771,6 +799,18 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          },
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       }
     },
@@ -796,6 +836,13 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       },
       "head": {
@@ -818,6 +865,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       }
@@ -900,6 +954,13 @@
             "start_column": 19,
             "start_line": 188
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 19,
+            "file": "src/main.rs",
+            "line": 188
+          }
         ]
       }
     },
@@ -925,6 +986,13 @@
             "start_column": 9,
             "start_line": 187
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 9,
+            "file": "src/main.rs",
+            "line": 187
+          }
         ]
       }
     },
@@ -949,6 +1017,13 @@
             "node_kind": "call_expression",
             "start_column": 9,
             "start_line": 187
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 9,
+            "file": "src/main.rs",
+            "line": 187
           }
         ]
       }
@@ -986,6 +1061,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       }
@@ -1070,6 +1152,13 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       }
     },
@@ -1114,6 +1203,13 @@
             "node_kind": "call_expression",
             "start_column": 15,
             "start_line": 388
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 15,
+            "file": "src/main.rs",
+            "line": 388
           }
         ]
       }
@@ -1162,6 +1258,13 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       }
     },
@@ -1186,6 +1289,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       },
@@ -1241,6 +1351,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       }
@@ -1301,6 +1418,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       },
@@ -1432,6 +1556,13 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       },
       "patch": {
@@ -1520,6 +1651,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       },
@@ -1610,6 +1748,13 @@
             "start_column": 23,
             "start_line": 189
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
+          }
         ]
       }
     },
@@ -1634,6 +1779,13 @@
             "node_kind": "call_expression",
             "start_column": 23,
             "start_line": 189
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 23,
+            "file": "src/main.rs",
+            "line": 189
           }
         ]
       }

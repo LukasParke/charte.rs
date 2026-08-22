@@ -200,6 +200,13 @@
             "start_column": 3,
             "start_line": 7
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 3,
+            "file": "src/plugins/admin.ts",
+            "line": 7
+          }
         ]
       }
     },
@@ -288,6 +295,13 @@
             "node_kind": "call_expression",
             "start_column": 3,
             "start_line": 112
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 3,
+            "file": "src/server.ts",
+            "line": 112
           }
         ]
       }
@@ -385,6 +399,13 @@
             "start_column": 1,
             "start_line": 166
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 166
+          }
         ]
       }
     },
@@ -436,6 +457,13 @@
             "start_column": 1,
             "start_line": 191
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 191
+          }
         ]
       }
     },
@@ -481,6 +509,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 14
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 14
           }
         ]
       }
@@ -556,6 +591,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 219
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 219
           }
         ]
       }
@@ -651,6 +693,13 @@
             "start_column": 1,
             "start_line": 127
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 127
+          }
         ]
       }
     },
@@ -725,6 +774,13 @@
             "start_column": 1,
             "start_line": 136
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 136
+          }
         ]
       }
     },
@@ -775,6 +831,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 157
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 157
           }
         ]
       }
@@ -894,6 +957,13 @@
             "start_column": 1,
             "start_line": 121
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 121
+          }
         ]
       }
     },
@@ -970,6 +1040,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 173
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 173
           }
         ]
       }
@@ -1048,6 +1125,13 @@
             "start_column": 1,
             "start_line": 67
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 67
+          }
         ]
       }
     },
@@ -1094,6 +1178,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 227
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 227
           }
         ]
       }
@@ -1251,6 +1342,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 29
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 29
           }
         ]
       },
@@ -1441,6 +1539,13 @@
             "start_column": 1,
             "start_line": 85
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 85
+          }
         ]
       }
     },
@@ -1517,6 +1622,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 201
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/server.ts",
+            "line": 201
           }
         ]
       }

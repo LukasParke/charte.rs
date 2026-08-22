@@ -318,6 +318,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "line": 49
+          }
         ]
       }
     },
@@ -437,6 +444,13 @@
                 "start_line": 38
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 20,
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "line": 39
           }
         ]
       }
@@ -558,6 +572,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 18,
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "line": 33
+          }
         ]
       }
     },
@@ -678,6 +699,13 @@
                 "start_line": 26
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/AdminController.java",
+            "line": 27
           }
         ]
       }
@@ -811,6 +839,18 @@
             "start_column": 5,
             "start_line": 85
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 38
+          },
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 85
+          }
         ]
       },
       "post": {
@@ -911,6 +951,13 @@
             "start_column": 5,
             "start_line": 51
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 51
+          }
         ]
       }
     },
@@ -999,6 +1046,13 @@
             "start_column": 17,
             "start_line": 98
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 98
+          }
         ]
       }
     },
@@ -1053,6 +1107,13 @@
             "start_column": 17,
             "start_line": 108
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 108
+          }
         ]
       }
     },
@@ -1105,6 +1166,13 @@
             "node_kind": "string_literal",
             "start_column": 17,
             "start_line": 90
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 90
           }
         ]
       }
@@ -1183,6 +1251,13 @@
             "start_column": 17,
             "start_line": 67
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 67
+          }
         ]
       }
     },
@@ -1238,6 +1313,13 @@
             "node_kind": "string_literal",
             "start_column": 17,
             "start_line": 103
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 103
           }
         ]
       }
@@ -1319,6 +1401,13 @@
             "node_kind": "string_literal",
             "start_column": 20,
             "start_line": 62
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 20,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 62
           }
         ]
       },
@@ -1405,6 +1494,13 @@
             "node_kind": "string_literal",
             "start_column": 17,
             "start_line": 57
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 17,
+            "file": "src/main/java/com/example/api/OrderController.java",
+            "line": 57
           }
         ]
       }

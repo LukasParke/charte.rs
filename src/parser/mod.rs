@@ -50,6 +50,7 @@ pub fn parse_file(source_file: &SourceFile) -> Result<ParsedFile, ParseError> {
         }
         Language::Python => tree_sitter_python::LANGUAGE.into(),
         Language::Rust => tree_sitter_rust::LANGUAGE.into(),
+        Language::CSharp => tree_sitter_c_sharp::LANGUAGE.into(),
         Language::Go => {
             return Err(ParseError::Unsupported(
                 "go is parsed by parse_go_file".to_string(),
@@ -87,6 +88,7 @@ fn parse_error_code(language: Language) -> &'static str {
         Language::TypeScript => "CHARTE_RS_TYPESCRIPT_PARSE_ERROR",
         Language::Python => "CHARTE_RS_PYTHON_PARSE_ERROR",
         Language::Rust => "CHARTE_RS_RUST_PARSE_ERROR",
+        Language::CSharp => "CHARTE_RS_CSHARP_PARSE_ERROR",
     }
 }
 

@@ -62,6 +62,7 @@ pub enum ExtractionFact {
     Schema(SchemaFact),
     Tag(TagFact),
     Description(DescriptionFact),
+    Deprecation(DeprecationFact),
 }
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
@@ -195,6 +196,19 @@ pub struct TagFact {
     pub route_id: String,
     pub name: String,
     pub confidence: Confidence,
+    pub source_span: SourceSpan,
+    pub extraction_reason: String,
+}
+
+/// Marks a route as deprecated, from source signals (`@Deprecated`,
+/// `deprecated: true` decorator options). Rendered as OpenAPI `deprecated`.
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+pub struct DeprecationFact {
+    pub schema_version: u16,
+    pub id: String,
+    pub adapter_id: String,
+    pub route_id: String,
+    pub note: Option<String>,
     pub source_span: SourceSpan,
     pub extraction_reason: String,
 }

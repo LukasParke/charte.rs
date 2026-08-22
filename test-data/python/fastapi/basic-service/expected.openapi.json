@@ -227,6 +227,13 @@
             "start_column": 2,
             "start_line": 98
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 98
+          }
         ]
       }
     },
@@ -359,6 +366,13 @@
             "start_column": 2,
             "start_line": 46
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 46
+          }
         ]
       },
       "post": {
@@ -460,6 +474,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 58
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 58
           }
         ]
       }
@@ -583,6 +604,13 @@
             "start_column": 2,
             "start_line": 84
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 84
+          }
         ]
       }
     },
@@ -666,6 +694,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 93
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 93
           }
         ]
       }
@@ -775,6 +810,13 @@
             "start_column": 2,
             "start_line": 73
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 73
+          }
         ]
       }
     },
@@ -878,6 +920,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 108
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 108
           }
         ]
       },
@@ -1040,6 +1089,13 @@
             "start_column": 2,
             "start_line": 64
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 64
+          }
         ]
       }
     },
@@ -1092,6 +1148,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 117
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 117
           }
         ]
       }
@@ -1172,6 +1235,13 @@
             "start_column": 2,
             "start_line": 78
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 78
+          }
         ]
       }
     },
@@ -1245,6 +1315,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 122
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.py",
+            "line": 122
           }
         ]
       }

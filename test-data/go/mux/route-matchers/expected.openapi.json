@@ -108,6 +108,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 11
+          }
         ]
       },
       "head": {
@@ -212,6 +219,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 11
+          }
         ]
       }
     },
@@ -293,6 +307,13 @@
                 "start_line": 13
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 13
           }
         ]
       }
@@ -376,6 +397,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
+          }
         ]
       },
       "get": {
@@ -455,6 +483,13 @@
                 "start_line": 12
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
           }
         ]
       },
@@ -536,6 +571,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
+          }
         ]
       },
       "options": {
@@ -615,6 +657,13 @@
                 "start_line": 12
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
           }
         ]
       },
@@ -696,6 +745,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
+          }
         ]
       },
       "post": {
@@ -776,6 +832,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
+          }
         ]
       },
       "put": {
@@ -855,6 +918,13 @@
                 "start_line": 12
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
           }
         ]
       }

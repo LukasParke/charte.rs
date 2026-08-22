@@ -92,6 +92,60 @@
           }
         ]
       },
+      "PostZodsessionsJson": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4735,
+                "byte_start": 4718,
+                "end_column": 50,
+                "end_line": 206,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 33,
+                "start_line": 206
+              }
+            ]
+          },
+          "ttl": {
+            "type": "number",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4763,
+                "byte_start": 4737,
+                "end_column": 78,
+                "end_line": 206,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 52,
+                "start_line": 206
+              }
+            ]
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 4872,
+            "byte_start": 4657,
+            "end_column": 2,
+            "end_line": 211,
+            "extraction_reason": "hono_zod_inline_validator",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 204
+          }
+        ]
+      },
       "UserProfile": {
         "properties": {
           "bio": {
@@ -127,6 +181,115 @@
             "node_kind": "interface_declaration",
             "start_column": 1,
             "start_line": 135
+          }
+        ]
+      },
+      "createUserInput": {
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4421,
+                "byte_start": 4402,
+                "end_column": 22,
+                "end_line": 190,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 3,
+                "start_line": 190
+              }
+            ]
+          },
+          "age": {
+            "type": "number",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4398,
+                "byte_start": 4372,
+                "end_column": 29,
+                "end_line": 189,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 3,
+                "start_line": 189
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4368,
+                "byte_start": 4352,
+                "end_column": 19,
+                "end_line": 188,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 3,
+                "start_line": 188
+              }
+            ]
+          },
+          "nickname": {
+            "nullable": true,
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4485,
+                "byte_start": 4454,
+                "end_column": 34,
+                "end_line": 192,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 3,
+                "start_line": 192
+              }
+            ]
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4450,
+                "byte_start": 4425,
+                "end_column": 28,
+                "end_line": 191,
+                "extraction_reason": "hono_zod_property",
+                "file": "",
+                "node_kind": "pair",
+                "start_column": 3,
+                "start_line": 191
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "active",
+          "tags",
+          "nickname"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 4489,
+            "byte_start": 4321,
+            "end_column": 3,
+            "end_line": 193,
+            "extraction_reason": "hono_zod_object_declaration",
+            "file": "src/app.ts",
+            "node_kind": "variable_declarator",
+            "start_column": 7,
+            "start_line": 187
           }
         ]
       }
@@ -223,6 +386,13 @@
             "start_column": 1,
             "start_line": 74
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 74
+          }
         ]
       }
     },
@@ -248,6 +418,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 85
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 85
           }
         ]
       }
@@ -281,6 +458,13 @@
             "start_column": 1,
             "start_line": 101
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 101
+          }
         ]
       }
     },
@@ -312,6 +496,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 101
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 101
           }
         ]
       }
@@ -366,6 +557,13 @@
             "start_column": 1,
             "start_line": 43
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
+          }
         ]
       },
       "get": {
@@ -416,6 +614,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 43
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
           }
         ]
       },
@@ -468,6 +673,13 @@
             "start_column": 1,
             "start_line": 43
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
+          }
         ]
       },
       "options": {
@@ -518,6 +730,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 43
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
           }
         ]
       },
@@ -570,6 +789,13 @@
             "start_column": 1,
             "start_line": 43
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
+          }
         ]
       },
       "post": {
@@ -620,6 +846,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 43
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
           }
         ]
       },
@@ -672,6 +905,13 @@
             "start_column": 1,
             "start_line": 43
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 43
+          }
         ]
       }
     },
@@ -704,7 +944,7 @@
                 "byte_start": 2118,
                 "end_column": 89,
                 "end_line": 90,
-                "extraction_reason": "path_template_parameter:route-0098:get_api_v1_reports_reportid",
+                "extraction_reason": "path_template_parameter:route-0101:get_api_v1_reports_reportid",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -769,6 +1009,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 90
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 90
           }
         ]
       }
@@ -841,6 +1088,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 131
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 131
           }
         ]
       }
@@ -933,6 +1187,13 @@
             "start_column": 1,
             "start_line": 11
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/apps/billing.ts",
+            "line": 11
+          }
         ]
       }
     },
@@ -965,7 +1226,7 @@
                 "byte_start": 159,
                 "end_column": 3,
                 "end_line": 9,
-                "extraction_reason": "path_template_parameter:route-0157:get_billing_v1_invoices_invoiceid",
+                "extraction_reason": "path_template_parameter:route-0175:get_billing_v1_invoices_invoiceid",
                 "file": "src/apps/billing.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -1031,6 +1292,13 @@
             "start_column": 1,
             "start_line": 6
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/apps/billing.ts",
+            "line": 6
+          }
         ]
       }
     },
@@ -1062,6 +1330,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 95
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 95
           }
         ]
       }
@@ -1116,6 +1391,13 @@
             "start_column": 1,
             "start_line": 95
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 95
+          }
         ]
       }
     },
@@ -1148,7 +1430,7 @@
                 "byte_start": 936,
                 "end_column": 3,
                 "end_line": 41,
-                "extraction_reason": "path_template_parameter:route-0027:get_files_name",
+                "extraction_reason": "path_template_parameter:route-0030:get_files_name",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -1213,6 +1495,13 @@
             "start_column": 1,
             "start_line": 38
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 38
+          }
         ]
       }
     },
@@ -1258,6 +1547,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 18
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 18
           }
         ]
       }
@@ -1356,6 +1652,13 @@
             "start_column": 1,
             "start_line": 165
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 165
+          }
         ]
       }
     },
@@ -1388,7 +1691,7 @@
                 "byte_start": 3931,
                 "end_column": 2,
                 "end_line": 177,
-                "extraction_reason": "path_template_parameter:route-0139:get_items_itemid",
+                "extraction_reason": "path_template_parameter:route-0143:get_items_itemid",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -1453,6 +1756,13 @@
             "start_column": 1,
             "start_line": 170
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 170
+          }
         ]
       }
     },
@@ -1506,6 +1816,13 @@
             "start_column": 1,
             "start_line": 53
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 53
+          }
         ]
       }
     },
@@ -1558,6 +1875,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 53
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 53
           }
         ]
       }
@@ -1626,6 +1950,13 @@
             "start_column": 1,
             "start_line": 72
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 72
+          }
         ]
       }
     },
@@ -1693,6 +2024,13 @@
             "start_column": 1,
             "start_line": 70
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 70
+          }
         ]
       }
     },
@@ -1746,6 +2084,13 @@
             "start_column": 1,
             "start_line": 113
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 113
+          }
         ]
       }
     },
@@ -1792,6 +2137,13 @@
             "start_column": 1,
             "start_line": 45
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 45
+          }
         ]
       }
     },
@@ -1836,7 +2188,7 @@
                 "byte_start": 792,
                 "end_column": 3,
                 "end_line": 36,
-                "extraction_reason": "path_template_parameter:route-0018:get_posts_date_0_9_title_a_z",
+                "extraction_reason": "path_template_parameter:route-0021:get_posts_date_0_9_title_a_z",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -1892,7 +2244,7 @@
                 "byte_start": 792,
                 "end_column": 3,
                 "end_line": 36,
-                "extraction_reason": "path_template_parameter:route-0018:get_posts_date_0_9_title_a_z",
+                "extraction_reason": "path_template_parameter:route-0021:get_posts_date_0_9_title_a_z",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -2000,6 +2352,13 @@
                 "start_line": 33
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 33
           }
         ]
       }
@@ -2145,6 +2504,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 55
+          }
         ]
       }
     },
@@ -2182,15 +2548,22 @@
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 5035,
-            "byte_start": 4991,
+            "byte_end": 5857,
+            "byte_start": 5813,
             "end_column": 45,
-            "end_line": 212,
+            "end_line": 248,
             "extraction_reason": "hono_route",
             "file": "src/app.ts",
             "node_kind": "call_expression",
             "start_column": 1,
-            "start_line": 212
+            "start_line": 248
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 248
           }
         ]
       }
@@ -2263,6 +2636,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 111
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 111
           }
         ]
       }
@@ -2384,6 +2764,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 127
+          }
         ]
       }
     },
@@ -2416,7 +2803,7 @@
                 "byte_start": 62,
                 "end_column": 3,
                 "end_line": 8,
-                "extraction_reason": "path_template_parameter:route-0164:get_support_tickets_ticketid",
+                "extraction_reason": "path_template_parameter:route-0182:get_support_tickets_ticketid",
                 "file": "src/apps/support.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -2482,6 +2869,13 @@
             "start_column": 1,
             "start_line": 5
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/apps/support.ts",
+            "line": 5
+          }
         ]
       }
     },
@@ -2534,6 +2928,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 156
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 156
           }
         ]
       }
@@ -2612,6 +3013,13 @@
             "start_column": 1,
             "start_line": 151
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 151
+          }
         ]
       }
     },
@@ -2662,6 +3070,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 180
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 180
           }
         ]
       }
@@ -2758,6 +3173,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 60
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 60
           }
         ]
       }
@@ -2876,6 +3298,13 @@
             "start_column": 1,
             "start_line": 20
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 20
+          }
         ]
       }
     },
@@ -2908,7 +3337,7 @@
                 "byte_start": 1136,
                 "end_column": 3,
                 "end_line": 51,
-                "extraction_reason": "path_template_parameter:route-0061:delete_users_id",
+                "extraction_reason": "path_template_parameter:route-0064:delete_users_id",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -2968,6 +3397,13 @@
             "start_column": 1,
             "start_line": 47
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 47
+          }
         ]
       },
       "get": {
@@ -2998,7 +3434,7 @@
                 "byte_start": 402,
                 "end_column": 5,
                 "end_line": 27,
-                "extraction_reason": "path_template_parameter:route-0011:get_users_id",
+                "extraction_reason": "path_template_parameter:route-0014:get_users_id",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -3166,6 +3602,13 @@
             "start_column": 1,
             "start_line": 20
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 20
+          }
         ]
       },
       "put": {
@@ -3196,7 +3639,7 @@
                 "byte_start": 1136,
                 "end_column": 3,
                 "end_line": 51,
-                "extraction_reason": "path_template_parameter:route-0056:put_users_id",
+                "extraction_reason": "path_template_parameter:route-0059:put_users_id",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
@@ -3255,6 +3698,13 @@
             "node_kind": "call_expression",
             "start_column": 1,
             "start_line": 47
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 47
           }
         ]
       }
@@ -3329,6 +3779,13 @@
             "start_column": 1,
             "start_line": 65
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 65
+          }
         ]
       }
     },
@@ -3366,15 +3823,22 @@
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 4639,
-            "byte_start": 4607,
+            "byte_end": 5461,
+            "byte_start": 5429,
             "end_column": 33,
-            "end_line": 199,
+            "end_line": 235,
             "extraction_reason": "hono_route",
             "file": "src/app.ts",
             "node_kind": "call_expression",
             "start_column": 1,
-            "start_line": 199
+            "start_line": 235
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 235
           }
         ]
       }
@@ -3394,26 +3858,26 @@
             "x-charte.rs-confidence": "exact",
             "x-charte.rs-provenance": [
               {
-                "byte_end": 4835,
-                "byte_start": 4789,
+                "byte_end": 5657,
+                "byte_start": 5611,
                 "end_column": 47,
-                "end_line": 205,
+                "end_line": 241,
                 "extraction_reason": "hono_path_param",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
-                "start_line": 205
+                "start_line": 241
               },
               {
-                "byte_end": 4835,
-                "byte_start": 4789,
+                "byte_end": 5657,
+                "byte_start": 5611,
                 "end_column": 47,
-                "end_line": 205,
-                "extraction_reason": "path_template_parameter:route-0150:deleteWidget",
+                "end_line": 241,
+                "extraction_reason": "path_template_parameter:route-0168:deleteWidget",
                 "file": "src/app.ts",
                 "node_kind": "call_expression",
                 "start_column": 1,
-                "start_line": 205
+                "start_line": 241
               }
             ]
           }
@@ -3448,15 +3912,290 @@
         ],
         "x-charte.rs-provenance": [
           {
-            "byte_end": 4835,
-            "byte_start": 4789,
+            "byte_end": 5657,
+            "byte_start": 5611,
             "end_column": 47,
-            "end_line": 205,
+            "end_line": 241,
             "extraction_reason": "hono_route",
             "file": "src/app.ts",
             "node_kind": "call_expression",
             "start_column": 1,
-            "start_line": 205
+            "start_line": 241
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 241
+          }
+        ]
+      }
+    },
+    "/zod-archive": {
+      "get": {
+        "operationId": "get_zod_archive",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4951,
+                "byte_start": 4925,
+                "end_column": 77,
+                "end_line": 213,
+                "extraction_reason": "hono_validator_field",
+                "file": "src/app.ts",
+                "node_kind": "pair",
+                "start_column": 51,
+                "start_line": 213
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 4923,
+                "byte_start": 4907,
+                "end_column": 49,
+                "end_line": 213,
+                "extraction_reason": "hono_validator_field",
+                "file": "src/app.ts",
+                "node_kind": "pair",
+                "start_column": 33,
+                "start_line": 213
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "get_zod_archive",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:10>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 289,
+                "byte_start": 250,
+                "end_column": 2,
+                "end_line": 12,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 10
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 5081,
+            "byte_start": 4957,
+            "end_column": 3,
+            "end_line": 218,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 215
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 215
+          }
+        ]
+      }
+    },
+    "/zod-sessions": {
+      "post": {
+        "operationId": "post_zod_sessions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostZodsessionsJson"
+              }
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 4831,
+              "byte_start": 4812,
+              "end_column": 46,
+              "end_line": 208,
+              "extraction_reason": "hono_request_body",
+              "file": "src/app.ts",
+              "node_kind": "call_expression",
+              "start_column": 27,
+              "start_line": 208
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_zod_sessions",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:10>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 289,
+                "byte_start": 250,
+                "end_column": 2,
+                "end_line": 12,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 10
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 4872,
+            "byte_start": 4657,
+            "end_column": 2,
+            "end_line": 211,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 204
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 204
+          }
+        ]
+      }
+    },
+    "/zod-users": {
+      "post": {
+        "operationId": "post_zod_users",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/createUserInput"
+              }
+            }
+          },
+          "required": false,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 4616,
+              "byte_start": 4597,
+              "end_column": 43,
+              "end_line": 199,
+              "extraction_reason": "hono_request_body",
+              "file": "src/app.ts",
+              "node_kind": "call_expression",
+              "start_column": 24,
+              "start_line": 199
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "post_zod_users",
+        "x-charte.rs-middleware": [
+          {
+            "name": "<anonymous:10>",
+            "order": 0,
+            "router": "app",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 289,
+                "byte_start": 250,
+                "end_column": 2,
+                "end_line": 12,
+                "extraction_reason": "hono_app_middleware",
+                "file": "src/app.ts",
+                "node_kind": "arrow_function",
+                "start_column": 9,
+                "start_line": 10
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 4654,
+            "byte_start": 4492,
+            "end_column": 2,
+            "end_line": 202,
+            "extraction_reason": "hono_route",
+            "file": "src/app.ts",
+            "node_kind": "call_expression",
+            "start_column": 1,
+            "start_line": 195
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app.ts",
+            "line": 195
           }
         ]
       }
@@ -3471,15 +4210,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 5167,
-        "byte_start": 5156,
+        "byte_end": 5989,
+        "byte_start": 5978,
         "end_column": 20,
-        "end_line": 217,
+        "end_line": 253,
         "extraction_reason": "hono_unsupported_path",
         "file": "src/app.ts",
         "node_kind": "identifier",
         "start_column": 9,
-        "start_line": 217
+        "start_line": 253
       }
     },
     {
@@ -3490,15 +4229,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 5216,
-        "byte_start": 5205,
+        "byte_end": 6038,
+        "byte_start": 6027,
         "end_column": 20,
-        "end_line": 219,
+        "end_line": 255,
         "extraction_reason": "hono_unsupported_path",
         "file": "src/app.ts",
         "node_kind": "string",
         "start_column": 9,
-        "start_line": 219
+        "start_line": 255
       }
     },
     {
@@ -3509,15 +4248,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 5276,
-        "byte_start": 5252,
+        "byte_end": 6098,
+        "byte_start": 6074,
         "end_column": 33,
-        "end_line": 221,
+        "end_line": 257,
         "extraction_reason": "hono_unsupported_path",
         "file": "src/app.ts",
         "node_kind": "array",
         "start_column": 9,
-        "start_line": 221
+        "start_line": 257
       }
     },
     {
@@ -3528,15 +4267,15 @@
       "schema_version": 1,
       "severity": "warning",
       "source_span": {
-        "byte_end": 5318,
-        "byte_start": 5311,
+        "byte_end": 6140,
+        "byte_start": 6133,
         "end_column": 15,
-        "end_line": 223,
+        "end_line": 259,
         "extraction_reason": "hono_custom_method",
         "file": "src/app.ts",
         "node_kind": "string",
         "start_column": 8,
-        "start_line": 223
+        "start_line": 259
       }
     }
   ]

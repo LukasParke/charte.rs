@@ -155,6 +155,13 @@
             "start_column": 2,
             "start_line": 13
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app/main.go",
+            "line": 13
+          }
         ]
       }
     }

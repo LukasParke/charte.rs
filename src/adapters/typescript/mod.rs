@@ -5,6 +5,7 @@
 pub mod express;
 pub mod fastify;
 pub mod hono;
+pub mod koa;
 pub mod nestjs;
 pub mod nextjs;
 pub mod sveltekit;

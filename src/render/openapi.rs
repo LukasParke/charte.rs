@@ -37,6 +37,8 @@ struct OpenApiOperation {
     operation_id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     description: Option<String>,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    deprecated: bool,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     tags: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -50,6 +52,8 @@ struct OpenApiOperation {
     confidence: String,
     #[serde(rename = "x-charte.rs-provenance")]
     provenance: Vec<Value>,
+    #[serde(rename = "x-charte.rs-source")]
+    source: Vec<Value>,
     #[serde(
         rename = "x-charte.rs-middleware",
         skip_serializing_if = "Vec::is_empty"
@@ -130,6 +134,7 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
             OpenApiOperation {
                 operation_id: operation.operation_id.clone(),
                 description: operation.description.clone(),
+                deprecated: operation.deprecated,
                 tags: operation.tags.clone(),
                 parameters: operation
                     .parameters
@@ -178,6 +183,12 @@ pub fn render_openapi(document: &ApiDocument) -> Result<Value, RenderError> {
                         })
                     })
                     .collect(),
+
+                source: operation.source_spans.iter().map(|span| json!({
+                    "file": span.file,
+                    "line": span.start_line,
+                    "column": span.start_column,
+                })).collect(),
                 route_constraints: operation
                     .route_constraints
                     .iter()

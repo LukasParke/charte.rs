@@ -578,6 +578,13 @@
             "start_column": 2,
             "start_line": 41
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
+          }
         ]
       },
       "get": {
@@ -607,6 +614,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 41
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
           }
         ]
       },
@@ -638,6 +652,13 @@
             "start_column": 2,
             "start_line": 41
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
+          }
         ]
       },
       "options": {
@@ -667,6 +688,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 41
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
           }
         ]
       },
@@ -698,6 +726,13 @@
             "start_column": 2,
             "start_line": 41
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
+          }
         ]
       },
       "post": {
@@ -728,6 +763,13 @@
             "start_column": 2,
             "start_line": 41
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
+          }
         ]
       },
       "put": {
@@ -757,6 +799,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 41
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 41
           }
         ]
       }
@@ -988,6 +1037,13 @@
               "payments:write"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
+          }
         ]
       },
       "get": {
@@ -1215,6 +1271,13 @@
             "required_claims": [
               "payments:write"
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
           }
         ]
       },
@@ -1444,6 +1507,13 @@
               "payments:write"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
+          }
         ]
       },
       "options": {
@@ -1671,6 +1741,13 @@
             "required_claims": [
               "payments:write"
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
           }
         ]
       },
@@ -1900,6 +1977,13 @@
               "payments:write"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
+          }
         ]
       },
       "post": {
@@ -2127,6 +2211,13 @@
             "required_claims": [
               "payments:write"
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
           }
         ]
       },
@@ -2356,6 +2447,13 @@
               "payments:write"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
+          }
         ]
       }
     },
@@ -2549,6 +2647,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
+          }
         ]
       },
       "get": {
@@ -2739,6 +2844,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
           }
         ]
       },
@@ -2931,6 +3043,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
+          }
         ]
       },
       "options": {
@@ -3121,6 +3240,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
           }
         ]
       },
@@ -3313,6 +3439,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
+          }
         ]
       },
       "post": {
@@ -3504,6 +3637,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
+          }
         ]
       },
       "put": {
@@ -3694,6 +3834,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
           }
         ]
       }
@@ -3893,6 +4040,13 @@
               "usage:read"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
+          }
         ]
       },
       "get": {
@@ -4088,6 +4242,13 @@
             "required_claims": [
               "usage:read"
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
           }
         ]
       },
@@ -4285,6 +4446,13 @@
               "usage:read"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
+          }
         ]
       },
       "options": {
@@ -4480,6 +4648,13 @@
             "required_claims": [
               "usage:read"
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
           }
         ]
       },
@@ -4677,6 +4852,13 @@
               "usage:read"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
+          }
         ]
       },
       "post": {
@@ -4872,6 +5054,13 @@
             "required_claims": [
               "usage:read"
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
           }
         ]
       },
@@ -5069,6 +5258,13 @@
               "usage:read"
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
+          }
         ]
       }
     },
@@ -5217,6 +5413,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
+          }
         ]
       },
       "get": {
@@ -5362,6 +5565,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
           }
         ]
       },
@@ -5509,6 +5719,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
+          }
         ]
       },
       "options": {
@@ -5654,6 +5871,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
           }
         ]
       },
@@ -5801,6 +6025,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
+          }
         ]
       },
       "post": {
@@ -5947,6 +6178,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
+          }
         ]
       },
       "put": {
@@ -6092,6 +6330,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 45
           }
         ]
       }
@@ -6311,6 +6556,13 @@
               "timestamp_header": "X-Request-Timestamp"
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
+          }
         ]
       },
       "get": {
@@ -6526,6 +6778,13 @@
               "max_age": "15m",
               "timestamp_header": "X-Request-Timestamp"
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
           }
         ]
       },
@@ -6743,6 +7002,13 @@
               "timestamp_header": "X-Request-Timestamp"
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
+          }
         ]
       },
       "options": {
@@ -6958,6 +7224,13 @@
               "max_age": "15m",
               "timestamp_header": "X-Request-Timestamp"
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
           }
         ]
       },
@@ -7175,6 +7448,13 @@
               "timestamp_header": "X-Request-Timestamp"
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
+          }
         ]
       },
       "post": {
@@ -7390,6 +7670,13 @@
               "max_age": "15m",
               "timestamp_header": "X-Request-Timestamp"
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
           }
         ]
       },
@@ -7607,6 +7894,13 @@
               "timestamp_header": "X-Request-Timestamp"
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 61
+          }
         ]
       }
     },
@@ -7660,6 +7954,13 @@
             "start_column": 2,
             "start_line": 65
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
+          }
         ]
       },
       "get": {
@@ -7710,6 +8011,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 65
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
           }
         ]
       },
@@ -7762,6 +8070,13 @@
             "start_column": 2,
             "start_line": 65
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
+          }
         ]
       },
       "options": {
@@ -7812,6 +8127,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 65
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
           }
         ]
       },
@@ -7864,6 +8186,13 @@
             "start_column": 2,
             "start_line": 65
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
+          }
         ]
       },
       "post": {
@@ -7915,6 +8244,13 @@
             "start_column": 2,
             "start_line": 65
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
+          }
         ]
       },
       "put": {
@@ -7965,6 +8301,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 65
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 65
           }
         ]
       }

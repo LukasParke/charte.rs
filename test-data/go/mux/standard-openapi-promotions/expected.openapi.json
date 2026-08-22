@@ -525,6 +525,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 12
+          }
         ]
       }
     }

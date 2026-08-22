@@ -118,6 +118,13 @@
             "start_column": 2,
             "start_line": 17
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 17
+          }
         ]
       }
     },
@@ -177,6 +184,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 19
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 19
           }
         ]
       },
@@ -264,6 +278,13 @@
             "start_column": 2,
             "start_line": 18
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 18
+          }
         ]
       }
     },
@@ -319,6 +340,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 20
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 20
           }
         ]
       }

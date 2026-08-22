@@ -1,5 +1,6 @@
 pub mod adapters;
 pub mod cli;
+pub mod commands;
 pub mod config;
 pub mod diagnostics;
 pub mod facts;
@@ -11,8 +12,8 @@ pub mod workspace;
 use std::path::Path;
 
 use adapters::go::{
-    chi::ChiAdapter, index::GoIndex, mux::MuxAdapter, resolver::GoModuleGraph,
-    semantic::GoSemanticIndex,
+    chi::ChiAdapter, echo::EchoAdapter, fiber::FiberAdapter, gin::GinAdapter, index::GoIndex,
+    mux::MuxAdapter, resolver::GoModuleGraph, semantic::GoSemanticIndex,
 };
 use adapters::{AdapterContext, framework_adapters};
 use config::{GenerateOptions, GoAnalyzerMode};
@@ -109,6 +110,33 @@ pub fn generate_with_options(
                 adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
             }
         }
+        if parsed_go_files
+            .iter()
+            .any(|f| GinAdapter::new().matches(&f.source))
+        {
+            let adapter = GinAdapter::new();
+            for parsed in &parsed_go_files {
+                adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
+            }
+        }
+        if parsed_go_files
+            .iter()
+            .any(|f| EchoAdapter::new().matches(&f.source))
+        {
+            let adapter = EchoAdapter::new();
+            for parsed in &parsed_go_files {
+                adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
+            }
+        }
+        if parsed_go_files
+            .iter()
+            .any(|f| FiberAdapter::new().matches(&f.source))
+        {
+            let adapter = FiberAdapter::new();
+            for parsed in &parsed_go_files {
+                adapter.extract(parsed, &go_index, &mut facts, &mut diagnostics);
+            }
+        }
     }
 
     // Non-Go path: parse the remaining files and run the framework adapters that match.
@@ -142,7 +170,7 @@ pub fn generate_with_options(
     let document = ApiDocument::from_facts(facts.clone(), diagnostics.clone());
     let mut openapi = render_openapi(&document)?;
     if let Some(base_path) = options.base_path.as_deref() {
-        crate::cli::apply_base_path(&mut openapi, base_path);
+        apply_base_path(&mut openapi, base_path);
     }
 
     Ok(GenerationResult {
@@ -151,6 +179,36 @@ pub fn generate_with_options(
         document,
         openapi,
     })
+}
+
+/// Applies the --base-path global prefix to rendered paths and emits it as
+/// the document server.
+pub fn apply_base_path(openapi: &mut serde_json::Value, base_path: &str) {
+    let base = base_path.trim_end_matches('/');
+    if base.is_empty() {
+        return;
+    }
+    if let Some(paths) = openapi
+        .get_mut("paths")
+        .and_then(|paths| paths.as_object_mut())
+    {
+        let renamed: Vec<(String, serde_json::Value)> = paths
+            .iter()
+            .map(|(path, operations)| {
+                let prefixed = if path.starts_with('/') {
+                    format!("{base}{path}")
+                } else {
+                    format!("{base}/{path}")
+                };
+                (prefixed, operations.clone())
+            })
+            .collect();
+        paths.clear();
+        for (path, operations) in renamed {
+            paths.insert(path, operations);
+        }
+    }
+    openapi["servers"] = serde_json::json!([{ "url": base }]);
 }
 
 pub fn to_pretty_json(value: &impl serde::Serialize) -> Result<String, CharteRsError> {

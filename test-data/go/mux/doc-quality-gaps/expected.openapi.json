@@ -227,6 +227,13 @@
             "start_column": 2,
             "start_line": 35
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 35
+          }
         ]
       }
     },
@@ -290,6 +297,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 36
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 36
           }
         ]
       }
@@ -459,6 +473,13 @@
               "validates_expiration": false
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 42
+          }
         ]
       }
     },
@@ -626,6 +647,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 43
           }
         ]
       }
@@ -834,6 +862,13 @@
             "token_validation": {
               "validates_expiration": false
             }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 44
           }
         ]
       }

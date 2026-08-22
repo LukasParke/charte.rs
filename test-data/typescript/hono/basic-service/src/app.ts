@@ -182,6 +182,42 @@ app.get('/unvalidated-query', (c) => {
   return c.json(q);
 });
 
+// --- Zod runtime-validator component schemas ---
+
+const createUserInput = z.object({
+  name: z.string(),
+  age: z.number().optional(),
+  active: z.boolean(),
+  tags: z.array(z.string()),
+  nickname: z.string().nullable(),
+});
+
+app.post(
+  '/zod-users',
+  zValidator('json', createUserInput),
+  async (c) => {
+    const body = await c.req.valid('json');
+    return c.json(body, 201);
+  },
+);
+
+app.post(
+  '/zod-sessions',
+  zValidator('json', z.object({ token: z.string(), ttl: z.number().optional() })),
+  async (c) => {
+    const session = await c.req.valid('json');
+    return c.json(session, 201);
+  },
+);
+
+const archiveQuery = z.object({ year: z.string(), tag: z.string().optional() });
+
+app.get('/zod-archive', zValidator('query', archiveQuery), (c) => {
+  const q = c.req.valid('query');
+  return c.json(q);
+});
+
+
 // --- Cross-file mounts (apps exported from src/apps/) ---
 
 app.route('/billing', billingApp);

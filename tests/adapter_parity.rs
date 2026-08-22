@@ -280,6 +280,7 @@ fn fact_kind(fact: &charte_rs::facts::ExtractionFact) -> &'static str {
         Schema(_) => "schema",
         Tag(_) => "tag",
         Description(_) => "description",
+        Deprecation(_) => "deprecation",
     }
 }
 

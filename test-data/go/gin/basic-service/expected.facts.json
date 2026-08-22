@@ -1,0 +1,2000 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "go/gin",
+    "method": "GET",
+    "path": "/health",
+    "handler": "health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 318,
+      "byte_end": 342,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 26,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/gin",
+    "method": "POST",
+    "path": "/projects",
+    "handler": "createProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 344,
+      "byte_end": 379,
+      "start_line": 25,
+      "start_column": 2,
+      "end_line": 25,
+      "end_column": 37,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0005",
+    "adapter_id": "go/gin",
+    "method": "GET",
+    "path": "/projects",
+    "handler": "listProjects",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 381,
+      "byte_end": 414,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 35,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0007",
+    "adapter_id": "go/gin",
+    "method": "GET",
+    "path": "/search",
+    "handler": "searchProjects",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 417,
+      "byte_end": 449,
+      "start_line": 28,
+      "start_column": 2,
+      "end_line": 28,
+      "end_column": 34,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0009",
+    "adapter_id": "go/gin",
+    "method": "GET",
+    "path": "/v1/projects/{projectID}",
+    "handler": "getProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 496,
+      "byte_end": 542,
+      "start_line": 32,
+      "start_column": 2,
+      "end_line": 32,
+      "end_column": 48,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0012",
+    "adapter_id": "go/gin",
+    "method": "PUT",
+    "path": "/v1/projects/{projectID}",
+    "handler": "updateProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 544,
+      "byte_end": 593,
+      "start_line": 33,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 51,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0015",
+    "adapter_id": "go/gin",
+    "method": "DELETE",
+    "path": "/v1/projects/{projectID}",
+    "handler": "deleteProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 595,
+      "byte_end": 647,
+      "start_line": 34,
+      "start_column": 2,
+      "end_line": 34,
+      "end_column": 54,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0018",
+    "adapter_id": "go/gin",
+    "method": "POST",
+    "path": "/v1/projects/{projectID}/archive",
+    "handler": "archiveProject",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 649,
+      "byte_end": 718,
+      "start_line": 35,
+      "start_column": 2,
+      "end_line": 35,
+      "end_column": 71,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0022",
+    "adapter_id": "go/gin",
+    "method": "GET",
+    "path": "/legacy",
+    "handler": "inline_014ca9d40443d2c6",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 721,
+      "byte_end": 819,
+      "start_line": 37,
+      "start_column": 2,
+      "end_line": 39,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_route_declaration"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0063",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0066",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0069",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0072",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0064",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0067",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0070",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0073",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_middleware_bearer_auth"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0026",
+    "adapter_id": "go/gin",
+    "handler": "health",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 897,
+      "byte_end": 960,
+      "start_line": 45,
+      "start_column": 1,
+      "end_line": 47,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0029",
+    "adapter_id": "go/gin",
+    "handler": "createProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1296,
+      "byte_end": 1559,
+      "start_line": 59,
+      "start_column": 1,
+      "end_line": 66,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0035",
+    "adapter_id": "go/gin",
+    "handler": "listProjects",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1076,
+      "byte_end": 1220,
+      "start_line": 51,
+      "start_column": 1,
+      "end_line": 56,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0039",
+    "adapter_id": "go/gin",
+    "handler": "searchProjects",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2102,
+      "byte_end": 2277,
+      "start_line": 87,
+      "start_column": 1,
+      "end_line": 93,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0044",
+    "adapter_id": "go/gin",
+    "handler": "getProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1634,
+      "byte_end": 1768,
+      "start_line": 69,
+      "start_column": 1,
+      "end_line": 73,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0049",
+    "adapter_id": "go/gin",
+    "handler": "updateProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1831,
+      "byte_end": 1954,
+      "start_line": 76,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0054",
+    "adapter_id": "go/gin",
+    "handler": "deleteProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1956,
+      "byte_end": 2026,
+      "start_line": 82,
+      "start_column": 1,
+      "end_line": 84,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0057",
+    "adapter_id": "go/gin",
+    "handler": "archiveProject",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2279,
+      "byte_end": 2349,
+      "start_line": 95,
+      "start_column": 1,
+      "end_line": 97,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "gin_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0060",
+    "adapter_id": "go/gin",
+    "handler": "inline_014ca9d40443d2c6",
+    "package": "main",
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 721,
+      "byte_end": 819,
+      "start_line": 37,
+      "start_column": 2,
+      "end_line": 39,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_route_declaration"
+    },
+    "extraction_reason": "gin_inline_handler_synthetic"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0002",
+    "adapter_id": "go/gin",
+    "route_id": "route-0001",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0004",
+    "adapter_id": "go/gin",
+    "route_id": "route-0003",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0006",
+    "adapter_id": "go/gin",
+    "route_id": "route-0005",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0008",
+    "adapter_id": "go/gin",
+    "route_id": "route-0007",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0010",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "router": "v1",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0011",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "router": "v1",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0013",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "router": "v1",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0014",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "router": "v1",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0016",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "router": "v1",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0017",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "router": "v1",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0019",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "router": "v1",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0020",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "router": "v1",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 474,
+      "byte_end": 494,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 31,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0021",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "router": "v1",
+    "middleware": "throttle",
+    "order": 2,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 649,
+      "byte_end": 718,
+      "start_line": 35,
+      "start_column": 2,
+      "end_line": 35,
+      "end_column": 71,
+      "node_kind": "expression_statement",
+      "extraction_reason": "route_middleware"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0023",
+    "adapter_id": "go/gin",
+    "route_id": "route-0022",
+    "router": "r",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 295,
+      "byte_end": 315,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "gin_router_middleware"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0037",
+    "adapter_id": "go/gin",
+    "route_id": "route-0005",
+    "handler": "listProjects",
+    "name": "status",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1076,
+      "byte_end": 1220,
+      "start_line": 51,
+      "start_column": 1,
+      "end_line": 56,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_query_parameter_usage"
+    },
+    "extraction_reason": "gin_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0041",
+    "adapter_id": "go/gin",
+    "route_id": "route-0007",
+    "handler": "searchProjects",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2102,
+      "byte_end": 2277,
+      "start_line": 87,
+      "start_column": 1,
+      "end_line": 93,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_query_parameter_usage"
+    },
+    "extraction_reason": "gin_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0042",
+    "adapter_id": "go/gin",
+    "route_id": "route-0007",
+    "handler": "searchProjects",
+    "name": "X-Search-Scope",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2102,
+      "byte_end": 2277,
+      "start_line": 87,
+      "start_column": 1,
+      "end_line": 93,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_header_parameter_usage"
+    },
+    "extraction_reason": "gin_header_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0046",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "handler": "getProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 496,
+      "byte_end": 542,
+      "start_line": 32,
+      "start_column": 2,
+      "end_line": 32,
+      "end_column": 48,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_path_template_parameter"
+    },
+    "extraction_reason": "gin_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0047",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "handler": "getProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1634,
+      "byte_end": 1768,
+      "start_line": 69,
+      "start_column": 1,
+      "end_line": 73,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_path_parameter_usage"
+    },
+    "extraction_reason": "gin_path_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0051",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "handler": "updateProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 544,
+      "byte_end": 593,
+      "start_line": 33,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 51,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_path_template_parameter"
+    },
+    "extraction_reason": "gin_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0055",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "handler": "deleteProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 595,
+      "byte_end": 647,
+      "start_line": 34,
+      "start_column": 2,
+      "end_line": 34,
+      "end_column": 54,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_path_template_parameter"
+    },
+    "extraction_reason": "gin_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0058",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "handler": "archiveProject",
+    "name": "projectID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 649,
+      "byte_end": 718,
+      "start_line": 35,
+      "start_column": 2,
+      "end_line": 35,
+      "end_column": 71,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_path_template_parameter"
+    },
+    "extraction_reason": "gin_path_template_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0031",
+    "adapter_id": "go/gin",
+    "route_id": "route-0003",
+    "handler": "createProject",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1296,
+      "byte_end": 1559,
+      "start_line": 59,
+      "start_column": 1,
+      "end_line": 66,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_bind_request_body"
+    },
+    "extraction_reason": "gin_json_bind_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0032",
+    "adapter_id": "go/gin",
+    "route_id": "route-0003",
+    "handler": "createProject",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1296,
+      "byte_end": 1559,
+      "start_line": 59,
+      "start_column": 1,
+      "end_line": 66,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_bind_request_body"
+    },
+    "extraction_reason": "gin_json_bind_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0052",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "handler": "updateProject",
+    "media_type": "application/x-www-form-urlencoded",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "main.go",
+                "byte_start": 1831,
+                "byte_end": 1954,
+                "start_line": 76,
+                "start_column": 1,
+                "end_line": 80,
+                "end_column": 2,
+                "node_kind": "function_declaration",
+                "extraction_reason": "gin_form_request_body_field"
+              }
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1831,
+      "byte_end": 1954,
+      "start_line": 76,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_form_request_body"
+    },
+    "extraction_reason": "gin_form_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0028",
+    "adapter_id": "go/gin",
+    "route_id": "route-0001",
+    "handler": "health",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 897,
+      "byte_end": 960,
+      "start_line": 45,
+      "start_column": 1,
+      "end_line": 47,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0033",
+    "adapter_id": "go/gin",
+    "route_id": "route-0003",
+    "handler": "createProject",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1296,
+      "byte_end": 1559,
+      "start_line": 59,
+      "start_column": 1,
+      "end_line": 66,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0034",
+    "adapter_id": "go/gin",
+    "route_id": "route-0003",
+    "handler": "createProject",
+    "status": "201",
+    "description": "Created",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1296,
+      "byte_end": 1559,
+      "start_line": 59,
+      "start_column": 1,
+      "end_line": 66,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0038",
+    "adapter_id": "go/gin",
+    "route_id": "route-0005",
+    "handler": "listProjects",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "ProjectResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1076,
+      "byte_end": 1220,
+      "start_line": 51,
+      "start_column": 1,
+      "end_line": 56,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0043",
+    "adapter_id": "go/gin",
+    "route_id": "route-0007",
+    "handler": "searchProjects",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2102,
+      "byte_end": 2277,
+      "start_line": 87,
+      "start_column": 1,
+      "end_line": 93,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0048",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "handler": "getProject",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "ProjectResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1634,
+      "byte_end": 1768,
+      "start_line": 69,
+      "start_column": 1,
+      "end_line": 73,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0053",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "handler": "updateProject",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1831,
+      "byte_end": 1954,
+      "start_line": 76,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0056",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "handler": "deleteProject",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1956,
+      "byte_end": 2026,
+      "start_line": 82,
+      "start_column": 1,
+      "end_line": 84,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0059",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "handler": "archiveProject",
+    "status": "202",
+    "description": "Accepted",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2279,
+      "byte_end": 2349,
+      "start_line": 95,
+      "start_column": 1,
+      "end_line": 97,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0061",
+    "adapter_id": "go/gin",
+    "route_id": "route-0022",
+    "handler": "inline_014ca9d40443d2c6",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 721,
+      "byte_end": 819,
+      "start_line": 37,
+      "start_column": 2,
+      "end_line": 39,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "gin_json_response"
+    },
+    "extraction_reason": "gin_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0062",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "handler": "getProject",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2543,
+      "byte_end": 2709,
+      "start_line": 105,
+      "start_column": 1,
+      "end_line": 112,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0065",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "handler": "updateProject",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2543,
+      "byte_end": 2709,
+      "start_line": 105,
+      "start_column": 1,
+      "end_line": 112,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0068",
+    "adapter_id": "go/gin",
+    "route_id": "route-0015",
+    "handler": "deleteProject",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2543,
+      "byte_end": 2709,
+      "start_line": 105,
+      "start_column": 1,
+      "end_line": 112,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0071",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "handler": "archiveProject",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2543,
+      "byte_end": 2709,
+      "start_line": 105,
+      "start_column": 1,
+      "end_line": 112,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0074",
+    "adapter_id": "go/gin",
+    "route_id": "route-0018",
+    "handler": "archiveProject",
+    "status": "429",
+    "description": "Too Many Requests",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2781,
+      "byte_end": 2925,
+      "start_line": 115,
+      "start_column": 1,
+      "end_line": 121,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "gin_status_response"
+    },
+    "extraction_reason": "gin_status_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0024",
+    "adapter_id": "go/gin",
+    "name": "ProjectRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 72,
+            "byte_end": 143,
+            "start_line": 9,
+            "start_column": 6,
+            "end_line": 11,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 72,
+      "byte_end": 143,
+      "start_line": 9,
+      "start_column": 6,
+      "end_line": 11,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "gin_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0025",
+    "adapter_id": "go/gin",
+    "name": "ProjectResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 150,
+            "byte_end": 228,
+            "start_line": 13,
+            "start_column": 6,
+            "end_line": 16,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 150,
+            "byte_end": 228,
+            "start_line": 13,
+            "start_column": 6,
+            "end_line": 16,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 150,
+      "byte_end": 228,
+      "start_line": 13,
+      "start_column": 6,
+      "end_line": 16,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "gin_type_schema"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0027",
+    "adapter_id": "go/gin",
+    "route_id": "route-0001",
+    "text": "health reports service readiness with an empty 204 response.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 833,
+      "byte_end": 896,
+      "start_line": 44,
+      "start_column": 1,
+      "end_line": 44,
+      "end_column": 64,
+      "node_kind": "comment",
+      "extraction_reason": "gin_doc_comment"
+    },
+    "extraction_reason": "gin_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0030",
+    "adapter_id": "go/gin",
+    "route_id": "route-0003",
+    "text": "createProject stores a new project described by the JSON request body.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1222,
+      "byte_end": 1295,
+      "start_line": 58,
+      "start_column": 1,
+      "end_line": 58,
+      "end_column": 74,
+      "node_kind": "comment",
+      "extraction_reason": "gin_doc_comment"
+    },
+    "extraction_reason": "gin_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0036",
+    "adapter_id": "go/gin",
+    "route_id": "route-0005",
+    "text": "listProjects returns every project known to the service, optionally\nfiltered by the status query parameter.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 962,
+      "byte_end": 1032,
+      "start_line": 49,
+      "start_column": 1,
+      "end_line": 49,
+      "end_column": 71,
+      "node_kind": "comment",
+      "extraction_reason": "gin_doc_comment"
+    },
+    "extraction_reason": "gin_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0040",
+    "adapter_id": "go/gin",
+    "route_id": "route-0007",
+    "text": "searchProjects matches projects using a query term and a scope header.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2028,
+      "byte_end": 2101,
+      "start_line": 86,
+      "start_column": 1,
+      "end_line": 86,
+      "end_column": 74,
+      "node_kind": "comment",
+      "extraction_reason": "gin_doc_comment"
+    },
+    "extraction_reason": "gin_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0045",
+    "adapter_id": "go/gin",
+    "route_id": "route-0009",
+    "text": "getProject returns a single project identified by its path parameter.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1561,
+      "byte_end": 1633,
+      "start_line": 68,
+      "start_column": 1,
+      "end_line": 68,
+      "end_column": 73,
+      "node_kind": "comment",
+      "extraction_reason": "gin_doc_comment"
+    },
+    "extraction_reason": "gin_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0050",
+    "adapter_id": "go/gin",
+    "route_id": "route-0012",
+    "text": "updateProject renames a project using posted form fields.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1770,
+      "byte_end": 1830,
+      "start_line": 75,
+      "start_column": 1,
+      "end_line": 75,
+      "end_column": 61,
+      "node_kind": "comment",
+      "extraction_reason": "gin_doc_comment"
+    },
+    "extraction_reason": "gin_doc_comment"
+  }
+]

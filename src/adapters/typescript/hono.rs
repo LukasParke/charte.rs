@@ -71,6 +71,8 @@ impl FrameworkAdapter for HonoAdapter {
         let schema_names: BTreeSet<String> = schema_decls.names.clone();
         let mut allocator = FactIdAllocator::new(facts.len());
         emit_schema_facts(&schema_decls, &mut allocator, facts);
+        emit_zod_declaration_facts(&collect_zod_declarations(&ts_files), &mut allocator, facts);
+        let mut component_names: BTreeSet<String> = schema_decls.names.clone();
 
         for file in &ts_files {
             extract_file(
@@ -79,6 +81,7 @@ impl FrameworkAdapter for HonoAdapter {
                 &middlewares,
                 &graph,
                 &schema_names,
+                &mut component_names,
                 &mut allocator,
                 facts,
                 diagnostics,
@@ -492,7 +495,7 @@ fn primitive_ref(name: &str) -> SchemaRefFact {
 }
 
 // ---------------------------------------------------------------------------
-// Validator-backed query/param fields (`c.req.valid('query' | 'param')`)
+// Zod runtime-validator schemas (`z.object({...})`)
 // ---------------------------------------------------------------------------
 
 /// One field recovered from a validator schema.
@@ -519,27 +522,8 @@ fn collect_file_type_decls(file: &ParsedFile) -> FileTypeDecls<'_> {
     let source = &file.source;
     for_each_node(file, |node| match node.kind() {
         "variable_declarator" => {
-            let (Some(name), Some(value)) = (
-                node.child_by_field_name("name"),
-                node.child_by_field_name("value"),
-            ) else {
-                return;
-            };
-            if name.kind() != "identifier"
-                || call_base(value, source).as_deref() != Some("z")
-                || call_property(value, source).as_deref() != Some("object")
-            {
-                return;
-            }
-            let Some(args) = value.child_by_field_name("arguments") else {
-                return;
-            };
-            let Some(first) = real_arguments(args).into_iter().next() else {
-                return;
-            };
-            if first.kind() == "object" {
-                out.zod_objects
-                    .insert(node_text(source, name).to_string(), first);
+            if let Some((name, object)) = zod_object_declaration(node, source) {
+                out.zod_objects.insert(name, object);
             }
         }
         "interface_declaration" | "type_alias_declaration" => {
@@ -565,15 +549,131 @@ fn collect_file_type_decls(file: &ParsedFile) -> FileTypeDecls<'_> {
     out
 }
 
+/// Name and shape literal of a `const x = z.object({ ... })` declarator.
+fn zod_object_declaration<'a>(node: Node<'a>, source: &str) -> Option<(String, Node<'a>)> {
+    let (Some(name), Some(value)) = (
+        node.child_by_field_name("name"),
+        node.child_by_field_name("value"),
+    ) else {
+        return None;
+    };
+    if name.kind() != "identifier"
+        || call_base(value, source).as_deref() != Some("z")
+        || call_property(value, source).as_deref() != Some("object")
+    {
+        return None;
+    }
+    let args = value.child_by_field_name("arguments")?;
+    let first = real_arguments(args).into_iter().next()?;
+    (first.kind() == "object").then(|| (node_text(source, name).to_string(), first))
+}
+
+/// One named `const x = z.object({ ... })` declaration.
+struct ZodDecl<'a> {
+    name: String,
+    rel: String,
+    declarator: Node<'a>,
+    object: Node<'a>,
+    source: &'a str,
+}
+
+fn collect_zod_declarations<'a>(files: &[&'a ParsedFile]) -> Vec<ZodDecl<'a>> {
+    let mut out = Vec::new();
+    for file in files {
+        let source = &file.source;
+        let rel = file.source_file.relative_path.clone();
+        for_each_node(file, |node| {
+            if node.kind() != "variable_declarator" {
+                return;
+            }
+            if let Some((name, object)) = zod_object_declaration(node, source) {
+                out.push(ZodDecl {
+                    name,
+                    rel: rel.clone(),
+                    declarator: node,
+                    object,
+                    source,
+                });
+            }
+        });
+    }
+    out
+}
+
+/// Emits one `SchemaFact` per named zod object declaration so router-level
+/// validators become `components.schemas` entries.
+fn emit_zod_declaration_facts(
+    decls: &[ZodDecl<'_>],
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) {
+    for decl in decls {
+        let fields = zod_object_fields(decl.object, decl.source);
+        facts.push(ExtractionFact::Schema(SchemaFact {
+            schema_version: 1,
+            id: allocator.next_id("schema"),
+            adapter_id: ADAPTER_ID.to_string(),
+            name: decl.name.clone(),
+            schema: zod_fields_shape(&fields),
+            confidence: Confidence::Inferred,
+            source_span: SourceSpan::from_node(
+                decl.rel.clone(),
+                decl.declarator,
+                "hono_zod_object_declaration",
+            ),
+            extraction_reason: "hono_zod_object_declaration".to_string(),
+        }));
+    }
+}
+
+/// Folds validated fields into an object shape.
+fn zod_fields_shape(fields: &[ValidatedField<'_>]) -> SchemaFactShape {
+    let mut properties = BTreeMap::new();
+    let mut required = Vec::new();
+    for field in fields {
+        if field.required {
+            required.push(field.name.clone());
+        }
+        properties.insert(
+            field.name.clone(),
+            SchemaPropertyFact {
+                schema: field.schema.clone(),
+                required: field.required,
+                source_span: SourceSpan::from_node(String::new(), field.node, "hono_zod_property"),
+            },
+        );
+    }
+    SchemaFactShape::Object {
+        properties,
+        required,
+    }
+}
+
+/// Where a resolved validator shape lives in the component set.
+enum ValidatorOrigin {
+    /// A named declaration (zod const or interface/type alias).
+    Named(String),
+    /// An anonymous inline `z.object({ ... })`.
+    Inline(SchemaFactShape),
+}
+
+/// A validator schema resolved on a route: its per-field facts plus the
+/// component identity of the whole shape.
+struct ValidatorShape<'a> {
+    fields: Vec<ValidatedField<'a>>,
+    origin: ValidatorOrigin,
+}
+
 /// Finds `zValidator(target, schema)` middleware arguments on a route and
-/// resolves each schema to field facts. Unresolvable schemas are omitted so
-/// `c.req.valid(...)` keeps its no-fact behavior.
+/// resolves each schema to field facts plus its component origin.
+/// Unresolvable schemas are omitted so `c.req.valid(...)` keeps its
+/// no-fact behavior.
 fn route_validators<'a>(
     decl_node: Node<'a>,
     source: &str,
     decls: &FileTypeDecls<'a>,
     names: &BTreeSet<String>,
-) -> BTreeMap<String, Vec<ValidatedField<'a>>> {
+) -> BTreeMap<String, ValidatorShape<'a>> {
     let mut out = BTreeMap::new();
     let Some(args) = decl_node.child_by_field_name("arguments") else {
         return out;
@@ -595,8 +695,8 @@ fn route_validators<'a>(
         let Some(target) = string_literal(*target, source) else {
             continue;
         };
-        if let Some(fields) = validated_fields(*schema_expr, source, decls, names) {
-            out.insert(target, fields);
+        if let Some(shape) = validated_fields(*schema_expr, source, decls, names) {
+            out.insert(target, shape);
         }
     }
     out
@@ -622,17 +722,20 @@ fn validated_fields<'a>(
     source: &str,
     decls: &FileTypeDecls<'a>,
     names: &BTreeSet<String>,
-) -> Option<Vec<ValidatedField<'a>>> {
+) -> Option<ValidatorShape<'a>> {
     match expr.kind() {
         "identifier" => {
-            let ident = node_text(source, expr);
-            if let Some(object) = decls.zod_objects.get(ident) {
-                return Some(zod_object_fields(*object, source));
+            let ident = node_text(source, expr).to_string();
+            if let Some(object) = decls.zod_objects.get(&ident) {
+                return Some(ValidatorShape {
+                    fields: zod_object_fields(*object, source),
+                    origin: ValidatorOrigin::Named(ident),
+                });
             }
-            let container = *decls.type_containers.get(ident)?;
+            let container = *decls.type_containers.get(&ident)?;
             let (properties, _) = object_members(container, source, names);
-            Some(
-                properties
+            Some(ValidatorShape {
+                fields: properties
                     .into_iter()
                     .map(|(name, prop)| ValidatedField {
                         required: prop.required,
@@ -641,7 +744,8 @@ fn validated_fields<'a>(
                         name,
                     })
                     .collect(),
-            )
+                origin: ValidatorOrigin::Named(ident),
+            })
         }
         "call_expression" => {
             if callee_name(expr, source).as_deref() != Some("object")
@@ -651,7 +755,12 @@ fn validated_fields<'a>(
             }
             let args = expr.child_by_field_name("arguments")?;
             let object = real_arguments(args).into_iter().next()?;
-            (object.kind() == "object").then(|| zod_object_fields(object, source))
+            if object.kind() != "object" {
+                return None;
+            }
+            let fields = zod_object_fields(object, source);
+            let origin = ValidatorOrigin::Inline(zod_fields_shape(&fields));
+            Some(ValidatorShape { fields, origin })
         }
         _ => None,
     }
@@ -700,6 +809,7 @@ const ZOD_WRAPPERS: &[&str] = &[
 fn zod_chain_schema(value: Node, source: &str) -> (SchemaRefFact, bool) {
     let mut cur = value;
     let mut optional = false;
+    let mut nullable = false;
     loop {
         if cur.kind() != "call_expression" {
             return (SchemaRefFact::Unknown, !optional);
@@ -707,44 +817,121 @@ fn zod_chain_schema(value: Node, source: &str) -> (SchemaRefFact, bool) {
         let Some(prop) = call_property(cur, source) else {
             return (SchemaRefFact::Unknown, !optional);
         };
-        if prop == "optional" || ZOD_WRAPPERS.contains(&prop.as_str()) {
-            optional = optional || prop == "optional";
-            let object = cur
-                .child_by_field_name("function")
-                .and_then(|f| f.child_by_field_name("object"));
-            match object {
-                Some(o) => cur = o,
-                None => return (SchemaRefFact::Unknown, !optional),
-            }
-            continue;
+        match prop.as_str() {
+            "optional" => optional = true,
+            "nullable" => nullable = true,
+            wrapper if ZOD_WRAPPERS.contains(&wrapper) => {}
+            _ => break,
         }
-        break;
+        let object = cur
+            .child_by_field_name("function")
+            .and_then(|f| f.child_by_field_name("object"));
+        match object {
+            Some(o) => cur = o,
+            None => return (SchemaRefFact::Unknown, !optional),
+        }
     }
     // Constructor call: `<base>.<kind>(...)`.
     let Some(kind) = call_property(cur, source) else {
         return (SchemaRefFact::Unknown, !optional);
     };
-    match kind.as_str() {
-        "string" => (primitive_ref("string"), !optional),
-        "number" => (primitive_ref("number"), !optional),
-        "boolean" => (primitive_ref("boolean"), !optional),
+    let schema = match kind.as_str() {
+        "string" => primitive_ref("string"),
+        "number" => primitive_ref("number"),
+        "boolean" => primitive_ref("boolean"),
         "array" => {
             let items = cur
                 .child_by_field_name("arguments")
                 .and_then(|args| real_arguments(args).into_iter().next())
                 .map(|inner| zod_chain_schema(inner, source).0)
                 .unwrap_or(SchemaRefFact::Unknown);
-            (
-                SchemaRefFact::Inline {
-                    schema: SchemaFactShape::Array {
-                        items: Box::new(items),
-                    },
+            SchemaRefFact::Inline {
+                schema: SchemaFactShape::Array {
+                    items: Box::new(items),
                 },
-                !optional,
-            )
+            }
         }
-        _ => (SchemaRefFact::Unknown, !optional),
+        _ => return (SchemaRefFact::Unknown, !optional),
+    };
+    let schema = if nullable {
+        SchemaRefFact::Inline {
+            schema: SchemaFactShape::Nullable {
+                schema: Box::new(schema),
+            },
+        }
+    } else {
+        schema
+    };
+    (schema, !optional)
+}
+
+/// Emits one named component per anonymous inline validator shape on a
+/// route and returns each target's component reference. Names are derived
+/// from the route (method + path + target) and deduplicated across the
+/// whole extraction run.
+fn emit_validator_components<'a>(
+    route: &DetectedRoute<'a>,
+    normalized: &NormalizedPath,
+    validators: &BTreeMap<String, ValidatorShape<'a>>,
+    component_names: &mut BTreeSet<String>,
+    rel: &str,
+    allocator: &mut FactIdAllocator,
+    facts: &mut Vec<ExtractionFact>,
+) -> BTreeMap<String, SchemaRefFact> {
+    let mut refs = BTreeMap::new();
+    for (target, shape) in validators {
+        let schema_ref = match &shape.origin {
+            ValidatorOrigin::Named(name) => SchemaRefFact::Ref { name: name.clone() },
+            ValidatorOrigin::Inline(schema) => {
+                let base = inline_validator_component_name(&route.method, &normalized.path, target);
+                let mut name = base.clone();
+                let mut suffix = 2;
+                while !component_names.insert(name.clone()) {
+                    name = format!("{base}_{suffix}");
+                    suffix += 1;
+                }
+                facts.push(ExtractionFact::Schema(SchemaFact {
+                    schema_version: 1,
+                    id: allocator.next_id("schema"),
+                    adapter_id: ADAPTER_ID.to_string(),
+                    name: name.clone(),
+                    schema: schema.clone(),
+                    confidence: Confidence::Inferred,
+                    source_span: SourceSpan::from_node(
+                        rel.to_string(),
+                        route.decl_node,
+                        "hono_zod_inline_validator",
+                    ),
+                    extraction_reason: "hono_zod_inline_validator".to_string(),
+                }));
+                SchemaRefFact::Ref { name }
+            }
+        };
+        refs.insert(target.clone(), schema_ref);
     }
+    refs
+}
+
+/// Deterministic component name for an anonymous validator shape:
+/// GET `/items/:itemId` with target `param` becomes `GetItemsItemIdParam`.
+fn inline_validator_component_name(method: &str, path: &str, target: &str) -> String {
+    fn push_pascal(segment: &str, name: &mut String) {
+        let chars: Vec<char> = segment
+            .chars()
+            .filter(|c| c.is_ascii_alphanumeric())
+            .collect();
+        if let Some(first) = chars.first() {
+            name.extend(first.to_uppercase());
+            name.extend(chars[1..].iter().copied());
+        }
+    }
+    let mut name = String::new();
+    push_pascal(method, &mut name);
+    for segment in path.split('/').filter(|s| !s.is_empty()) {
+        push_pascal(segment, &mut name);
+    }
+    push_pascal(target, &mut name);
+    name
 }
 
 // ---------------------------------------------------------------------------
@@ -1219,6 +1406,7 @@ fn extract_file(
     middlewares: &BTreeMap<String, Vec<MiddlewareEvidence>>,
     graph: &ModuleGraph,
     schema_names: &BTreeSet<String>,
+    component_names: &mut BTreeSet<String>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
     diagnostics: &mut Vec<Diagnostic>,
@@ -1248,6 +1436,15 @@ fn extract_file(
         let normalized = normalize_path(&route.raw_path);
         let handler_doc = named_handler_doc(file, route.handler_node, source);
         let validators = route_validators(route.decl_node, source, &file_decls, schema_names);
+        let validator_refs = emit_validator_components(
+            &route,
+            &normalized,
+            &validators,
+            component_names,
+            &rel,
+            allocator,
+            facts,
+        );
 
         for method in expand_method(&route.method) {
             let id = allocator.next_id("route");
@@ -1279,6 +1476,7 @@ fn extract_file(
                 &normalized,
                 &id,
                 &validators,
+                &validator_refs,
                 schema_names,
                 allocator,
                 facts,
@@ -1820,7 +2018,8 @@ fn emit_sub_facts(
     route: &DetectedRoute,
     normalized: &NormalizedPath,
     route_id: &str,
-    validators: &BTreeMap<String, Vec<ValidatedField>>,
+    validators: &BTreeMap<String, ValidatorShape>,
+    validator_refs: &BTreeMap<String, SchemaRefFact>,
     schema_names: &BTreeSet<String>,
     allocator: &mut FactIdAllocator,
     facts: &mut Vec<ExtractionFact>,
@@ -1939,7 +2138,7 @@ fn emit_sub_facts(
     // Validator-backed fields: `c.req.valid('query' | 'param')` with a
     // resolvable same-file zod-style schema contributes its fields.
     for (target, node) in &analysis.valid_targets {
-        let Some(fields) = validators.get(target) else {
+        let Some(shape) = validators.get(target) else {
             continue;
         };
         let location = match target.as_str() {
@@ -1947,6 +2146,7 @@ fn emit_sub_facts(
             "param" => ParameterLocation::Path,
             _ => continue,
         };
+        let fields = &shape.fields;
         for field in fields {
             facts.push(ExtractionFact::Parameter(ParameterFact {
                 schema_version: 1,
@@ -1967,6 +2167,14 @@ fn emit_sub_facts(
     }
 
     if let Some((media_type, node)) = analysis.body {
+        // A resolvable `zValidator('json' | 'form', schema)` shape takes
+        // precedence over the untyped body default.
+        let validated = match media_type {
+            "application/json" => validator_refs.get("json"),
+            "multipart/form-data" => validator_refs.get("form"),
+            _ => None,
+        }
+        .cloned();
         facts.push(ExtractionFact::RequestBody(RequestBodyFact {
             schema_version: 1,
             id: allocator.next_id("request-body"),
@@ -1974,7 +2182,7 @@ fn emit_sub_facts(
             route_id: route_id.to_string(),
             handler: route.handler.clone(),
             media_type: media_type.to_string(),
-            schema: analysis.json_body_schema.clone(),
+            schema: validated.unwrap_or_else(|| analysis.json_body_schema.clone()),
             required: false,
             confidence: Confidence::Inferred,
             source_span: SourceSpan::from_node(rel.clone(), node, "hono_request_body"),

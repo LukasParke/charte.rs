@@ -214,6 +214,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "line": 21
+          }
         ]
       }
     },
@@ -301,6 +308,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "line": 54
+          }
         ]
       }
     },
@@ -384,6 +398,13 @@
                 "start_line": 37
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "line": 35
           }
         ]
       }
@@ -508,6 +529,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "line": 27
+          }
         ]
       }
     },
@@ -591,6 +619,13 @@
                 "start_line": 44
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/AdminResource.java",
+            "line": 42
           }
         ]
       }
@@ -785,6 +820,13 @@
             "start_column": 5,
             "start_line": 31
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 31
+          }
         ]
       },
       "post": {
@@ -909,6 +951,13 @@
             "start_column": 5,
             "start_line": 36
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 36
+          }
         ]
       }
     },
@@ -970,6 +1019,13 @@
             "start_column": 5,
             "start_line": 99
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 99
+          }
         ]
       }
     },
@@ -1030,6 +1086,13 @@
             "node_kind": "method_declaration",
             "start_column": 5,
             "start_line": 84
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 84
           }
         ]
       }
@@ -1113,6 +1176,13 @@
             "start_column": 5,
             "start_line": 107
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 107
+          }
         ]
       }
     },
@@ -1173,6 +1243,13 @@
             "node_kind": "method_declaration",
             "start_column": 5,
             "start_line": 92
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 92
           }
         ]
       }
@@ -1282,6 +1359,13 @@
             "start_column": 5,
             "start_line": 75
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 75
+          }
         ]
       }
     },
@@ -1367,6 +1451,13 @@
             "node_kind": "method_declaration",
             "start_column": 5,
             "start_line": 59
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 59
           }
         ]
       },
@@ -1459,6 +1550,13 @@
             "node_kind": "method_declaration",
             "start_column": 5,
             "start_line": 46
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 46
           }
         ]
       },
@@ -1595,6 +1693,13 @@
             "node_kind": "method_declaration",
             "start_column": 5,
             "start_line": 52
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 5,
+            "file": "src/main/java/com/example/api/UserResource.java",
+            "line": 52
           }
         ]
       }

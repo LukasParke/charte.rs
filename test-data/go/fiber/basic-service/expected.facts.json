@@ -1,0 +1,1730 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "go/fiber",
+    "method": "GET",
+    "path": "/health",
+    "handler": "health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 294,
+      "byte_end": 320,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 28,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/fiber",
+    "method": "POST",
+    "path": "/tickets",
+    "handler": "createTicket",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 322,
+      "byte_end": 356,
+      "start_line": 21,
+      "start_column": 2,
+      "end_line": 21,
+      "end_column": 36,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0005",
+    "adapter_id": "go/fiber",
+    "method": "GET",
+    "path": "/tickets",
+    "handler": "listTickets",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 358,
+      "byte_end": 390,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 34,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0007",
+    "adapter_id": "go/fiber",
+    "method": "GET",
+    "path": "/tickets/search",
+    "handler": "searchTickets",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 392,
+      "byte_end": 433,
+      "start_line": 23,
+      "start_column": 2,
+      "end_line": 23,
+      "end_column": 43,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0009",
+    "adapter_id": "go/fiber",
+    "method": "GET",
+    "path": "/api/tickets/{ticketID}",
+    "handler": "getTicket",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 485,
+      "byte_end": 525,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 27,
+      "end_column": 42,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0012",
+    "adapter_id": "go/fiber",
+    "method": "PUT",
+    "path": "/api/tickets/{ticketID}",
+    "handler": "updateTicket",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 527,
+      "byte_end": 570,
+      "start_line": 28,
+      "start_column": 2,
+      "end_line": 28,
+      "end_column": 45,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0015",
+    "adapter_id": "go/fiber",
+    "method": "DELETE",
+    "path": "/api/tickets/{ticketID}",
+    "handler": "deleteTicket",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 572,
+      "byte_end": 618,
+      "start_line": 29,
+      "start_column": 2,
+      "end_line": 29,
+      "end_column": 48,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0018",
+    "adapter_id": "go/fiber",
+    "method": "GET",
+    "path": "/legacy",
+    "handler": "inline_8b64c0e63e7d040c",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 621,
+      "byte_end": 721,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_route_declaration"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0055",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireToken"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0058",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireToken"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0061",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireToken"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0056",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0059",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0062",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_middleware_bearer_auth"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0022",
+    "adapter_id": "go/fiber",
+    "handler": "health",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 803,
+      "byte_end": 864,
+      "start_line": 39,
+      "start_column": 1,
+      "end_line": 41,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0025",
+    "adapter_id": "go/fiber",
+    "handler": "createTicket",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1405,
+      "start_line": 52,
+      "start_column": 1,
+      "end_line": 58,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0030",
+    "adapter_id": "go/fiber",
+    "handler": "listTickets",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 947,
+      "byte_end": 1083,
+      "start_line": 44,
+      "start_column": 1,
+      "end_line": 49,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0034",
+    "adapter_id": "go/fiber",
+    "handler": "searchTickets",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1930,
+      "byte_end": 2083,
+      "start_line": 79,
+      "start_column": 1,
+      "end_line": 85,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0039",
+    "adapter_id": "go/fiber",
+    "handler": "getTicket",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1467,
+      "byte_end": 1598,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 65,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0044",
+    "adapter_id": "go/fiber",
+    "handler": "updateTicket",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1653,
+      "byte_end": 1797,
+      "start_line": 68,
+      "start_column": 1,
+      "end_line": 72,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0049",
+    "adapter_id": "go/fiber",
+    "handler": "deleteTicket",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1799,
+      "byte_end": 1866,
+      "start_line": 74,
+      "start_column": 1,
+      "end_line": 76,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "fiber_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0052",
+    "adapter_id": "go/fiber",
+    "handler": "inline_8b64c0e63e7d040c",
+    "package": "main",
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 621,
+      "byte_end": 721,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_route_declaration"
+    },
+    "extraction_reason": "fiber_inline_handler_synthetic"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0002",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0001",
+    "router": "app",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0004",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0003",
+    "router": "app",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0006",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0005",
+    "router": "app",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0008",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0007",
+    "router": "app",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0010",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "router": "api",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0011",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "router": "api",
+    "middleware": "requireToken",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0013",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "router": "api",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0014",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "router": "api",
+    "middleware": "requireToken",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0016",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "router": "api",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0017",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "router": "api",
+    "middleware": "requireToken",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 462,
+      "byte_end": 483,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 23,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0019",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0018",
+    "router": "app",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 269,
+      "byte_end": 291,
+      "start_line": 18,
+      "start_column": 2,
+      "end_line": 18,
+      "end_column": 24,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "fiber_router_middleware"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0032",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0005",
+    "handler": "listTickets",
+    "name": "status",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 947,
+      "byte_end": 1083,
+      "start_line": 44,
+      "start_column": 1,
+      "end_line": 49,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_query_parameter_usage"
+    },
+    "extraction_reason": "fiber_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0036",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0007",
+    "handler": "searchTickets",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1930,
+      "byte_end": 2083,
+      "start_line": 79,
+      "start_column": 1,
+      "end_line": 85,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_query_parameter_usage"
+    },
+    "extraction_reason": "fiber_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0037",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0007",
+    "handler": "searchTickets",
+    "name": "Authorization",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1930,
+      "byte_end": 2083,
+      "start_line": 79,
+      "start_column": 1,
+      "end_line": 85,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_header_parameter_usage"
+    },
+    "extraction_reason": "fiber_header_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0041",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "handler": "getTicket",
+    "name": "ticketID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 485,
+      "byte_end": 525,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 27,
+      "end_column": 42,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_path_template_parameter"
+    },
+    "extraction_reason": "fiber_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0042",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "handler": "getTicket",
+    "name": "ticketID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1467,
+      "byte_end": 1598,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 65,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_path_parameter_usage"
+    },
+    "extraction_reason": "fiber_path_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0046",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "handler": "updateTicket",
+    "name": "ticketID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 527,
+      "byte_end": 570,
+      "start_line": 28,
+      "start_column": 2,
+      "end_line": 28,
+      "end_column": 45,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_path_template_parameter"
+    },
+    "extraction_reason": "fiber_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0050",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "handler": "deleteTicket",
+    "name": "ticketID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 572,
+      "byte_end": 618,
+      "start_line": 29,
+      "start_column": 2,
+      "end_line": 29,
+      "end_column": 48,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_path_template_parameter"
+    },
+    "extraction_reason": "fiber_path_template_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0027",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0003",
+    "handler": "createTicket",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "TicketRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1405,
+      "start_line": 52,
+      "start_column": 1,
+      "end_line": 58,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_body_parser_request_body"
+    },
+    "extraction_reason": "fiber_json_body_parser_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0047",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "handler": "updateTicket",
+    "media_type": "application/x-www-form-urlencoded",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "main.go",
+                "byte_start": 1653,
+                "byte_end": 1797,
+                "start_line": 68,
+                "start_column": 1,
+                "end_line": 72,
+                "end_column": 2,
+                "node_kind": "function_declaration",
+                "extraction_reason": "fiber_form_request_body_field"
+              }
+            }
+          },
+          "required": [
+            "subject"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1653,
+      "byte_end": 1797,
+      "start_line": 68,
+      "start_column": 1,
+      "end_line": 72,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_form_request_body"
+    },
+    "extraction_reason": "fiber_form_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0024",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0001",
+    "handler": "health",
+    "status": "204",
+    "description": "No Content",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 803,
+      "byte_end": 864,
+      "start_line": 39,
+      "start_column": 1,
+      "end_line": 41,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_send_status_response"
+    },
+    "extraction_reason": "fiber_send_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0028",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0003",
+    "handler": "createTicket",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1405,
+      "start_line": 52,
+      "start_column": 1,
+      "end_line": 58,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0029",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0003",
+    "handler": "createTicket",
+    "status": "201",
+    "description": "Created",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "TicketResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1405,
+      "start_line": 52,
+      "start_column": 1,
+      "end_line": 58,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0033",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0005",
+    "handler": "listTickets",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "TicketResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 947,
+      "byte_end": 1083,
+      "start_line": 44,
+      "start_column": 1,
+      "end_line": 49,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0038",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0007",
+    "handler": "searchTickets",
+    "status": "200",
+    "description": "OK",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1930,
+      "byte_end": 2083,
+      "start_line": 79,
+      "start_column": 1,
+      "end_line": 85,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_send_string_response"
+    },
+    "extraction_reason": "fiber_send_string_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0043",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "handler": "getTicket",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "TicketResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1467,
+      "byte_end": 1598,
+      "start_line": 61,
+      "start_column": 1,
+      "end_line": 65,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0048",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "handler": "updateTicket",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1653,
+      "byte_end": 1797,
+      "start_line": 68,
+      "start_column": 1,
+      "end_line": 72,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0051",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "handler": "deleteTicket",
+    "status": "204",
+    "description": "No Content",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1799,
+      "byte_end": 1866,
+      "start_line": 74,
+      "start_column": 1,
+      "end_line": 76,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_send_status_response"
+    },
+    "extraction_reason": "fiber_send_status_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0053",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0018",
+    "handler": "inline_8b64c0e63e7d040c",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 621,
+      "byte_end": 721,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0054",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "handler": "getTicket",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2283,
+      "byte_end": 2465,
+      "start_line": 94,
+      "start_column": 1,
+      "end_line": 101,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0057",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "handler": "updateTicket",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2283,
+      "byte_end": 2465,
+      "start_line": 94,
+      "start_column": 1,
+      "end_line": 101,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0060",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0015",
+    "handler": "deleteTicket",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": "unknown"
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2283,
+      "byte_end": 2465,
+      "start_line": 94,
+      "start_column": 1,
+      "end_line": 101,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "fiber_json_response"
+    },
+    "extraction_reason": "fiber_json_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0020",
+    "adapter_id": "go/fiber",
+    "name": "TicketRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 62,
+            "byte_end": 139,
+            "start_line": 7,
+            "start_column": 6,
+            "end_line": 9,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "subject"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 62,
+      "byte_end": 139,
+      "start_line": 7,
+      "start_column": 6,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "fiber_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0021",
+    "adapter_id": "go/fiber",
+    "name": "TicketResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 146,
+            "byte_end": 232,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "subject": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 146,
+            "byte_end": 232,
+            "start_line": 11,
+            "start_column": 6,
+            "end_line": 14,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "subject"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 146,
+      "byte_end": 232,
+      "start_line": 11,
+      "start_column": 6,
+      "end_line": 14,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "fiber_type_schema"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0023",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0001",
+    "text": "health reports readiness with an empty 204 response.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 747,
+      "byte_end": 802,
+      "start_line": 38,
+      "start_column": 1,
+      "end_line": 38,
+      "end_column": 56,
+      "node_kind": "comment",
+      "extraction_reason": "fiber_doc_comment"
+    },
+    "extraction_reason": "fiber_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0026",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0003",
+    "text": "createTicket creates a ticket from the JSON request body.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1085,
+      "byte_end": 1145,
+      "start_line": 51,
+      "start_column": 1,
+      "end_line": 51,
+      "end_column": 61,
+      "node_kind": "comment",
+      "extraction_reason": "fiber_doc_comment"
+    },
+    "extraction_reason": "fiber_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0031",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0005",
+    "text": "listTickets lists tickets, optionally filtered by the status query parameter.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 866,
+      "byte_end": 946,
+      "start_line": 43,
+      "start_column": 1,
+      "end_line": 43,
+      "end_column": 81,
+      "node_kind": "comment",
+      "extraction_reason": "fiber_doc_comment"
+    },
+    "extraction_reason": "fiber_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0035",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0007",
+    "text": "searchTickets matches tickets using a bearer-scoped query.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1868,
+      "byte_end": 1929,
+      "start_line": 78,
+      "start_column": 1,
+      "end_line": 78,
+      "end_column": 62,
+      "node_kind": "comment",
+      "extraction_reason": "fiber_doc_comment"
+    },
+    "extraction_reason": "fiber_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0040",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0009",
+    "text": "getTicket fetches a single ticket by its path parameter.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1407,
+      "byte_end": 1466,
+      "start_line": 60,
+      "start_column": 1,
+      "end_line": 60,
+      "end_column": 60,
+      "node_kind": "comment",
+      "extraction_reason": "fiber_doc_comment"
+    },
+    "extraction_reason": "fiber_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0045",
+    "adapter_id": "go/fiber",
+    "route_id": "route-0012",
+    "text": "updateTicket renames a ticket using a form field.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1600,
+      "byte_end": 1652,
+      "start_line": 67,
+      "start_column": 1,
+      "end_line": 67,
+      "end_column": 53,
+      "node_kind": "comment",
+      "extraction_reason": "fiber_doc_comment"
+    },
+    "extraction_reason": "fiber_doc_comment"
+  }
+]

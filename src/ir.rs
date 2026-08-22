@@ -68,6 +68,7 @@ impl ApiDocument {
                         route_name: None,
                         tags: Vec::new(),
                         description: None,
+                        deprecated: false,
                         confidence: fact.confidence.clone(),
                         source_spans: vec![fact.source_span.clone()],
                     });
@@ -167,6 +168,15 @@ impl ApiDocument {
                                 .security_metadata
                                 .push(convert_security_metadata(metadata));
                         }
+                    }
+                }
+                ExtractionFact::Deprecation(fact) => {
+                    if let Some(operation) = operation_for_route(
+                        &mut operations_by_key,
+                        &route_keys_by_id,
+                        &fact.route_id,
+                    ) {
+                        operation.deprecated = true;
                     }
                 }
                 ExtractionFact::Description(fact) => {
@@ -511,6 +521,7 @@ pub struct Operation {
     pub route_name: Option<String>,
     pub tags: Vec<String>,
     pub description: Option<String>,
+    pub deprecated: bool,
     pub confidence: Confidence,
     pub source_spans: Vec<SourceSpan>,
 }

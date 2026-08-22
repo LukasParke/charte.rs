@@ -1,0 +1,1055 @@
+{
+  "components": {
+    "schemas": {
+      "TaskRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 146,
+                "byte_start": 75,
+                "end_column": 2,
+                "end_line": 11,
+                "extraction_reason": "go_struct_field",
+                "file": "main.go",
+                "node_kind": "type_spec",
+                "start_column": 6,
+                "start_line": 9
+              }
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 146,
+            "byte_start": 75,
+            "end_column": 2,
+            "end_line": 11,
+            "extraction_reason": "go_type_declaration",
+            "file": "main.go",
+            "node_kind": "type_spec",
+            "start_column": 6,
+            "start_line": 9
+          }
+        ]
+      },
+      "TaskResponse": {
+        "properties": {
+          "id": {
+            "format": "int32",
+            "type": "integer",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 231,
+                "byte_start": 153,
+                "end_column": 2,
+                "end_line": 16,
+                "extraction_reason": "go_struct_field",
+                "file": "main.go",
+                "node_kind": "type_spec",
+                "start_column": 6,
+                "start_line": 13
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 231,
+                "byte_start": 153,
+                "end_column": 2,
+                "end_line": 16,
+                "extraction_reason": "go_struct_field",
+                "file": "main.go",
+                "node_kind": "type_spec",
+                "start_column": 6,
+                "start_line": 13
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "type": "object",
+        "x-charte.rs-confidence": "inferred",
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 231,
+            "byte_start": 153,
+            "end_column": 2,
+            "end_line": 16,
+            "extraction_reason": "go_type_declaration",
+            "file": "main.go",
+            "node_kind": "type_spec",
+            "start_column": 6,
+            "start_line": 13
+          }
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/tasks/{taskID}": {
+      "delete": {
+        "operationId": "deleteTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 536,
+                "byte_start": 494,
+                "end_column": 44,
+                "end_line": 29,
+                "extraction_reason": "echo_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 29
+              },
+              {
+                "byte_end": 536,
+                "byte_start": 494,
+                "end_column": 44,
+                "end_line": 29,
+                "extraction_reason": "path_template_parameter:route-0013:deleteTask",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 29
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "deleteTask",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          },
+          {
+            "name": "requireAdmin",
+            "order": 1,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 413,
+                "byte_start": 373,
+                "end_column": 42,
+                "end_line": 26,
+                "extraction_reason": "group_middleware",
+                "file": "main.go",
+                "node_kind": "short_var_declaration",
+                "start_column": 2,
+                "start_line": 26
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 536,
+            "byte_start": 494,
+            "end_column": 44,
+            "end_line": 29,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 29
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "middleware_auth:requireAdmin"
+            },
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 413,
+                "byte_start": 373,
+                "end_column": 42,
+                "end_line": 26,
+                "extraction_reason": "group_middleware",
+                "file": "main.go",
+                "node_kind": "short_var_declaration",
+                "start_column": 2,
+                "start_line": 26
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-security": [
+          {
+            "token_source": {
+              "location": "header",
+              "name": "Authorization",
+              "prefix": "Bearer"
+            }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 29
+          }
+        ]
+      },
+      "get": {
+        "description": "getTask fetches a single task by its path parameter.",
+        "operationId": "getTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 451,
+                "byte_start": 415,
+                "end_column": 38,
+                "end_line": 27,
+                "extraction_reason": "echo_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 27
+              },
+              {
+                "byte_end": 451,
+                "byte_start": 415,
+                "end_column": 38,
+                "end_line": 27,
+                "extraction_reason": "path_template_parameter:route-0007:getTask",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 27
+              },
+              {
+                "byte_end": 1598,
+                "byte_start": 1459,
+                "end_column": 2,
+                "end_line": 67,
+                "extraction_reason": "echo_path_parameter_usage",
+                "file": "main.go",
+                "node_kind": "function_declaration",
+                "start_column": 1,
+                "start_line": 63
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "getTask",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          },
+          {
+            "name": "requireAdmin",
+            "order": 1,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 413,
+                "byte_start": 373,
+                "end_column": 42,
+                "end_line": 26,
+                "extraction_reason": "group_middleware",
+                "file": "main.go",
+                "node_kind": "short_var_declaration",
+                "start_column": 2,
+                "start_line": 26
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 451,
+            "byte_start": 415,
+            "end_column": 38,
+            "end_line": 27,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 27
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "middleware_auth:requireAdmin"
+            },
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 413,
+                "byte_start": 373,
+                "end_column": 42,
+                "end_line": 26,
+                "extraction_reason": "group_middleware",
+                "file": "main.go",
+                "node_kind": "short_var_declaration",
+                "start_column": 2,
+                "start_line": 26
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-security": [
+          {
+            "token_source": {
+              "location": "header",
+              "name": "Authorization",
+              "prefix": "Bearer"
+            }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 27
+          }
+        ]
+      },
+      "put": {
+        "description": "updateTask renames a task using a form field.",
+        "operationId": "updateTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 492,
+                "byte_start": 453,
+                "end_column": 41,
+                "end_line": 28,
+                "extraction_reason": "echo_path_template_parameter",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 28
+              },
+              {
+                "byte_end": 492,
+                "byte_start": 453,
+                "end_column": 41,
+                "end_line": 28,
+                "extraction_reason": "path_template_parameter:route-0010:updateTask",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 28
+              }
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "x-charte.rs-provenance": [
+                      {
+                        "byte_end": 1796,
+                        "byte_start": 1649,
+                        "end_column": 2,
+                        "end_line": 74,
+                        "extraction_reason": "echo_form_request_body_field",
+                        "file": "main.go",
+                        "node_kind": "function_declaration",
+                        "start_column": 1,
+                        "start_line": 70
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "title"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 1796,
+              "byte_start": 1649,
+              "end_column": 2,
+              "end_line": 74,
+              "extraction_reason": "echo_form_request_body",
+              "file": "main.go",
+              "node_kind": "function_declaration",
+              "start_column": 1,
+              "start_line": 70
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "updateTask",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          },
+          {
+            "name": "requireAdmin",
+            "order": 1,
+            "router": "admin",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 413,
+                "byte_start": 373,
+                "end_column": 42,
+                "end_line": 26,
+                "extraction_reason": "group_middleware",
+                "file": "main.go",
+                "node_kind": "short_var_declaration",
+                "start_column": 2,
+                "start_line": 26
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 492,
+            "byte_start": 453,
+            "end_column": 41,
+            "end_line": 28,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 28
+          }
+        ],
+        "x-charte.rs-route-constraints": [
+          {
+            "constraint": {
+              "kind": "custom_matcher",
+              "name": "middleware_auth:requireAdmin"
+            },
+            "x-charte.rs-confidence": "partial",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 413,
+                "byte_start": 373,
+                "end_column": 42,
+                "end_line": 26,
+                "extraction_reason": "group_middleware",
+                "file": "main.go",
+                "node_kind": "short_var_declaration",
+                "start_column": 2,
+                "start_line": 26
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-security": [
+          {
+            "token_source": {
+              "location": "header",
+              "name": "Authorization",
+              "prefix": "Bearer"
+            }
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 28
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "health reports readiness with an empty 204 response.",
+        "operationId": "health",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "health",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "e",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 312,
+            "byte_start": 288,
+            "end_column": 26,
+            "end_line": 22,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 22
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 22
+          }
+        ]
+      }
+    },
+    "/legacy": {
+      "get": {
+        "operationId": "inline_fc398c65922c264b",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "inline_fc398c65922c264b",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "e",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 662,
+            "byte_start": 539,
+            "end_column": 4,
+            "end_line": 33,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 31
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 31
+          }
+        ]
+      }
+    },
+    "/tasks": {
+      "get": {
+        "description": "listTasks lists tasks, optionally filtered by the status query parameter.",
+        "operationId": "listTasks",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 1087,
+                "byte_start": 937,
+                "end_column": 2,
+                "end_line": 51,
+                "extraction_reason": "echo_query_parameter_usage",
+                "file": "main.go",
+                "node_kind": "function_declaration",
+                "start_column": 1,
+                "start_line": 46
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TaskResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "listTasks",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "e",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 370,
+            "byte_start": 344,
+            "end_column": 28,
+            "end_line": 24,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 24
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 24
+          }
+        ]
+      },
+      "post": {
+        "description": "createTask creates a task from the JSON request body.",
+        "operationId": "createTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 1401,
+              "byte_start": 1146,
+              "end_column": 2,
+              "end_line": 60,
+              "extraction_reason": "echo_json_bind_request_body",
+              "file": "main.go",
+              "node_kind": "function_declaration",
+              "start_column": 1,
+              "start_line": 54
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "createTask",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "e",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 342,
+            "byte_start": 314,
+            "end_column": 30,
+            "end_line": 23,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 23
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 23
+          }
+        ]
+      }
+    },
+    "/tasks/search": {
+      "get": {
+        "description": "searchTasks matches tasks using an authorization-scoped query.",
+        "operationId": "searchTasks",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2155,
+                "byte_start": 1949,
+                "end_column": 2,
+                "end_line": 87,
+                "extraction_reason": "echo_header_parameter_usage",
+                "file": "main.go",
+                "node_kind": "function_declaration",
+                "start_column": 1,
+                "start_line": 81
+              }
+            ]
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 2155,
+                "byte_start": 1949,
+                "end_column": 2,
+                "end_line": 87,
+                "extraction_reason": "echo_query_parameter_usage",
+                "file": "main.go",
+                "node_kind": "function_declaration",
+                "start_column": 1,
+                "start_line": 81
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "searchTasks",
+        "x-charte.rs-middleware": [
+          {
+            "name": "requestLogger",
+            "order": 0,
+            "router": "e",
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 285,
+                "byte_start": 265,
+                "end_column": 22,
+                "end_line": 20,
+                "extraction_reason": "router_middleware_registration",
+                "file": "main.go",
+                "node_kind": "expression_statement",
+                "start_column": 2,
+                "start_line": 20
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 700,
+            "byte_start": 665,
+            "end_column": 37,
+            "end_line": 35,
+            "extraction_reason": "echo_route_declaration",
+            "file": "main.go",
+            "node_kind": "expression_statement",
+            "start_column": 2,
+            "start_line": 35
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 35
+          }
+        ]
+      }
+    }
+  }
+}

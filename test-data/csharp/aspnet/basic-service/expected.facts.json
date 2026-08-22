@@ -1,0 +1,1086 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "csharp/aspnet",
+    "method": "GET",
+    "path": "/api/Users",
+    "handler": "List",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 166,
+      "byte_end": 275,
+      "start_line": 9,
+      "start_column": 5,
+      "end_line": 11,
+      "end_column": 40,
+      "node_kind": "method_declaration",
+      "extraction_reason": "aspnet_controller_http_attribute"
+    },
+    "extraction_reason": "aspnet_controller_http_attribute"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0004",
+    "adapter_id": "csharp/aspnet",
+    "method": "GET",
+    "path": "/api/Users/{id}",
+    "handler": "Get",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 281,
+      "byte_end": 426,
+      "start_line": 13,
+      "start_column": 5,
+      "end_line": 15,
+      "end_column": 33,
+      "node_kind": "method_declaration",
+      "extraction_reason": "aspnet_controller_http_attribute"
+    },
+    "extraction_reason": "aspnet_controller_http_attribute"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0008",
+    "adapter_id": "csharp/aspnet",
+    "method": "POST",
+    "path": "/api/Users",
+    "handler": "Create",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 432,
+      "byte_end": 579,
+      "start_line": 17,
+      "start_column": 5,
+      "end_line": 19,
+      "end_column": 64,
+      "node_kind": "method_declaration",
+      "extraction_reason": "aspnet_controller_http_attribute"
+    },
+    "extraction_reason": "aspnet_controller_http_attribute"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0011",
+    "adapter_id": "csharp/aspnet",
+    "method": "PUT",
+    "path": "/api/Users/{id}",
+    "handler": "Update",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 585,
+      "byte_end": 704,
+      "start_line": 21,
+      "start_column": 5,
+      "end_line": 23,
+      "end_column": 21,
+      "node_kind": "method_declaration",
+      "extraction_reason": "aspnet_controller_http_attribute"
+    },
+    "extraction_reason": "aspnet_controller_http_attribute"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0015",
+    "adapter_id": "csharp/aspnet",
+    "method": "PATCH",
+    "path": "/api/Users/{id}/status",
+    "handler": "SetStatus",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 710,
+      "byte_end": 804,
+      "start_line": 25,
+      "start_column": 5,
+      "end_line": 27,
+      "end_column": 22,
+      "node_kind": "method_declaration",
+      "extraction_reason": "aspnet_controller_http_attribute"
+    },
+    "extraction_reason": "aspnet_controller_http_attribute"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0018",
+    "adapter_id": "csharp/aspnet",
+    "method": "DELETE",
+    "path": "/api/Users/{id}",
+    "handler": "Delete",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 810,
+      "byte_end": 934,
+      "start_line": 29,
+      "start_column": 5,
+      "end_line": 31,
+      "end_column": 20,
+      "node_kind": "method_declaration",
+      "extraction_reason": "aspnet_controller_http_attribute"
+    },
+    "extraction_reason": "aspnet_controller_http_attribute"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0022",
+    "adapter_id": "csharp/aspnet",
+    "method": "GET",
+    "path": "/health",
+    "handler": "get_health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 109,
+      "byte_end": 176,
+      "start_line": 6,
+      "start_column": 1,
+      "end_line": 6,
+      "end_column": 68,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_minimal_map_method"
+    },
+    "extraction_reason": "aspnet_minimal_map_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0024",
+    "adapter_id": "csharp/aspnet",
+    "method": "GET",
+    "path": "/users/{id}",
+    "handler": "get_users_id",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 215,
+      "byte_end": 304,
+      "start_line": 10,
+      "start_column": 1,
+      "end_line": 11,
+      "end_column": 36,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_minimal_map_method"
+    },
+    "extraction_reason": "aspnet_minimal_map_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0028",
+    "adapter_id": "csharp/aspnet",
+    "method": "POST",
+    "path": "/users",
+    "handler": "post_users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 307,
+      "byte_end": 410,
+      "start_line": 13,
+      "start_column": 1,
+      "end_line": 14,
+      "end_column": 51,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_minimal_map_method"
+    },
+    "extraction_reason": "aspnet_minimal_map_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0031",
+    "adapter_id": "csharp/aspnet",
+    "method": "PUT",
+    "path": "/users/{id}",
+    "handler": "put_users_id",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 413,
+      "byte_end": 502,
+      "start_line": 16,
+      "start_column": 1,
+      "end_line": 17,
+      "end_column": 25,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_minimal_map_method"
+    },
+    "extraction_reason": "aspnet_minimal_map_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0035",
+    "adapter_id": "csharp/aspnet",
+    "method": "DELETE",
+    "path": "/users/{id}",
+    "handler": "delete_users_id",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 505,
+      "byte_end": 569,
+      "start_line": 19,
+      "start_column": 1,
+      "end_line": 20,
+      "end_column": 24,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_minimal_map_method"
+    },
+    "extraction_reason": "aspnet_minimal_map_method"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0038",
+    "adapter_id": "csharp/aspnet",
+    "method": "PATCH",
+    "path": "/status/{code}",
+    "handler": "patch_status_code",
+    "confidence": "exact",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 572,
+      "byte_end": 647,
+      "start_line": 22,
+      "start_column": 1,
+      "end_line": 23,
+      "end_column": 31,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_minimal_map_method"
+    },
+    "extraction_reason": "aspnet_minimal_map_method"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0002",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0001",
+    "handler": "List",
+    "name": "search",
+    "location": "query",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 206,
+      "byte_end": 231,
+      "start_line": 10,
+      "start_column": 31,
+      "end_line": 10,
+      "end_column": 56,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_explicit_binding"
+    },
+    "extraction_reason": "aspnet_explicit_binding"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0005",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0004",
+    "handler": "Get",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 332,
+      "byte_end": 338,
+      "start_line": 14,
+      "start_column": 30,
+      "end_line": 14,
+      "end_column": 36,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_inferred_parameter"
+    },
+    "extraction_reason": "aspnet_inferred_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0006",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0004",
+    "handler": "Get",
+    "name": "traceId",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 340,
+      "byte_end": 389,
+      "start_line": 14,
+      "start_column": 38,
+      "end_line": 14,
+      "end_column": 87,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_explicit_binding"
+    },
+    "extraction_reason": "aspnet_explicit_binding"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0012",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0011",
+    "handler": "Update",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 635,
+      "byte_end": 641,
+      "start_line": 22,
+      "start_column": 33,
+      "end_line": 22,
+      "end_column": 39,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_inferred_parameter"
+    },
+    "extraction_reason": "aspnet_inferred_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0016",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0015",
+    "handler": "SetStatus",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 772,
+      "byte_end": 778,
+      "start_line": 26,
+      "start_column": 36,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_inferred_parameter"
+    },
+    "extraction_reason": "aspnet_inferred_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0019",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0018",
+    "handler": "Delete",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 863,
+      "byte_end": 881,
+      "start_line": 30,
+      "start_column": 33,
+      "end_line": 30,
+      "end_column": 51,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_explicit_binding"
+    },
+    "extraction_reason": "aspnet_explicit_binding"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0020",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0018",
+    "handler": "Delete",
+    "name": "session",
+    "location": "cookie",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 883,
+      "byte_end": 910,
+      "start_line": 30,
+      "start_column": 53,
+      "end_line": 30,
+      "end_column": 80,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_explicit_binding"
+    },
+    "extraction_reason": "aspnet_explicit_binding"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0025",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0024",
+    "handler": "get_users_id",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 242,
+      "byte_end": 248,
+      "start_line": 10,
+      "start_column": 28,
+      "end_line": 10,
+      "end_column": 34,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_lambda_parameter"
+    },
+    "extraction_reason": "aspnet_lambda_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0026",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0024",
+    "handler": "get_users_id",
+    "name": "search",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 250,
+      "byte_end": 264,
+      "start_line": 10,
+      "start_column": 36,
+      "end_line": 10,
+      "end_column": 50,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_lambda_parameter"
+    },
+    "extraction_reason": "aspnet_lambda_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0032",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0031",
+    "handler": "put_users_id",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 440,
+      "byte_end": 446,
+      "start_line": 16,
+      "start_column": 28,
+      "end_line": 16,
+      "end_column": 34,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_lambda_parameter"
+    },
+    "extraction_reason": "aspnet_lambda_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0036",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0035",
+    "handler": "delete_users_id",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 535,
+      "byte_end": 541,
+      "start_line": 19,
+      "start_column": 31,
+      "end_line": 19,
+      "end_column": 37,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_lambda_parameter"
+    },
+    "extraction_reason": "aspnet_lambda_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0039",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0038",
+    "handler": "patch_status_code",
+    "name": "code",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "integer",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 604,
+      "byte_end": 612,
+      "start_line": 22,
+      "start_column": 33,
+      "end_line": 22,
+      "end_column": 41,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_lambda_parameter"
+    },
+    "extraction_reason": "aspnet_lambda_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0009",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0008",
+    "handler": "Create",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateUserRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 475,
+      "byte_end": 511,
+      "start_line": 18,
+      "start_column": 33,
+      "end_line": 18,
+      "end_column": 69,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_from_body"
+    },
+    "extraction_reason": "aspnet_from_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0013",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0011",
+    "handler": "Update",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UpdateUserRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 643,
+      "byte_end": 679,
+      "start_line": 22,
+      "start_column": 41,
+      "end_line": 22,
+      "end_column": 77,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_from_body"
+    },
+    "extraction_reason": "aspnet_from_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0029",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0028",
+    "handler": "post_users",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "CreateUserRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 330,
+      "byte_end": 355,
+      "start_line": 13,
+      "start_column": 24,
+      "end_line": 13,
+      "end_column": 49,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_body_parameter"
+    },
+    "extraction_reason": "aspnet_body_parameter"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0033",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0031",
+    "handler": "put_users_id",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "UpdateUserRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 448,
+      "byte_end": 473,
+      "start_line": 16,
+      "start_column": 36,
+      "end_line": 16,
+      "end_column": 61,
+      "node_kind": "parameter",
+      "extraction_reason": "aspnet_body_parameter"
+    },
+    "extraction_reason": "aspnet_body_parameter"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0003",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0001",
+    "handler": "List",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 244,
+      "byte_end": 274,
+      "start_line": 11,
+      "start_column": 9,
+      "end_line": 11,
+      "end_column": 39,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0007",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0004",
+    "handler": "Get",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 402,
+      "byte_end": 425,
+      "start_line": 15,
+      "start_column": 9,
+      "end_line": 15,
+      "end_column": 32,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0010",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0008",
+    "handler": "Create",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 524,
+      "byte_end": 578,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 19,
+      "end_column": 63,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0014",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0011",
+    "handler": "Update",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 692,
+      "byte_end": 703,
+      "start_line": 23,
+      "start_column": 9,
+      "end_line": 23,
+      "end_column": 20,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0017",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0015",
+    "handler": "SetStatus",
+    "status": "400",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 791,
+      "byte_end": 803,
+      "start_line": 27,
+      "start_column": 9,
+      "end_line": 27,
+      "end_column": 21,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0021",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0018",
+    "handler": "Delete",
+    "status": "404",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Controllers/UsersController.cs",
+      "byte_start": 923,
+      "byte_end": 933,
+      "start_line": 31,
+      "start_column": 9,
+      "end_line": 31,
+      "end_column": 19,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0023",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0022",
+    "handler": "get_health",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 137,
+      "byte_end": 175,
+      "start_line": 6,
+      "start_column": 29,
+      "end_line": 6,
+      "end_column": 67,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0027",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0024",
+    "handler": "get_users_id",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 273,
+      "byte_end": 303,
+      "start_line": 11,
+      "start_column": 5,
+      "end_line": 11,
+      "end_column": 35,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0030",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0028",
+    "handler": "post_users",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 364,
+      "byte_end": 409,
+      "start_line": 14,
+      "start_column": 5,
+      "end_line": 14,
+      "end_column": 50,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0034",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0031",
+    "handler": "put_users_id",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 482,
+      "byte_end": 501,
+      "start_line": 17,
+      "start_column": 5,
+      "end_line": 17,
+      "end_column": 24,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0037",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0035",
+    "handler": "delete_users_id",
+    "status": "404",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 550,
+      "byte_end": 568,
+      "start_line": 20,
+      "start_column": 5,
+      "end_line": 20,
+      "end_column": 23,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0040",
+    "adapter_id": "csharp/aspnet",
+    "route_id": "route-0038",
+    "handler": "patch_status_code",
+    "status": "400",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "Program.cs",
+      "byte_start": 621,
+      "byte_end": 646,
+      "start_line": 23,
+      "start_column": 5,
+      "end_line": 23,
+      "end_column": 30,
+      "node_kind": "invocation_expression",
+      "extraction_reason": "aspnet_result_call"
+    },
+    "extraction_reason": "aspnet_result_call"
+  }
+]

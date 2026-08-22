@@ -338,6 +338,13 @@
             "start_column": 4,
             "start_line": 17
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/reports.controller.ts",
+            "line": 17
+          }
         ]
       }
     },
@@ -466,6 +473,13 @@
             "start_column": 4,
             "start_line": 53
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 53
+          }
         ]
       },
       "post": {
@@ -546,6 +560,13 @@
             "start_column": 4,
             "start_line": 63
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 63
+          }
         ]
       }
     },
@@ -595,6 +616,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 125
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 125
           }
         ]
       }
@@ -681,6 +709,13 @@
             "start_column": 4,
             "start_line": 98
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 98
+          }
         ]
       }
     },
@@ -731,6 +766,13 @@
             "start_column": 4,
             "start_line": 95
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 95
+          }
         ]
       }
     },
@@ -780,6 +822,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 114
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 114
           }
         ]
       }
@@ -865,6 +914,13 @@
             "start_column": 4,
             "start_line": 103
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
+          }
         ]
       },
       "get": {
@@ -946,6 +1002,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 103
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
           }
         ]
       },
@@ -1029,6 +1092,13 @@
             "start_column": 4,
             "start_line": 103
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
+          }
         ]
       },
       "options": {
@@ -1110,6 +1180,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 103
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
           }
         ]
       },
@@ -1193,6 +1270,13 @@
             "start_column": 4,
             "start_line": 103
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
+          }
         ]
       },
       "post": {
@@ -1275,6 +1359,13 @@
             "start_column": 4,
             "start_line": 103
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
+          }
         ]
       },
       "put": {
@@ -1356,6 +1447,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 103
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 103
           }
         ]
       }
@@ -1441,6 +1539,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 89
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 89
           }
         ]
       },
@@ -1620,6 +1725,13 @@
             "start_column": 4,
             "start_line": 70
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 70
+          }
         ]
       }
     },
@@ -1758,6 +1870,13 @@
             "start_column": 4,
             "start_line": 81
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 81
+          }
         ]
       }
     },
@@ -1864,6 +1983,13 @@
             "start_column": 4,
             "start_line": 108
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 108
+          }
         ]
       }
     },
@@ -1955,6 +2081,13 @@
             "node_kind": "call_expression",
             "start_column": 4,
             "start_line": 76
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "src/users.controller.ts",
+            "line": 76
           }
         ]
       }

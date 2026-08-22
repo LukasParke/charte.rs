@@ -76,6 +76,13 @@
             "start_column": 2,
             "start_line": 26
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 26
+          }
         ]
       }
     },
@@ -176,6 +183,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
+          }
         ]
       },
       "get": {
@@ -273,6 +287,13 @@
                 "start_line": 32
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
           }
         ]
       },
@@ -372,6 +393,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
+          }
         ]
       },
       "options": {
@@ -469,6 +497,13 @@
                 "start_line": 32
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
           }
         ]
       },
@@ -568,6 +603,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
+          }
         ]
       },
       "post": {
@@ -665,6 +707,13 @@
                 "start_line": 32
               }
             ]
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
           }
         ]
       },
@@ -764,6 +813,13 @@
               }
             ]
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 32
+          }
         ]
       }
     },
@@ -816,6 +872,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 31
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 31
           }
         ]
       }

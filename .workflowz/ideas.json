@@ -1,0 +1,354 @@
+[
+ {
+  "title": "charte diff \u2014 provenance-native API change reviews",
+  "pitch": "A `charte diff` subcommand that renders the spec at HEAD and at merge-base and emits not just a spec delta but a *root-caused* delta: 'POST /users gained required field `plan` \u2014 introduced in src/routes/users.ts:88 (byte range 4120\u20134380), extracted with high confidence'. Every changed fact in the PR review carries the file, line, and extraction reason that produced it.",
+  "why_revolutionary": "Every existing diff tool (oasdiff, Speakeasy diff/check) compares two finished OpenAPI documents and reports *that* something changed. None can say *where in the code* the change came from, because none of them retain a link between spec elements and source spans. charte's provenance spans turn a spec diff into a code-review artifact: reviewers see the semantic API change AND jump straight to the committing lines, inside the PR they're already reading.",
+  "charte_advantage": "Byte-deterministic rendering makes the textual diff zero-noise (no key reordering, no timestamp churn \u2014 the #1 complaint that kills spec-diff-in-CI adoption). The language-agnostic IR makes the diff engine work identically across all 13 adapters \u2014 one implementation, Go/TS/Python/Rust/Java repos all get the same review experience.",
+  "effort": "M",
+  "evidence": "speakeasy:breaking-change-diffing-ci (feas 5/5): 'diffing is nearly free because output is byte-deterministic' \u2014 but Speakeasy still diffs specs post-hoc. FEATURE[Deterministic, reviewable spec diffs in PRs]: 'Speakeasy/Fern approximate via generated-code diffs; oasdiff diffs specs post-hoc' \u2014 the digest explicitly notes NO mainstream tool attributes spec deltas to source locations. Fern's regenerate-bot proves teams want this automated per-PR.",
+  "lens": "dx"
+ },
+ {
+  "title": "Confidence-scored documentation coverage as a CI gate",
+  "pitch": "`charte score` computes a per-endpoint and repo-wide documentation coverage grade derived from facts charte already extracts: which params/bodies/responses were typed vs inferred, which routes lack descriptions or tags, where confidence dropped below thresholds. Output is a stable, deterministic report (and a `--min-grade` flag) that fails CI when an endpoint silently degrades \u2014 e.g. someone removes a Pydantic model and a request body becomes 'unknown'.",
+  "why_revolutionary": "No OpenAPI tool scores the *quality* of its own output. Generators emit what they can and stay silent about gaps; linters like Spectral check style rules on a finished document. A coverage grade built on per-fact confidence is only possible for a tool whose facts carry confidence \u2014 it converts 'docs generation' into 'docs verification', a category that does not exist today.",
+  "charte_advantage": "Confidence levels are already on every extracted element, and the uniform capability bar enforced by the parity suite means the grade is comparable across languages \u2014 a Flask route and an Axum route are scored on identical criteria. Determinism makes the grade itself golden-tested, so a score regression is always attributable to a real source change.",
+  "effort": "M",
+  "evidence": "FEATURE[Confidence/coverage scoring]: 'No mainstream tool ships this; closest analogues are Spectral severity counts and Postman Insights coverage %' \u2014 the digest names this as an open differentiator. spectral:lint-rulesets (feas 4/5) shows lint-over-output demand; charte's version operates on richer raw material (pre-render IR with confidence) rather than post-hoc style rules.",
+  "lens": "dx"
+ },
+ {
+  "title": "Hand-maintained spec reconciliation \u2014 the static contract-test complement",
+  "pitch": "`charte check --against api.yaml` joins the source-derived IR against a committed hand-written spec and reports three-way drift: routes that exist in code but not the spec, spec promises the code doesn't keep, and divergent schemas/statuses \u2014 each finding cited with both sides' provenance (code span + spec line). Designed for repos that keep a curated spec (like openrouter-web's management yaml) rather than replacing it.",
+  "why_revolutionary": "Contract testers (Dredd, Schemathesis, oasdiff) validate runtime behavior against a spec; nothing validates *source code* against a spec statically, at PR time, without running anything. This inverts the generator relationship: instead of 'the tool replaces your hand-written spec', it becomes 'the tool audits your hand-written spec against reality continuously' \u2014 a trust position no generator has ever taken.",
+  "charte_advantage": "This is only credible because charte's facts are high-confidence and provenance-stamped: a disagreement can be adjudicated by a human clicking through to the exact code line. The IR's language-agnostic shape means the same checker polices a Python service and a TS worker against the same yaml. Validated need: openrouter-web \u2014 a 20k-file monorepo with Hono/Next.js services AND a hand-maintained management OpenAPI yaml \u2014 is precisely the dual-artifact profile this serves.",
+  "effort": "M",
+  "evidence": "stoplight:design-first-roundtrip-guardrails (feas 4/5): 'keep hand-designed specs authoritative while code catches [drift]' \u2014 Stoplight sells this for design-first authoring; nobody does it code-first. dredd/schemathesis/oasdiff feature row: 'validate behavior against specs at runtime; charte.rs could offer the static complement'. schema-first-ingest section confirms parsing existing OpenAPI docs as facts is feas 4/5.",
+  "lens": "dx"
+ },
+ {
+  "title": "Test-derived examples: examples mined from the tests you already wrote",
+  "pitch": "A second tree-sitter extraction pass over *test* files \u2014 supertest/jest, FastAPI TestClient/pytest, Go httptest, RSpec request specs \u2014 harvesting concrete requests (method, path, headers, JSON bodies) and asserted response statuses/shapes, then attaching them to the matching operations in the IR as real examples. Specs come out populated with truthful, runnable examples with zero authoring.",
+  "why_revolutionary": "rswag exists because Rails teams hate writing examples twice; Mintlify grew on polished snippets. But every example mechanism today requires either annotations (swag), dedicated DSL files (rswag), or manual curation. Mining examples from ordinary existing test code means the spec's examples are maintained by whoever maintains the tests \u2014 examples become a *derived artifact* with provenance back to the asserting test line, never stale by construction.",
+  "charte_advantage": "Multi-language tree-sitter core is the moat: the same pattern-extraction machinery over four languages' test idioms lands in one IR, and the parity suite mechanically enforces the bar everywhere. Deterministic goldens make mined examples reproducible in CI, and provenance lets docs render 'example verified by users.test.ts:42' \u2014 an honesty marker no doc tool offers.",
+  "effort": "L",
+  "evidence": "rswag:test-derived-examples (feas 4/5): 'tree-sitter matchers find expect(res.st...' \u2014 the digest proposes exactly this mechanism. stoplight:prism-mock-server notes mock servers are starved for good examples ('examples seeded from test-derived...'); readme/mintlify rows show example-rich docs drive adoption.",
+  "lens": "dx"
+ },
+ {
+  "title": "Whole-machine-interface CI surface: one repo scan yields OpenAPI + AsyncAPI + cron + CLI manifests",
+  "pitch": "Extend the IR beyond HTTP so a single `charte gen` emits a complete machine-interface dossier: OpenAPI for REST routes, AsyncAPI 3.x for Kafka topics/Socket.IO channels/Celery/BullMQ queues, operation entries for Temporal workflows/activities, cron schedules normalized from crontab/K8s YAML/node-cron, and CLI command trees from cobra/clap/typer \u2014 each surface cross-referenced by shared component schemas.",
+  "why_revolutionary": "Every tool in existence is paradigm-monogamous: OpenAPI generators see only HTTP, Springwolf sees only Kafka annotations, oclif manifest sees only CLI. Yet a real microservice's machine interface spans all of these (openrouter-web itself runs Hono HTTP services, Temporal workers, and pub/sub queue packages). charte would be the first tool whose unit of extraction is 'callable surface declared in code', regardless of protocol \u2014 reviewed, diffed, and gated as one artifact set in CI.",
+  "charte_advantage": "The language-agnostic IR is the unlock: Channel/Operation/send-receive semantics are protocol-independent, and provenance on topic strings found at BOTH producer and consumer sites enables cross-package pairing checks (consumer subscribes to a topic no producer sends \u2192 CI failure). Multi-language coverage matters disproportionately here since event-driven estates are polyglot by nature. Deterministic goldens make cross-protocol pairing regressions mechanically catchable.",
+  "effort": "XL",
+  "evidence": "beyond-http digest: gRPC/proto (feas 5/5), Kafka+CloudEvents, Socket.IO, Temporal (feas 4/5), Celery/Sidekiq/BullMQ (feas 4/5), cron (feas 4/5, 'effectively every production repository contains at least one scheduler declaration'), cobra/clap (feas 5/5). FEATURE[Springwolf] proves annotation-scanned event extraction ships; FEATURE[AsyncAPI Initiative] provides the render target with official bindings. openrouter-web background confirms Temporal workers + pub/sub packages coexist with Hono HTTP in one real monorepo.",
+  "lens": "dx"
+ },
+ {
+  "title": "Source-permalinked docs: every claim in the documentation links to the code that justifies it",
+  "pitch": "Rendered docs embed permanent, correct source permalinks on every route, parameter, schema, constraint, and even individual validation rule \u2014 auto-derived from provenance spans plus git metadata (SHA, tag). `GET /users/:id`'s `minLength: 3` links to the serde attribute that produced it; the response schema links to the struct definition. Ships as a flag on `charte render` and works in hosted modes via configurable URL templates.",
+  "why_revolutionary": "ReadMe requires manual sourceUrl configuration; Mintlify needs explicit GitHub edit links. Every other doc pipeline treats 'where did this come from?' as unanswerable. With provenance-first facts, documentation becomes *citable*: a reviewer disputing a documented constraint clicks through to the exact bytes. This reframes generated docs from 'probably-drifting snapshot' to 'verifiable evidence chain' \u2014 categorically different trust semantics.",
+  "charte_advantage": "Provenance spans on EVERY element are charte's defining asset and this monetizes them directly in the most visible artifact (the docs page). Byte-range precision survives refactors better than line numbers, and determinism means permalinks don't churn between regenerations. Works uniformly across all 13 adapters \u2014 a Spring annotation and a Hono zod validator get identical link treatment.",
+  "effort": "S",
+  "evidence": "FEATURE[Source permalinks in rendered docs]: 'ReadMe.io (manual sourceUrl config), Mintlify (GitHub edit links)... Validates charte's provenance-first IR as a product surface: automatic, always-current code links from every schema/route' \u2014 the digest flags this as validated demand that only charte can serve automatically.",
+  "lens": "dx"
+ },
+ {
+  "title": "Zero-config local docs loop: `charte serve --watch` with instant deterministic preview",
+  "pitch": "One command renders the current spec into a prebuilt Scalar (or Redoc) bundle and live-reloads on file save \u2014 subsecond, because incremental re-extraction re-parses only changed files. Ships with per-framework recipes (Workers + wrangler dev, Next.js dev, cargo-watch) so 'edit handler \u2192 see docs update' becomes part of the inner dev loop rather than a CI afterthought.",
+  "why_revolutionary": "Scalar's breakout growth came from npm-installable in-framework docs (@hono/scalar-api-reference); Nitro and Elysia now bundle spec UIs by default. But all of them run *inside the app process*, tied to one framework, listing routes with thin schemas. charte's watcher is framework-agnostic and offline \u2014 it previews the full-fidelity spec (schemas, constraints, confidence markers) across ALL frameworks in the repo simultaneously, including the hand-written yaml via the reconciliation idea. No runtime, no instrumentation, no server start required.",
+  "charte_advantage": "Deterministic goldens make the preview exactly what CI will later verify \u2014 the dev loop and the gate observe identical bytes, eliminating 'works locally, differs in CI'. Tree-sitter incremental parsing suits a watch mode naturally. The uniform adapter bar means adding watch support is one core feature, not 13 integrations.",
+  "effort": "S",
+  "evidence": "redocly:try-it-now-reference-hosting (feas 4/5): 'add a `charte serve`/`charte pages` command that renders the deterministic spec into a prebuilt Scalar or Redoc bundle'. scalar:hono-fastify-native-integrations documents Scalar's distribution-driven adoption; FEATURE[Nitro/Elysia bundled UIs] shows users now 'expect a spec to exist by default'.",
+  "lens": "dx"
+ },
+ {
+  "title": "Spec-as-generated-artifact with root-cause enforcement: the Fern bot, done honestly",
+  "pitch": "A first-party GitHub Action: on every PR, re-run charte, and if committed spec artifacts differ from regenerated ones, the bot blocks with a comment containing (a) the exact byte-diff, (b) the responsible source spans, and (c) an optional `charte update` suggested patch that updates the committed spec in-place \u2014 optionally cascading to SDK regeneration via openapi-generator keyed off the same diff.",
+  "why_revolutionary": "Fern's regenerate-bot popularized spec-sync automation but operates on Fern's own IDL. For code-first tools, 'regenerate and commit' workflows rot because nondeterministic output creates impossible-to-review diffs, and nobody can tell WHICH code change caused WHICH spec change. charte is the first code-first generator where the sync bot's diff is minimal, reviewable, and attributed \u2014 turning spec staleness from a cultural problem into a mechanical one.",
+  "charte_advantage": "This composes the two strongest assets: byte-determinism (diff noise is structurally impossible, so enforcement can be strict) and provenance (the bot explains itself instead of demanding archaeology). The golden parity suite guarantees the Action behaves identically regardless of which of the 13 adapters a repo uses, and the IR-level grouping supports springdoc-style multi-spec partitions out of the box.",
+  "effort": "M",
+  "evidence": "fern:regenerate-bot-spec-sdk-sync (feas 4/5): 'determinism makes this trivial to implement better than incumbents: rerun charte on the PR, any byte-diff beyo...'. readme:ci-doc-sync-and-versioning (feas 4/5) shows paid demand for docs-update-on-code-change. springdoc:spring-boot-starter-zero-config-groups supplies the grouping model; openapi-generator:sdk-generation-matrix defines the downstream cascade.",
+  "lens": "dx"
+ },
+ {
+  "title": "Compliance-Grade Spec Ledger: every fact carries an auditable provenance chain",
+  "pitch": "`charte attest` renders the OpenAPI document PLUS a machine-verifiable evidence bundle: for every path, parameter, schema constraint, and security declaration, a record citing file path, byte range, line number, extraction reason, and confidence level \u2014 signed deterministically against the git SHA. Auditors, security reviewers, and change-advisory boards get a spec where no claim is unattributable.",
+  "why_revolutionary": "Every OpenAPI generator today produces an anonymous artifact: you cannot ask 'which line of code says this field is required?' or 'who extracted this and by what rule?' charte would be the first generator whose output is admissible as audit evidence \u2014 the spec becomes a compliance instrument (SOX/PCI/ISO 27001 change-control), not just documentation.",
+  "charte_advantage": "This is not a new capability \u2014 provenance spans and extraction reasons ALREADY exist on every fact in the IR. It is surfacing existing assets as a first-class output format alongside JSON/YAML. Byte-deterministic rendering means the evidence bundle is reproducible bit-for-bit at any commit, which auditors require and no runtime-introspection competitor (drf-spectacular, springdoc, swagger-core) can ever offer because their extraction happens in-process at server startup.",
+  "effort": "M",
+  "evidence": "Research digest 'competing-tools': 'No mainstream tool ships this' for provenance/confidence surfacing; closest analogues are ReadMe manual sourceUrl config and Mintlify GitHub edit links \u2014 both hand-configured per doc, never automatic per fact. The openrouter-web validation already exercises provenance across a 20k-file monorepo including a hand-maintained management yaml.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Static Drift Court: reconcile source truth against hand-written specs and catalogs",
+  "pitch": "`charte check --against api.yaml` parses the committed (hand-maintained or vendor-supplied) OpenAPI/AsyncAPI/GraphQL SDL/proto artifacts as a second fact stream, joins them with source-derived IR facts, and emits a violation report: routes documented-but-not-implemented, implemented-but-undocumented, schema mismatches, each with provenance on BOTH sides. Exit non-zero in CI. Governance teams finally get 'the catalog is the code' enforcement without trusting either artifact alone.",
+  "why_revolutionary": "All existing drift tooling is behavioral (Dredd, Schemathesis fire real requests) or post-hoc textual diffing (oasdiff). charte's drift check is purely static, semantic, and bidirectionally attributed \u2014 it proves WHERE reality and documentation diverge down to the conflicting lines, before any deployment exists. This turns the API catalog from a best-effort wiki into an enforced contract.",
+  "charte_advantage": "The language-agnostic IR already normalizes facts from 13 adapters; ingesting spec files is adding one more fact producer to the same join. The schema-first-ingest research confirms feasibility (OpenAPI upgrade/dereference, proto, GraphQL SDL all have mature tree-sitter grammars or resolvers). openrouter-web's hand-maintained management yaml is the live validation case: charte validated ON a repo that also carries a manual spec, so the drift story has a real customer on day one.",
+  "effort": "L",
+  "evidence": "Research digest 'competing-tools': stoplight:design-first-roundtrip-guardrails ('keeping hand-designed specs authoritative while code catches up') and akita-style:traffic-vs-spec-drift-report both identified as high-value (feas 4 and 3); Atlas's declarative 'desired vs actual state' diffing named as the mental model to copy. schema-first-ingest section verifies OpenAPI/proto/GraphQL ingestion paths.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Security Review Surface: auth-gap and exposure report derived from middleware evidence",
+  "pitch": "`charte audit security` cross-references per-route middleware/guard evidence against declared security schemes and emits an exposure matrix: routes with NO authentication evidence, routes reachable under a weaker scheme than siblings, deprecated-but-still-mounted endpoints, admin prefixes exposed without guards. Output targets security-review workflows (SARIF-style findings), making charte a static SAST for API authorization posture.",
+  "why_revolutionary": "No OpenAPI generator analyzes authorization COVERAGE; security tools (SAST/DAST) test behavior at runtime or grep for vuln patterns, none reason about route-to-guard wiring across frameworks. A tool that says 'these 14 routes have zero auth evidence, here are the exact files and lines' from pure source analysis is categorically new \u2014 it is the missing static layer between code and API-gateway policy.",
+  "charte_advantage": "Middleware evidence and security schemes (annotations, guards, name-heuristic promotion) are already uniform-bar capabilities across all 13 adapters \u2014 the parity suite guarantees this works identically for Spring interceptors, Axum extractors, Hono middleware, and NestJS guards. Ordered middleware pipelines (Phoenix plug pipelines, ASP.NET app.Use chains \u2014 noted in other-languages digest) would upgrade the analysis from presence-check to precedence-aware. Confidence levels let the report distinguish 'no guard found' from 'guard found but low-confidence match'.",
+  "effort": "L",
+  "evidence": "Research digest beyond-http: Springwolf proves annotation-scanned event/auth extraction is commercially viable; competing-tools swag entry confirms deprecation signals are minable (Go '// Deprecated:', Javadoc @deprecated, DeprecationWarning). Middleware-evidence capability is listed in shared background as enforced-uniform across adapters.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Legacy Estate Cartographer: monorepo-wide API census for Java/C#/Rails portfolios",
+  "pitch": "`charte map <root>` walks a polyglot monorepo or multi-repo estate and emits a deterministic API census: every HTTP surface, grouped by module/package/tag boundaries (--split-by), rendered as one spec per team domain plus a federated index \u2014 with coverage grades showing where extraction succeeded vs hit low-confidence zones. Enterprises with 15-year-old Spring/JAX-RS services next to Rails monoliths get a complete catalog in one command, refreshed in CI.",
+  "why_revolutionary": "Internal API catalogs (Backstage, ServiceNow CMDB) are populated by manual registration and rot immediately; commercial discovery tools scan RUNTIME traffic only. A fully static, deterministic, provenance-attributed census of ALL API surfaces across languages \u2014 including legacy annotation-based Java and Rails routes.rb central tables \u2014 does not exist. Byte-determinism makes the census itself diffable: 'this PR added two undocumented endpoints to the payments domain' becomes a mechanical statement.",
+  "charte_advantage": "The multi-language tree-sitter core plus the parity suite is precisely the asset: legacy-heavy enterprises need JAX-RS + Spring (shipped) and C#/Rails (highest-popularity gaps per other-languages digest \u2014 ASP.NET ~19.7% developer usage, Rails 58.7k stars, centralized routes.rb called out as 'cheapest possible high-confidence facts'). Deterministic goldens mean catalog regeneration in CI produces reviewable diffs instead of churny rewrites. springdoc's zero-config-group win (competing-tools digest) shows grouping-by-convention is the adoption unlock.",
+  "effort": "XL",
+  "evidence": "Research digest other-languages: ASP.NET Core feas 5/5 (~19.7% SO survey 2025 usage), Rails feas 4/5 (centralized routes.rb highlighted as cheapest high-confidence extraction), Symfony attribute routing \u2248 proven Java annotation handling. competing-tools: springdoc:spring-boot-starter-zero-config-groups and redocly:bundling-multi-file-composition (feas 5/5) establish split/group rendering demand.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Confidence-Gated Documentation Coverage Grade",
+  "pitch": "Every rendered operation and component gets a deterministic coverage score computed from its facts' confidence levels: 'POST /orders \u2014 92% (params: high, request body: high, error responses: low, auth: inferred-by-name-heuristic)'. Aggregate to per-domain grades surfaced in CI as a quality gate (`charte grade --min 80`) and in rendered docs as trust badges. Low scores pinpoint exactly which extraction failed and why.",
+  "why_revolutionary": "Every generator silently omits what it cannot infer, producing specs that look complete and lie by omission. Publishing per-fact confidence converts documentation from binary 'generated/not' into graded, falsifiable output \u2014 consumers know which parts of the spec to trust, and teams get a measurable improvement loop. Research digest confirms: 'No mainstream tool ships this.'",
+  "charte_advantage": "Confidence levels are already recorded on every fact \u2014 this idea monetizes an existing IR field with zero new extraction logic. Determinism guarantees identical inputs produce identical grades, so the grade is a stable CI metric rather than noise. The provenance behind any sub-threshold score names the exact file/line where evidence was insufficient \u2014 closing the loop from metric to fix.",
+  "effort": "S",
+  "evidence": "Research digest competing-tools FEATURE list: 'Confidence/coverage scoring of generated docs \u2014 No mainstream tool ships this; closest analogues are Spectral severity counts and Postman Insights coverage %'. Spectral lint rulesets (feas 4/5) show rule-severity gating is the accepted CI pattern to copy.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Event Estate Registry: AsyncAPI-class contracts for Kafka, queues, and Temporal from the same IR",
+  "pitch": "Extend the IR's Operation model beyond HTTP verbs to send/receive channels: Kafka topics paired across producer/consumer sites, Celery/BullMQ/Sidekiq tasks, Temporal workflows/activities, cron schedules. Render to AsyncAPI 3.x alongside the OpenAPI document, giving event-driven enterprise architectures the same provenance-first, deterministic contract surface that REST gets today.",
+  "why_revolutionary": "OpenAPI generators are definitionally HTTP-bound; AsyncAPI tools (Springwolf) extract only single-framework annotation subsets. A static extractor that PAIRS producers with consumers across package boundaries in a 20k-file monorepo \u2014 proving topic-name coupling mechanically \u2014 is new territory: it documents the invisible event mesh that enterprise governance boards most need to see and control.",
+  "charte_advantage": "openrouter-web validation already contains Temporal workers and pub/sub queue packages \u2014 the hardest real-world case is in the golden corpus from day one. Cross-package string-literal pairing exploits the whole-repo walk charte already performs (single-file tools structurally cannot do this). Language-agnostic IR means one channel model serves kafka-js (TS), @KafkaListener (Java), and @app.task (Python) with adapter-specific declarers. Determinism enables Buf-style breaking-change checks on topic payloads.",
+  "effort": "XL",
+  "evidence": "Research digest beyond-http: Kafka+CloudEvents (feas 3/5), Temporal (feas 4/5, 'renaming breaks things' makes name-extraction load-bearing), Celery/BullMQ (feas 4/5), cron (feas 4/5); FEATURE entries: Springwolf proves demand, AsyncAPI official bindings make it a standard render target, Buf breaking named as 'the template for charte.rs's revolutionary direction'.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Root-Cause Spec Diffs: breaking-change review with line-level attribution in the PR",
+  "pitch": "`charte diff HEAD~1..HEAD` regenerates specs at both revisions and emits a semantic breaking-change verdict where every delta cites its origin: 'response field `amount` removed from Order \u2014 deleted at src/orders/dto.ts:88-91'. Designed as a GitHub Action that annotates the PR, replacing prose changelogs for API-consuming teams and serving as evidence for change-advisory approvals.",
+  "why_revolutionary": "Existing diff engines (oasdiff, Speakeasy check) compare finished specs and report WHAT changed; none attribute changes to source locations, so engineers must reverse-engineer the cause. Attribution-in-the-diff collapses review time from archaeology to reading, and the deterministic engine makes false positives structurally impossible \u2014 same input tree, same verdict, always.",
+  "charte_advantage": "Byte-deterministic rendering makes the two-spec comparison nearly free and churn-free (no formatting-noise diffs, the plague of nondeterministic generators). Provenance spans on pre/post facts turn each semantic delta into a cited span automatically \u2014 the join is trivial because both sides carry coordinates. Confidence levels can flag deltas that arose from low-confidence inference vs explicit source edits.",
+  "effort": "M",
+  "evidence": "Research digest competing-tools: speakeasy:breaking-change-diffing-ci feas 5/5 ('diff/check step repeatedly cited as required CI gates'); fern:regenerate-bot-spec-sync feas 4/5 (bot-regeneration workflow widely adopted); oasdiff named as post-hoc comparator lacking attribution; ReadMe/Mintlify permalink features validate provenance-as-product-surface.",
+  "lens": "enterprise"
+ },
+ {
+  "title": "Evidence-Augmented Catalog: join Postman collections and test suites as second-class fact streams",
+  "pitch": "Ingest Postman collections, HAR exports, and \u2014 uniquely \u2014 the repo's own test files (supertest/jest, pytest TestClient, Go httptest, RSpec request specs) as example-bearing fact streams, joined onto statically-derived routes. Each operation then ships with real request examples AND a provenance label distinguishing 'declared in handler', 'asserted in tests', and 'observed in collection' \u2014 three epistemic tiers in one document.",
+  "why_revolutionary": "rswag proved developers want examples mined from tests, not hand-written twice; Prism proved mock servers starve without examples. But no tool fuses STATIC declarations with TEST-DERIVED behavior and EXTERNAL traffic evidence into one attributed document. The three-tier epistemic labeling is genuinely novel: a security reviewer can filter to facts known only by inference; a docs writer picks only test-backed examples.",
+  "charte_advantage": "Test-file extraction reuses the identical tree-sitter machinery (new matcher pass over grammars already loaded \u2014 rswag analogues exist for every supported language's test ecosystem). The IR's provenance model extends naturally: extraction reason becomes the tier label instead of a new schema. Staying capture-free while CONSUMING others' captures preserves the project's core scope decision while capturing most of Akita/Postman-Insights' value.",
+  "effort": "L",
+  "evidence": "Research digest competing-tools: rswag:test-derived-examples feas 4/5 ('teams hate duplicating examples'), postman-insights:collections-as-fact-source feas 3/5 ('millions of collections encode real-world shapes'), stoplight:prism-mock-server feas 3/5 (Prism needs seeded examples), akita-style drift report validates the capture-vs-spec join demand. Shared background: runtime traffic capture remains deliberately out of scope \u2014 this idea respects that boundary by ingesting artifacts, not packets.",
+  "lens": "enterprise"
+ },
+ {
+  "charte_advantage": "The language-agnostic IR already normalizes 13 adapters' routes/params/schemas into one shape, so `charte mcp` is a second renderer beside JSON/YAML, not a per-adapter effort. Provenance spans become `x-source` annotations on every tool; deterministic goldens make tool registries reproducible and reviewable in PRs \u2014 exactly what a registry that gates agent access needs. The parity suite mechanically extends the uniform capability bar to MCP output.",
+  "evidence": "beyond-http digest: MCP/tool-calling named as core lens; competing-tools digest shows Scalar/Hono plugin go-to-market (ship a native-feeling artifact per framework); AsyncAPI Generator proves 'render one IR to multiple spec formats with bindings' is a proven distribution model.",
+  "effort": "M",
+  "pitch": "A new deterministic render target alongside JSON/YAML: emit an MCP server manifest where every extracted route becomes a typed tool (input/output schemas from component facts, descriptions from doc comments, tags/security preserved), plus a thin runtime shim that bridges MCP tool calls onto the real HTTP service.",
+  "title": "charte mcp: source-derived MCP tool manifests",
+  "why_revolutionary": "Every OpenAPI generator stops at OpenAPI. Nobody generates MCP servers from arbitrary framework source code with per-fact provenance. Today teams hand-write MCP tool wrappers for their APIs \u2014 duplicating contracts that already exist in code. charte would make the MCP surface a compiled artifact of the same facts IR that produces OpenAPI, so an LLM's tool list can never drift from what handlers actually accept.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "Byte-determinism makes HEAD-vs-merge-base spec diffing nearly free (the digest says so explicitly), and every diff hunk carries file/byte-range/line + extraction reason \u2014 so 'this endpoint changed' resolves to exact lines, not just paths. Confidence levels let the gate distinguish 'declared but low-confidence' from 'silently changed'. A `charte check` mode reuses the existing test harness instead of adding new machinery.",
+  "evidence": "speakeasy:breaking-change-diffing-ci rated feas 5/5 ('diffing is nearly free because charte output is byte-deterministic'); fern:regenerate-bot-spec-sdk-sync (bot regenerates on PR) rated feas 4/5; digest FEATURE notes no mainstream tool attributes spec deltas to root-cause file/line in the PR itself.",
+  "effort": "M",
+  "pitch": "`charte guard` \u2014 a CI gate purpose-built for AI-written code: rerun extraction on a PR and fail if the contract delta isn't accompanied by intentional spec changes, attributing each drift to exact source lines. Catches the classic LLM failure modes: invented endpoints, dropped response statuses, silently-widened optional fields, removed validation constraints.",
+  "title": "Provenance-anchored drift gate for AI-generated endpoints",
+  "why_revolutionary": "Existing breaking-change tools (oasdiff, Speakeasy) diff specs post-hoc with no root-cause attribution and no notion of who wrote the change. charte flips this: the contract IS derived from code, so any mismatch between what an AI commit claims and what its handlers do is mechanically detectable \u2014 a hallucination detector grounded in tree-sitter facts, not LLM review.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "Confidence levels are already computed on every fact and exist in no other tool (digest: 'no mainstream tool ships this'). The renderer is trivially another IR projection; determinism guarantees two runs of the same repo produce identical context packs, so packs are cacheable, diffable, and citable by hash \u2014 agents can pin `contract@<sha>` like a lockfile.",
+  "evidence": "Digest FEATURE: 'no mainstream tool ships confidence/coverage scoring of generated docs'. tRPC/RR7 typegen evidence shows agents' type-safe stacks get internal safety without specs \u2014 the gap charte fills is cross-language, cross-framework machine-readable contract context. openrouter-web validation (20k files, hand-maintained yaml) is precisely the corpus an agent couldn't ingest as raw OpenAPI+source.",
+  "effort": "S",
+  "pitch": "A compact, token-optimized serialization of the IR designed for stuffing into agent context: endpoints as terse typed signatures with constraints, one-line descriptions, confidence markers on uncertain facts, and provenance hashes instead of verbose prose \u2014 `charte pack --for llm`, deterministic and golden-tested like every other output.",
+  "title": "Contract context packs: lossless API knowledge for LLM context windows",
+  "why_revolutionary": "Everyone feeds raw OpenAPI YAML to agents \u2014 hundreds of tokens per endpoint, no signal about which facts are reliable. No generator emits a representation where uncertainty is a first-class part of the format. A pack that says 'this field's type is inferred, confidence medium' changes how agents reason: they can hedge where the extractor hedged instead of confidently hallucinating.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "Confidence levels already flow through the IR for every fact; threading them into schema generation is a rendering concern. Deterministic goldens make the confidence policy itself testable (same input always yields same optionalization). The parity suite enforces the policy uniformly across all adapters.",
+  "evidence": "Digest names confidence/coverage scoring as absent from all competing tools; kin-openapi:runtime-request-validation shows validator-ready specs are valuable downstream; zod>=4 / TypeBox evidence confirms constraint-rich schemas are the fidelity bar \u2014 charte can exceed it by also encoding trust.",
+  "effort": "M",
+  "pitch": "Generated SDKs, MCP tools, and client stubs carry per-fact confidence: high-confidence fields generate as-is; low-confidence fields render as deliberately optional/unknown-typed with comments citing their provenance, so downstream AI codegen cannot treat guesses as ground truth. Optionally refuse to emit tools below a confidence threshold.",
+  "title": "Confidence-gated SDK and tool generation",
+  "why_revolutionary": "Every SDK generator assumes its spec is 100% true. For annotation-free static extraction some facts genuinely aren't \u2014 and today that uncertainty is discarded at render time. Encoding trust INTO generated artifacts means an LLM writing client code from a charte SDK knows which parameters might be mis-typed. That's a categorical property no existing generator has, because none of them track fact-level confidence.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "This is the unique asset no competitor has: one IR across 13 adapters in 5 languages means the diff compares semantics, not syntax. Provenance spans map every semantic difference back to old/new source lines for human review. Goldens of both sides make the equivalence proof reproducible in CI.",
+  "evidence": "openrouter-web validation profile (Hono services + Next.js + Temporal workers in one monorepo) is the canonical porting scenario; beyond-http digest shows Temporal feas 4/5 and polyglot frameworks everywhere (Vert.x 'polyglot reactive toolkit'); competing-tools digest: deterministic reviewable spec diffs 'with root-cause file/line attribution in the PR itself' flagged as novel.",
+  "effort": "L",
+  "pitch": "`charte port-check` \u2014 when a service is rewritten (often by an LLM) across languages or frameworks, extract both sides and diff the language-agnostic IRs: same routes? same schemas, constraints, statuses? Emit a semantic equivalence report with line-level attribution for every divergence, proving a port preserved (or intentionally changed) the contract.",
+  "title": "Cross-language semantic port verification via the IR",
+  "why_revolutionary": "AI coding agents are increasingly used to port services between stacks \u2014 Hono to Axum, Flask to FastAPI \u2014 and nothing verifies the result semantically. Text diffs are useless across languages. Because charte's IR erases framework and language, 'old contract vs new contract' is a structured diff over identical shapes. No OpenAPI tool can do this even in principle: they only speak one rendered dialect, and most support one language ecosystem.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "Test files are just more source for the existing multi-language tree-sitter walk \u2014 Go httptest, TS supertest/jest, Python TestClient all parse with grammars charte already ships. Extracted examples join to routes via path-literal matching in the IR, keeping everything deterministic and provenance-tagged; goldens then cover examples too.",
+  "evidence": "rswag:test-derived-examples rated feas 4/5 with concrete matcher shapes across jest/pytest/httptest/RSpec; stoplight:prism-mock-server (feas 3/5) shows mock servers seeded from examples are a proven product; Mintlify evidence shows multi-language request samples drive adoption.",
+  "effort": "L",
+  "pitch": "Mine existing HTTP test suites (supertest, pytest TestClient, Go httptest, RSpec request specs) for real request/response pairs, attach them to routes in the IR as verified examples, and render them three ways: rich OpenAPI examples, ready-made agent eval fixtures ('given this tool call, expect this result'), and seed data for instant mock servers.",
+  "title": "Test-derived example corpora feeding agent evals and mocks",
+  "why_revolutionary": "rswag proved developers want examples derived from tests rather than duplicated by hand \u2014 but only for Rails/rswag. More importantly: verified examples are exactly what's missing for trustworthy LLM tool-calling evals. An example that once passed against the real handler is a ground-truth (input, output) pair for testing whether an agent uses the API correctly. No generator produces eval-grade fixtures; they produce documentation.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "One IR, many protocols: the Channel/Operation abstraction generalizes the existing Route/Operation model while reusing param/schema/confidence machinery wholesale. gRPC .proto parsing rides an existing tree-sitter grammar; Temporal/task-queue extraction is decorator/class-convention matching, the pattern already proven in the NestJS/Spring adapters. AsyncAPI becomes a third renderer with the same determinism guarantee.",
+  "evidence": "Beyond-http digest rates gRPC/proto feas 5/5 ('purest possible target'), Temporal feas 4/5 (explicitly noting openrouter-web runs Temporal workers), Celery/BullMQ feas 4/5, CLI-as-API feas 5/5; springwolf.io proves annotation-scanned event extraction ships; AsyncAPI 3.x bindings prove the multi-target spec market.",
+  "effort": "XL",
+  "pitch": "Extend the IR beyond HTTP: gRPC services from .proto, tRPC procedures, Temporal workflows/activities, task queues (Celery/BullMQ), Kafka topics, and cron schedules \u2014 all extracted with provenance, all renderable as MCP tools and AsyncAPI documents. An agent gets ONE coherent tool surface spanning REST, RPC, events, and scheduled work.",
+  "title": "Multi-protocol IR \u2192 agent-native surfaces (AsyncAPI, MCP, beyond)",
+  "why_revolutionary": "Every OpenAPI generator is definitionally HTTP-only, and even AsyncAPI tools start from hand-written docs. Real production systems (including openrouter-web itself, with Temporal workers and pub/sub packages) have most of their callable surface outside HTTP. Making queues, workflows, and cron first-class extractable operations \u2014 with the same provenance and determinism as routes \u2014 would make charte the first tool that compiles an entire system's agent-callable surface, not just its REST slice.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "Both halves reuse existing strengths: ingestion adds parsers to the same facts pipeline (provenance = artifact location), and comparison is IR-to-IR set operations made deterministic end-to-end. The digest notes Atlas's declarative diffing is the mental model to copy; charte's version spans five languages plus artifacts, which no single-tool competitor approaches.",
+  "evidence": "schema-first-ingest digest: OpenAPI/GraphQL SDL/proto/JSON-Schema ingestion rated feas 3\u20135/5 with Serverpod protocol.yaml and hand-maintained OpenAPI called out; stoplight:design-first-roundtrip-guardrails feas 4/5 validates hybrid demand; akita-style traffic-vs-spec drift reports (feas 3/5) prove the join-and-report UX sells; Atlas declarative diffing cited as the model.",
+  "effort": "M",
+  "pitch": "Ingest non-code contract artifacts \u2014 committed OpenAPI YAML, GraphQL SDL, .proto, Prisma schemas, Postman collections, Serverpod protocol.yaml \u2014 as additional fact streams in the IR, then reconcile them against source-derived facts: `charte check --against api.yaml` reports exactly which documented endpoints drifted from handlers, which code routes are undocumented, and which schema fields diverge, each with dual provenance (artifact span + code span).",
+  "title": "Prompt-to-contract reconciliation: hand-written specs as verifiable claims",
+  "why_revolutionary": "Design-first and code-first worlds never actually meet: Redocly bundles, Spectral lints style, Dredd tests runtime behavior \u2014 none prove the document matches the code element-by-element. With AI now generating BOTH hand-maintained specs and handler code, stale-or-fabricated documentation is the default state. charte is uniquely positioned to make the committed spec a set of falsifiable claims checked against tree-sitter truth, because only charte keeps per-element provenance on both sides of the comparison.",
+  "lens": "ai"
+ },
+ {
+  "charte_advantage": "Byte-deterministic output means the merge-base render is bit-identical run-to-run, so every diff line is signal, zero noise. Provenance spans on each fact let charte attribute every breaking change to `src/routes/users.ts:41-58` inside the PR comment \u2014 no incumbent can do this because annotation-based generators re-run compilers, not parsers.",
+  "effort": "M",
+  "evidence": "competing-tools digest ranks speakeasy:breaking-change-diffing-ci feas 5/5 ('Speakeasy's diff/check step and oasdiff are repeatedly cited as required CI gates'); fern:regenerate-bot-spec-sync (feas 4/5) proves teams want bot-driven verification on PRs. Byte-determinism is stated charte property verified by tests/regression.rs.",
+  "pitch": "`charte diff --base origin/main` renders both revisions and emits a machine-checkable verdict (compatible / breaking / changed) where every delta line cites the exact file+byte-range of the code change that caused it.",
+  "title": "Breaking-Change Verdicts With Root-Cause Provenance (`charte diff`)",
+  "why_revolutionary": "Every existing diff tool (oasdiff, Speakeasy) diffs two opaque spec blobs post-hoc and reports 'removed path X'. None can tell you WHICH commit hunk caused it. Because charte's IR keeps provenance on every fact, a spec delta resolves back to source lines mechanically \u2014 turning breaking-change detection from a gate you argue with into an annotated code review.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "The IR is language-agnostic and fact-typed, so joining two fact streams (source-extracted vs artifact-ingested) is an IR-level set-difference, not per-language logic. Deterministic rendering makes the mismatch report stable and golden-testable, unlike any runtime comparison tool.",
+  "effort": "M",
+  "evidence": "schema-first-ingest digest lists OpenAPI 2.0/3.0 ingestion (feas 4/5); stoplight:design-first-roundtrip-guardrails (feas 4/5) validates the hybrid workflow. Background states openrouter-web ships 'a hand-maintained management OpenAPI yaml' \u2014 a live reconciliation customer on day one.",
+  "pitch": "Ingest the committed hand-written spec as a second fact stream alongside tree-sitter extraction; emit a reconciliation report: routes documented-but-not-implemented (ghost endpoints), implemented-but-undocumented (shadow surface), and schema mismatches \u2014 each with provenance on BOTH sides (code line vs spec line).",
+  "title": "Spec-vs-Source Reconciliation (`charte check --against`)",
+  "why_revolutionary": "Every generator today assumes one source of truth. Real repos have two: code and a hand-maintained OpenAPI yaml (exactly openrouter-web's situation). No tool proves these agree at CI time; Stoplight's roundtrip guardrails only work design-first. charte would be the first to treat the committed spec as claims to verify rather than input to convert.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "Multi-language core means one matcher vocabulary over four languages' test ecosystems from day one. Extracted expectations become ExtractionFacts with confidence and provenance like everything else, so they flow through the same IR and goldens pipeline instead of a bolted-on side channel.",
+  "effort": "L",
+  "evidence": "rswag:test-derived-examples (feas 4/5): 'teams hate duplicating examples'; competing-tools digest names Dredd/Schemathesis as runtime-only validators and explicitly frames 'the static complement: prove at CI time that\u2026' as the gap. All four test idioms parse with existing grammars.",
+  "pitch": "A new adapter pass over test files: match request-construction and assertion calls (supertest/jest, FastAPI TestClient, Go httptest, RSpec/request specs) to derive observed statuses, example bodies, and headers; then PROVE the generated spec agrees \u2014 flagging any handler whose spec disagrees with its own test suite.",
+  "title": "Tests-as-Oracle: Contract Proof From Existing Test Suites",
+  "why_revolutionary": "Schemathesis/Dredd validate runtime behavior against a spec; rswag duplicates examples by hand. Nothing derives contract evidence statically from tests teams ALREADY wrote. If a test asserts POST /users returns 201 but the extracted spec says 200, that's a doc-behavior contradiction found before CI even runs the app.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "This monetizes an asset no other tool has \u2014 confidence levels simply don't exist elsewhere. The parity suite guarantees the score is computed identically across all 13 adapters, so scores are comparable across services written in different languages \u2014 a first for polyglot estates.",
+  "effort": "S",
+  "evidence": "competing-tools digest FEATURE table: 'No mainstream tool ships this; closest analogues are Spectral severity counts' \u2014 an explicit whitespace. Confidence enum (Exact/Inferred/Partial) confirmed present in src/facts.rs:44.",
+  "pitch": "`charte score` aggregates per-fact Exact/Inferred/Partial confidence into a per-endpoint documentation coverage grade (e.g. 'GET /users/:id \u2014 B: responses Partial, params Exact'), with repo-wide trend tracking so regressions in documentation quality fail CI like test coverage does.",
+  "title": "Confidence-Scored Documentation Coverage Gates",
+  "why_revolutionary": "All generators pretend their output is uniformly true; consumers can't distinguish a spec derived from an explicit Pydantic model from one guessed out of a middleware chain. A numeric, per-endpoint trust score \u2014 computed from charte's existing per-fact confidence levels \u2014 is a category that literally does not exist in any OpenAPI tool today.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "Route identity resolution is an IR join keyed on method+path patterns, which charte already normalizes across 13 frameworks' divergent path syntaxes (:param vs {id} vs <id>). Zero capture infrastructure \u2014 charte stays true to its static, offline guarantee while consuming others' observations.",
+  "effort": "M",
+  "evidence": "akita-style:traffic-vs-spec-drift-report (feas 3/5): 'Postman Insights and the late Akita sold on docs-say-X-traffic-shows-Y'; postman-insights:collections-as-fact-source (feas 3/5) confirms collections encode real request shapes at massive installed base.",
+  "pitch": "Accept HAR files or Postman collection JSON as a read-only observation stream; join against source-extracted routes and report: requests hitting paths/methods that don't exist in code, 404-prone client calls, and observed payloads that violate extracted schemas \u2014 with provenance pointing at the handler that should have matched.",
+  "title": "Capture-Free Drift Reports From Traffic Artifacts",
+  "why_revolutionary": "Akita (acquired by Postman) and Postman Insights sell drift detection but require runtime capture agents. charte can deliver the same verdicts purely by ingesting artifacts teams already export \u2014 staying capture-free while answering 'does reality match the docs?' No static tool joins traffic observations to code-level provenance.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "Rules run over the typed IR pre-render \u2014 richer than Spectral's JSON-path rules because a rule can ask real questions ('this parameter has confidence Partial AND appears in a security-relevant header'). The parity suite makes rule results uniform across adapters; diagnostics.rs is the natural home.",
+  "effort": "S",
+  "evidence": "spectral:lint-rulesets (feas 4/5): 'Spectral established contract rules as data'; kin-openapi:runtime-request-validation (feas 3/5) frames validator-readiness as the prerequisite ecosystem value. diagnostics.rs exists as the enforcement channel today.",
+  "pitch": "Ship built-in lint rules evaluated over the IR BEFORE rendering: missing error responses on public routes, non-plural path segments, dangling schema refs, discriminator gaps, undocumented security requirements, plus user-defined custom rules in charte.toml \u2014 each violation carrying file/line attribution to fix it.",
+  "title": "IR-Native Lint Rules and Validator-Readiness Certification",
+  "why_revolutionary": "Spectral lints the finished document with JSON-path rules; charte can lint the semantic facts underneath, where violations resolve to the responsible code construct rather than a `$ref` string. And 'certified validator-ready: zero dangling refs, resolvable discriminators' turns the spec from decorative into load-bearing for kin-openapi/middleware validation.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "One IR absorbs all streams, so cross-artifact joins are uniform: a Prisma column, a proto field, and an Express response body all land as comparable component-schema facts. Tree-sitter-proto/tree-sitter-graphql grammars slot into the existing parser architecture; field-number/nullability become ordinary constraints with provenance.",
+  "effort": "XL",
+  "evidence": "Buf cited in beyond-http digest as 'the template for charte's revolutionary direction'; Atlas declarative diffing flagged as the mental model to copy (schema-first-ingest). Background confirms Temporal workers and pub/sub packages exist in the validated monorepo. tree-sitter grammars exist for proto/graphql/sql per research digest.",
+  "pitch": "Ingest .proto, GraphQL SDL, Avro, Prisma/SQL DDL as additional fact streams and CROSS-CHECK them against code-extracted HTTP contracts: does the REST handler's response schema match the protobuf message behind grpc-gateway? Does the published event payload match the Avro schema in the registry config? Emit a single estate-wide contract-consistency report.",
+  "title": "Cross-Artifact Contract Reconciliation (proto/GraphQL/DB vs code)",
+  "why_revolutionary": "Buf proved mechanical breaking-diffing works for ONE artifact type (.proto). Every multi-protocol company has the same contract expressed three ways \u2014 proto, GraphQL SDL, DB migrations, and the HTTP handlers \u2014 with nothing checking they agree. charte's IR could reconcile ALL of them in one pass, making it not an OpenAPI generator but a whole-estate contract verifier.",
+  "lens": "correctness"
+ },
+ {
+  "charte_advantage": "Goldens become a product, not just internal QA \u2014 the parity suite already proves the mechanism scales across adapters. Deprecation mining is pure tree-sitter comment/expression matching over grammars already shipped, so it lands across all 13 adapters nearly simultaneously.",
+  "effort": "M",
+  "evidence": "swag:deprecation-and-metadata-tracking (feas 4/5): signals already in source across Go/Javadoc/Python; ReadMe/Mintlify FEATURE row validates source-permalink docs as a product surface. Golden/regression suite confirmed in tests/ (golden_*.rs, regression.rs).",
+  "pitch": "Mine lifecycle signals already in source (Go `// Deprecated:`, Javadoc @deprecated, Python DeprecationWarning, framework sunset headers) into spec metadata, and give every consumer a `charte timeline` mode: commit goldens, and any change between them IS the API changelog \u2014 deprecations, additions, removals \u2014 each annotated with the authoring commit and code span.",
+  "title": "Deprecation Lifecycle Tracking and Time-Travelable Goldens",
+  "why_revolutionary": "Generators emit a deprecated flag if you remember to annotate; none track WHEN something became deprecated or generate the API changelog automatically. Because charte's goldens are byte-deterministic and committable, the sequence of golden commits becomes a queryable, provable history of the API \u2014 docs-as-audit-log rather than docs-as-snapshot.",
+  "lens": "correctness"
+ },
+ {
+  "pitch": "Stop writing one adapter per framework. Refactor charte's 13 adapters into ~4 reusable extraction engines \u2014 method-call routes (`r.GET(\":id\", h)`), attribute/annotation routes (`@Path`, `#[get]`), declarative config objects (`server.route({path, options})`), and file-convention routing (`[id].get.ts`) \u2014 then add frameworks as thin 'profiles' that map a framework's vocabulary onto an engine.",
+  "title": "Shape-Family Adapter Architecture: extract by call-shape, not by framework",
+  "why_revolutionary": "Every existing generator is N independent framework integrations. charte would be the first whose unit of extension is a *syntax shape* with a proof obligation (the parity suite runs per engine, so any new profile inherits the uniform capability bar mechanically). A new framework goes from 'port 12 capabilities' to 'declare a vocabulary mapping'.",
+  "charte_advantage": "The research shows the collapse is real: Gin/Echo/Fiber are literally the same `engine.GET(path, handler)` call (feas 5/5 each); Hapi's route object literals are 'the most tree-sitter-friendly shape of all nine'; Ktor's nested DSL and Phoenix's scope/pipeline blocks both reduce to prefix accumulation; Rails/Laravel/Phoenix all concentrate routes in one central file. The existing chi/mux vs Express/Fastify duplication in the current codebase already proves the engines exist implicitly \u2014 promoting them to first-class makes every subsequent adapter marginal-cost-near-zero.",
+  "effort": "L",
+  "evidence": "go-rust-java-python digest items 2/4/5 (identical registration shape, feas 5/5); ts-frameworks Hapi entry ('most tree-sitter-friendly shape'); other-languages Ktor ('prefix accumulation'), Rails/Laravel/Phoenix (centralized route files); existing 49-test parity suite enforcing the uniform bar.",
+  "lens": "ecosystem"
+ },
+ {
+  "pitch": "`charte ingest` consumes OpenAPI 2.0/3.0 (with 3.1 upconversion and $ref bundling), .proto, GraphQL SDL, JSON Schema, Avro, Prisma/SQL DDL \u2014 parsing them into the same fact IR with byte-range provenance as source code gets. Then `charte check --against spec.yaml` reconciles code-derived facts against committed contracts and reports drift with exact attribution on BOTH sides.",
+  "title": "Universal Contract Ingestion: hand-written specs become peer facts, not rivals",
+  "why_revolutionary": "All incumbent tooling splits the world into design-first OR code-first. charte would treat a hand-maintained OpenAPI file, a .proto, and a Python handler as three equally-provenanced fact streams into one IR \u2014 making 'spec vs code' a mechanical, line-attributed diff instead of a process debate. No existing tool keeps sourcemap-grade provenance through an upgrade/bundle/dereference pipeline.",
+  "charte_advantage": "This is validated on our own flagship repo: openrouter-web carries a hand-maintained management OpenAPI yaml alongside Hono/Next.js code \u2014 today charte ignores it. The digest shows the pattern is universal (Serverpod's protocol.yaml, Confluent Avro registries, migration folders). Deterministic rendering means the reconcile report itself is golden-testable.",
+  "effort": "XL",
+  "evidence": "schema-first-ingest digest: OpenAPI upconversion (swagger-cli/Redocly prove bundling is table stakes), .proto (tree-sitter-proto exists, feas 5/5), GraphQL SDL ('drift detection' named explicitly), competing-tools stoplight:design-first-roundtrip-guardrails ('charte check --against' direction), Atlas's desired-vs-actual diffing cited as the mental model.",
+  "lens": "ecosystem"
+ },
+ {
+  "pitch": "Extend the IR beyond Operation-over-HTTP: Kafka topics paired at producer+consumer sites, Temporal workflows/activities, Celery/BullMQ queues, cron schedules, Socket.IO channels, even cobra/clap command trees \u2014 then render OpenAPI 3.1 AND AsyncAPI 3.x AND OpenRPC from the same deterministic walk. The channel abstraction is already latent in charte: a topic name found at both producer and consumer is the same cross-package symbol-pairing problem the TS monorepo adapters solve today.",
+  "title": "One Repo Walk, Every API Surface: OpenAPI, AsyncAPI, and RPC from a single IR",
+  "why_revolutionary": "No tool extracts event-driven and scheduled contracts statically across languages. Springwolf only reads Spring annotations; trpc-openapi only covers marked procedures; Postman/Kong handle these protocols client-side but generate nothing from source. charte would emit a complete machine-readable inventory of everything a repo exposes \u2014 HTTP routes, queue consumers, workflow signatures, cron entry points \u2014 deterministically, from one parse.",
+  "charte_advantage": "openrouter-web already contains Temporal workers and pub/sub packages that charte currently walks past \u2014 the validation environment for this exists in-house. The beyond-http digest rates Temporal feas 4/4, task queues 4/5, cron 4/5 ('effectively every production repository contains at least one scheduler declaration'), and CLI surfaces 5/5 with both grammars already supported.",
+  "effort": "XL",
+  "evidence": "beyond-http digest: gRPC/.proto feas 5/5, Temporal feas 4/5 (names are load-bearing), Celery/Sidekiq/BullMQ feas 4/5, cron feas 4/5, cobra/clap feas 5/5; springwolf.io proving annotation-scanned event extraction demand; AsyncAPI 3.x official bindings as render target; open-rpc.org as the RPC-family fallback.",
+  "lens": "ecosystem"
+ },
+ {
+  "pitch": "Because output is byte-deterministic, `charte diff <merge-base>` is nearly free: render both revisions and classify deltas (added param, removed response status, narrowed schema constraint), attaching the responsible file/line span to every change, with breaking/severity classification \u00e0 la oasdiff/Buf breaking. Ship it as a one-line GitHub Action that comments the attributed delta on the PR and gates on severity.",
+  "title": "Provenance-attributed breaking-change gates in CI",
+  "why_revolutionary": "Speakeasy and oasdiff diff finished specs post-hoc; neither can tell you WHICH line of WHICH file caused a breaking delta \u2014 because they never had provenance. charte's per-fact spans mean every diff edge resolves to a source location, turning contract review from 'what changed in the yaml' into 'this PR's handler edit removed the 404 response'. The diff report inherits golden-testability like everything else.",
+  "charte_advantage": "The digest calls Speakeasy's diff/check step 'repeatedly cited as required CI gates' (feas 5/5) \u2014 demand is proven, and Buf breaking established mechanical schema diffing as the template. Byte-determinism plus provenance spans is precisely the asset combination incumbents lack and charte already has.",
+  "effort": "M",
+  "evidence": "competing-tools digest: speakeasy:breaking-change-diffing-ci (feas 5/5), fern:regenerate-bot-spec-sync (bot pattern, feas 4/5), Buf 'breaking + generate \u2014 the template for charte.rs's revolutionary direction', oasdiff/openapi-diff as classification vocabularies.",
+  "lens": "ecosystem"
+ },
+ {
+  "pitch": "Turn confidence levels into a product: `charte score` grades every endpoint and component on how well-grounded its facts are (typed params vs guessed names, explicit responses vs unknown, doc-comment coverage), emits a coverage manifest next to the spec, and supports `--min-score` as a CI gate. Renderer integration grays out low-confidence fields and links each to its evidence.",
+  "title": "Documentation coverage scoring: a grade for every endpoint, enforced in CI",
+  "why_revelutionary": "Per the digest, NO mainstream tool ships this \u2014 closest analogues are Spectral severity counts and Postman Insights coverage percentages. Every generator pretends its output is uniformly trustworthy; charte would be the first to quantify and expose per-fact epistemic status, making 'how documented is our API?' a number with a diff trail instead of a vibes question.",
+  "why_revolutionary": "Per the digest, NO mainstream tool ships this \u2014 closest analogues are Spectral severity counts and Postman Insights coverage percentages. Every generator pretends its output is uniformly trustworthy; charte would be the first to quantify and expose per-fact epistemic status, making 'how documented is our API?' a number with a diff trail instead of a vibes question.",
+  "charte_advantage": "Confidence levels and extraction reasons are already recorded on every element \u2014 this idea monetizes infrastructure that already exists rather than adding new extraction. The scoring function is pure IR\u2192number, hence deterministic and golden-testable; Spectral proves teams accept rule-based quality gates, and ReadMe/Mintlify prove per-item source links are valued (both require manual config there; charte gets them free).",
+  "effort": "M",
+  "evidence": "competing-tools FEATURE row: 'Confidence/coverage scoring of generated docs \u2014 No mainstream tool ships this'; readme/mintlify source-permalink features validating provenance-as-product; spectral:lint-rulesets (feas 4/5) proving lint-gate adoption; charte's existing per-fact confidence levels.",
+  "lens": "ecosystem"
+ },
+ {
+  "pitch": "One expansion bet placed now: C# ASP.NET Core (feas 5/5, ~19.7% dev usage, two styles both reusing proven machinery \u2014 attributes \u2248 Spring/JAX-RS handling, MapGet literals \u2248 mux). Second wave: the Go trio (Gin/Echo/Fiber) as ONE engine behind three profiles, plus net/http ServeMux pattern-string parsing; third wave: Hapi + Elysia config-object profiles on the existing TS core, and Django+DRF where ViewSet routers introduce convention-expansion.",
+  "title": "High-ROI language wave: C# first, Go trio nearly free",
+  "why_revolutionary": "Not the feature itself but the economics: by sequencing expansions along shape families (see adapter-architecture idea), each wave amortizes the previous one \u2014 the Go trio costs roughly one adapter, not three. ASP.NET Core is the largest developer population charte cannot serve today, and its dual style exercises both the annotation engine and the method-call engine simultaneously, making it the ideal stress test for the refactored architecture.",
+  "charte_advantage": "ASP.NET's `[ProducesResponseType]`/TypedResults give explicit response metadata (higher-confidence facts than return-statement inference), DataAnnotations map onto the existing validation-constraint vocabulary, and ServeMux 1.22 patterns are a tiny context-free grammar \u2014 all directly compatible with the IR. DRF Routers/Laravel apiResource force the genuinely new capability: deterministic macro-expansion of one declaration into 5\u20137 routes, tagged 'expanded from' in provenance.",
+  "effort": "XL",
+  "evidence": "other-languages: ASP.NET Core feas 5/5 top-tier usage, Symfony attributes \u2248 JAX-RS handling; go-rust-java-python items 2/3/4/5 all feas 4-5/5 with identical call shapes, ServeMux 'mini-grammar' note; FEATURE rows: Laravel validate strings, ASP.NET DataAnnotations \u2192 existing constraint vocab; DRF Routers as implicit-route-expansion precedent.",
+  "lens": "ecosystem"
+ },
+ {
+  "pitch": "Package the parity harness as `charte conformance`: a published fixture format (input repo snapshot \u2192 expected deterministic golden \u2192 required capability checklist) that external contributors run against their own adapters/plugins. Adapters outside the core (Ktor DSL, Phoenix, Vapor, Servant) grow as certified plugins emitting facts to a versioned IR schema, with the golden corpus doubling as the compatibility contract.",
+  "title": "Golden-corpus conformance kit: the plugin architecture is the test suite",
+  "why_revolutionary": "No spec generator has an open conformance story \u2014 openapi-generator's contributors fork generators in-tree and quality varies wildly. charte would make adapter correctness mechanically verifiable by third parties, the way TCKs did for Java EE: 'certified charte adapter' becomes a meaningful claim because the uniform capability bar is executable, not aspirational.",
+  "charte_advantage": "The 49-test parity suite that 'mechanically enforces a uniform capability bar' is exactly this kit, already built \u2014 the work is extraction and documentation, plus freezing the IR schema as a public boundary. Language-agnostic IR means a Kotlin or Zig contributor can write an adapter without touching Rust internals; deterministic goldens mean plugin regressions are byte-visible in PRs.",
+  "effort": "L",
+  "evidence": "Current-state background: 49 tests incl. parity suite enforcing uniform bar across 13 adapters; ts-frameworks/go-rust-java-python candidates rated feasible-but-unprioritized (Ktor, Phoenix, Vapor, Servant, warp) \u2014 natural community-plugin pipeline; language-agnostic IR stated as a core asset.",
+  "lens": "ecosystem"
+ }
+]

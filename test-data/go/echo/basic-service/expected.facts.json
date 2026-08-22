@@ -1,0 +1,1748 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "go/echo",
+    "method": "GET",
+    "path": "/health",
+    "handler": "health",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 288,
+      "byte_end": 312,
+      "start_line": 22,
+      "start_column": 2,
+      "end_line": 22,
+      "end_column": 26,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0003",
+    "adapter_id": "go/echo",
+    "method": "POST",
+    "path": "/tasks",
+    "handler": "createTask",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 314,
+      "byte_end": 342,
+      "start_line": 23,
+      "start_column": 2,
+      "end_line": 23,
+      "end_column": 30,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0005",
+    "adapter_id": "go/echo",
+    "method": "GET",
+    "path": "/tasks",
+    "handler": "listTasks",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 344,
+      "byte_end": 370,
+      "start_line": 24,
+      "start_column": 2,
+      "end_line": 24,
+      "end_column": 28,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0007",
+    "adapter_id": "go/echo",
+    "method": "GET",
+    "path": "/admin/tasks/{taskID}",
+    "handler": "getTask",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 415,
+      "byte_end": 451,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 27,
+      "end_column": 38,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0010",
+    "adapter_id": "go/echo",
+    "method": "PUT",
+    "path": "/admin/tasks/{taskID}",
+    "handler": "updateTask",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 453,
+      "byte_end": 492,
+      "start_line": 28,
+      "start_column": 2,
+      "end_line": 28,
+      "end_column": 41,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0013",
+    "adapter_id": "go/echo",
+    "method": "DELETE",
+    "path": "/admin/tasks/{taskID}",
+    "handler": "deleteTask",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 494,
+      "byte_end": 536,
+      "start_line": 29,
+      "start_column": 2,
+      "end_line": 29,
+      "end_column": 44,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0016",
+    "adapter_id": "go/echo",
+    "method": "GET",
+    "path": "/legacy",
+    "handler": "inline_fc398c65922c264b",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 539,
+      "byte_end": 662,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0018",
+    "adapter_id": "go/echo",
+    "method": "GET",
+    "path": "/tasks/search",
+    "handler": "searchTasks",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 665,
+      "byte_end": 700,
+      "start_line": 35,
+      "start_column": 2,
+      "end_line": 35,
+      "end_column": 37,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_route_declaration"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0055",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0058",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_middleware_bearer_auth"
+  },
+  {
+    "kind": "route_constraint",
+    "schema_version": 1,
+    "id": "route-constraint-0061",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "constraint": {
+      "kind": "custom_matcher",
+      "name": "middleware_auth:requireAdmin"
+    },
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0056",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0059",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_middleware_bearer_auth"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0062",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "scheme_name": "bearerAuth",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": "JWT"
+    },
+    "metadata": {
+      "token_source": {
+        "location": "header",
+        "name": "Authorization",
+        "prefix": "Bearer"
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_middleware_bearer_auth"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0022",
+    "adapter_id": "go/echo",
+    "handler": "health",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 779,
+      "byte_end": 858,
+      "start_line": 41,
+      "start_column": 1,
+      "end_line": 43,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0025",
+    "adapter_id": "go/echo",
+    "handler": "createTask",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1401,
+      "start_line": 54,
+      "start_column": 1,
+      "end_line": 60,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0030",
+    "adapter_id": "go/echo",
+    "handler": "listTasks",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 937,
+      "byte_end": 1087,
+      "start_line": 46,
+      "start_column": 1,
+      "end_line": 51,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0034",
+    "adapter_id": "go/echo",
+    "handler": "getTask",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1459,
+      "byte_end": 1598,
+      "start_line": 63,
+      "start_column": 1,
+      "end_line": 67,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0039",
+    "adapter_id": "go/echo",
+    "handler": "updateTask",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1649,
+      "byte_end": 1796,
+      "start_line": 70,
+      "start_column": 1,
+      "end_line": 74,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0044",
+    "adapter_id": "go/echo",
+    "handler": "deleteTask",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1798,
+      "byte_end": 1881,
+      "start_line": 76,
+      "start_column": 1,
+      "end_line": 78,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0047",
+    "adapter_id": "go/echo",
+    "handler": "inline_fc398c65922c264b",
+    "package": "main",
+    "confidence": "partial",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 539,
+      "byte_end": 662,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_route_declaration"
+    },
+    "extraction_reason": "echo_inline_handler_synthetic"
+  },
+  {
+    "kind": "handler",
+    "schema_version": 1,
+    "id": "handler-0049",
+    "adapter_id": "go/echo",
+    "handler": "searchTasks",
+    "package": "main",
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1949,
+      "byte_end": 2155,
+      "start_line": 81,
+      "start_column": 1,
+      "end_line": 87,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "go_function_declaration"
+    },
+    "extraction_reason": "echo_handler_resolution"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0002",
+    "adapter_id": "go/echo",
+    "route_id": "route-0001",
+    "router": "e",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0004",
+    "adapter_id": "go/echo",
+    "route_id": "route-0003",
+    "router": "e",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0006",
+    "adapter_id": "go/echo",
+    "route_id": "route-0005",
+    "router": "e",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0008",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "router": "admin",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0009",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "router": "admin",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0011",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "router": "admin",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0012",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "router": "admin",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0014",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "router": "admin",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0015",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "router": "admin",
+    "middleware": "requireAdmin",
+    "order": 1,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 373,
+      "byte_end": 413,
+      "start_line": 26,
+      "start_column": 2,
+      "end_line": 26,
+      "end_column": 42,
+      "node_kind": "short_var_declaration",
+      "extraction_reason": "group_middleware"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0017",
+    "adapter_id": "go/echo",
+    "route_id": "route-0016",
+    "router": "e",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0019",
+    "adapter_id": "go/echo",
+    "route_id": "route-0018",
+    "router": "e",
+    "middleware": "requestLogger",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 265,
+      "byte_end": 285,
+      "start_line": 20,
+      "start_column": 2,
+      "end_line": 20,
+      "end_column": 22,
+      "node_kind": "expression_statement",
+      "extraction_reason": "router_middleware_registration"
+    },
+    "extraction_reason": "echo_router_middleware"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0032",
+    "adapter_id": "go/echo",
+    "route_id": "route-0005",
+    "handler": "listTasks",
+    "name": "status",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 937,
+      "byte_end": 1087,
+      "start_line": 46,
+      "start_column": 1,
+      "end_line": 51,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_query_parameter_usage"
+    },
+    "extraction_reason": "echo_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0036",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "handler": "getTask",
+    "name": "taskID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 415,
+      "byte_end": 451,
+      "start_line": 27,
+      "start_column": 2,
+      "end_line": 27,
+      "end_column": 38,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_path_template_parameter"
+    },
+    "extraction_reason": "echo_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0037",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "handler": "getTask",
+    "name": "taskID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1459,
+      "byte_end": 1598,
+      "start_line": 63,
+      "start_column": 1,
+      "end_line": 67,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_path_parameter_usage"
+    },
+    "extraction_reason": "echo_path_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0041",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "handler": "updateTask",
+    "name": "taskID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 453,
+      "byte_end": 492,
+      "start_line": 28,
+      "start_column": 2,
+      "end_line": 28,
+      "end_column": 41,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_path_template_parameter"
+    },
+    "extraction_reason": "echo_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0045",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "handler": "deleteTask",
+    "name": "taskID",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 494,
+      "byte_end": 536,
+      "start_line": 29,
+      "start_column": 2,
+      "end_line": 29,
+      "end_column": 44,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_path_template_parameter"
+    },
+    "extraction_reason": "echo_path_template_parameter"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0051",
+    "adapter_id": "go/echo",
+    "route_id": "route-0018",
+    "handler": "searchTasks",
+    "name": "q",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1949,
+      "byte_end": 2155,
+      "start_line": 81,
+      "start_column": 1,
+      "end_line": 87,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_query_parameter_usage"
+    },
+    "extraction_reason": "echo_query_parameter_usage"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0052",
+    "adapter_id": "go/echo",
+    "route_id": "route-0018",
+    "handler": "searchTasks",
+    "name": "Authorization",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1949,
+      "byte_end": 2155,
+      "start_line": 81,
+      "start_column": 1,
+      "end_line": 87,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_header_parameter_usage"
+    },
+    "extraction_reason": "echo_header_parameter_usage"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0027",
+    "adapter_id": "go/echo",
+    "route_id": "route-0003",
+    "handler": "createTask",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "TaskRequest"
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1401,
+      "start_line": 54,
+      "start_column": 1,
+      "end_line": 60,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_json_bind_request_body"
+    },
+    "extraction_reason": "echo_json_bind_request_body"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0042",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "handler": "updateTask",
+    "media_type": "application/x-www-form-urlencoded",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "schema": {
+                "inline": {
+                  "schema": {
+                    "type": "primitive",
+                    "name": "string",
+                    "format": null
+                  }
+                }
+              },
+              "required": true,
+              "source_span": {
+                "file": "main.go",
+                "byte_start": 1649,
+                "byte_end": 1796,
+                "start_line": 70,
+                "start_column": 1,
+                "end_line": 74,
+                "end_column": 2,
+                "node_kind": "function_declaration",
+                "extraction_reason": "echo_form_request_body_field"
+              }
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      }
+    },
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1649,
+      "byte_end": 1796,
+      "start_line": 70,
+      "start_column": 1,
+      "end_line": 74,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_form_request_body"
+    },
+    "extraction_reason": "echo_form_request_body"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0024",
+    "adapter_id": "go/echo",
+    "route_id": "route-0001",
+    "handler": "health",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 779,
+      "byte_end": 858,
+      "start_line": 41,
+      "start_column": 1,
+      "end_line": 43,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_no_content_response"
+    },
+    "extraction_reason": "echo_no_content_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0028",
+    "adapter_id": "go/echo",
+    "route_id": "route-0003",
+    "handler": "createTask",
+    "status": "400",
+    "description": "Bad Request",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1401,
+      "start_line": 54,
+      "start_column": 1,
+      "end_line": 60,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_http_error_response"
+    },
+    "extraction_reason": "echo_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0029",
+    "adapter_id": "go/echo",
+    "route_id": "route-0003",
+    "handler": "createTask",
+    "status": "201",
+    "description": "Created",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "TaskResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1146,
+      "byte_end": 1401,
+      "start_line": 54,
+      "start_column": 1,
+      "end_line": 60,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_json_response"
+    },
+    "extraction_reason": "echo_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0033",
+    "adapter_id": "go/echo",
+    "route_id": "route-0005",
+    "handler": "listTasks",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "ref": {
+              "name": "TaskResponse"
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 937,
+      "byte_end": 1087,
+      "start_line": 46,
+      "start_column": 1,
+      "end_line": 51,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_json_response"
+    },
+    "extraction_reason": "echo_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0038",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "handler": "getTask",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "TaskResponse"
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1459,
+      "byte_end": 1598,
+      "start_line": 63,
+      "start_column": 1,
+      "end_line": 67,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_json_response"
+    },
+    "extraction_reason": "echo_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0043",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "handler": "updateTask",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "boolean",
+                "format": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1649,
+      "byte_end": 1796,
+      "start_line": 70,
+      "start_column": 1,
+      "end_line": 74,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_json_response"
+    },
+    "extraction_reason": "echo_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0046",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "handler": "deleteTask",
+    "status": "204",
+    "description": "No Content",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1798,
+      "byte_end": 1881,
+      "start_line": 76,
+      "start_column": 1,
+      "end_line": 78,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_no_content_response"
+    },
+    "extraction_reason": "echo_no_content_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0048",
+    "adapter_id": "go/echo",
+    "route_id": "route-0016",
+    "handler": "inline_fc398c65922c264b",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 539,
+      "byte_end": 662,
+      "start_line": 31,
+      "start_column": 2,
+      "end_line": 33,
+      "end_column": 4,
+      "node_kind": "expression_statement",
+      "extraction_reason": "echo_json_response"
+    },
+    "extraction_reason": "echo_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0053",
+    "adapter_id": "go/echo",
+    "route_id": "route-0018",
+    "handler": "searchTasks",
+    "status": "200",
+    "description": "OK",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "map",
+          "additional_properties": {
+            "inline": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "inline": {
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1949,
+      "byte_end": 2155,
+      "start_line": 81,
+      "start_column": 1,
+      "end_line": 87,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_json_response"
+    },
+    "extraction_reason": "echo_json_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0054",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "handler": "getTask",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2410,
+      "byte_end": 2662,
+      "start_line": 97,
+      "start_column": 1,
+      "end_line": 104,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_http_error_response"
+    },
+    "extraction_reason": "echo_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0057",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "handler": "updateTask",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2410,
+      "byte_end": 2662,
+      "start_line": 97,
+      "start_column": 1,
+      "end_line": 104,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_http_error_response"
+    },
+    "extraction_reason": "echo_http_error_response"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0060",
+    "adapter_id": "go/echo",
+    "route_id": "route-0013",
+    "handler": "deleteTask",
+    "status": "401",
+    "description": "Unauthorized",
+    "media_type": "application/json",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 2410,
+      "byte_end": 2662,
+      "start_line": 97,
+      "start_column": 1,
+      "end_line": 104,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "echo_http_error_response"
+    },
+    "extraction_reason": "echo_http_error_response"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0020",
+    "adapter_id": "go/echo",
+    "name": "TaskRequest",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 75,
+            "byte_end": 146,
+            "start_line": 9,
+            "start_column": 6,
+            "end_line": 11,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 75,
+      "byte_end": 146,
+      "start_line": 9,
+      "start_column": 6,
+      "end_line": 11,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "echo_type_schema"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0021",
+    "adapter_id": "go/echo",
+    "name": "TaskResponse",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 153,
+            "byte_end": 231,
+            "start_line": 13,
+            "start_column": 6,
+            "end_line": 16,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        },
+        "title": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "main.go",
+            "byte_start": 153,
+            "byte_end": 231,
+            "start_line": 13,
+            "start_column": 6,
+            "end_line": 16,
+            "end_column": 2,
+            "node_kind": "type_spec",
+            "extraction_reason": "go_struct_field"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 153,
+      "byte_end": 231,
+      "start_line": 13,
+      "start_column": 6,
+      "end_line": 16,
+      "end_column": 2,
+      "node_kind": "type_spec",
+      "extraction_reason": "go_type_declaration"
+    },
+    "extraction_reason": "echo_type_schema"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0023",
+    "adapter_id": "go/echo",
+    "route_id": "route-0001",
+    "text": "health reports readiness with an empty 204 response.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 723,
+      "byte_end": 778,
+      "start_line": 40,
+      "start_column": 1,
+      "end_line": 40,
+      "end_column": 56,
+      "node_kind": "comment",
+      "extraction_reason": "echo_doc_comment"
+    },
+    "extraction_reason": "echo_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0026",
+    "adapter_id": "go/echo",
+    "route_id": "route-0003",
+    "text": "createTask creates a task from the JSON request body.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1089,
+      "byte_end": 1145,
+      "start_line": 53,
+      "start_column": 1,
+      "end_line": 53,
+      "end_column": 57,
+      "node_kind": "comment",
+      "extraction_reason": "echo_doc_comment"
+    },
+    "extraction_reason": "echo_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0031",
+    "adapter_id": "go/echo",
+    "route_id": "route-0005",
+    "text": "listTasks lists tasks, optionally filtered by the status query parameter.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 860,
+      "byte_end": 936,
+      "start_line": 45,
+      "start_column": 1,
+      "end_line": 45,
+      "end_column": 77,
+      "node_kind": "comment",
+      "extraction_reason": "echo_doc_comment"
+    },
+    "extraction_reason": "echo_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0035",
+    "adapter_id": "go/echo",
+    "route_id": "route-0007",
+    "text": "getTask fetches a single task by its path parameter.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1403,
+      "byte_end": 1458,
+      "start_line": 62,
+      "start_column": 1,
+      "end_line": 62,
+      "end_column": 56,
+      "node_kind": "comment",
+      "extraction_reason": "echo_doc_comment"
+    },
+    "extraction_reason": "echo_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0040",
+    "adapter_id": "go/echo",
+    "route_id": "route-0010",
+    "text": "updateTask renames a task using a form field.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1600,
+      "byte_end": 1648,
+      "start_line": 69,
+      "start_column": 1,
+      "end_line": 69,
+      "end_column": 49,
+      "node_kind": "comment",
+      "extraction_reason": "echo_doc_comment"
+    },
+    "extraction_reason": "echo_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0050",
+    "adapter_id": "go/echo",
+    "route_id": "route-0018",
+    "text": "searchTasks matches tasks using an authorization-scoped query.",
+    "source_span": {
+      "file": "main.go",
+      "byte_start": 1883,
+      "byte_end": 1948,
+      "start_line": 80,
+      "start_column": 1,
+      "end_line": 80,
+      "end_column": 66,
+      "node_kind": "comment",
+      "extraction_reason": "echo_doc_comment"
+    },
+    "extraction_reason": "echo_doc_comment"
+  }
+]

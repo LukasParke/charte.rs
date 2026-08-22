@@ -1,3 +1,4 @@
+pub mod csharp;
 pub mod go;
 pub mod java;
 pub mod python;
@@ -76,7 +77,9 @@ pub fn framework_adapters() -> Vec<Box<dyn FrameworkAdapter>> {
         Box::new(typescript::fastify::FastifyAdapter),
         Box::new(typescript::hono::HonoAdapter),
         Box::new(typescript::nestjs::NestjsAdapter),
+        Box::new(typescript::koa::KoaAdapter),
         Box::new(typescript::nextjs::NextjsAdapter),
+        Box::new(csharp::aspnet::AspnetAdapter),
         Box::new(typescript::sveltekit::SveltekitAdapter),
         Box::new(python::fastapi::FastapiAdapter),
         Box::new(python::flask::FlaskAdapter),

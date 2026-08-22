@@ -7,11 +7,11 @@
     "adapter_id": "typescript/hono",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 5156,
-      "byte_end": 5167,
-      "start_line": 217,
+      "byte_start": 5978,
+      "byte_end": 5989,
+      "start_line": 253,
       "start_column": 9,
-      "end_line": 217,
+      "end_line": 253,
       "end_column": 20,
       "node_kind": "identifier",
       "extraction_reason": "hono_unsupported_path"
@@ -26,11 +26,11 @@
     "adapter_id": "typescript/hono",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 5205,
-      "byte_end": 5216,
-      "start_line": 219,
+      "byte_start": 6027,
+      "byte_end": 6038,
+      "start_line": 255,
       "start_column": 9,
-      "end_line": 219,
+      "end_line": 255,
       "end_column": 20,
       "node_kind": "string",
       "extraction_reason": "hono_unsupported_path"
@@ -45,11 +45,11 @@
     "adapter_id": "typescript/hono",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 5252,
-      "byte_end": 5276,
-      "start_line": 221,
+      "byte_start": 6074,
+      "byte_end": 6098,
+      "start_line": 257,
       "start_column": 9,
-      "end_line": 221,
+      "end_line": 257,
       "end_column": 33,
       "node_kind": "array",
       "extraction_reason": "hono_unsupported_path"
@@ -64,11 +64,11 @@
     "adapter_id": "typescript/hono",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 5311,
-      "byte_end": 5318,
-      "start_line": 223,
+      "byte_start": 6133,
+      "byte_end": 6140,
+      "start_line": 259,
       "start_column": 8,
-      "end_line": 223,
+      "end_line": 259,
       "end_column": 15,
       "node_kind": "string",
       "extraction_reason": "hono_custom_method"

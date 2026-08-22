@@ -205,6 +205,13 @@
             "start_column": 2,
             "start_line": 53
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 53
+          }
         ]
       }
     },
@@ -324,6 +331,13 @@
             "node_kind": "expression_statement",
             "start_column": 3,
             "start_line": 42
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 3,
+            "file": "main.go",
+            "line": 42
           }
         ]
       }
@@ -490,6 +504,13 @@
             "start_column": 2,
             "start_line": 57
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 57
+          }
         ]
       }
     },
@@ -537,6 +558,13 @@
             "start_column": 2,
             "start_line": 26
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 26
+          }
         ]
       },
       "head": {
@@ -581,6 +609,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 27
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 27
           }
         ]
       }
@@ -648,6 +683,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 50
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 50
           }
         ]
       }
@@ -751,6 +793,13 @@
             "start_column": 3,
             "start_line": 33
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 3,
+            "file": "main.go",
+            "line": 33
+          }
         ]
       },
       "post": {
@@ -835,6 +884,13 @@
             "node_kind": "expression_statement",
             "start_column": 3,
             "start_line": 34
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 3,
+            "file": "main.go",
+            "line": 34
           }
         ]
       }
@@ -927,6 +983,13 @@
             "node_kind": "expression_statement",
             "start_column": 4,
             "start_line": 37
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "main.go",
+            "line": 37
           }
         ]
       },
@@ -1044,6 +1107,13 @@
             "node_kind": "expression_statement",
             "start_column": 4,
             "start_line": 36
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 4,
+            "file": "main.go",
+            "line": 36
           }
         ]
       },
@@ -1180,6 +1250,13 @@
             "start_column": 2,
             "start_line": 48
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 48
+          }
         ]
       },
       "put": {
@@ -1292,6 +1369,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 49
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 49
           }
         ]
       }
@@ -1432,6 +1516,13 @@
               "prefix": "Bearer"
             }
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 3,
+            "file": "main.go",
+            "line": 46
+          }
         ]
       }
     },
@@ -1505,6 +1596,13 @@
             "node_kind": "expression_statement",
             "start_column": 2,
             "start_line": 28
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "main.go",
+            "line": 28
           }
         ]
       }

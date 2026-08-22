@@ -1,0 +1,862 @@
+{
+ "ts-frameworks": {
+  "domain": "TypeScript/JavaScript server frameworks not yet supported by charte.rs (beyond Express/Fastify/Hono/NestJS/Next App Router/SvelteKit)",
+  "features_seen_elsewhere": [
+   {
+    "feature": "Validation schema doubles as the OpenAPI schema (runtime generators)",
+    "who_has_it": "hapi-swagger (Joi), @elysiajs/openapi (TypeBox), trpc-to-openapi / trpc-openapi (zod), adonis-autoswagger (vinejs)",
+    "why_it_matters": "Every ecosystem here already demands specs derived from its own validation schemas \u2014 proof of demand AND the fidelity bar charte must meet; charte's differentiators are doing it statically, byte-deterministically, and with provenance."
+   },
+   {
+    "feature": "Server framework ships a built-in OpenAPI endpoint",
+    "who_has_it": "Nitro (experimental.openAPI config; spec + Scalar UI surfaced in Nuxt dev tooling) [INFERENCE on exact flag name]",
+    "why_it_matters": "Users increasingly expect a spec to exist by default; Nitro's version lists routes only, with no request/response schemas \u2014 a quantifiable differentiation demo for charte (run both on a Nuxt app, show missing schemas)."
+   },
+   {
+    "feature": "Compiler typegen substitutes for OpenAPI's typed-client payoff",
+    "who_has_it": "React Router 7 (`react-router typegen`: typed routes/params/loader args), Nuxt typed routes, tRPC/Eden clients",
+    "why_it_matters": "These stacks get internal type safety without any spec, so 'we generate types' is not a pitch there; charte's angle is cross-language contracts, diffable deterministic goldens, and provenance \u2014 and its IR could even render into these typegen artifacts as alternative output."
+   },
+   {
+    "feature": "Native JSON Schema conversion from validation libraries",
+    "who_has_it": "zod >= 4 (`z.toJSONSchema()`) and TypeBox (JSON Schema by construction, Elysia)",
+    "why_it_matters": "Makes static schema->JSON Schema a stable, documented conversion rather than bespoke reverse-engineering \u2014 de-risks zod extraction for tRPC/Astro/Nuxt adapters and supplies golden-test oracles."
+   },
+   {
+    "feature": "OpenAPI metadata declared inline in route configuration",
+    "who_has_it": "Hapi (description/notes/tags in route options), Elysia (detail.tags / detail.security per route and per prefixed instance)",
+    "why_it_matters": "Directly validates charte's explicit-source-metadata-only tags policy; for these two adapters metadata maps 1:1 with no heuristics."
+   },
+   {
+    "feature": "Bundled docs UIs served alongside the API",
+    "who_has_it": "Elysia (Scalar UI + raw spec endpoint via its OpenAPI plugin), Nitro (Scalar in dev), tRPC Panel",
+    "why_it_matters": "Suggests a cheap charte win: a zero-config viewer story for its deterministic goldens (render once, view anywhere) instead of assuming Swagger-UI hosting."
+   }
+  ],
+  "items": [
+   {
+    "extraction_shape": "`router.get('/users/:id', mw, handler)` member-call on a Router instance with literal path string and `:param` segments \u2014 the identical call-expression family as the existing Express adapter; `app.use()` chains give middleware evidence",
+    "feasibility_1_5": 5,
+    "name": "Koa (+@koa/router)",
+    "notes": "Near-zero marginal cost by reusing Express adapter machinery (path-param syntax identical); Koa-specific part is async `(ctx, next)` middleware signatures feeding the middleware-evidence capability. Low urgency given flat growth, trivial effort.",
+    "popularity_evidence": "koa 6,825,207 weekly downloads (npm registry API, week 2026-08-13..19 \u2014 verified; inflated by transitive deps across tooling); @koa/router several hundred k/wk. Absent from State of JS 2024 tier list \u2014 usage declining but enormous installed base (enterprise + Chinese ecosystem).",
+    "what": "Minimal middleware-centric HTTP framework from the Express team; cascading async middleware `(ctx, next)`, routing delegated to @koa/router"
+   },
+   {
+    "extraction_shape": "Object literal passed to `t.router({...})` \u2014 keys are procedure names; chained `publicProcedure.input(zodSchema).output(...).query(handler)` gives operation kind + zod request/response schemas statically; mount path recoverable from adapter setup expression",
+    "feasibility_1_5": 4,
+    "name": "tRPC",
+    "notes": "Not REST: procedure->OpenAPI mapping is a design decision (e.g. `/trpc/<procedure>`, GET for queries, POST for mutations) \u2014 community trpc-to-openapi sets the precedent. Highest strategic value of the nine: typical tRPC repos have zero OpenAPI surface, so charte creates their first spec. Needs zod schema extraction (shared with Hono-validator work).",
+    "popularity_evidence": "@trpc/server 4,671,975 weekly downloads (npm registry API, Aug 2026 \u2014 verified); consistently top-satisfaction tier in recent State of JS editions [INFERENCE from prior knowledge, not re-verified this session]",
+    "what": "End-to-end typesafe RPC over HTTP: routers of procedures (.query/.mutation/.subscription) validated by zod input/output schemas, mounted at a base path via framework adapters (express/next/fastify/cloudflare)"
+   },
+   {
+    "extraction_shape": "Filesystem names -> paths (`users.$id.tsx` -> `/users/:id`, `_index`, `(group)`, optional `?`); RR7 `routes.ts` `route('/path','file')` entries are literal strings -> trivial tree-sitter; handlers are exported `loader`/`action` functions with extractable params/request usage; one `action` conflates POST/PUT/DELETE (intent field)",
+    "feasibility_1_5": 4,
+    "name": "Remix / React Router 7 framework mode",
+    "notes": "Loaders/actions are app-internal data APIs, not necessarily public REST \u2014 emit with explicit confidence/reason provenance. RR7 typegen already covers internal typing; charte's edge is spec artifacts + provenance, not type safety.",
+    "popularity_evidence": "react-router 43,605,841 weekly downloads (npm registry API, Aug 2026 \u2014 verified; single package since v7, majority library-mode); @remix-run/react 593,353 declining post-merge; Remix scored 80% positive sentiment in SoJS 2024 tier list (verified)",
+    "what": "Remix merged into React Router v7 (Nov 2024) as 'framework mode': file-system routes or an explicit routes.ts table, with route modules exporting `loader`/`action` (+clientLoader/clientAction) data handlers"
+   },
+   {
+    "extraction_shape": "Filename -> path (`[id].ts` -> `:id`, `[...slug].ts` wildcard); named exports `export const GET: APIRoute` -> operations; `ctx.params` / `ctx.request` reads inside handler; third instance of the already-proven file-based pattern (Next App Router + SvelteKit)",
+    "feasibility_1_5": 5,
+    "name": "Astro API routes (+Actions)",
+    "notes": "Cheapest big-popularity add in the list. Astro Actions (zod-validated form/action handlers) are a second, tRPC-like surface \u2014 natural phase 2 sharing procedure-extraction logic.",
+    "popularity_evidence": "astro 3,929,010 weekly downloads (npm registry API, Aug 2026 \u2014 verified); Astro rated 94% positive in State of JS 2024 tier list \u2014 the highest-rated meta-framework (verified from survey site)",
+    "what": "File-based endpoints under src/pages/api/** exporting method-named functions (`export const GET: APIRoute`) receiving a standard Request-like APIContext; Astro Actions add zod-validated RPC-ish handlers"
+   },
+   {
+    "extraction_shape": "File path + suffix -> route + method (as Next/SvelteKit adapters); `defineEventHandler` marker call; h3 util calls inside the handler map 1:1 onto charte facts: getRouterParam -> path param, readBody -> request body, getQuery -> query params, setResponseStatus/setHeader/getHeader -> responses/headers; `server/routes/` (no /api prefix) and middleware dir are extra conventions",
+    "feasibility_1_5": 5,
+    "name": "Nuxt / Nitro (H3)",
+    "notes": "No bundled validator -> schema fidelity depends on typed helpers; expect lower-confidence bodies than zod ecosystems. Nitro ships an experimental built-in OpenAPI endpoint (route listing only, no schemas) [INFERENCE: exact flag/endpoint unverified this session] \u2014 charte strictly supersedes it.",
+    "popularity_evidence": "nuxt 1,599,455 and nitropack 1,706,341 weekly; h3 39,057,929 weekly (pulled transitively across the unjs ecosystem) \u2014 npm registry API, Aug 2026, all verified; Nuxt 81% positive in SoJS 2024 tier list (verified)",
+    "what": "Vue meta-framework; server layer is the Nitro engine running h3 handlers: `server/api/**/[id].get.ts` files exporting `defineEventHandler(async event => ...)`, method encoded in filename suffix; deploys to 20+ runtimes (Cloudflare/Vercel/Deno/Bun...)"
+   },
+   {
+    "extraction_shape": "`router.get('/posts/:id', 'PostsController.show')` or `[PostsController, 'show']` \u2014 literal paths plus a cross-file controller hop (string/class ref -> exported class method; the Go resolver sidecar is the precedent for this machinery); `router.resource('posts','PostsController')` expands deterministically to 7 REST routes; vinejs validators in controllers -> request schemas",
+    "feasibility_1_5": 4,
+    "name": "AdonisJS (v6)",
+    "notes": "Cross-file controller resolution is the only new mechanism required; resource-route expansion is fully deterministic and high-value. Smallest installed base of the nine \u2014 sequence after the high-volume targets.",
+    "popularity_evidence": "@adonisjs/core 116,585 weekly downloads (npm registry API, Aug 2026 \u2014 verified) \u2014 smallest of the nine but a devoted Laravel-style niche; not tracked by State of JS",
+    "what": "Batteries-included TypeScript MVC framework ('Laravel for Node'): explicit route table in start/routes.ts using a fluent router with string or [Class,'method'] controller references, resource routes, and vinejs validators"
+   },
+   {
+    "extraction_shape": "Object literals with literal `method`/`path` keys passed to server.route() \u2014 the most tree-sitter-friendly shape of all nine; `options.validate.{params,payload}` + `options.response.schema` -> constraints/schemas; `auth` config -> security-scheme evidence; `description`/`notes`/`tags` -> OpenAPI metadata carried natively in source",
+    "feasibility_1_5": 5,
+    "name": "Hapi",
+    "notes": "The only real work is Joi schema extraction \u2014 a new schema language but comparable effort class to the existing zod work; result would rival hapi-swagger quality with zero runtime dependency.",
+    "popularity_evidence": "@hapi/hapi 1,260,408 weekly downloads (npm registry API, Aug 2026 \u2014 verified); stable enterprise long tail, minimal current mindshare (absent from SoJS 2024 highlights)",
+    "what": "Config-driven enterprise framework (Walmart lineage): routes are object literals `{method, path:'/users/{id}', options:{validate:{params,payload,response}, auth, description, notes, tags}}`; validation via Joi"
+   },
+   {
+    "extraction_shape": "`new Elysia({prefix}).get('/users/:id', handler, {params: t.Object({...}), response: {...}, detail: {tags, security}})` \u2014 chained member calls exactly like the existing Hono/Fastify adapters; TypeBox IS JSON Schema so schema extraction is a direct lift with no translation layer; `.group(prefix, fn)` nests prefixes; instance-level `detail.tags/security` inherits to contained routes (pattern verified in official plugin docs)",
+    "feasibility_1_5": 5,
+    "name": "Elysia",
+    "notes": "Highest value-per-effort of the nine: identity schema mapping, explicit inline metadata matching charte's tags policy, and an ecosystem that already expects generated OpenAPI (its own plugin does it at runtime). Ship together with Bun.serve detection.",
+    "popularity_evidence": "elysia 804,973 weekly downloads (npm registry API, Aug 2026 \u2014 verified), the fastest-growing of the nine; official OpenAPI plugin (@elysiajs/openapi, successor to the deprecated @elysia/swagger) serves Scalar UI plus a raw spec endpoint \u2014 verified on elysiajs.com",
+    "what": "Bun-first (runs on Node too) performance framework with end-to-end type safety via TypeBox; chained declarative routes carrying inline params/query/body/response schemas and `detail` OpenAPI metadata; Eden typed client"
+   },
+   {
+    "extraction_shape": "`Bun.serve({routes: {'/users/:id': req => ..., '/api/posts': {GET, POST}, '/api/*': fallback}})` \u2014 object literal with literal pattern keys (`:param`, `*` wildcard, per-method sub-objects) -> trivial extraction; plain `fetch(req)` fallback style is ONE opaque route (emit an explicit low-confidence single-entry fact, never silence); `export default {fetch}` files are another detectable server shape; `server.reload()` means route tables may be dynamic",
+    "feasibility_1_5": 4,
+    "name": "Bun.serve",
+    "notes": "Cheap add once Elysia exists (share Bun-project detection). Wildcard/pattern semantics differ from Express `'*'` and from `:param+` variants \u2014 document the mapping in the adapter. Most serious Bun services use Elysia/Hono rather than raw Bun.serve, so treat it as coverage completion.",
+    "popularity_evidence": "bun 2,540,453 weekly npm installer downloads (npm registry API, Aug 2026 \u2014 verified); strong runtime adoption in new TS services; declarative `routes` requires Bun v1.2.3+ (verified against official docs)",
+    "what": "Bun runtime's built-in HTTP server: since v1.2.3 a declarative `routes` object (static values, `:param` handlers, per-method `{GET,POST}` maps, `/api/*` wildcards) beside the original single `fetch(req)` fallback"
+   }
+  ],
+  "sources": [
+   "https://api.npmjs.org/downloads/point/last-week/<package> \u2014 per-package weekly download counts, week 2026-08-13..19 (koa, @trpc/server, react-router, astro, nuxt, h3, elysia, @hapi/hapi, @adonisjs/core, bun, @remix-run/react, nitropack)",
+   "https://elysiajs.com/plugins/swagger \u2014 official Elysia docs: @elysia/swagger deprecated in favor of OpenAPI plugin; detail.tags/detail.security per-route and per-instance; raw spec endpoint",
+   "https://2024.stateofjs.com/en-US/libraries/ \u2014 State of JS 2024 library tier list (Astro 94%, SvelteKit 90%, Nuxt 81%, Remix 80%, Next.js 68% positive sentiment)",
+   "https://bun.sh/docs/api/http \u2014 Bun.serve docs: routes object requires Bun v1.2.3+, :param/wildcard/per-method patterns, fetch fallback, export-default server shape",
+   "https://nuxt.com/blog/v3-13 \u2014 Nuxt release context (route groups, server source maps); checked while verifying Nitro OpenAPI feature"
+  ]
+ },
+ "go-rust-java-python": {
+  "domain": "Unsupported HTTP frameworks in Go/Rust/Java-Kotlin/Python \u2014 adoption ranking (evidence retrieved 2026-08-21) & tree-sitter extraction feasibility for charte.rs",
+  "features_seen_elsewhere": [
+   {
+    "feature": "Framework-native OpenAPI generation",
+    "who_has_it": "Litestar (built-in schema gen), Quarkus (SmallRye OpenAPI), Micronaut (micronaut-openapi), Ktor (OpenAPI/Swagger plugins), Django+DRF (drf-spectacular)",
+    "why_it_matters": "Confirms demand for spec-from-code; charte's differentiation is doing it fully statically with per-element provenance and deterministic output, where runtime generators require booting the app and produce non-deterministic specs"
+   },
+   {
+    "feature": "Implicit/convention-based route expansion",
+    "who_has_it": "DRF Routers (list/detail/@action generated from ViewSet registration), loco's default routes",
+    "why_it_matters": "charte currently extracts only explicitly declared routes; modeling documented framework conventions (register X => routes A,B,C) is the missing capability class this survey surfaced"
+   },
+   {
+    "feature": "Compile-time route/handler type checking",
+    "who_has_it": "Rocket (compile-time checked mount paths vs handler signatures); Axum debug_handler already handled by charte",
+    "why_it_matters": "Typed-parameter inference from handler fn signatures is charte's existing Axum pattern; Rocket reuses it directly, making Rocket the cheapest Rust win"
+   },
+   {
+    "feature": "Declarative validation constraints on request/response models",
+    "who_has_it": "Litestar (pydantic/msgspec), Micronaut and Quarkus (validation annotations)",
+    "why_it_matters": "Maps directly onto charte's existing named-schema constraints capability (serde + validation); annotation-style languages slot into the same IR field"
+   }
+  ],
+  "items": [
+   {
+    "extraction_shape": "urls.py: urlpatterns = [path(\"users/<int:pk>/\", UserDetail.as_view()), re_path(r\"^...\")] \u2014 list literals calling path()/re_path(); DRF ViewSets + DefaultRouter().register(r\"users\", UserViewSet) implicitly generate list/detail/custom @action routes",
+    "feasibility_1_5": 3,
+    "name": "1. Django + DRF (Python)",
+    "notes": "Split strategy like the Next.js adapter: urls.py path()/re_path() extraction alone is easy (~5) but DRF router/ViewSet convention expansion requires modeling documented defaults (list/detail/@action naming) \u2014 that convention-expansion logic is the real work; serializer/model-backed schemas add depth. Largest single-language audience reachable.",
+    "popularity_evidence": "django/django 89k stars + encode/django-rest-framework 30k stars (shields.io GitHub badges, retrieved 2026-08-21); the default full-stack Python API stack, ubiquitous in enterprise codebases [INFERENCE: usage share beyond stars]",
+    "what": "Batteries-included Python web framework plus its dominant REST add-on (Django REST Framework): class-based views/generics, ViewSets with automatic CRUD route sets via Routers, and serializer-based schemas"
+   },
+   {
+    "extraction_shape": "r.GET(\"/users/:id\", handler) on gin.Engine/gin.RouterGroup; :param and *wildcard path syntax; r.Group(\"/api\") prefix nesting. Identical call-shape family to charte's existing chi.rs/mux.rs adapters",
+    "feasibility_1_5": 5,
+    "name": "2. Gin (Go)",
+    "notes": "Cheapest high-impact Go win: a mechanical variant of the proven chi/gorilla-mux adapters; group-prefix resolution is the only added logic",
+    "popularity_evidence": "gin-gonic/gin 89k stars (shields.io badge, 2026-08-21) \u2014 most-starred Go web framework; Gin/Fiber/Echo are the standard Go router alternatives [INFERENCE on download share]",
+    "what": "The de-facto popular Go HTTP framework: method-name route registration on an Engine, route groups, middleware chain, JSON helpers"
+   },
+   {
+    "extraction_shape": "Pattern strings parsed by a mini-grammar: [METHOD ][HOST/]PATH with {id} exact segments, {rest...} trailing wildcard, specificity-based precedence; registered via mux.HandleFunc(pattern, handler)/mux.Handle(pattern, http.Handler) on any *http.ServeMux variable",
+    "feasibility_1_5": 4,
+    "name": "3. net/http ServeMux Go 1.22 patterns (Go stdlib)",
+    "notes": "No new dependency surface \u2014 pure string-literal grammar work; blind spots are handlers wired through custom http.Handler wrappers or ServeHTTP implementations without explicit registration. High leverage: covers every 'no-framework' Go service",
+    "popularity_evidence": "Part of the Go standard library since forever; enhanced method+wildcard pattern routing landed in Go 1.22 (go.dev/blog/routing-enhancements). Universal availability means structural adoption across all Go services [INFERENCE: share vs third-party routers]",
+    "what": "Standard-library routing: Go 1.22 added method matching ('GET /users/{id}') and wildcard segments ({id}, {rest...}) to ServeMux, making stdlib-only services viable without any framework"
+   },
+   {
+    "extraction_shape": "app.Get(\"/users/:id\", handler) \u2014 capitalized methods (Get/Post/Put/Delete/Patch), Express-style :param and :param? optional segments, app.Group(\"/api\") prefixes",
+    "feasibility_1_5": 5,
+    "name": "4. Fiber (Go)",
+    "notes": "Same mechanical shape as Gin/Echo; can share the Go registration-call machinery wholesale",
+    "popularity_evidence": "gofiber/fiber 40k stars (shields.io badge, 2026-08-21)",
+    "what": "Express-inspired Go framework (fasthttp-based) with capitalized method registration and optional path segments"
+   },
+   {
+    "extraction_shape": "e.GET(\"/users/:id\", handler) on echo.Echo; e.Group(\"/api\") prefixes; :param syntax; middleware chaining via e.Use(...)",
+    "feasibility_1_5": 5,
+    "name": "5. Echo (Go)",
+    "notes": "Third member of the near-identical Go method-registration trio \u2014 one adapter template covers three frameworks",
+    "popularity_evidence": "labstack/echo 33k stars (shields.io badge, 2026-08-21)",
+    "what": "Minimalist high-performance Go framework; same engine-method registration style as Gin"
+   },
+   {
+    "extraction_shape": "#[get(\"/users/<id>?<age>\")] on plain fns; <param> dynamic segments, optional query params declared inside the attribute; typed fn-signature parameters drive schemas (same pattern charte uses for Axum debug_handler)",
+    "feasibility_1_5": 5,
+    "name": "6. Rocket (Rust)",
+    "notes": "Attribute extraction is trivial in tree-sitter-rust; typed-arg inference machinery exists from the Axum adapter. Cheapest Rust addition despite moderate stars",
+    "popularity_evidence": "rwf2/Rocket 26k stars (shields.io badge, 2026-08-21) \u2014 historically the most-starred Rust web framework [INFERENCE on active usage vs Axum/Actix which charte already supports]",
+    "what": "Attribute-macro-driven Rust web framework: #[get(\"/path/<param>\")] route attributes on plain functions, compile-time checked mounting and typed request guards"
+   },
+   {
+    "extraction_shape": "URLSpec tuple tables: Application([(r\"/users/([0-9]+)\", UserHandler)]) \u2014 raw regex path + RequestHandler subclass; HTTP verbs are get()/post() methods on the handler class; bodies written via self.write(...)/dict returns",
+    "feasibility_1_5": 4,
+    "name": "7. Tornado (Python)",
+    "notes": "Table scanning is straightforward; schemas limited to what regex groups + handler-class conventions expose; mostly valuable for brownfield coverage",
+    "popularity_evidence": "tornadoweb/tornado 22k stars (shields.io badge, 2026-08-21) \u2014 star total reflects age; active new-project usage is legacy-skewed [INFERENCE]",
+    "what": "Async Python framework with class-based RequestHandlers and regex URLSpec routing tables; long-lived installed base"
+   },
+   {
+    "extraction_shape": "app.router.add_get(\"/users/{id}\", handler) / add_routes([web.get(\"/x\", h)]) / dict-of-routes tables; {placeholder} path syntax; handlers are async def h(request) \u2014 request models not in signature",
+    "feasibility_1_5": 4,
+    "name": "8. aiohttp (Python)",
+    "notes": "Registration-call variants are enumerable; response bodies hidden behind manual request.json()/json_response calls limit parity on the body-schema bar",
+    "popularity_evidence": "aio-libs/aiohttp 17k stars (shields.io badge, 2026-08-21); widely deployed as both client and server library in async Python stacks [INFERENCE]",
+    "what": "AsyncIO client/server HTTP library with programmatic route registration (add_get/add_post or declarative web.get tables)"
+   },
+   {
+    "extraction_shape": "JAX-RS annotations: @Path(\"/users/{id}\") at class+method, @GET/@POST, params annotated @PathParam/@QueryParam; returns Uni<T>/Mutiny types or POJOs",
+    "feasibility_1_5": 5,
+    "name": "9. Quarkus REST / RESTEasy (Java)",
+    "notes": "Largest reuse factor in this whole survey: charte's existing jaxrs.rs annotation pipeline carries over; delta is org.jboss.resteasy.reactive package names, @Rest* annotation aliases, and reactive return-type unwrapping",
+    "popularity_evidence": "quarkusio/quarkus 16k stars (shields.io badge, 2026-08-21); Red Hat-backed, strong enterprise/Kubernetes adoption beyond what stars show [INFERENCE]",
+    "what": "Modern Quarkus REST stack (formerly RESTEasy Reactive): JAX-RS-style annotation programming model on a reactive core, default for new Quarkus services"
+   },
+   {
+    "extraction_shape": "Programmatic: Router.router(vertx).get(\"/users/:id\").handler(ctx -> {...}); .route(HttpMethod.GET, \"/api/*\"); sub-router mounting. Routes are findable method chains, but request/response semantics live inside untyped lambda ctx bodies",
+    "feasibility_1_5": 4,
+    "name": "10. Vert.x (Java/Kotlin/polyglot)",
+    "notes": "Routes + methods extractable at parity-minus; statuses/bodies inside ctx.* lambda calls fall below the uniform capability bar unless lambda-body heuristics are added",
+    "popularity_evidence": "eclipse-vertx/vert.x 15k stars (shields.io badge, 2026-08-21); Eclipse Foundation project with substantial industry deployment [INFERENCE]",
+    "what": "Polyglot reactive toolkit with a programmatic Router API (route chains + handler lambdas), used heavily in event-driven Java shops"
+   },
+   {
+    "extraction_shape": "Kotlin routing DSL: routing { route(\"/users/{id}\") { get { call.respond(...) } } } \u2014 nested blocks with implicit receivers composing path prefixes; needs block-context collection + prefix accumulation rather than receiver typing (tree-sitter-kotlin grammar is mature)",
+    "feasibility_1_5": 4,
+    "name": "11. Ktor (Kotlin)",
+    "notes": "First Kotlin adapter \u2014 unlocks the Kotlin ecosystem; respond<T> typed calls give decent schema signal; requires adding the kotlin grammar to charte's multi-language core",
+    "popularity_evidence": "JetBrains/ktor 15k stars (shields.io badge, 2026-08-21); JetBrains' flagship server framework and the default choice for Kotlin backends [INFERENCE]",
+    "what": "JetBrains' idiomatic Kotlin server framework: nested routing DSL with implicit receivers, suspend handlers, content negotiation plugins"
+   },
+   {
+    "extraction_shape": "Filter combinators bound to values: let users = warp::get().and(warp::path(\"users\")).and(warp::path::param::<i64>()).map(|id| ...); final route table = algebra of .and()/.or() over intermediate let-bindings passed to warp::serve(routes)",
+    "feasibility_1_5": 2,
+    "name": "12. warp (Rust)",
+    "notes": "Requires intra-procedural value dataflow to recover composed routes \u2014 outside charte's declaration-shaped extraction model; lowest priority; least actively maintained of the surveyed Rust set [INFERENCE]",
+    "popularity_evidence": "seanmonstar/warp 10k stars (shields.io badge, 2026-08-21)",
+    "what": "Combinator/filter-based Rust framework built on hyper: routes are values assembled from filter combinators (.and/.or/.map)"
+   },
+   {
+    "extraction_shape": "Rails-like central table in app/routes.rs: AppRoutes::with_default_routes().add(\"/users/{id}\", get(controller::show)) \u2014 small fixed registration surface; controllers use Axum extractors (Json, Path) underneath",
+    "feasibility_1_5": 4,
+    "name": "13. loco.rs (Rust)",
+    "notes": "Growing fast for a young framework; controller-side extraction piggybacks on existing Axum adapter knowledge; only the AppRoutes table parsing is new",
+    "popularity_evidence": "loco-rs/loco 9.1k stars (shields.io badge, 2026-08-21) \u2014 remarkable trajectory for a young project [INFERENCE on momentum]",
+    "what": "'Rails for Rust': convention-over-configuration full-stack framework built on Axum + SeaORM, with a central routes table and controller modules"
+   },
+   {
+    "extraction_shape": "@get(\"/users/{user_id:uuid}\") decorators on typed async handlers (near-FastAPI shape charte already handles); Router(path=..., route_handlers=[...]) aggregation; pydantic/msgspec typed request/response models",
+    "feasibility_1_5": 5,
+    "name": "14. Litestar (Python)",
+    "notes": "Fastest-growing Python API framework [INFERENCE]; strongest schema fidelity of any candidate because typed signatures + pydantic reuse charte's FastAPI adapter machinery almost directly",
+    "popularity_evidence": "litestar-org/litestar 8.4k stars (shields.io badge, 2026-08-21)",
+    "what": "High-performance async Python API framework (FastAPI successor-position competitor) with decorator-declared typed handlers and built-in OpenAPI generation"
+   },
+   {
+    "extraction_shape": "app.get(\"/users/{id}\", ctx -> {...}) direct method calls with {param} placeholders and <wildcard> paths; also app.routes(() -> { ... }) DSL block; everything else inside untyped Context lambdas",
+    "feasibility_1_5": 4,
+    "name": "15. Javalin (Kotlin/Java)",
+    "notes": "Route/method extraction trivial; response statuses/bodies inside ctx.* calls constrain deep parity \u2014 same tradeoff as Vert.x",
+    "popularity_evidence": "javalin/javalin 8.3k stars (shields.io badge, 2026-08-21)",
+    "what": "Lightweight Kotlin/Java web server with a dead-simple app.get/post(path, lambda-handler) API over Jetty"
+   },
+   {
+    "extraction_shape": "@Controller(\"/users\") class-level + @Get(\"/{id}\")/@Post method-level annotations, @Body params, HttpResponse<T>/POJO returns; compile-time DI but all route facts remain visible in source annotations",
+    "feasibility_1_5": 5,
+    "name": "16. Micronaut (Java/Kotlin/Groovy)",
+    "notes": "Star count understates enterprise deployment (GraalVM-native microservices niche) [INFERENCE]; annotation model maps 1:1 onto the existing Spring MVC/JAX-RS adapter architecture",
+    "popularity_evidence": "micronaut-projects/micronaut-core 6.4k stars (shields.io badge, 2026-08-21)",
+    "what": "Compile-time DI microservice framework for the JVM with @Controller/@Get annotation routing, popular for GraalVM native images"
+   },
+   {
+    "extraction_shape": "Core: Route::new().at(\"/users/:id\", get(show)) builder chains (needs chain-receiver resolution, like gorilla mux handling); poem-openapi crate additionally offers #[oai(path=\"/users/:id\", method=\"get\")] attributes \u2014 the OpenAPI-flavored variant is easier than core",
+    "feasibility_1_5": 4,
+    "name": "17. Poem (Rust)",
+    "notes": "Two dialects to support if pursued; poem-openapi's explicit metadata makes it the better first target of the two",
+    "popularity_evidence": "poem-web/poem 4.4k stars (shields.io badge, 2026-08-21)",
+    "what": "Full-featured async Rust framework with builder-style Route trees plus a dedicated poem-openapi crate with metadata-rich macros"
+   },
+   {
+    "extraction_shape": "Nested Router tree objects, often module-level consts: Router::new().push(Router::with_path(\"users/<id>\").get(show)); #[handler] macro on fns; <param>/<param:**> path syntax; cross-module const composition fragments the route table",
+    "feasibility_1_5": 3,
+    "name": "18. Salvo (Rust)",
+    "notes": "Route-tree assembly via nested builders spread across modules needs const-binding tracking; feasible but more semantic glue than Poem/loco",
+    "popularity_evidence": "salvo-rs/salvo 4.4k stars (shields.io badge, 2026-08-21)",
+    "what": "Rust framework with a composable Router tree (with_path/push nesting) and #[handler]-macro functions"
+   }
+  ],
+  "sources": [
+   "https://img.shields.io/github/stars/gin-gonic/gin.json (and identical .json endpoints for labstack/echo, gofiber/fiber, rwf2/Rocket, seanmonstar/warp, loco-rs/loco, poem-web/poem, salvo-rs/salvo, quarkusio/quarkus, micronaut-projects/micronaut-core, eclipse-vertx/vert.x, javalin/javalin, JetBrains/ktor, django/django, encode/django-rest-framework, tornadoweb/tornado, aio-libs/aiohttp, litestar-org/litestar) \u2014 GitHub star counts via shields.io badges, retrieved 2026-08-21",
+   "https://go.dev/blog/routing-enhancements \u2014 primary source for Go 1.22 ServeMux method+wildcard pattern routing",
+   "Method note: all four planned web_search queries failed because every search provider was bot-blocked at the network level; adoption evidence was collected instead by direct URL reads of per-repo star badges \u2014 exact and current, though lacking download-volume and survey corroboration"
+  ]
+ },
+ "other-languages": {
+  "domain": "API frameworks in languages charte.rs does not support yet (C#/.NET, Ruby, PHP, Kotlin, Elixir, Swift, Haskell, Dart)",
+  "items": [
+   {
+    "name": "C#/.NET \u2014 ASP.NET Core (minimal APIs + MVC controllers)",
+    "what": "Microsoft's flagship HTTP/API framework. Two coexisting styles: attribute-routed controllers ([ApiController], [HttpGet(\"{id}\")], [ProducesResponseType]) and minimal APIs (app.MapGet(\"/users/{id}\", ...)). DTOs are records/classes with DataAnnotations; Swashbuckle/NSwag define the de-facto OpenAPI conventions.",
+    "popularity_evidence": "~19.7% developer usage in Stack Overflow Developer Survey 2025 \u2014 top tier among backend frameworks, ahead of Spring Boot and second only to Node.js-family tech (Node 48.7%, Express 19.9%) per secondary analyses of the survey; present at/near the top of Statista's 'Most used web frameworks 2025' (Stack Overflow data). Default enterprise stack on Azure.",
+    "extraction_shape": "Both styles reuse proven shapes: attribute arguments on classes/methods \u2248 existing Spring/JAX-RS annotation handling; MapGet/MapPost string-literal route calls \u2248 gorilla/mux, Express, Hono. Method signatures give typed params; records/classes \u2192 named component schemas (like TS interfaces/pydantic); DataAnnotations \u2192 validation constraints; ProducesResponseType/TypedResults \u2192 explicit response statuses+bodies; app.Use... chain \u2192 ordered middleware evidence.",
+    "feasibility_1_5": 5,
+    "notes": "Official grammar tree-sitter/tree-sitter-c-sharp (317\u2605, maintained by tree-sitter org, Roslyn-based, supports C# 1\u201314, has dedicated attribute/records corpus tests). Nullable reference types \u2192 required flags. Lowest cost-per-value of any candidate: every extraction primitive already exists in another adapter. THE enterprise pick."
+   },
+   {
+    "name": "Ruby \u2014 Rails",
+    "what": "Full-stack MVC framework (config.api_only mode for JSON APIs). Routing is centralized in config/routes.rb; controllers are ActionController::Base subclasses; serialization via jbuilder/ActiveModel::Serializers/Blueprinter.",
+    "popularity_evidence": "rails/rails: 58,701\u2605, 22,367 forks (verified). Long-standing top-10 web framework in Stack Overflow surveys; runs Shopify/GitHub-scale production systems.",
+    "extraction_shape": "New shape #1: declarative route DSL in a non-.rb-code sense \u2014 routes.rb is plain Ruby but uses block scopes (namespace :api do resources :users do member do ... end end end) requiring scope-prefix accumulation plus expansion of resource macros to CRUD route sets. Controllers give method names + doc comments (YARD); params are untyped hashes (strong_parameters permit() lists give param-name evidence only); response bodies rarely statically typed.",
+    "feasibility_1_5": 4,
+    "notes": "Routing itself is highly deterministic (single file, fixed DSL vocabulary) so route/param/status facts come out high-confidence; schemas will mostly be absent or serializer-derived \u2014 exactly what the confidence levels exist to express. Official tree-sitter-ruby grammar (230\u2605, tree-sitter org)."
+   },
+   {
+    "name": "Ruby \u2014 Sinatra",
+    "what": "Minimal Ruby DSL: classic-style `get '/hello/:name' do ... end` blocks with halt/json helpers; modular style via Sinatra::Base. Routes defined inline next to handler code.",
+    "popularity_evidence": "sinatra/sinatra: 12,452\u2605 (verified); one of the most-downloaded Ruby gems historically; widely embedded inside larger apps/services as a micro-framework layer.",
+    "extraction_shape": "Easiest routing extraction of any candidate: flat `get/post/put/delete '<pattern>'` method calls with string literals + symbol block args, named captures (:name) \u2192 path params; status codes via halt/status/render calls; essentially zero static type info \u2192 no component schemas without conventions.",
+    "feasibility_1_5": 4,
+    "notes": "Same official tree-sitter-ruby grammar as Rails; a Sinatra adapter is nearly free once Ruby lands. Value is breadth (many small internal services), not depth."
+   },
+   {
+    "name": "PHP \u2014 Laravel",
+    "what": "Dominant PHP full-stack framework. API routes live in routes/api.php (Route::get('/x', [UserController::class, 'index']), Route::apiResource(...)); validation in FormRequest rules arrays; responses shaped by Eloquent API Resources; PHP 8 attributes (#[Middleware]) increasingly used.",
+    "popularity_evidence": "laravel/framework: 34.9k\u2605, 42.5k commits (verified). Largest PHP framework by adoption; Packagist ecosystem serves millions of active users/month; perennially top-10 in Stack Overflow web-framework rankings (Statista/SO 2025 list).",
+    "extraction_shape": "Route registration calls with array-literal controller references (class-constant + method-string) \u2248 Express/mux call-shape plus an indirection that mirrors NestJS controller wiring. validate([...]) key => 'required|integer|min:1' pipes map almost 1:1 onto the existing serde/pydantic constraint vocabulary. API Resources (::collection wrappers) \u2192 response schemas; middleware groups \u2192 middleware evidence.",
+    "feasibility_1_5": 4,
+    "notes": "Official tree-sitter-php grammar (232\u2605, tree-sitter org) ships both php and php_only variants (template-safe). Validation-rule strings are the standout prize \u2014 they convert directly into charte.rs's existing constraint model."
+   },
+   {
+    "name": "PHP \u2014 Symfony",
+    "what": "Enterprise PHP framework; modern versions declare routes via PHP 8 attributes on controller actions (#[Route('/api/x', name: 'x', requirements: ['id' => '\\d+'])]); DTOs mapped with serializer groups; legacy apps still use YAML/XML routing config.",
+    "popularity_evidence": "symfony/symfony is a top-tier PHP repo (~29k\u2605 [INFERENCE from knowledge \u2014 not fetched]); powers Drupal's components and large European enterprise stacks; consistently ranked alongside Laravel in SO survey PHP segment.",
+    "extraction_shape": "Attribute-with-named-arguments routing \u2248 Java annotation handling already proven in JAX-RS/Spring adapters; requirements regexes \u2192 route-constraint facts feeding servers/constraints; ParamFetcher/#[MapRequestPayload] gives body types; YAML-driven routing would need a non-tree-sitter sidecar (out of current scope, flag as limitation).",
+    "feasibility_1_5": 4,
+    "notes": "Shares the PHP grammar work with Laravel \u2014 one language bring-up covers both frameworks; do Laravel first (bigger surface), Symfony second at marginal cost."
+   },
+   {
+    "name": "Kotlin \u2014 Ktor",
+    "what": "JetBrains' official Kotlin server framework. Routing is a nested builder DSL: routing { route(\"/users/{id}\") { get { call.respond(dto) } } }; bodies via receive<T>(); auth via install(Authentication) blocks.",
+    "popularity_evidence": "ktorio/ktor: 14,501\u2605, official JetBrains product badge (verified). Kotlin reached ~2.5M developers worldwide in 2025 (JetBrains State of Kotlin 2026), and kotlinlang.org positions Ktor (with Spring) as the backend choice \u2014 riding JVM-server growth.",
+    "extraction_shape": "Genuinely new extraction shape: nested DSL scoping \u2014 path prefixes accumulate across nested route()/get() lambda blocks, unlike any current flat-map adapter; closest cousin is NestJS decorator nesting. Generics (receive<UserDto>, respond(List<Order>)) resolve via import analysis like TS adapters. install() blocks \u2192 security schemes/middleware evidence.",
+    "feasibility_1_5": 3,
+    "notes": "Grammar is community-maintained (tree-sitter-grammars/tree-sitter-kotlin; the canonical grammar after moving from fwcd, smaller repo but standard in Neovim/Zed) \u2014 less battle-tested than official grammars. Scope-tracking engine is reusable for Phoenix later. Also note: JAX-RS-on-Kotlin comes free with the existing Java adapter."
+   },
+   {
+    "name": "Elixir \u2014 Phoenix",
+    "what": "Elixir's web framework. Router module uses macro DSL: pipeline :api do plug :accepts, [\"json\"] end; scope \"/api\" do get \"/users\", UserController, :index end. JSON rendering via views/Jason; Ecto changesets define data shapes.",
+    "popularity_evidence": "phoenixframework/phoenix: 23,130\u2605 (verified); Phoenix was rated the MOST ADMIRABLE framework in the entire Stack Overflow Developer Survey 2025 (highest admiration score) \u2014 small but devoted base; strong in realtime/fintech niches.",
+    "extraction_shape": "Macro DSLs are still plain AST nodes (defmodule/def/scope/pipeline calls) \u2014 tree-sitter handles them fine; scope-prefix accumulation again needed (shared with Ktor); plug chains \u2192 rich middleware evidence with order; params are string-keyed maps \u2192 weak schemas unless Ecto schemas/changeset casts are mined for field types.",
+    "feasibility_1_5": 3,
+    "notes": "Official grammar elixir-lang/tree-sitter-elixir (282\u2605): explicitly 'ready for production, used by GitHub itself'. Elixir overall is ~2% in SO surveys \u2014 real but bounded audience; highest admiration score suggests outsized goodwill per user."
+   },
+   {
+    "name": "Swift \u2014 Vapor",
+    "what": "The server-side Swift framework. Routes registered as variadic component calls: app.get(\"users\", \":id\") { req in ... } or grouped RouteCollections; request/response bodies via Content (Codable) structs.",
+    "popularity_evidence": "vapor/vapor: 26,191\u2605 (verified) \u2014 big star count, but server-side Swift remains a low-single-digit-% niche in SO surveys; mostly iOS teams extending to backend.",
+    "extraction_shape": "Variadic string-literal path segments concatenate into a flat path (new but trivial accumulator); Codable struct properties \u2192 clean component schemas (like Go structs); throws-based status mapping and Content conformances give decent response evidence.",
+    "feasibility_1_5": 3,
+    "notes": "No official Swift grammar: alex-pinkus/tree-sitter-swift (218\u2605) is the de-facto standard, actively maintained (parse-rate CI over top Swift repos) but third-party \u2014 supply risk if abandoned. Low priority on pure market size."
+   },
+   {
+    "name": "Haskell \u2014 Servant",
+    "what": "Type-level API DSL: the ENTIRE API is a type synonym \u2014 type API = \"users\" :> Capture \"id\" Int :> QueryParam \"q\" String :> Get '[JSON] [User] \u2014 paths, methods, content-types and response types all live in types; handlers implement them separately.",
+    "popularity_evidence": "haskell-servant/servant: 1,965\u2605 (verified); niche FP-community usage (fintech/blockchain shops); negligible share in general surveys \u2014 included because it is architecturally fascinating rather than popular.",
+    "extraction_shape": "Completely novel shape: walk type-declaration ASTs, split infix operator (:>) chains, and map each constructor (Capture/QueryParam/Header/ReqBody/Verb) deterministically to an IR element. Extremely information-dense \u2014 one decl yields routes+params+bodies+response types with zero ambiguity; data decls with DeriveGeneric/aeson \u2192 schemas.",
+    "feasibility_1_5": 3,
+    "notes": "tree-sitter-haskell (186\u2605, tree-sitter org) explicitly supports TypeOperators, GADTs, DataKinds \u2014 the exact subset Servant needs. Mechanically harder than anything current, but a superb stress-test/golden corpus for IR expressiveness even if shipped late."
+   },
+   {
+    "name": "Dart \u2014 Serverpod",
+    "what": "Flutter-ecosystem backend: endpoints are classes whose public typed methods become RPC-style endpoints (Future<User> getUser(Session, int id)); data models declared in a checked-in protocol/protocol.yaml and code-generated.",
+    "popularity_evidence": "serverpod/serverpod \u22483k\u2605 [INFERENCE from knowledge \u2014 not individually verified]; young but fastest-growing Dart backend option; Dart itself sits ~5-6% in SO surveys driven entirely by Flutter.",
+    "extraction_shape": "Hybrid ingestion: typed method signatures \u2192 params/responses at high confidence (like FastAPI); model schemas come from protocol.yaml \u2014 a structured artifact OUTSIDE tree-sitter, exercising charte.rs's provenance model on non-source inputs; Dart syntax is Java-like so the community grammar (UserNobody14/tree-sitter-dart, 107\u2605, corpus incl. annotations/records/enhanced enums) suffices.",
+    "feasibility_1_5": 3,
+    "notes": "Small payoff today, but it is the cleanest proof-of-concept for a strategic idea: ingesting machine-readable contract artifacts (protocol.yaml now; hand-written OpenAPI later) alongside source-extracted facts, reconciled through the same IR."
+   }
+  ],
+  "features_seen_elsewhere": [
+   {
+    "feature": "Centralized route-configuration files",
+    "who_has_it": "Rails (config/routes.rb), Laravel (routes/api.php), Phoenix (router.ex), Sinatra (implicit single-app file)",
+    "why_it_matters": "A single deterministic file concentrates the whole route table \u2014 cheapest possible high-confidence facts and a natural fit for charte.rs's provenance/diff story; suggests a cheap 'config-file ingestor' adapter class alongside code parsers."
+   },
+   {
+    "feature": "Declarative validation-rule strings",
+    "who_has_it": "Laravel ($request->validate(['email' => 'required|email'])), Symfony Assert attributes, ASP.NET DataAnnotations",
+    "why_it_matters": "These pipe-delimited/attribute rules translate almost mechanically into charte.rs's existing validation-constraint vocabulary (already built for pydantic/serde) \u2014 instant parity-bar satisfaction for three languages at once."
+   },
+   {
+    "feature": "Explicit response-metadata declarations",
+    "who_has_it": "ASP.NET [ProducesResponseType]/TypedResults, Symfony #[MapRequestPayload]/#[View], Servant verbs (Get '[JSON] User)",
+    "why_it_matters": "Response statuses/bodies become explicit source facts instead of inferred from return statements \u2014 raises confidence levels and removes the flakiest part of response extraction."
+   },
+   {
+    "feature": "Resource/route macros expanding to CRUD sets",
+    "who_has_it": "Rails resources :photos, Laravel Route::apiResource, (analogous: NestJS CRUD generators)",
+    "why_it_matters": "One declaration deterministically expands to 5\u20137 routes; the adapter must expand it and tag provenance with 'expanded from resource macro' \u2014 a clean, testable precedent for derived-fact semantics in the IR."
+   },
+   {
+    "feature": "Middleware pipelines with explicit ordering and named stages",
+    "who_has_it": "Phoenix (pipeline :api do plug ... end), ASP.NET Program.cs app.Use chain, Laravel $middleware groups",
+    "why_it_matters": "charte.rs records middleware evidence but these ecosystems expose ORDER and grouping \u2014 ordered middleware evidence would sharpen security-scheme promotion and server inference."
+   },
+   {
+    "feature": "Machine-readable API/model contracts stored as artifacts",
+    "who_has_it": "Serverpod protocol.yaml (and universally: hand-maintained OpenAPI files like openrouter-web's)",
+    "why_it_matters": "Extends the provenance-first IR beyond tree-sitter to structured config artifacts; enables reconcile-and-diff workflows between generated and hand-written contracts \u2014 a genuinely differentiating roadmap direction charte.rs is uniquely positioned for."
+   },
+   {
+    "feature": "Type-level API definition (whole contract in types)",
+    "who_has_it": "Haskell Servant",
+    "why_it_matters": "Proves the ceiling of 'API-as-typed-data': zero-ambiguity extraction and a perfect golden corpus to stress the IR's completeness, even though adoption is tiny."
+   }
+  ],
+  "sources": [
+   "https://www.statista.com/statistics/1124699/worldwide-developer-survey-most-used-frameworks-web/ (Statista, Stack Overflow 2025 most-used web frameworks)",
+   "https://quartzdevs.com/resources/best-backend-frameworks-2026-top-server-side-tools (SO Survey 2025: ASP.NET Core ~19.7%, Node 48.7%, Express 19.9%)",
+   "https://tbugaevsky.medium.com/how-to-choose-a-tech-stack-in-2026-what-the-evidence-says-3e9c32741340 (Phoenix = most admired framework, SO 2025)",
+   "https://devnewsletter.com/p/state-of-kotlin-2026/ (State of Kotlin 2026: 2.5M Kotlin developers in 2025)",
+   "https://github.com/tree-sitter/tree-sitter-c-sharp (official, C# 1\u201314, attribute corpus)",
+   "https://github.com/tree-sitter/tree-sitter-ruby (official)",
+   "https://github.com/tree-sitter/tree-sitter-php (official, php + php_only variants)",
+   "https://github.com/tree-sitter-grammars/tree-sitter-kotlin (canonical community Kotlin grammar)",
+   "https://github.com/elixir-lang/tree-sitter-elixir (official, production-ready, used by GitHub)",
+   "https://github.com/alex-pinkus/tree-sitter-swift (de-facto community Swift grammar)",
+   "https://github.com/tree-sitter/tree-sitter-haskell (official, TypeOperators/GADTs support)",
+   "https://github.com/UserNobody14/tree-sitter-dart (community Dart grammar)",
+   "GitHub star counts read directly 2026-08-21: rails/rails 58,701; laravel/framework 34.9k; sinatra/sinatra 12,452; ktorio/ktor 14,501; phoenixframework/phoenix 23,130; vapor/vapor 26,191; haskell-servant/servant 1,965"
+  ]
+ },
+ "beyond-http": {
+  "domain": "Non-HTTP API paradigms extractable from source code \u2014 how they're declared, adoption evidence, and what charte.rs's facts IR would emit (AsyncAPI 2.x/3.x, OpenAPI, or bespoke surfaces)",
+  "features_seen_elsewhere": [
+   {
+    "feature": "Springwolf",
+    "who_has_it": "Spring ecosystem (springwolf.io)",
+    "why_it_matters": "Auto-generates AsyncAPI from @KafkaListener/@RabbitListener annotations \u2014 proves annotation-scanned event extraction is in demand; charte.rs would do it statically, without runtime, and across languages"
+   },
+   {
+    "feature": "trpc-to-openapi / trpc-openapi",
+    "who_has_it": "tRPC community",
+    "why_it_matters": "Emits OpenAPI only for procedures explicitly marked as OpenAPI-compatible; static extraction could cover every procedure, closing a known gap"
+   },
+   {
+    "feature": "Buf breaking + generate",
+    "who_has_it": "Buf (protobuf toolchain)",
+    "why_it_matters": "Mechanical schema diffing against previous commit for .proto \u2014 the template for charte.rs's revolutionary direction: byte-deterministic IR enables API diffing across ALL paradigms from git history, not just protobuf"
+   },
+   {
+    "feature": "clap_complete + clap_mangen",
+    "who_has_it": "Rust clap ecosystem",
+    "why_it_matters": "Shell completions and manpages generated FROM derive definitions \u2014 precedent that CLI definitions are machine-readable API surface awaiting extraction"
+   },
+   {
+    "feature": "oclif manifest",
+    "who_has_it": "Salesforce oclif CLI framework",
+    "why_it_matters": "`oclif manifest` emits a JSON description of the whole command tree \u2014 direct prior art for CLI-as-extractable-API"
+   },
+   {
+    "feature": "google.api.http + grpc-gateway",
+    "who_has_it": "Google/gRPC ecosystem",
+    "why_it_matters": "REST mappings declared inside .proto and transcoded at runtime \u2014 one source yielding two API surfaces; extracting .proto gives charte.rs both gRPC and OpenAPI outputs for free"
+   },
+   {
+    "feature": "graphql-codegen",
+    "who_has_it": "GraphQL ecosystem (Apollo/Dotan)",
+    "why_it_matters": "Treats GraphQL schema as machine-readable source of truth for typed artifacts \u2014 but works only from SDL, never from code-first resolvers; charte.rs's resolver extraction would go further"
+   },
+   {
+    "feature": "First-class gRPC/GraphQL/WebSocket clients",
+    "who_has_it": "Postman, Kong Insomnia, Bruno",
+    "why_it_matters": "Mainstream API tooling treats non-REST protocols as ordinary API surfaces \u2014 validates that 'beyond REST' extraction targets are mainstream, not exotic"
+   },
+   {
+    "feature": "OpenRPC",
+    "who_has_it": "open-rpc.org",
+    "why_it_matters": "An OpenAPI-equivalent spec for JSON-RPC \u2014 candidate render target when RPC-family paradigms (gRPC, tRPC) don't fit messaging-shaped AsyncAPI"
+   },
+   {
+    "feature": "AsyncAPI Generator + official bindings",
+    "who_has_it": "AsyncAPI Initiative",
+    "why_it_matters": "Official protocol bindings (Kafka, WebSockets, MQTT, HTTP, AMQP\u2026) and document\u2192docs/code generator make AsyncAPI 3.x the right emission format for every messaging paradigm above; 2.x remains common in the wild (channels with inline publish/subscribe), so emitting 3.x while accepting both is prudent"
+   }
+  ],
+  "items": [
+   {
+    "extraction_shape": "Purest possible target: .proto files are standalone context-free IDL with an existing tree-sitter grammar. Each `service` scopes a set of rpcs; each `rpc` -> Operation with path `pkg.Service/Method` plus a NEW verb dimension in the IR: call shape (unary | server-streaming | client-streaming | bidi) replacing HTTP method. Each `message`/`enum` -> ComponentSchema preserving field NUMBERS (wire-compatibility contract \u2014 losing them loses information), oneof -> sum-type construct, optional -> presence tracking. Imports/packages -> namespace-qualified schema names. Slots into ApiDocument {operations, schemas} unchanged apart from a protocol marker on Operation.",
+    "feasibility_1_5": 5,
+    "name": "gRPC / Protocol Buffers (.proto as IDL)",
+    "notes": "Highest-ROI paradigm of all surveyed: tiny stable grammar, no annotation-in-host-language problem, immediate synergy with item 'Kafka' (schema files often co-located). AsyncAPI is explicitly event-oriented and models gRPC poorly; better renderers: bespoke deterministic gRPC reference or OpenRPC mapping.",
+    "popularity_evidence": "Web search confirms .proto is gRPC's language-neutral IDL defining the full service contract (levo.ai, APISIX learning center); gRPC (Google, 2015, now CNCF) is the standard inter-service RPC in microservice estates and protobuf is among the most deployed IDLs [search-verified]. grpc/grpc ~42k GitHub stars [approx, INFERENCE].",
+    "what": "RPC contracts declared entirely in .proto IDL files: `service UserSvc { rpc GetUser(GetReq) returns (stream User); }` plus message/enum definitions with numbered fields. Four call shapes: unary, server-streaming, client-streaming, bidi. Per-language stubs are generated, so the .proto file IS the API \u2014 no host-language annotation parsing needed."
+   },
+   {
+    "extraction_shape": "SDL mode mirrors existing strengths: *.graphql parses directly \u2014 object/input types -> ComponentSchema; Query/Mutation/Subscription fields -> Operations (read/write/stream semantics); interfaces/unions -> schema polymorphism; federation directives (@key, extend, _entities) -> constraint-like evidence of entity ownership. Code-first mode reuses current machinery: NestJS decorators already parsed by our NestJS adapter; gqlgen via the existing Go sidecar; Strawberry via Python patterns. Subscriptions don't fit request/response operations \u2014 they want AsyncAPI-style channels (stream semantics).",
+    "feasibility_1_5": 4,
+    "name": "GraphQL (SDL-first schemas and code-first resolvers)",
+    "notes": "tree-sitter-graphql exists for SDL. The dual nature is exactly charte.rs's confidence model: SDL facts high-confidence, resolver-inferred facts medium \u2014 and conflicts (resolver returning undeclared type) feed the existing diagnostics pipeline.",
+    "popularity_evidence": "Uncontroversial background knowledge: GitHub's public v4 API is GraphQL; GraphQL Foundation under Linux Foundation; Apollo/HASURA ecosystems; code-first dominates enterprise TS/Go (NestJS, gqlgen). Not covered in my 3 searches \u2014 figures qualitative.",
+    "what": "Contract expressed EITHER as SDL (`type Query { user(id: ID!): User }` in .graphql files) OR built code-first from resolver code: NestJS @ObjectType/@Query decorator classes, gqlgen Go structs+resolvers.go, Strawberry/Ariadne Python, graphql-ruby DSL. Resolvers implement fields; Subscriptions stream. Most large shops mix both (SDL types + resolver functions)."
+   },
+   {
+    "extraction_shape": "Procedure chain -> Operation: router-tree traversal (object literals, mergeRouters) -> path `user.getById`; `.query/.mutation/.subscription` -> verb class; Zod `.input()/.output()` calls -> RequestBody/Response schema refs via a bounded deterministic Zod-subset -> JSON-Schema translator (same tradeoff as Fastify JSON-schema routes we already parse). Subscription procedures are genuine AsyncAPI channels; queries/mutations best rendered as tagged OpenAPI paths (community precedent: trpc-to-openapi) or kept as RPC ops.",
+    "feasibility_1_5": 3,
+    "name": "tRPC procedures",
+    "notes": "Hardest TS paradigm because the contract IS cross-module type inference \u2014 but explicit validators mean payload facts come cheap; full inferRouterOutputs fidelity would need the type-checker sidecar pattern already pioneered for Go.",
+    "popularity_evidence": "Search-verified: 39k GitHub stars and described as 'the standard' for TS end-to-end type safety (2025 framework ranking); cornerstone of the T3 stack (buildmvpfast).",
+    "what": "TypeScript-only typed RPC with NO IDL: routers of procedures \u2014 `getUser: publicProcedure.input(z.object({id: z.string()})).query(handler)` / `.mutation(...)` / `.subscription(...)`. The TS types ARE the contract; clients get types purely by inference. Wire shape declared via Zod validators attached to procedures."
+   },
+   {
+    "extraction_shape": "Tree-sitter scan pairs string-literal args of `.on(`/`.emit(`/`.to(room).emit(` call sites -> Channel per event name (namespace -> channel path prefix). Direction: emit=send, on=receive \u2014 maps 1:1 onto AsyncAPI 3.x Channel + two Operations (action: send|receive) referencing it; 2.x equivalent: channel.publish/channel.subscribe inline. Payload schemas usually absent (raw objects) -> low confidence unless zod-socket-style validators wrap handlers. Cross-package pairing feeds the fact-merger: same event name, divergent payloads -> diagnostic (CHARTE_RS_IR_CONFLICTING_ROUTES analog).",
+    "feasibility_1_5": 3,
+    "name": "WebSocket channels \u2014 Socket.IO",
+    "notes": "First paradigm where producer/consumer PAIRING across files/packages is the core problem \u2014 charte.rs's globally sorted facts + conflict diagnostics are a genuinely differentiated asset versus per-framework doc tools here. Official AsyncAPI WebSocket binding carries transport; message.payload carries the event contract.",
+    "popularity_evidence": "Among the most-starred JS repos (~62k stars) and very high weekly npm volume; de-facto Node WebSocket library [approx background knowledge, not search-verified within budget].",
+    "what": "Event-based WebSockets over string channels: `io.on('connection', s => { s.on('chat:message', handler); io.emit('news', payload) })`, with namespaces (`/chat`) and rooms. Declarations are imperative; event names are string literals scattered between .emit producers and .on consumers."
+   },
+   {
+    "extraction_shape": "Durable Objects: near-perfect fit for existing TS support \u2014 class extends DurableObject + fixed method-name vocabulary -> predetermined operation set; constructor `env` param types -> binding inventory; `alarm()` doubles as a schedule trigger. ActionCable: `stream_from(\"room:{id}\")` argument -> parameterized AsyncAPI channel (like path templating); public methods -> receive operations; but requires a FIRST RUBY ADAPTER (none today). Both emit naturally as WS-bound AsyncAPI 3.x channels with send/receive operations.",
+    "feasibility_1_5": 4,
+    "name": "WebSocket/scheduled surfaces \u2014 Rails ActionCable & Cloudflare Durable Objects",
+    "notes": "Durable Objects is the lowest-hanging WS fruit: fixed vocabulary, TS grammar already in-repo, and a live validation corpus (openrouter-web runs Hono on Workers) for deterministic goldens on day one.",
+    "popularity_evidence": "ActionCable ships in every Rails app since 5.0 \u2014 Rails being the default Ruby web framework. Durable Objects are Cloudflare's stateful-edge primitive across Workers deployments \u2014 INCLUDING our own validation corpus (openrouter-web Hono services on Cloudflare Workers). [background knowledge]",
+    "what": "Class-convention WS frameworks. ActionCable: `class ChatChannel < ApplicationCable::Channel` \u2014 `subscribed` + `stream_from(\"room:{id}\")` declare server->client topics; public methods taking `data` (`def speak(data)`) are client->server commands. Durable Objects: `class Counter extends DurableObject` with a FIXED documented method surface: fetch(), alarm(), webSocketMessage(ws,msg), webSocketClose()."
+   },
+   {
+    "extraction_shape": "Channel = topic name (string literal found at BOTH producer and consumer sites \u2014 cross-package pairing again); operation action send/receive per side; payload schema from typed producer/consumer APIs (Spring ConsumerRecord<K,V>, kafka-js generics) or from checked-in Avro/.proto schema files (synergy: lands free once .proto extraction ships). Spring @KafkaListener slots straight into the existing Spring adapter decorator scan. CloudEvents constants -> AsyncAPI message envelope metadata (headers, correlationId) + `x-cloudevents` trait. Native render target: AsyncAPI 3.x with the official Kafka binding.",
+    "feasibility_1_5": 3,
+    "name": "Event streaming \u2014 Kafka topics + CloudEvents envelopes",
+    "notes": "This is AsyncAPI's exact home turf and the flagship justification for adding channels to the IR. Springwolf already proves demand for Spring->AsyncAPI generation; charte.rs's edge is cross-language, cross-framework topic pairing with byte-exact provenance ('which file emits orders.created, which consumes it').",
+    "popularity_evidence": "Kafka is the dominant event-streaming backbone in microservice estates; CloudEvents is a graduated CNCF spec implemented by all major cloud providers [background knowledge, uncontroversial].",
+    "what": "Topic-string contracts: producers `producer.send({topic:'orders.created', value})`, consumers Spring `@KafkaListener(topics=\"orders.created\")` / kafka-js `subscribe([...])` / confluent-kafka-go. The authoritative payload contract frequently lives in Schema Registry Avro/Protobuf schemas committed to the repo. CloudEvents (CNCF) standardizes the envelope \u2014 specversion/id/source/type \u2014 where `type` acts as the logical routing key."
+   },
+   {
+    "extraction_shape": "Decorator/class/function-registration conventions -> operations: workflow/activity NAME -> operation id (names are load-bearing: renaming breaks running workflows); signature args -> request schema; return type -> response schema (typed SDKs give real payload schemas); task-queue string -> server/channel qualifier. Model as AsyncAPI 3.x channel-per-task-queue with workflow/activity messages, or a dedicated `workflows` IR section carrying replay-safety caveats. All four major SDK languages (TS/Py/Java/Go) use registration patterns charte.rs can already parse.",
+    "feasibility_1_5": 4,
+    "name": "Temporal workflows & activities",
+    "notes": "Unique angle: Temporal contracts are VERSION-CRITICAL (workflow history replay compatibility), so deterministic, provenance-tracked signature diffs are worth more here than anywhere else. Immediate in-corpus validation via openrouter-web's Temporal workers.",
+    "feasibility_1_5_note": "",
+    "name_note": "",
+    "popularity_evidence_extra": "",
+    "popularity_evidence": "Originated at Uber (Cadence fork); widely adopted (Stripe, Netflix, Box, NVIDIA among cited users); ~16k GitHub stars growing fast [approx INFERENCE]. Directly present in our validation corpus: openrouter-web runs Temporal workers \u2014 goldens testable today.",
+    "what": "Durable-execution contracts declared as code: Java `@WorkflowInterface`+`@WorkflowMethod`, Python `@workflow.defn`+`@workflow.run`, TS exported async workflow functions registered by name, Go funcs registered on a worker; activities analogous (@activity.defn etc.). String-named TASK QUEUES bind callers to workers. Workflow/activity signatures + names are the durable API \u2014 changing them corrupts running workflow histories."
+   },
+   {
+    "extraction_shape": "Celery/BullMQ map cleanly: task-decorator/Worker-factory sites -> Channel (queue/task name) + send(enqueue/retry)/receive(worker) Operations; payload schemas from Python annotations or TS generic `Worker<Payload>`/Zod wrappers. Sidekiq needs Ruby support; `perform(*args)` splats yield arity-only contracts (Confidence low->medium \u2014 exactly what our confidence ladder encodes). AsyncAPI 3.x rendering natural: channels + messages, correlationId for job IDs/result callbacks.",
+    "feasibility_1_5": 4,
+    "name": "Task queues \u2014 Celery / Sidekiq / BullMQ",
+    "notes": "Enqueue sites typically live in different packages than the worker classes \u2014 cross-package fact pairing with provenance differentiates charte.rs from every per-framework doc generator.",
+    "popularity_evidence": "Celery is Python's default task queue (~25k stars), Sidekiq Ruby's (~14k stars), BullMQ the modern Node standard with very high weekly npm volume [approx background knowledge].",
+    "what": "Background-job contracts: Celery `@app.task(name=\"tasks.charge\")` + `apply_async(args=..., queue=...)`; Sidekiq `class ChargeJob; include Sidekiq::Job; def perform(user_id)` + `sidekiq_options queue:`; BullMQ `new Worker('emails', handler)` + `queue.add('send', data)` with TS generics. Task name + argument types/arity + queue name constitute the wire contract."
+   },
+   {
+    "extraction_shape": "Cron expression (tiny fully-parseable DSL \u2014 normalize 5-field/6-field/@variants deterministically) + resolved handler symbol -> Operation with schedule metadata (`x-schedule` extension), suggesting an IR EVOLUTION: an optional trigger dimension on Operation (http|event|schedule) instead of assuming HTTP. K8s YAML = config-file fact source (deterministic, trivial). AsyncAPI fit is awkward (no scheduling concept in spec) \u2014 honest answer: render as OpenAPI extension or a small dedicated jobs surface from the IR; channel-per-job only as last resort.",
+    "feasibility_1_5": 4,
+    "name": "Cron jobs & scheduled work",
+    "notes": "Cheapest paradigm to land \u2014 pure literal parsing, zero semantic analysis \u2014 and it composes with Durable Object alarm(), Temporal Schedules, and beat schedules. Also the strongest argument for generalizing the IR beyond method+path.",
+    "popularity_evidence": "Universal: effectively every production repository contains at least one scheduler declaration in one of these forms [background knowledge].",
+    "what": "Time-triggered entry points declared in many forms: crontab lines, Kubernetes CronJob YAML (schedule + container image), node-cron `cron.schedule('*/5 * * * *', fn)`, Spring `@Scheduled(cron=\"...\")`, Celery beat schedule dicts, sidekiq-cron YAML, Temporal Schedules, Durable Object alarm()."
+   },
+   {
+    "extraction_shape": "Struct-literal and derive parsing \u2014 both grammars already supported: command path (root + subcommand tree via AddCommand/enum variants) -> Operation path; flags/options/positional-args -> Parameters via NEW ParameterLocation variants (Flag|Positional|EnvVar); defaults, env-var bindings, help text -> descriptions; exit codes/stdin-stdout -> response analogs. No standard wire-doc format exists (OpenAPI and AsyncAPI both fit poorly) \u2014 charte.rs's IR-first design shines: emit a bespoke deterministic CLI reference; precedents prove machine-readability demand (clap_complete, oclif manifest, cobra GenMarkdownTree).",
+    "feasibility_1_5": 5,
+    "name": "CLI commands as API surface \u2014 cobra / clap / typer",
+    "notes": "Second-highest ROI after .proto: fully declarative, help text = descriptions, defaults = defaults. Dogfooding opportunity: charte.rs is itself a CLI \u2014 self-hosted goldens. A `cli.rs` adapter family would also exercise ParameterLocation generalization needed by everything else on this list.",
+    "popularity_evidence": "cobra powers the Kubernetes (kubectl), Docker, GitHub (gh) and Hugo CLIs, ~38k stars; clap is the Rust standard (~15k stars); typer markets itself as FastAPI-for-CLIs with pydantic-validated args [approx background knowledge; CLIs outside my 3-search budget].",
+    "what": "Command trees as callable API: cobra `&cobra.Command{Use:\"deploy\", Short:\"...\", Args: cobra.ExactArgs(2), RunE: fn}` + `Flags().StringVarP(&x,\"name\",\"n\",\"\",usage)` composed with AddCommand (kubectl/docker/gh/hugo); Rust clap derive `#[derive(Parser)] struct Cli { #[arg(short,long)] force: bool }` with enum subcommands; Python Typer/Click decorated functions."
+   }
+  ],
+  "sources": [
+   "https://www.levo.ai/resources/blogs/grpc-api",
+   "https://apisix.apache.org/learning-center/what-is-grpc/",
+   "https://blog.levelupcoding.com/p/grpc-explained",
+   "https://florinelchis.medium.com/top-20-javascript-typescript-frameworks-on-github-ranked-by-stars-2025-analysis-7c0aa75a4040",
+   "https://www.buildmvpfast.com/blog/best-fullstack-stacks-ai-mvps-2026",
+   "https://www.asyncapi.com/docs/reference/specification/latest",
+   "https://www.asyncapi.com/blog/release-notes-3.0.0",
+   "https://www.asyncapi.com/docs/concepts/asyncapi-document/reply-info",
+   "https://nordicapis.com/whats-new-in-asyncapi-v3-0/",
+   "https://spec.graphql.org/",
+   "https://trpc.io/",
+   "https://grpc.io/",
+   "https://cloudevents.io/",
+   "https://docs.temporal.io/",
+   "https://docs.celeryq.dev/",
+   "https://docs.bullmq.io/",
+   "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+   "https://github.com/spf13/cobra",
+   "https://docs.rs/clap/latest/clap/_derive/_tutorial/",
+   "https://github.com/springwolf/springwolf-core",
+   "https://buf.build/",
+   "https://spec.open-rpc.org/",
+   "https://oclif.io/docs/internals/manifest/",
+   "https://trpc.io/docs/server/adapters/fetch (trpc-to-openapi ecosystem)"
+  ]
+ },
+ "schema-first-ingest": {
+  "domain": "schema-first-ingest",
+  "features_seen_elsewhere": [
+   {
+    "feature": "OpenAPI 3.0\u21923.1 upconversion + $ref bundling/dereferencing with sourcemap provenance",
+    "who_has_it": "swagger-cli / @apidevtools/swagger-parser, Redocly CLI (bundle), @redocly/openapi-core",
+    "why_it_matters": "Proves the 'merge split files' story is table stakes; charte.rs can differentiate by keeping byte-range provenance through the bundle step, which none of them preserve"
+   },
+   {
+    "feature": "OpenAPI 2.0 (Swagger) \u2192 3.x conversion",
+    "who_has_it": "swagger2openapi (Mermade), Speakeasy, APIMATIC",
+    "why_it_matters": "Huge corpus of legacy Swagger 2.0 in enterprises; conversion is a well-understood, testable transform that fits charte.rs's golden-parity model"
+   },
+   {
+    "feature": "Protobuf descriptor \u2192 OpenAPI component generation",
+    "who_has_it": "grpc-gateway protoc-gen-openapiv2, Gnostic (google/gnostic) OpenAPIv3 + protobuf models",
+    "why_it_matters": "Gnostic is the reference implementation for treating schema documents as parse trees \u2014 its compiler-style architecture is the closest prior art to charte.rs's facts IR; gRPC-gateway shows proto comments/options map cleanly to descriptions/constraints"
+   },
+   {
+    "feature": "GraphQL introspection/SDL \u2192 REST-ish schema extraction",
+    "who_has_it": "graphql-codegen, Apollo GraphQL (rover check), SpectaQL",
+    "why_it_matters": "Demonstrates demand for SDL as an API-contract source; codegen's plugin model shows how per-type extraction rules can stay deterministic and extensible"
+   },
+   {
+    "feature": "JSON Schema dialect normalization + drift linting",
+    "who_has_it": "Spectral (Stoplight) rulesets, ajv-cli, json-schema-translator",
+    "why_it_matters": "Spectral established 'contract rules as data'; the same rule engine concept applied across ingested artifacts would make drift detection configurable rather than hardcoded"
+   },
+   {
+    "feature": "Zod \u2192 JSON Schema and Zod-first API contract generation",
+    "who_has_it": "stainless (zod-to-json-schema ecosystem), tRPC/OpenAPI bridges (trpc-openapi, zodios), Hono's zod-openapi middleware",
+    "why_it_matters": "Confirms TS runtime validators are where real constraints live in modern stacks; Hono+zod specifically overlaps charte.rs's existing Hono adapter, making cross-checking trivial"
+   },
+   {
+    "feature": "Prisma/Drizzle schema \u2192 API type derivation",
+    "who_has_it": "prisma-generator types (typegraphql-prisma, prisma-drizzle generators), ZenStack",
+    "why_it_matters": "ZenStack in particular builds full API layers from Prisma schema \u2014 evidence teams treat ORM schemas as source of truth for contracts, so drift detection against hand-written routes has direct value"
+   },
+   {
+    "feature": "DB DDL \u2192 schema/model scaffolding",
+    "who_has_it": "sqlacodegen (SQLAlchemy), Atlas (ariga), dbt docs",
+    "why_it_matters": "Atlas's declarative diffing ('desired vs actual state') is the mental model charte.rs should copy for artifact-vs-code drift reports"
+   },
+   {
+    "feature": "Contract testing / spec-vs-implementation comparison",
+    "who_has_it": "Dredd, Schemathesis, oasdiff",
+    "why_it_matters": "They validate behavior against specs at runtime; charte.rs could offer the static complement: prove at CI time that generated facts still match the checked-in spec, no traffic needed"
+   }
+  ],
+  "items": [
+   {
+    "extraction_shape": "Parse root doc + resolve local/remote $ref (incl. multi-file trees and YAML anchors); map paths/responses to route-shaped IR entries; flatten parameters/security into components; emit 3.1 (nullable arrays, jsonSchema dialect). Drift output = diff between doc components and code-extracted components keyed by name+shape hash.",
+    "feasibility_1_5": 4,
+    "name": "OpenAPI 2.0/3.0 documents \u2192 upgrade & normalize to 3.1",
+    "notes": "Biggest immediate win: openrouter-web already ships a hand-maintained management yaml \u2014 this makes it a first-class input instead of a parallel truth. Keep determinism by canonicalizing key order and ref style; version-detect via swagger/openapi fields.",
+    "popularity_evidence": "Near-universal: virtually every serious API repo carries one. Swagger 2.0 still common in enterprise Java/.NET repos; 3.0 dominates OSS. The openrouter-web monorepo itself contains a hand-maintained OpenAPI yaml \u2014 proof it exists alongside generated-from-code flows even in charte.rs's own validation target.",
+    "what": "Ingest existing spec files as first-class facts: upgrade Swagger 2.0/3.0.x to 3.1, dereference $refs, merge multi-file specs (the common routes/, schemas/, examples.yaml split pattern), and reconcile against tree-sitter-derived routes/schemas."
+   },
+   {
+    "extraction_shape": "Parse .proto with a dedicated grammar (tree-sitter-proto exists); messages/enums \u2192 component schemas with field numbers preserved; rpc methods \u2192 path candidates (/pkg.Service/Method); imports resolved within repo; option annotations (google.api.http) \u2192 real REST routes.",
+    "feasibility_1_5": 5,
+    "name": "Protobuf IDL (.proto) \u2192 component schemas + RPC surface",
+    "notes": "Highest feasibility of all candidates: single-file self-contained, stable grammar, huge drift value. google/gnostic proves spec-as-parse-tree is a sound architecture. Watch out for well-known types (timestamp.proto etc.) \u2014 ship a builtin mapping table.",
+    "popularity_evidence": "Extremely high in microservice backends (Google, Stripe-adjacent ecosystems, Temporal users \u2014 note openrouter-web runs Temporal workers whose workflow/payload contracts are often proto-typed). Buf CLI adoption made .proto the most standardized IDL in practice.",
+    "what": "Treat .proto files like source: messages/enums/services become component schemas and RPC-derived operations; enables cross-checking gRPC/Connect contracts against HTTP adapters in polyglot repos."
+   },
+   {
+    "extraction_shape": "GraphQL grammar (tree-sitter-graphql is mature); types/interfaces/enums/unions/input objects \u2192 component schemas; field nullability (!) \u2192 required/non-nullable mapping to 3.1 type arrays; args \u2192 nested input schemas; directives (@auth, @deprecated) \u2192 security/deprecation metadata.",
+    "feasibility_1_5": 4,
+    "name": "GraphQL SDL \u2192 component schemas",
+    "notes": "Nullability semantics differ from OpenAPI (field-level vs type-level) \u2014 document the lossy mapping explicitly. Federation directives are where drift detection shines: resolvers live in code, contract lives in SDL.",
+    "popularity_evidence": "Very high in frontend-heavy monorepos (exactly the profile of openrouter-web: Next.js frontend implies likely GraphQL or tRPC somewhere). Hasura, Apollo Federation, AWS AppSync all standardize on SDL-in-repo.",
+    "what": "Parse schema.graphql files: object/input/enum/scalar types \u2192 schemas; queries/mutations optionally summarized as operations. Value is mostly drift detection: does the federated schema agree with what resolvers/code actually expose?"
+   },
+   {
+    "extraction_shape": "tree-sitter-json covers syntax but not $ref resolution \u2014 needs a small resolver layer on top (like OpenAPI ingestion). Normalize draft dialects (draft-04 required vs 2019 prefixItems vs draft-07 items-as-array); convert to 3.1-compatible subschema form.",
+    "feasibility_1_5": 3,
+    "name": "JSON Schema (standalone / draft-07+2020-12)",
+    "notes": "Less a standalone feature than shared infrastructure: the $ref resolver and dialect-normalizer built here gets reused by OpenAPI ingestion and by validator extractors that emit JSON Schema (e.g., Zod).",
+    "popularity_evidence": "Ubiquitous as embedded dialects: inside OpenAPI (which *is* JSON Schema 2020-12-ish in 3.1), JSON Schema files for config validation, CloudEvents payloads, AsyncAPI, Kubernetes CRDs (openAPIV3Schema blocks).",
+    "what": "Ingest raw JSON Schema files (config schemas, webhook payload schemas, JSON Schema store artifacts) and normalize dialects to 3.1-compatible component schemas."
+   },
+   {
+    "extraction_shape": "Avro IDL has an ANTLR/tree-sitter path but the JSON format is simpler and dominant; schema registry refs complicate standalone parsing \u2014 start with fully-specified inline schemas only. Map logicalType \u2192 OpenAPI format (uuid, date-time).",
+    "feasibility_1_5": 3,
+    "name": "Avro schemas (.avsc / Avro IDL)",
+    "notes": "Do it opportunistically: if a repo contains *.avsc, ingest; don't advertise as headline. Pairs naturally with the pub/sub queue packages observed in openrouter-web \u2014 event payload schemas are exactly where hand-written docs rot.",
+    "popularity_evidence": "Standard wherever Kafka + Schema Registry exist (Confluent shops, data pipelines). openrouter-web's pub/sub queue packages are precisely the habitat. Less universal than proto but very sticky where present.",
+    "what": "Ingest Avro record/enum/fixed definitions from .avsc JSON files or .avdl IDL as event-payload component schemas; drift-check against producer/consumer code that serializes those events."
+   },
+   {
+    "extraction_shape": "Per-dialect parsers (tree-sitter-sql exists, dialect-aware parsing is the pain point); tables \u2192 schemas (columns\u2192properties, NOT NULL\u2192required, FKs\u2192$ref links, enums via CHECK or native ENUM\u2192string enum); views/procs noted as operations-without-path. Deterministic ordering by dependency topological sort.",
+    "feasibility_1_5": 3,
+    "name": "SQL DDL (migrations) \u2192 component schemas",
+    "notes": "Scope tightly: support PostgreSQL + MySQL migration files first; treat migrations as append-only replay (apply CREATE/ALTER in order) rather than full SQL semantics. This is also a stepping-stone to reading ORM-generated migrations generically.",
+    "popularity_evidence": "Universal in backend repos; migration directories (db/migrate, prisma/migrations, alembic/versions, drizzle/) are the de-facto schema source of truth even when ORMs exist. Postgres dominates new OSS.",
+    "what": "Parse CREATE TABLE/ALTER statements (esp. from migration folders) into component schemas: tables as objects, columns as typed properties with nullability/default/unique constraints."
+   },
+   {
+    "extraction_shape": "Reuse existing tree-sitter TS/Python parsing \u2014 no new grammars needed, just semantic conventions over ASTs already understood by the adapters. Output = JSON Schema per exported symbol, then reuse the shared normalizer. class-validator decorators map to string maxLength/minLength/format, number min/max, array bounds, IsEnum.",
+    "feasibility_1_5": 5,
+    "name": "Runtime validators: Zod (TS) & class-validator (TS/NestJS)",
+    "notes": "Natural extension of the existing NestJS adapter (class-validator is its native pairing) and Hono adapter (zod is idiomatic there \u2014 see @hono/zod-openapi). Highest synergy with current codebase; near-zero new infrastructure.",
+    "popularity_evidence": "Dominant in modern TS APIs: Fastify JSON-schema usage, Hono+zod-openapi, NestJS DTOs with class-validator are the default stack; openrouter-web (Hono services) almost certainly uses Zod. Pydantic already handled on the Python side \u2014 this completes the picture.",
+    "what": "Extract Zod object schemas and class-validator-decorated DTO classes directly from source as constraint-rich component schemas (min/max, regex, email, enum, refinements as descriptions)."
+   },
+   {
+    "extraction_shape": "Prisma/Drizzle have custom DSLs \u2014 small dedicated grammars needed (or line-based heuristics given their regularity; both are newline/block-structured and far easier than SQL). SQLAlchemy/EF reuse existing Python/C#-capable tree-sitter grammars; SQLAlchemy needs light type-inference over Column(type, ...) calls \u2014 borderline vs the 'no full type-checking' scope line, but call-site-local inference stays tractable.",
+    "feasibility_1_5": 4,
+    "name": "ORM schemas: Prisma, Drizzle, SQLAlchemy, Entity Framework",
+    "notes": "Drizzle and Prisma are the best first targets (self-contained DSL files, no type-checking needed). SQLAlchemy nullable() wrappers and EF navigation properties need careful nullability rules. Positions ORM schemas as *constraints* merged into code-extracted schemas, not replacements.",
+    "popularity_evidence": "Prisma is default in TS greenfield; Drizzle growing fast (and pairs with the Hono/Workers stack seen in openrouter-web); SQLAlchemy is ~the Python ORM (pairs with Flask/FastAPI adapters already shipped); EF Core is unavoidable in .NET \u2014 currently zero coverage since C# isn't an adapter yet, so sequence after a C# adapter.",
+    "what": "Ingest schema-definition files/models as DB-backed component schemas: Prisma schema blocks, Drizzle pgTable definitions, SQLAlchemy declarative models, EF Core entity classes + DbContext configs."
+   }
+  ]
+ },
+ "competing-tools": {
+  "domain": "competing-tools",
+  "items": [
+   {
+    "name": "openapi-generator:sdk-generation-matrix",
+    "popularity_evidence": "~12k GitHub stars, thousands of dependent projects, entire companies (e.g. Brex, Stripe-adjacent ecosystems) publish SDKs built on it; its generator-list output is the de facto catalog of 'does this API have an SDK' answers.",
+    "extraction_shape": "charte already emits deterministic OpenAPI 3.1; the copyable piece is not the generators themselves but a `charte gen` subcommand pipeline: IR -> rendered spec -> invoke openapi-generator (or Speakeasy/Fern CLIs) with pinned templates, storing generator config + template hashes alongside goldens so SDK output is reproducible per commit.",
+    "feasibility_1_5": 3,
+    "notes": "Don't reimplement generators; orchestrate them. The unique value charte adds is feeding generator input straight from source-code truth instead of a hand-edited spec."
+   },
+   {
+    "name": "speakeasy:breaking-change-diffing-ci",
+    "popularity_evidence": "Speakeasy's 'diff/check' step and oasdiff/openapi-diff are repeatedly cited as required CI gates in API-platform blog posts and RFC threads; 'fail the PR if you broke a consumer' is one of the most requested features on spec-tooling issue trackers.",
+    "extraction_shape": "Because charte output is byte-deterministic, diffing is nearly free: render spec at HEAD and at merge-base, run an existing diff engine (oasdiff binary or a Rust port) over the two JSON documents, map each finding back through charte's provenance spans to the exact file/line that caused it, emit annotations (GitHub Actions problem matchers).",
+    "feasibility_1_5": 5,
+    "notes": "Highest-leverage near-term feature. Provenance mapping ('this breaking change originates at routes/orders.ts:42') is something no diff tool can do today because none of them know the source."
+   },
+   {
+    "name": "rswag:test-derived-examples",
+    "popularity_evidence": "rswag has ~2k stars and is the standard Rails choice precisely because teams hate duplicating examples in annotations; the same motivation drives jest-openapi, schemathesis-from-tests, and Playwright-API-test doc extractors.",
+    "extraction_shape": "New adapter pass over *test* files (supertest/jest, pytest+FastAPI TestClient, Go httptest, RSpec): tree-sitter matchers find `expect(res.status).toBe(200)`-style assertions and request-builder calls (`request(app).post('/x').send({...})`), lift literal payloads into OpenAPI `examples` and confirm inferred status codes. Provenance points at the test file.",
+    "feasibility_1_5": 4,
+    "notes": "Fits charte perfectly: tests are just more source code. Start with supertest and Go httptest where call shapes are extremely regular; confidence levels distinguish test-derived facts from statically-inferred ones."
+   },
+   {
+    "name": "kin-openapi:runtime-request-validation",
+    "popularity_evidence": "kin-openapi powers oapi-codegen's middleware and countless Go services validate requests at runtime against the spec; the same pattern exists as express-openapi-validator (~700k weekly npm downloads across the family) and drf-spectacular's companion validators.",
+    "extraction_shape": "charte doesn't need to ship a validator \u2014 it needs to make the spec validator-ready: ensure every route resolves, no dangling $refs, discriminators present for unions. Optionally emit tiny glue snippets per framework ('mount this middleware with this embedded spec') as part of `charte init`.",
+    "feasibility_1_5": 3,
+    "notes": "A 'spec is complete enough for runtime validation' quality score per route would be a strong CI signal and reuses the uniform-bar parity suite."
+   },
+   {
+    "name": "spectral:lint-rulesets",
+    "popularity_evidence": "Spectral is bundled inside Stoplight, Redocly alternatives, and most design-first pipelines; custom rulesets are committed to repos like eslint configs, proving teams want opinionated, extensible linting of their own conventions.",
+    "extraction_shape": "Two layers: (a) built-in rules over charte's IR *before* rendering (missing description on public route, non-plural path segment, missing error responses) \u2014 cheap since IR facts carry provenance; (b) user rules defined declaratively (JSON/YAML predicates over IR nodes) so they survive language changes. Run as `charte lint` in CI.",
+    "feasibility_1_5": 4,
+    "notes": "Linting the IR rather than the rendered spec lets rules be language-agnostic \u2014 e.g. 'every handler must be covered by a test-derived example' is impossible in plain Spectral."
+   },
+   {
+    "name": "redocly:try-it-now-reference-hosting",
+    "popularity_evidence": "Redoc/Reef and Scalar both show that static-hostable references with embedded try-it consoles are what teams actually deploy (GitHub Pages/Cloudflare Pages); Scalar hit rapid adoption largely on 'one <script> tag' embeddability.",
+    "extraction_shape": "charte stays headless: add a `charte serve`/`charte pages` command that renders the deterministic spec into a prebuilt Scalar or Redoc bundle, injecting a sidebar of provenance links (click a schema -> GitHub permalink to the struct/interface at that commit). The provenance-enriched reference page is the differentiator.",
+    "feasibility_1_5": 4,
+    "notes": "'Docs that link back to code' is a genuinely novel UX only charte can offer; even ReadMe/Mintlify require manual sourceUrl configuration."
+   },
+   {
+    "name": "stoplight:prism-mock-server",
+    "popularity_evidence": "Prism (~4k stars) is the default answer to 'how do I develop a frontend before the backend exists'; frontend teams routinely spin it up from a spec in CI previews.",
+    "extraction_shape": "Off-the-shelf: charte emits spec -> run Prism or a Rust equivalent (e.g. wiremock + generated fixtures) with examples seeded from test-derived examples (see rswag item). Deterministic seed based on spec hash makes mocks reproducible \u2014 matching charte's determinism ethos.",
+    "feasibility_1_5": 3,
+    "notes": "Bundle as a convenience command, not core. The compounding win is test-derived examples making mocks realistic automatically."
+   },
+   {
+    "name": "readme:ci-doc-sync-and-versioning",
+    "popularity_evidence": "ReadMe's `rdme` GitHub Action and Mintlify's GitHub app both monetize 'docs update when code updates'; the pain point (stale hosted docs) is cited in virtually every API-docs vendor deck.",
+    "extraction_shape": "`charte upload` targets: push rendered spec to ReadMe/Mintlify/Redocly/Scalar-hosting APIs keyed on git SHA; plus a native mode \u2014 commit rendered artifacts to a `gh-pages`/`docs` branch or artifact store with version-per-release tags derived from repo tags.",
+    "feasibility_1_5": 4,
+    "notes": "Pure plumbing; high perceived value. Gate uploads behind a determinism check so two runs of the same SHA produce identical bytes (already true today)."
+   },
+   {
+    "name": "mintlify:interactive-code-samples-multilang",
+    "popularity_evidence": "Mintlify's growth was driven by polished multi-language request snippets and AI-assisted authoring; Scalar ships the same idea (samples in cURL/JS/Python/etc. per endpoint) as table stakes for any modern reference.",
+    "extraction_shape": "Derive sample requests purely from the IR + test-derived examples: pick one canonical example per endpoint, render snippets in N languages via mustache-like templates over the resolved request model. All computed at render time from deterministic facts, so golden tests cover snippet output too.",
+    "feasibility_1_5": 4,
+    "notes": "Cheap once examples exist; another place where the rswag-style test mining pays off (real payloads instead of lorem ipsum)."
+   },
+   {
+    "name": "drf-spectacular:framework-convention-introspection",
+    "popularity_evidence": "drf-spectacular replaced drf-yasg in the Django ecosystem almost entirely because it introspects Serializer classes (validators, choices, help_text) instead of demanding annotations \u2014 users consistently rate 'no annotation burden' as the deciding factor, mirroring charte's thesis.",
+    "extraction_shape": "Deepen adapters along exactly this axis: Pydantic Field constraints (already partly done), Zod schemas in Hono validators, class-validator/NestJS DTO decorators, serde attributes, Jakarta Bean Validation annotations on JAX-RS/Spring DTOs. Each becomes IR constraint facts with confidence + provenance.",
+    "feasibility_1_5": 4,
+    "notes": "This is the single biggest fidelity gap vs incumbents today: constraints (minLength, format: email, enums) live in validation libraries, and capturing them is what separates a usable spec from a shapes-only sketch."
+   },
+   {
+    "name": "springdoc:spring-boot-starter-zero-config-groups",
+    "popularity_evidence": "springdoc won the Spring community over springfox by being drop-in: zero config produces a working spec, plus `GroupedOpenApi` beans let monorepos split specs per module \u2014 heavily used in large Spring estates.",
+    "extraction_shape": "`charte.toml` project-level grouping: partition routes by package/directory/module boundary detected during the walk, emit one spec per group plus a merged index spec (cross-referencing components). Byte-deterministic ordering by module path keeps goldens stable.",
+    "feasibility_1_5": 4,
+    "notes": "Directly motivated by the openrouter-web validation: Next.js app-router + Hono workers + Temporal could each get their own spec from one run."
+   },
+   {
+    "name": "akita-style:traffic-vs-spec-drift-report",
+    "popularity_eevidence_note": null,
+    "popularity_evidence": "Postman Insights and the late Akita (acquired by Postman) both sold on 'your docs say X, your traffic says Y'; enterprise platform teams cite undocumented endpoints and zombie endpoints as top audit findings.",
+    "extraction_shape": "charte stays capture-free but consumes others' captures: accept HAR/PCAP summaries or Postman Insights exports as a second fact stream, join on method+path+shape, and emit a drift report (documented-but-unseen, seen-but-undocumented, param mismatches) with provenance on the code side and timestamps on the traffic side.",
+    "feasibility_1_5": 3,
+    "notes": "Keeps the 'no runtime instrumentation' scope intact while unlocking the killer workflow: nightly job diffs yesterday's gateway HAR against the spec charte derived from HEAD."
+   },
+   {
+    "name": "fern:regenerate-bot-spec-sdk-sync",
+    "popularity_evidence": "Fern's GitHub bot ('PR updated the API definition -> bot regenerates SDKs in the same PR') is widely demoed and copied; Speakeasy offers the same via CI checks, and it addresses the #1 complaint about generated SDKs (staleness).",
+    "extraction_shape": "charte's determinism makes this trivial to implement better than incumbents: a GitHub Action reruns charte on the PR, and any byte-diff beyond whitelisted sections triggers regeneration of linked SDK repos via openapi-generator/Speakeasy, posting a comment with provenance-linked changelog ('3 routes changed: file:line links').",
+    "feasibility_1_5": 4,
+    "notes": "Combines three items above (deterministic render + diff + SDK pipeline) into one flagship workflow; strong marketing story: 'SDKs generated from your code, not your stale yaml'."
+   },
+   {
+    "name": "redocly:bundling-multi-file-composition",
+    "popularity_evidence": "Redocly CLI's `bundle`/`join` commands and `$ref`-based composition are ubiquitous in orgs that maintain modular specs; Spectral's rulesets assume bundled input. Multi-spec output appears in springdoc groups, swag's --dir/--general-info splitting, and Mintlify's multi-API nav.",
+    "extraction_shape": "Render-time concern only: the IR already holds all facts, so `--split-by module|tag|version` partitions routes/components deterministically; emit shared components file + per-module specs with internal refs rewritten. Golden-parity tests extend naturally (same IR, N outputs).",
+    "feasibility_1_5": 5,
+    "notes": "Near-free given the architecture; unblocks monorepo adoption where teams refuse a single god-spec."
+   },
+   {
+    "name": "swag:deprecation-and-metadata-tracking",
+    "popularity_evidence": "OpenAPI `deprecated` flags are honored by every major renderer/generator (Redoc grays them out, generators omit or flag clients), and oasdiff treats deprecations as semver-minor events; teams increasingly gate releases on deprecation hygiene.",
+    "extraction_shape": "Mine signals already in source: Go `// Deprecated:` comments, Javadoc `@deprecated`, Python `warnings.warn(DeprecationWarning)` in handlers, TS `@deprecated` JSDoc, plus route removal between commits (provenance-aware history: route existed at v1 tag, absent at HEAD -> auto-deprecated notice). Promote all of it to `deprecated: true` + `description` suffixes in the IR.",
+    "feasibility_1_5": 4,
+    "notes": "Unique angle: cross-commit deprecation tracking ('this route disappeared since last release') uses charte's deterministic goldens as a timeline \u2014 no competitor does this from source."
+   },
+   {
+    "name": "scalar:hono-fastify-native-integrations",
+    "popularity_evidence": "Scalar's npm packages for @hono/scalar-api-reference etc. drove its breakout adoption; developers adopt whatever puts docs one import away from the framework they use.",
+    "extraction_shape": "Not applicable directly (charte is offline/static), but copy the go-to-market: ship per-framework recipes (Cloudflare Workers + Workers Sites, Next.js route handler serving the rendered spec, Axum handler embedding the JSON) in docs and `charte init --hosting <target>` scaffolding.",
+    "feasibility_1_5": 3,
+    "notes": "Distribution feature, not engine feature; pairs with the try-it-now item."
+   },
+   {
+    "name": "postman-insights:collections-as-fact-source",
+    "popularity_evidence": "Millions of existing Postman collections encode real-world request shapes; Insights proves demand for treating observed collections as documentation evidence, and teams keep collections in-repo next to code.",
+    "extraction_shape": "Same join machinery as the drift item, inverted: read collection JSON v2.1 from the repo (or a sidecar fetch), extract method/path/example bodies, feed into the IR as *evidence facts* with lower confidence than source facts, resolving conflicts toward source code. Output: enriched examples and a coverage report of collection-vs-code mismatches.",
+    "feasibility_1_5": 3,
+    "notes": "Cheapest 'runtime reality' proxy with zero capture infrastructure; collection JSON parsing is trivial and deterministic-friendly."
+   },
+   {
+    "name": "stoplight:design-first-roundtrip-guardrails",
+    "popularity_evidence": "Stoplight Studio's whole value prop is keeping hand-designed specs authoritative while code catches up; every design-first team eventually hits the drift problem charte is positioned to solve.",
+    "extraction_shape": "Explicitly support the hybrid: `charte check --against hand-written.yaml` compares source-derived IR facts to the committed spec, reporting (a) code endpoints missing from the spec, (b) spec endpoints with no code, (c) schema mismatches, each with provenance. Optionally emit a patch suggestion (deterministic merge preserving hand-written descriptions/examples keyed by operationId).",
+    "feasibility_1_5": 4,
+    "notes": "This is THE wedge into teams that already have specs: charte becomes the auditor first, the generator second. Preserving human-authored descriptions/examples via stable keys is essential and feasible with byte-deterministic output."
+   }
+  ],
+  "features_seen_elsewhere": [
+   {
+    "feature": "Source permalinks in rendered docs",
+    "who_has_it": "ReadMe.io (manual sourceUrl config), Mintlify (GitHub edit links)",
+    "why_it_matters": "Validates charte's provenance-first IR as a product surface: automatic, always-current code links from every schema/route is strictly better and impossible for spec-first competitors."
+   },
+   {
+    "feature": "Confidence/coverage scoring of generated docs",
+    "who_has_it": "No mainstream tool ships this; closest analogues are Spectral severity counts and Postman Insights coverage %",
+    "why_it_matters": "charte's per-fact confidence levels enable a novel 'documentation coverage grade' per endpoint \u2014 a natural CI gate and differentiator nobody else can compute from source alone."
+   },
+   {
+    "feature": "Deterministic, reviewable spec diffs in PRs",
+    "who_has_it": "Speakeasy/Fern approximate via generated-code diffs; oasdiff diffs specs post-hoc",
+    "why_it_matters": "Byte-deterministic rendering means charte can show exact spec deltas with root-cause file/line attribution in the PR itself \u2014 the convergence point of several features above and the clearest revolutionary direction."
+   }
+  ]
+ }
+}

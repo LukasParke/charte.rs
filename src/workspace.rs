@@ -38,6 +38,7 @@ pub enum Language {
     TypeScript,
     Python,
     Rust,
+    CSharp,
 }
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
@@ -297,6 +298,7 @@ fn language_for_path(path: &Path) -> Option<Language> {
         "ts" | "tsx" => Some(Language::TypeScript),
         "py" => Some(Language::Python),
         "java" => Some(Language::Java),
+        "cs" => Some(Language::CSharp),
         "rs" => Some(Language::Rust),
         _ => None,
     }

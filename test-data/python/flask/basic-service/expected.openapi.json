@@ -389,6 +389,13 @@
             "start_column": 2,
             "start_line": 140
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 140
+          }
         ]
       }
     },
@@ -512,6 +519,13 @@
             "start_column": 2,
             "start_line": 109
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 109
+          }
         ]
       }
     },
@@ -624,6 +638,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 82
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 82
           }
         ]
       }
@@ -744,6 +765,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 104
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 104
           }
         ]
       }
@@ -868,6 +896,13 @@
             "start_column": 2,
             "start_line": 114
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 114
+          }
         ]
       }
     },
@@ -990,6 +1025,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 130
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 130
           }
         ]
       }
@@ -1210,6 +1252,13 @@
             "start_column": 2,
             "start_line": 92
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 92
+          }
         ]
       }
     },
@@ -1426,6 +1475,13 @@
             "start_column": 2,
             "start_line": 75
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 75
+          }
         ]
       }
     },
@@ -1632,6 +1688,13 @@
             "start_column": 2,
             "start_line": 41
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 41
+          }
         ]
       },
       "post": {
@@ -1828,6 +1891,13 @@
             "start_column": 2,
             "start_line": 51
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 51
+          }
         ]
       }
     },
@@ -1929,6 +1999,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 120
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 120
           }
         ]
       }
@@ -2056,6 +2133,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 69
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 69
           }
         ]
       },
@@ -2216,6 +2300,13 @@
             "start_column": 2,
             "start_line": 58
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 58
+          }
         ]
       }
     },
@@ -2285,6 +2376,13 @@
             "node_kind": "call",
             "start_column": 2,
             "start_line": 36
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 36
           }
         ]
       }
@@ -2403,6 +2501,13 @@
             "start_column": 2,
             "start_line": 100
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 2,
+            "file": "app.py",
+            "line": 100
+          }
         ]
       }
     },
@@ -2472,6 +2577,13 @@
             "node_kind": "call",
             "start_column": 1,
             "start_line": 145
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "app.py",
+            "line": 145
           }
         ]
       }

@@ -2,7 +2,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0004",
+    "id": "route-0007",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/health",
@@ -24,7 +24,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0007",
+    "id": "route-0010",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/users",
@@ -46,7 +46,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0011",
+    "id": "route-0014",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/users/{id}",
@@ -68,7 +68,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0018",
+    "id": "route-0021",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/posts/{date}/{title}",
@@ -90,7 +90,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0027",
+    "id": "route-0030",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/files/{name}",
@@ -112,7 +112,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0032",
+    "id": "route-0035",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/any",
@@ -134,7 +134,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0035",
+    "id": "route-0038",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/any",
@@ -156,7 +156,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0038",
+    "id": "route-0041",
     "adapter_id": "typescript/hono",
     "method": "put",
     "path": "/any",
@@ -178,7 +178,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0041",
+    "id": "route-0044",
     "adapter_id": "typescript/hono",
     "method": "patch",
     "path": "/any",
@@ -200,7 +200,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0044",
+    "id": "route-0047",
     "adapter_id": "typescript/hono",
     "method": "delete",
     "path": "/any",
@@ -222,31 +222,9 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0047",
-    "adapter_id": "typescript/hono",
-    "method": "options",
-    "path": "/any",
-    "handler": "all_any",
-    "confidence": "exact",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 1048,
-      "byte_end": 1092,
-      "start_line": 43,
-      "start_column": 1,
-      "end_line": 43,
-      "end_column": 45,
-      "node_kind": "call_expression",
-      "extraction_reason": "hono_route"
-    },
-    "extraction_reason": "hono_route"
-  },
-  {
-    "kind": "route",
-    "schema_version": 1,
     "id": "route-0050",
     "adapter_id": "typescript/hono",
-    "method": "head",
+    "method": "options",
     "path": "/any",
     "handler": "all_any",
     "confidence": "exact",
@@ -269,6 +247,28 @@
     "id": "route-0053",
     "adapter_id": "typescript/hono",
     "method": "head",
+    "path": "/any",
+    "handler": "all_any",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 1048,
+      "byte_end": 1092,
+      "start_line": 43,
+      "start_column": 1,
+      "end_line": 43,
+      "end_column": 45,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_route"
+    },
+    "extraction_reason": "hono_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0056",
+    "adapter_id": "typescript/hono",
+    "method": "head",
     "path": "/ping",
     "handler": "head_ping",
     "confidence": "exact",
@@ -288,7 +288,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0056",
+    "id": "route-0059",
     "adapter_id": "typescript/hono",
     "method": "put",
     "path": "/users/{id}",
@@ -310,7 +310,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0061",
+    "id": "route-0064",
     "adapter_id": "typescript/hono",
     "method": "delete",
     "path": "/users/{id}",
@@ -332,7 +332,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0066",
+    "id": "route-0069",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/legacy-a",
@@ -354,7 +354,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0069",
+    "id": "route-0072",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/legacy-b",
@@ -376,7 +376,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0072",
+    "id": "route-0075",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/protected",
@@ -398,7 +398,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0079",
+    "id": "route-0082",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/upload",
@@ -420,7 +420,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0083",
+    "id": "route-0086",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/validated",
@@ -442,7 +442,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0087",
+    "id": "route-0090",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/old",
@@ -464,7 +464,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0090",
+    "id": "route-0093",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/moved",
@@ -486,7 +486,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0093",
+    "id": "route-0096",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/admin/metrics",
@@ -508,7 +508,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0096",
+    "id": "route-0099",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/admin/status",
@@ -530,7 +530,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0098",
+    "id": "route-0101",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/api/v1/reports/{reportId}",
@@ -552,7 +552,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0102",
+    "id": "route-0105",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/chained/chain-two",
@@ -574,7 +574,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0104",
+    "id": "route-0107",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/chained/chain-one",
@@ -596,7 +596,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0106",
+    "id": "route-0109",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/anon-two",
@@ -618,7 +618,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0108",
+    "id": "route-0111",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/anon-one",
@@ -640,7 +640,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0110",
+    "id": "route-0113",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/scoped/thing",
@@ -662,7 +662,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0114",
+    "id": "route-0117",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/outside",
@@ -684,7 +684,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0117",
+    "id": "route-0120",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/secure/data",
@@ -706,7 +706,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0123",
+    "id": "route-0126",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/audited/log",
@@ -728,7 +728,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0127",
+    "id": "route-0130",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/typed-users",
@@ -750,7 +750,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0131",
+    "id": "route-0134",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/typed-echo",
@@ -772,7 +772,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0134",
+    "id": "route-0137",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/items",
@@ -794,7 +794,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0139",
+    "id": "route-0143",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/items/{itemId}",
@@ -816,7 +816,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0144",
+    "id": "route-0148",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/unvalidated-query",
@@ -838,7 +838,73 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0147",
+    "id": "route-0151",
+    "adapter_id": "typescript/hono",
+    "method": "post",
+    "path": "/zod-users",
+    "handler": "post_zod_users",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4492,
+      "byte_end": 4654,
+      "start_line": 195,
+      "start_column": 1,
+      "end_line": 202,
+      "end_column": 2,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_route"
+    },
+    "extraction_reason": "hono_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0156",
+    "adapter_id": "typescript/hono",
+    "method": "post",
+    "path": "/zod-sessions",
+    "handler": "post_zod_sessions",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4657,
+      "byte_end": 4872,
+      "start_line": 204,
+      "start_column": 1,
+      "end_line": 211,
+      "end_column": 2,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_route"
+    },
+    "extraction_reason": "hono_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0160",
+    "adapter_id": "typescript/hono",
+    "method": "get",
+    "path": "/zod-archive",
+    "handler": "get_zod_archive",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4957,
+      "byte_end": 5081,
+      "start_line": 215,
+      "start_column": 1,
+      "end_line": 218,
+      "end_column": 3,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_route"
+    },
+    "extraction_reason": "hono_route"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0165",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/widgets",
@@ -846,11 +912,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4607,
-      "byte_end": 4639,
-      "start_line": 199,
+      "byte_start": 5429,
+      "byte_end": 5461,
+      "start_line": 235,
       "start_column": 1,
-      "end_line": 199,
+      "end_line": 235,
       "end_column": 33,
       "node_kind": "call_expression",
       "extraction_reason": "hono_route"
@@ -860,7 +926,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0150",
+    "id": "route-0168",
     "adapter_id": "typescript/hono",
     "method": "delete",
     "path": "/widgets/{widgetId}",
@@ -868,11 +934,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4789,
-      "byte_end": 4835,
-      "start_line": 205,
+      "byte_start": 5611,
+      "byte_end": 5657,
+      "start_line": 241,
       "start_column": 1,
-      "end_line": 205,
+      "end_line": 241,
       "end_column": 47,
       "node_kind": "call_expression",
       "extraction_reason": "hono_route"
@@ -882,7 +948,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0154",
+    "id": "route-0172",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/reports/refresh",
@@ -890,11 +956,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4991,
-      "byte_end": 5035,
-      "start_line": 212,
+      "byte_start": 5813,
+      "byte_end": 5857,
+      "start_line": 248,
       "start_column": 1,
-      "end_line": 212,
+      "end_line": 248,
       "end_column": 45,
       "node_kind": "call_expression",
       "extraction_reason": "hono_route"
@@ -904,7 +970,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0157",
+    "id": "route-0175",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/billing/v1/invoices/{invoiceId}",
@@ -926,7 +992,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0161",
+    "id": "route-0179",
     "adapter_id": "typescript/hono",
     "method": "post",
     "path": "/billing/v1/invoices",
@@ -948,7 +1014,7 @@
   {
     "kind": "route",
     "schema_version": 1,
-    "id": "route-0164",
+    "id": "route-0182",
     "adapter_id": "typescript/hono",
     "method": "get",
     "path": "/support/tickets/{ticketId}",
@@ -970,9 +1036,9 @@
   {
     "kind": "route_constraint",
     "schema_version": 1,
-    "id": "route-constraint-0020",
+    "id": "route-constraint-0023",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
+    "route_id": "route-0021",
     "constraint": {
       "kind": "path_pattern",
       "name": "date",
@@ -995,9 +1061,9 @@
   {
     "kind": "route_constraint",
     "schema_version": 1,
-    "id": "route-constraint-0022",
+    "id": "route-constraint-0025",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
+    "route_id": "route-0021",
     "constraint": {
       "kind": "path_pattern",
       "name": "title",
@@ -1020,9 +1086,9 @@
   {
     "kind": "route_constraint",
     "schema_version": 1,
-    "id": "route-constraint-0077",
+    "id": "route-constraint-0080",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0072",
+    "route_id": "route-0075",
     "constraint": {
       "kind": "custom_matcher",
       "name": "middleware_auth:requireAuth"
@@ -1044,9 +1110,9 @@
   {
     "kind": "route_constraint",
     "schema_version": 1,
-    "id": "route-constraint-0121",
+    "id": "route-constraint-0124",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0117",
+    "route_id": "route-0120",
     "constraint": {
       "kind": "custom_matcher",
       "name": "middleware_auth:authMiddleware"
@@ -1068,9 +1134,9 @@
   {
     "kind": "security",
     "schema_version": 1,
-    "id": "security-0078",
+    "id": "security-0081",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0072",
+    "route_id": "route-0075",
     "scheme_name": "requireAuth",
     "scheme": {
       "type": "http",
@@ -1094,9 +1160,9 @@
   {
     "kind": "security",
     "schema_version": 1,
-    "id": "security-0122",
+    "id": "security-0125",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0117",
+    "route_id": "route-0120",
     "scheme_name": "authMiddleware",
     "scheme": {
       "type": "http",
@@ -1120,30 +1186,7 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0006",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0004",
-    "router": "app",
-    "middleware": "<anonymous:10>",
-    "order": 0,
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 250,
-      "byte_end": 289,
-      "start_line": 10,
-      "start_column": 9,
-      "end_line": 12,
-      "end_column": 2,
-      "node_kind": "arrow_function",
-      "extraction_reason": "hono_app_middleware"
-    },
-    "extraction_reason": "hono_router_middleware"
-  },
-  {
-    "kind": "middleware",
-    "schema_version": 1,
-    "id": "middleware-0010",
+    "id": "middleware-0009",
     "adapter_id": "typescript/hono",
     "route_id": "route-0007",
     "router": "app",
@@ -1166,9 +1209,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0017",
+    "id": "middleware-0013",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0011",
+    "route_id": "route-0010",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1189,9 +1232,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0026",
+    "id": "middleware-0020",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
+    "route_id": "route-0014",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1212,9 +1255,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0031",
+    "id": "middleware-0029",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0027",
+    "route_id": "route-0021",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1237,7 +1280,7 @@
     "schema_version": 1,
     "id": "middleware-0034",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0032",
+    "route_id": "route-0030",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1419,7 +1462,7 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0060",
+    "id": "middleware-0058",
     "adapter_id": "typescript/hono",
     "route_id": "route-0056",
     "router": "app",
@@ -1442,9 +1485,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0065",
+    "id": "middleware-0063",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0061",
+    "route_id": "route-0059",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1467,7 +1510,7 @@
     "schema_version": 1,
     "id": "middleware-0068",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0066",
+    "route_id": "route-0064",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1511,7 +1554,7 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0075",
+    "id": "middleware-0074",
     "adapter_id": "typescript/hono",
     "route_id": "route-0072",
     "router": "app",
@@ -1534,9 +1577,32 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0076",
+    "id": "middleware-0078",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0072",
+    "route_id": "route-0075",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0079",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0075",
     "router": "app",
     "middleware": "requireAuth",
     "order": 1,
@@ -1557,32 +1623,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0082",
+    "id": "middleware-0085",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0079",
-    "router": "app",
-    "middleware": "<anonymous:10>",
-    "order": 0,
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 250,
-      "byte_end": 289,
-      "start_line": 10,
-      "start_column": 9,
-      "end_line": 12,
-      "end_column": 2,
-      "node_kind": "arrow_function",
-      "extraction_reason": "hono_app_middleware"
-    },
-    "extraction_reason": "hono_router_middleware"
-  },
-  {
-    "kind": "middleware",
-    "schema_version": 1,
-    "id": "middleware-0086",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0083",
+    "route_id": "route-0082",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1605,7 +1648,7 @@
     "schema_version": 1,
     "id": "middleware-0089",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0087",
+    "route_id": "route-0086",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1649,9 +1692,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0112",
+    "id": "middleware-0095",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0110",
+    "route_id": "route-0093",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1672,9 +1715,32 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0113",
+    "id": "middleware-0115",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0110",
+    "route_id": "route-0113",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0116",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0113",
     "router": "app",
     "middleware": "scopedLogger",
     "order": 1,
@@ -1688,29 +1754,6 @@
       "end_line": 109,
       "end_column": 32,
       "node_kind": "identifier",
-      "extraction_reason": "hono_app_middleware"
-    },
-    "extraction_reason": "hono_router_middleware"
-  },
-  {
-    "kind": "middleware",
-    "schema_version": 1,
-    "id": "middleware-0116",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0114",
-    "router": "app",
-    "middleware": "<anonymous:10>",
-    "order": 0,
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 250,
-      "byte_end": 289,
-      "start_line": 10,
-      "start_column": 9,
-      "end_line": 12,
-      "end_column": 2,
-      "node_kind": "arrow_function",
       "extraction_reason": "hono_app_middleware"
     },
     "extraction_reason": "hono_router_middleware"
@@ -1741,9 +1784,32 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0120",
+    "id": "middleware-0122",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0117",
+    "route_id": "route-0120",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0123",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0120",
     "router": "app",
     "middleware": "authMiddleware",
     "order": 1,
@@ -1764,9 +1830,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0125",
+    "id": "middleware-0128",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0123",
+    "route_id": "route-0126",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1787,9 +1853,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0126",
+    "id": "middleware-0129",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0123",
+    "route_id": "route-0126",
     "router": "app",
     "middleware": "loggerMiddleware",
     "order": 1,
@@ -1810,32 +1876,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0130",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0127",
-    "router": "app",
-    "middleware": "<anonymous:10>",
-    "order": 0,
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 250,
-      "byte_end": 289,
-      "start_line": 10,
-      "start_column": 9,
-      "end_line": 12,
-      "end_column": 2,
-      "node_kind": "arrow_function",
-      "extraction_reason": "hono_app_middleware"
-    },
-    "extraction_reason": "hono_router_middleware"
-  },
-  {
-    "kind": "middleware",
-    "schema_version": 1,
     "id": "middleware-0133",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0131",
+    "route_id": "route-0130",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1856,7 +1899,7 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0138",
+    "id": "middleware-0136",
     "adapter_id": "typescript/hono",
     "route_id": "route-0134",
     "router": "app",
@@ -1879,9 +1922,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0143",
+    "id": "middleware-0141",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0139",
+    "route_id": "route-0137",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1902,9 +1945,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0146",
+    "id": "middleware-0147",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0144",
+    "route_id": "route-0143",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1925,9 +1968,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0149",
+    "id": "middleware-0150",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0147",
+    "route_id": "route-0148",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1948,9 +1991,9 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0153",
+    "id": "middleware-0154",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0150",
+    "route_id": "route-0151",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1971,9 +2014,101 @@
   {
     "kind": "middleware",
     "schema_version": 1,
-    "id": "middleware-0156",
+    "id": "middleware-0159",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0154",
+    "route_id": "route-0156",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0164",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0160",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0167",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0165",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0171",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0168",
+    "router": "app",
+    "middleware": "<anonymous:10>",
+    "order": 0,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 250,
+      "byte_end": 289,
+      "start_line": 10,
+      "start_column": 9,
+      "end_line": 12,
+      "end_column": 2,
+      "node_kind": "arrow_function",
+      "extraction_reason": "hono_app_middleware"
+    },
+    "extraction_reason": "hono_router_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0174",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0172",
     "router": "app",
     "middleware": "<anonymous:10>",
     "order": 0,
@@ -1994,9 +2129,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0012",
+    "id": "parameter-0015",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0011",
+    "route_id": "route-0014",
     "handler": "get_users_id",
     "name": "id",
     "location": "path",
@@ -2027,9 +2162,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0013",
+    "id": "parameter-0016",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0011",
+    "route_id": "route-0014",
     "handler": "get_users_id",
     "name": "id",
     "location": "path",
@@ -2060,9 +2195,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0014",
+    "id": "parameter-0017",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0011",
+    "route_id": "route-0014",
     "handler": "get_users_id",
     "name": "include",
     "location": "query",
@@ -2093,9 +2228,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0015",
+    "id": "parameter-0018",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0011",
+    "route_id": "route-0014",
     "handler": "get_users_id",
     "name": "tag",
     "location": "query",
@@ -2126,9 +2261,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0019",
+    "id": "parameter-0022",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
+    "route_id": "route-0021",
     "handler": "get_posts_date_0_9_title_a_z",
     "name": "date",
     "location": "path",
@@ -2155,79 +2290,79 @@
       "extraction_reason": "hono_path_param"
     },
     "extraction_reason": "hono_path_token"
-  },
-  {
-    "kind": "parameter",
-    "schema_version": 1,
-    "id": "parameter-0021",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
-    "handler": "get_posts_date_0_9_title_a_z",
-    "name": "title",
-    "location": "path",
-    "required": true,
-    "schema": {
-      "inline": {
-        "schema": {
-          "type": "primitive",
-          "name": "string",
-          "format": null
-        }
-      }
-    },
-    "confidence": "exact",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 792,
-      "byte_end": 933,
-      "start_line": 33,
-      "start_column": 1,
-      "end_line": 36,
-      "end_column": 3,
-      "node_kind": "call_expression",
-      "extraction_reason": "hono_path_param"
-    },
-    "extraction_reason": "hono_path_token"
-  },
-  {
-    "kind": "parameter",
-    "schema_version": 1,
-    "id": "parameter-0023",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
-    "handler": "get_posts_date_0_9_title_a_z",
-    "name": "date",
-    "location": "path",
-    "required": true,
-    "schema": {
-      "inline": {
-        "schema": {
-          "type": "primitive",
-          "name": "string",
-          "format": null
-        }
-      }
-    },
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 856,
-      "byte_end": 887,
-      "start_line": 34,
-      "start_column": 9,
-      "end_line": 34,
-      "end_column": 40,
-      "node_kind": "variable_declarator",
-      "extraction_reason": "hono_ctx_param_access"
-    },
-    "extraction_reason": "c_req_param_destructure"
   },
   {
     "kind": "parameter",
     "schema_version": 1,
     "id": "parameter-0024",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
+    "route_id": "route-0021",
+    "handler": "get_posts_date_0_9_title_a_z",
+    "name": "title",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 792,
+      "byte_end": 933,
+      "start_line": 33,
+      "start_column": 1,
+      "end_line": 36,
+      "end_column": 3,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_path_param"
+    },
+    "extraction_reason": "hono_path_token"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0026",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0021",
+    "handler": "get_posts_date_0_9_title_a_z",
+    "name": "date",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 856,
+      "byte_end": 887,
+      "start_line": 34,
+      "start_column": 9,
+      "end_line": 34,
+      "end_column": 40,
+      "node_kind": "variable_declarator",
+      "extraction_reason": "hono_ctx_param_access"
+    },
+    "extraction_reason": "c_req_param_destructure"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0027",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0021",
     "handler": "get_posts_date_0_9_title_a_z",
     "name": "title",
     "location": "path",
@@ -2258,9 +2393,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0028",
+    "id": "parameter-0031",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0027",
+    "route_id": "route-0030",
     "handler": "get_files_name",
     "name": "name",
     "location": "path",
@@ -2291,9 +2426,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0029",
+    "id": "parameter-0032",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0027",
+    "route_id": "route-0030",
     "handler": "get_files_name",
     "name": "name",
     "location": "path",
@@ -2324,9 +2459,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0057",
+    "id": "parameter-0060",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0056",
+    "route_id": "route-0059",
     "handler": "put_users_id",
     "name": "id",
     "location": "path",
@@ -2357,9 +2492,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0058",
+    "id": "parameter-0061",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0056",
+    "route_id": "route-0059",
     "handler": "put_users_id",
     "name": "id",
     "location": "path",
@@ -2390,9 +2525,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0062",
+    "id": "parameter-0065",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0061",
+    "route_id": "route-0064",
     "handler": "delete_users_id",
     "name": "id",
     "location": "path",
@@ -2423,9 +2558,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0063",
+    "id": "parameter-0066",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0061",
+    "route_id": "route-0064",
     "handler": "delete_users_id",
     "name": "id",
     "location": "path",
@@ -2456,9 +2591,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0073",
+    "id": "parameter-0076",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0072",
+    "route_id": "route-0075",
     "handler": "get_protected",
     "name": "x-admin-token",
     "location": "header",
@@ -2489,9 +2624,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0094",
+    "id": "parameter-0097",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0093",
+    "route_id": "route-0096",
     "handler": "get_admin_metrics",
     "name": "x-admin-token",
     "location": "header",
@@ -2522,9 +2657,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0099",
+    "id": "parameter-0102",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0098",
+    "route_id": "route-0101",
     "handler": "get_api_v1_reports_reportid",
     "name": "reportId",
     "location": "path",
@@ -2555,9 +2690,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0100",
+    "id": "parameter-0103",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0098",
+    "route_id": "route-0101",
     "handler": "get_api_v1_reports_reportid",
     "name": "reportId",
     "location": "path",
@@ -2588,9 +2723,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0135",
+    "id": "parameter-0138",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0134",
+    "route_id": "route-0137",
     "handler": "get_items",
     "name": "page",
     "location": "query",
@@ -2621,9 +2756,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0136",
+    "id": "parameter-0139",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0134",
+    "route_id": "route-0137",
     "handler": "get_items",
     "name": "limit",
     "location": "query",
@@ -2654,9 +2789,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0140",
+    "id": "parameter-0144",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0139",
+    "route_id": "route-0143",
     "handler": "get_items_itemid",
     "name": "itemId",
     "location": "path",
@@ -2687,9 +2822,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0141",
+    "id": "parameter-0145",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0139",
+    "route_id": "route-0143",
     "handler": "get_items_itemid",
     "name": "itemId",
     "location": "path",
@@ -2720,9 +2855,75 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0152",
+    "id": "parameter-0161",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0150",
+    "route_id": "route-0160",
+    "handler": "get_zod_archive",
+    "name": "year",
+    "location": "query",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4907,
+      "byte_end": 4923,
+      "start_line": 213,
+      "start_column": 33,
+      "end_line": 213,
+      "end_column": 49,
+      "node_kind": "pair",
+      "extraction_reason": "hono_validator_field"
+    },
+    "extraction_reason": "c_req_valid_query_fields"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0162",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0160",
+    "handler": "get_zod_archive",
+    "name": "tag",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4925,
+      "byte_end": 4951,
+      "start_line": 213,
+      "start_column": 51,
+      "end_line": 213,
+      "end_column": 77,
+      "node_kind": "pair",
+      "extraction_reason": "hono_validator_field"
+    },
+    "extraction_reason": "c_req_valid_query_fields"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0170",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0168",
     "handler": "deleteWidget",
     "name": "widgetId",
     "location": "path",
@@ -2739,11 +2940,11 @@
     "confidence": "exact",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4789,
-      "byte_end": 4835,
-      "start_line": 205,
+      "byte_start": 5611,
+      "byte_end": 5657,
+      "start_line": 241,
       "start_column": 1,
-      "end_line": 205,
+      "end_line": 241,
       "end_column": 47,
       "node_kind": "call_expression",
       "extraction_reason": "hono_path_param"
@@ -2753,9 +2954,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0158",
+    "id": "parameter-0176",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0157",
+    "route_id": "route-0175",
     "handler": "get_billing_v1_invoices_invoiceid",
     "name": "invoiceId",
     "location": "path",
@@ -2786,9 +2987,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0159",
+    "id": "parameter-0177",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0157",
+    "route_id": "route-0175",
     "handler": "get_billing_v1_invoices_invoiceid",
     "name": "invoiceId",
     "location": "path",
@@ -2819,9 +3020,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0165",
+    "id": "parameter-0183",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0164",
+    "route_id": "route-0182",
     "handler": "get_support_tickets_ticketid",
     "name": "ticketId",
     "location": "path",
@@ -2852,9 +3053,9 @@
   {
     "kind": "parameter",
     "schema_version": 1,
-    "id": "parameter-0166",
+    "id": "parameter-0184",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0164",
+    "route_id": "route-0182",
     "handler": "get_support_tickets_ticketid",
     "name": "ticketId",
     "location": "path",
@@ -2885,9 +3086,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0008",
+    "id": "request-body-0011",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0007",
+    "route_id": "route-0010",
     "handler": "post_users",
     "media_type": "application/json",
     "schema": "unknown",
@@ -2909,9 +3110,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0080",
+    "id": "request-body-0083",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0079",
+    "route_id": "route-0082",
     "handler": "post_upload",
     "media_type": "multipart/form-data",
     "schema": "unknown",
@@ -2933,9 +3134,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0084",
+    "id": "request-body-0087",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0083",
+    "route_id": "route-0086",
     "handler": "post_validated",
     "media_type": "application/json",
     "schema": "unknown",
@@ -2957,9 +3158,9 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0128",
+    "id": "request-body-0131",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0127",
+    "route_id": "route-0130",
     "handler": "post_typed_users",
     "media_type": "application/json",
     "schema": {
@@ -2985,9 +3186,65 @@
   {
     "kind": "request_body",
     "schema_version": 1,
-    "id": "request-body-0162",
+    "id": "request-body-0152",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0161",
+    "route_id": "route-0151",
+    "handler": "post_zod_users",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "createUserInput"
+      }
+    },
+    "required": false,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4597,
+      "byte_end": 4616,
+      "start_line": 199,
+      "start_column": 24,
+      "end_line": 199,
+      "end_column": 43,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_request_body"
+    },
+    "extraction_reason": "c_req_body_access"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0157",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0156",
+    "handler": "post_zod_sessions",
+    "media_type": "application/json",
+    "schema": {
+      "ref": {
+        "name": "PostZodsessionsJson"
+      }
+    },
+    "required": false,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4812,
+      "byte_end": 4831,
+      "start_line": 208,
+      "start_column": 27,
+      "end_line": 208,
+      "end_column": 46,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_request_body"
+    },
+    "extraction_reason": "c_req_body_access"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0180",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0179",
     "handler": "post_billing_v1_invoices",
     "media_type": "application/json",
     "schema": "unknown",
@@ -3009,9 +3266,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0005",
+    "id": "response-0008",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0004",
+    "route_id": "route-0007",
     "handler": "get_health",
     "status": "204",
     "description": "",
@@ -3035,9 +3292,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0009",
+    "id": "response-0012",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0007",
+    "route_id": "route-0010",
     "handler": "post_users",
     "status": "201",
     "description": "",
@@ -3111,9 +3368,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0016",
+    "id": "response-0019",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0011",
+    "route_id": "route-0014",
     "handler": "get_users_id",
     "status": "200",
     "description": "",
@@ -3195,9 +3452,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0025",
+    "id": "response-0028",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0018",
+    "route_id": "route-0021",
     "handler": "get_posts_date_0_9_title_a_z",
     "status": "200",
     "description": "",
@@ -3221,9 +3478,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0030",
+    "id": "response-0033",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0027",
+    "route_id": "route-0030",
     "handler": "get_files_name",
     "status": "200",
     "description": "",
@@ -3239,40 +3496,6 @@
       "start_column": 10,
       "end_line": 40,
       "end_column": 36,
-      "node_kind": "call_expression",
-      "extraction_reason": "hono_response"
-    },
-    "extraction_reason": "c_response_call"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0033",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0032",
-    "handler": "all_any",
-    "status": "200",
-    "description": "",
-    "media_type": "text/plain",
-    "schema": {
-      "inline": {
-        "schema": {
-          "type": "primitive",
-          "name": "string",
-          "format": null
-        }
-      }
-    },
-    "headers": [],
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 1071,
-      "byte_end": 1091,
-      "start_line": 43,
-      "start_column": 24,
-      "end_line": 43,
-      "end_column": 44,
       "node_kind": "call_expression",
       "extraction_reason": "hono_response"
     },
@@ -3488,6 +3711,40 @@
     "id": "response-0054",
     "adapter_id": "typescript/hono",
     "route_id": "route-0053",
+    "handler": "all_any",
+    "status": "200",
+    "description": "",
+    "media_type": "text/plain",
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 1071,
+      "byte_end": 1091,
+      "start_line": 43,
+      "start_column": 24,
+      "end_line": 43,
+      "end_column": 44,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_response"
+    },
+    "extraction_reason": "c_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0057",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0056",
     "handler": "head_ping",
     "status": "200",
     "description": "",
@@ -3511,36 +3768,10 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0059",
+    "id": "response-0062",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0056",
+    "route_id": "route-0059",
     "handler": "put_users_id",
-    "status": "204",
-    "description": "",
-    "media_type": null,
-    "schema": "unknown",
-    "headers": [],
-    "confidence": "inferred",
-    "source_span": {
-      "file": "src/app.ts",
-      "byte_start": 1232,
-      "byte_end": 1244,
-      "start_line": 50,
-      "start_column": 10,
-      "end_line": 50,
-      "end_column": 22,
-      "node_kind": "call_expression",
-      "extraction_reason": "hono_response"
-    },
-    "extraction_reason": "c_response_call"
-  },
-  {
-    "kind": "response",
-    "schema_version": 1,
-    "id": "response-0064",
-    "adapter_id": "typescript/hono",
-    "route_id": "route-0061",
-    "handler": "delete_users_id",
     "status": "204",
     "description": "",
     "media_type": null,
@@ -3565,7 +3796,33 @@
     "schema_version": 1,
     "id": "response-0067",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0066",
+    "route_id": "route-0064",
+    "handler": "delete_users_id",
+    "status": "204",
+    "description": "",
+    "media_type": null,
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 1232,
+      "byte_end": 1244,
+      "start_line": 50,
+      "start_column": 10,
+      "end_line": 50,
+      "end_column": 22,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_response"
+    },
+    "extraction_reason": "c_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0070",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0069",
     "handler": "get_legacy_a",
     "status": "200",
     "description": "",
@@ -3597,9 +3854,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0070",
+    "id": "response-0073",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0069",
+    "route_id": "route-0072",
     "handler": "get_legacy_b",
     "status": "200",
     "description": "",
@@ -3631,9 +3888,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0074",
+    "id": "response-0077",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0072",
+    "route_id": "route-0075",
     "handler": "get_protected",
     "status": "200",
     "description": "",
@@ -3691,9 +3948,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0081",
+    "id": "response-0084",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0079",
+    "route_id": "route-0082",
     "handler": "post_upload",
     "status": "200",
     "description": "",
@@ -3751,9 +4008,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0085",
+    "id": "response-0088",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0083",
+    "route_id": "route-0086",
     "handler": "post_validated",
     "status": "200",
     "description": "",
@@ -3777,9 +4034,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0088",
+    "id": "response-0091",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0087",
+    "route_id": "route-0090",
     "handler": "get_old",
     "status": "301",
     "description": "",
@@ -3819,9 +4076,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0091",
+    "id": "response-0094",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0090",
+    "route_id": "route-0093",
     "handler": "get_moved",
     "status": "302",
     "description": "",
@@ -3861,9 +4118,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0095",
+    "id": "response-0098",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0093",
+    "route_id": "route-0096",
     "handler": "get_admin_metrics",
     "status": "200",
     "description": "",
@@ -3913,9 +4170,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0101",
+    "id": "response-0104",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0098",
+    "route_id": "route-0101",
     "handler": "get_api_v1_reports_reportid",
     "status": "200",
     "description": "",
@@ -3965,9 +4222,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0103",
+    "id": "response-0106",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0102",
+    "route_id": "route-0105",
     "handler": "post_chained_chain_two",
     "status": "202",
     "description": "",
@@ -4025,9 +4282,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0105",
+    "id": "response-0108",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0104",
+    "route_id": "route-0107",
     "handler": "get_chained_chain_one",
     "status": "200",
     "description": "",
@@ -4059,9 +4316,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0107",
+    "id": "response-0110",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0106",
+    "route_id": "route-0109",
     "handler": "post_anon_two",
     "status": "200",
     "description": "",
@@ -4093,9 +4350,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0109",
+    "id": "response-0112",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0108",
+    "route_id": "route-0111",
     "handler": "get_anon_one",
     "status": "200",
     "description": "",
@@ -4127,9 +4384,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0111",
+    "id": "response-0114",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0110",
+    "route_id": "route-0113",
     "handler": "get_scoped_thing",
     "status": "200",
     "description": "",
@@ -4161,9 +4418,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0115",
+    "id": "response-0118",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0114",
+    "route_id": "route-0117",
     "handler": "get_outside",
     "status": "200",
     "description": "",
@@ -4195,9 +4452,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0118",
+    "id": "response-0121",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0117",
+    "route_id": "route-0120",
     "handler": "get_secure_data",
     "status": "200",
     "description": "",
@@ -4255,9 +4512,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0124",
+    "id": "response-0127",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0123",
+    "route_id": "route-0126",
     "handler": "get_audited_log",
     "status": "200",
     "description": "",
@@ -4289,9 +4546,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0129",
+    "id": "response-0132",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0127",
+    "route_id": "route-0130",
     "handler": "post_typed_users",
     "status": "201",
     "description": "",
@@ -4319,9 +4576,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0132",
+    "id": "response-0135",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0131",
+    "route_id": "route-0134",
     "handler": "get_typed_echo",
     "status": "200",
     "description": "",
@@ -4349,9 +4606,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0137",
+    "id": "response-0140",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0134",
+    "route_id": "route-0137",
     "handler": "get_items",
     "status": "200",
     "description": "",
@@ -4375,9 +4632,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0142",
+    "id": "response-0146",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0139",
+    "route_id": "route-0143",
     "handler": "get_items_itemid",
     "status": "200",
     "description": "",
@@ -4401,9 +4658,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0145",
+    "id": "response-0149",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0144",
+    "route_id": "route-0148",
     "handler": "get_unvalidated_query",
     "status": "200",
     "description": "",
@@ -4427,9 +4684,87 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0160",
+    "id": "response-0153",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0157",
+    "route_id": "route-0151",
+    "handler": "post_zod_users",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4629,
+      "byte_end": 4646,
+      "start_line": 200,
+      "start_column": 12,
+      "end_line": 200,
+      "end_column": 29,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_response"
+    },
+    "extraction_reason": "c_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0158",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0156",
+    "handler": "post_zod_sessions",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4844,
+      "byte_end": 4864,
+      "start_line": 209,
+      "start_column": 12,
+      "end_line": 209,
+      "end_column": 32,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_response"
+    },
+    "extraction_reason": "c_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0163",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0160",
+    "handler": "get_zod_archive",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 5068,
+      "byte_end": 5077,
+      "start_line": 217,
+      "start_column": 10,
+      "end_line": 217,
+      "end_column": 19,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_response"
+    },
+    "extraction_reason": "c_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0178",
+    "adapter_id": "typescript/hono",
+    "route_id": "route-0175",
     "handler": "get_billing_v1_invoices_invoiceid",
     "status": "200",
     "description": "",
@@ -4479,9 +4814,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0163",
+    "id": "response-0181",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0161",
+    "route_id": "route-0179",
     "handler": "post_billing_v1_invoices",
     "status": "201",
     "description": "",
@@ -4555,9 +4890,9 @@
   {
     "kind": "response",
     "schema_version": 1,
-    "id": "response-0167",
+    "id": "response-0185",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0164",
+    "route_id": "route-0182",
     "handler": "get_support_tickets_ticketid",
     "status": "200",
     "description": "",
@@ -4855,11 +5190,444 @@
     "extraction_reason": "hono_ts_type_alias"
   },
   {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0004",
+    "adapter_id": "typescript/hono",
+    "name": "listQuery",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": false,
+          "source_span": {
+            "file": "",
+            "byte_start": 3779,
+            "byte_end": 3807,
+            "start_line": 163,
+            "start_column": 48,
+            "end_line": 163,
+            "end_column": 76,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "page": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 3761,
+            "byte_end": 3777,
+            "start_line": 163,
+            "start_column": 30,
+            "end_line": 163,
+            "end_column": 46,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        }
+      },
+      "required": [
+        "page"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 3738,
+      "byte_end": 3810,
+      "start_line": 163,
+      "start_column": 7,
+      "end_line": 163,
+      "end_column": 79,
+      "node_kind": "variable_declarator",
+      "extraction_reason": "hono_zod_object_declaration"
+    },
+    "extraction_reason": "hono_zod_object_declaration"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0005",
+    "adapter_id": "typescript/hono",
+    "name": "createUserInput",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "boolean",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 4402,
+            "byte_end": 4421,
+            "start_line": 190,
+            "start_column": 3,
+            "end_line": 190,
+            "end_column": 22,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "age": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "number",
+                "format": null
+              }
+            }
+          },
+          "required": false,
+          "source_span": {
+            "file": "",
+            "byte_start": 4372,
+            "byte_end": 4398,
+            "start_line": 189,
+            "start_column": 3,
+            "end_line": 189,
+            "end_column": 29,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "name": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 4352,
+            "byte_end": 4368,
+            "start_line": 188,
+            "start_column": 3,
+            "end_line": 188,
+            "end_column": 19,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "nickname": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "nullable",
+                "schema": {
+                  "inline": {
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 4454,
+            "byte_end": 4485,
+            "start_line": 192,
+            "start_column": 3,
+            "end_line": 192,
+            "end_column": 34,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "tags": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "inline": {
+                    "schema": {
+                      "type": "primitive",
+                      "name": "string",
+                      "format": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 4425,
+            "byte_end": 4450,
+            "start_line": 191,
+            "start_column": 3,
+            "end_line": 191,
+            "end_column": 28,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "active",
+        "tags",
+        "nickname"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4321,
+      "byte_end": 4489,
+      "start_line": 187,
+      "start_column": 7,
+      "end_line": 193,
+      "end_column": 3,
+      "node_kind": "variable_declarator",
+      "extraction_reason": "hono_zod_object_declaration"
+    },
+    "extraction_reason": "hono_zod_object_declaration"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0006",
+    "adapter_id": "typescript/hono",
+    "name": "archiveQuery",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": false,
+          "source_span": {
+            "file": "",
+            "byte_start": 4925,
+            "byte_end": 4951,
+            "start_line": 213,
+            "start_column": 51,
+            "end_line": 213,
+            "end_column": 77,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "year": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 4907,
+            "byte_end": 4923,
+            "start_line": 213,
+            "start_column": 33,
+            "end_line": 213,
+            "end_column": 49,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        }
+      },
+      "required": [
+        "year"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4881,
+      "byte_end": 4954,
+      "start_line": 213,
+      "start_column": 7,
+      "end_line": 213,
+      "end_column": 80,
+      "node_kind": "variable_declarator",
+      "extraction_reason": "hono_zod_object_declaration"
+    },
+    "extraction_reason": "hono_zod_object_declaration"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0142",
+    "adapter_id": "typescript/hono",
+    "name": "GetItemsItemIdParam",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 3993,
+            "byte_end": 4011,
+            "start_line": 172,
+            "start_column": 34,
+            "end_line": 172,
+            "end_column": 52,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        }
+      },
+      "required": [
+        "itemId"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 3931,
+      "byte_end": 4092,
+      "start_line": 170,
+      "start_column": 1,
+      "end_line": 177,
+      "end_column": 2,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_zod_inline_validator"
+    },
+    "extraction_reason": "hono_zod_inline_validator"
+  },
+  {
+    "kind": "schema",
+    "schema_version": 1,
+    "id": "schema-0155",
+    "adapter_id": "typescript/hono",
+    "name": "PostZodsessionsJson",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "string",
+                "format": null
+              }
+            }
+          },
+          "required": true,
+          "source_span": {
+            "file": "",
+            "byte_start": 4718,
+            "byte_end": 4735,
+            "start_line": 206,
+            "start_column": 33,
+            "end_line": 206,
+            "end_column": 50,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        },
+        "ttl": {
+          "schema": {
+            "inline": {
+              "schema": {
+                "type": "primitive",
+                "name": "number",
+                "format": null
+              }
+            }
+          },
+          "required": false,
+          "source_span": {
+            "file": "",
+            "byte_start": 4737,
+            "byte_end": 4763,
+            "start_line": 206,
+            "start_column": 52,
+            "end_line": 206,
+            "end_column": 78,
+            "node_kind": "pair",
+            "extraction_reason": "hono_zod_property"
+          }
+        }
+      },
+      "required": [
+        "token"
+      ]
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app.ts",
+      "byte_start": 4657,
+      "byte_end": 4872,
+      "start_line": 204,
+      "start_column": 1,
+      "end_line": 211,
+      "end_column": 2,
+      "node_kind": "call_expression",
+      "extraction_reason": "hono_zod_inline_validator"
+    },
+    "extraction_reason": "hono_zod_inline_validator"
+  },
+  {
     "kind": "description",
     "schema_version": 1,
-    "id": "description-0097",
+    "id": "description-0100",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0096",
+    "route_id": "route-0099",
     "text": "Reports liveness counters for the admin surface.",
     "source_span": {
       "file": "src/app.ts",
@@ -4877,17 +5645,17 @@
   {
     "kind": "description",
     "schema_version": 1,
-    "id": "description-0148",
+    "id": "description-0166",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0147",
+    "route_id": "route-0165",
     "text": "Lists every widget known to the service. Includes soft-deleted records.",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4453,
-      "byte_end": 4538,
-      "start_line": 192,
+      "byte_start": 5275,
+      "byte_end": 5360,
+      "start_line": 228,
       "start_column": 1,
-      "end_line": 195,
+      "end_line": 231,
       "end_column": 4,
       "node_kind": "comment",
       "extraction_reason": "hono_doc_comment"
@@ -4897,17 +5665,17 @@
   {
     "kind": "description",
     "schema_version": 1,
-    "id": "description-0151",
+    "id": "description-0169",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0150",
+    "route_id": "route-0168",
     "text": "Deletes a widget by id and returns the removed record.",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4642,
-      "byte_end": 4703,
-      "start_line": 201,
+      "byte_start": 5464,
+      "byte_end": 5525,
+      "start_line": 237,
       "start_column": 1,
-      "end_line": 201,
+      "end_line": 237,
       "end_column": 62,
       "node_kind": "comment",
       "extraction_reason": "hono_doc_comment"
@@ -4917,17 +5685,17 @@
   {
     "kind": "description",
     "schema_version": 1,
-    "id": "description-0155",
+    "id": "description-0173",
     "adapter_id": "typescript/hono",
-    "route_id": "route-0154",
+    "route_id": "route-0172",
     "text": "Refreshes the cached report set. Returns the number of rebuilt reports as plain text.",
     "source_span": {
       "file": "src/app.ts",
-      "byte_start": 4874,
-      "byte_end": 4929,
-      "start_line": 208,
+      "byte_start": 5696,
+      "byte_end": 5751,
+      "start_line": 244,
       "start_column": 1,
-      "end_line": 208,
+      "end_line": 244,
       "end_column": 56,
       "node_kind": "comment",
       "extraction_reason": "hono_doc_comment"

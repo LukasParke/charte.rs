@@ -67,6 +67,13 @@
             "start_column": 1,
             "start_line": 2
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/route.ts",
+            "line": 2
+          }
         ]
       }
     },
@@ -155,6 +162,13 @@
             "node_kind": "export_statement",
             "start_column": 1,
             "start_line": 15
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/api/admin/route.ts",
+            "line": 15
           }
         ]
       }
@@ -248,6 +262,13 @@
             "start_column": 1,
             "start_line": 4
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/api/files/[...path]/route.ts",
+            "line": 4
+          }
         ]
       }
     },
@@ -329,6 +350,13 @@
             "start_column": 1,
             "start_line": 2
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/api/legacy/[[...segments]]/route.ts",
+            "line": 2
+          }
         ]
       }
     },
@@ -385,6 +413,13 @@
             "node_kind": "export_statement",
             "start_column": 1,
             "start_line": 4
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/(dashboard)/api/settings/route.ts",
+            "line": 4
           }
         ]
       }
@@ -489,6 +524,13 @@
             "start_column": 1,
             "start_line": 4
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/api/users/route.ts",
+            "line": 4
+          }
         ]
       },
       "post": {
@@ -564,6 +606,13 @@
             "node_kind": "export_statement",
             "start_column": 1,
             "start_line": 10
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/api/users/route.ts",
+            "line": 10
           }
         ]
       }
@@ -656,6 +705,13 @@
             "node_kind": "export_statement",
             "start_column": 1,
             "start_line": 6
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/app/api/users/[id]/route.ts",
+            "line": 6
           }
         ]
       }

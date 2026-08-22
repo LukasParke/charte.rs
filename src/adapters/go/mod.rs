@@ -1,4 +1,7 @@
 pub mod chi;
+pub mod echo;
+pub mod fiber;
+pub mod gin;
 pub mod helper;
 pub mod index;
 pub mod mux;

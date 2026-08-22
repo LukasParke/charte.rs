@@ -361,6 +361,13 @@
             "start_column": 1,
             "start_line": 5
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 1,
+            "file": "src/routes/account/+page.server.ts",
+            "line": 5
+          }
         ]
       }
     },
@@ -448,6 +455,13 @@
             "start_column": 8,
             "start_line": 3
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/docs/[[version]]/+server.ts",
+            "line": 3
+          }
         ]
       },
       "head": {
@@ -530,6 +544,13 @@
             "node_kind": "function_declaration",
             "start_column": 8,
             "start_line": 7
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/docs/[[version]]/+server.ts",
+            "line": 7
           }
         ]
       }
@@ -617,6 +638,13 @@
             "node_kind": "function_declaration",
             "start_column": 8,
             "start_line": 16
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/files/[...path]/+server.ts",
+            "line": 16
           }
         ]
       },
@@ -802,6 +830,13 @@
             "node_kind": "function_declaration",
             "start_column": 8,
             "start_line": 3
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/files/[...path]/+server.ts",
+            "line": 3
           }
         ]
       }
@@ -1001,6 +1036,13 @@
             "start_column": 8,
             "start_line": 4
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/notes/+server.ts",
+            "line": 4
+          }
         ]
       }
     },
@@ -1032,6 +1074,13 @@
             "node_kind": "lexical_declaration",
             "start_column": 8,
             "start_line": 30
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/orders/+server.ts",
+            "line": 30
           }
         ]
       },
@@ -1095,6 +1144,13 @@
             "node_kind": "lexical_declaration",
             "start_column": 8,
             "start_line": 37
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/orders/+server.ts",
+            "line": 37
           }
         ]
       }
@@ -1221,6 +1277,13 @@
             "start_column": 8,
             "start_line": 4
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/posts/[page=integer]/+server.ts",
+            "line": 4
+          }
         ]
       }
     },
@@ -1273,6 +1336,13 @@
             "node_kind": "lexical_declaration",
             "start_column": 8,
             "start_line": 7
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/search/+server.ts",
+            "line": 7
           }
         ]
       }
@@ -1367,6 +1437,13 @@
             "start_column": 8,
             "start_line": 4
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/status/+server.ts",
+            "line": 4
+          }
         ]
       }
     },
@@ -1431,6 +1508,13 @@
             "node_kind": "function_declaration",
             "start_column": 8,
             "start_line": 27
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/users/[id]/+server.ts",
+            "line": 27
           }
         ]
       },
@@ -1631,6 +1715,13 @@
             "start_column": 8,
             "start_line": 4
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/users/[id]/+server.ts",
+            "line": 4
+          }
         ]
       },
       "put": {
@@ -1738,6 +1829,13 @@
             "start_column": 8,
             "start_line": 22
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/api/users/[id]/+server.ts",
+            "line": 22
+          }
         ]
       }
     },
@@ -1825,6 +1923,13 @@
             "start_column": 8,
             "start_line": 3
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/(marketing)/blog/[slug]/+server.ts",
+            "line": 3
+          }
         ]
       }
     },
@@ -1878,6 +1983,13 @@
             "start_column": 8,
             "start_line": 3
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/(dashboard)/settings/+server.ts",
+            "line": 3
+          }
         ]
       },
       "options": {
@@ -1922,6 +2034,13 @@
             "start_column": 8,
             "start_line": 11
           }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/(dashboard)/settings/+server.ts",
+            "line": 11
+          }
         ]
       },
       "post": {
@@ -1951,6 +2070,13 @@
             "node_kind": "function_declaration",
             "start_column": 8,
             "start_line": 7
+          }
+        ],
+        "x-charte.rs-source": [
+          {
+            "column": 8,
+            "file": "src/routes/(dashboard)/settings/+server.ts",
+            "line": 7
           }
         ]
       }
