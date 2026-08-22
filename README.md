@@ -66,6 +66,7 @@ Core invariants:
 | typescript/express | Implemented (routes, mounts, params, bodies, responses, middleware evidence, doc comments) |
 | typescript/fastify | Implemented (route object/shorthand, JSON Schema, plugin prefixes, doc comments) |
 | typescript/hono | Implemented (methods, chains, mounts/basePath, constrained params) |
+| typescript/nextjs | Implemented (App Router filesystem routes, params, signals, middleware/security, doc comments) |
 | typescript/nestjs | Implemented (decorators, DTOs, HttpCode/Header/Redirect) |
 | typescript/sveltekit | Implemented (filesystem routes, event signals, response helpers, doc comments) |
 | python/fastapi | Implemented (decorators, APIRouter/include_router, Pydantic, Annotated, docstring descriptions) |

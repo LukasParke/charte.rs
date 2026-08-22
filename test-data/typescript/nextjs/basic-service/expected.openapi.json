@@ -1,0 +1,685 @@
+{
+  "components": {
+    "securitySchemes": {
+      "authMiddleware": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Generated API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Service liveness probe. */",
+        "operationId": "GET_get_",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 104,
+            "byte_start": 31,
+            "end_column": 2,
+            "end_line": 4,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 2
+          }
+        ]
+      }
+    },
+    "/api/admin": {
+      "post": {
+        "description": "Rotate the admin API key set. */",
+        "operationId": "POST_post_api_admin",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "admin",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 671,
+                "byte_start": 338,
+                "end_column": 2,
+                "end_line": 26,
+                "extraction_reason": "nextjs_cookies_access",
+                "file": "src/app/api/admin/route.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 15
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 671,
+            "byte_start": 331,
+            "end_column": 2,
+            "end_line": 26,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/api/admin/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 15
+          }
+        ]
+      }
+    },
+    "/api/files/{path}": {
+      "post": {
+        "description": "Proxy binary blobs from object storage. */",
+        "operationId": "POST_post_api_files_path",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 319,
+                "byte_start": 91,
+                "end_column": 2,
+                "end_line": 7,
+                "extraction_reason": "path_template_parameter:route-0013:POST",
+                "file": "src/app/api/files/[...path]/route.ts",
+                "node_kind": "export_statement",
+                "start_column": 1,
+                "start_line": 4
+              },
+              {
+                "byte_end": 319,
+                "byte_start": 98,
+                "end_column": 2,
+                "end_line": 7,
+                "extraction_reason": "nextjs_params_access",
+                "file": "src/app/api/files/[...path]/route.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 319,
+            "byte_start": 91,
+            "end_column": 2,
+            "end_line": 7,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/api/files/[...path]/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 4
+          }
+        ]
+      }
+    },
+    "/api/legacy/{segments}": {
+      "get": {
+        "description": "Legacy catch-all kept for old clients. */",
+        "operationId": "GET_get_api_legacy_segments",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "segments",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 123,
+                "byte_start": 46,
+                "end_column": 2,
+                "end_line": 4,
+                "extraction_reason": "path_template_parameter:route-0019:GET",
+                "file": "src/app/api/legacy/[[...segments]]/route.ts",
+                "node_kind": "export_statement",
+                "start_column": 1,
+                "start_line": 2
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 123,
+            "byte_start": 46,
+            "end_column": 2,
+            "end_line": 4,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/api/legacy/[[...segments]]/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 2
+          }
+        ]
+      }
+    },
+    "/api/settings": {
+      "put": {
+        "description": "Persist dashboard settings for the signed-in user. */",
+        "operationId": "PUT",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "PUT",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 179,
+            "byte_start": 103,
+            "end_column": 2,
+            "end_line": 6,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/(dashboard)/api/settings/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 4
+          }
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "description": "List known users, optionally filtered by `search`. */",
+        "operationId": "GET_get_api_users",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 341,
+                "byte_start": 123,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "nextjs_search_params",
+                "file": "src/app/api/users/route.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          },
+          {
+            "in": "header",
+            "name": "x-trace-id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "inferred",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 341,
+                "byte_start": 123,
+                "end_column": 2,
+                "end_line": 8,
+                "extraction_reason": "nextjs_headers_access",
+                "file": "src/app/api/users/route.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 341,
+            "byte_start": 116,
+            "end_column": 2,
+            "end_line": 8,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/api/users/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 4
+          }
+        ]
+      },
+      "post": {
+        "operationId": "POST_post_api_users",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true,
+          "x-charte.rs-confidence": "inferred",
+          "x-charte.rs-provenance": [
+            {
+              "byte_end": 496,
+              "byte_start": 350,
+              "end_column": 2,
+              "end_line": 13,
+              "extraction_reason": "nextjs_request_json",
+              "file": "src/app/api/users/route.ts",
+              "node_kind": "function_declaration",
+              "start_column": 8,
+              "start_line": 10
+            }
+          ]
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "POST",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 496,
+            "byte_start": 343,
+            "end_column": 2,
+            "end_line": 13,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/api/users/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 10
+          }
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "description": "Fetch a single user by identifier. */",
+        "operationId": "GET_get_api_users_id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 314,
+                "byte_start": 156,
+                "end_column": 2,
+                "end_line": 9,
+                "extraction_reason": "path_template_parameter:route-0024:GET",
+                "file": "src/app/api/users/[id]/route.ts",
+                "node_kind": "export_statement",
+                "start_column": 1,
+                "start_line": 6
+              },
+              {
+                "byte_end": 314,
+                "byte_start": 163,
+                "end_column": 2,
+                "end_line": 9,
+                "extraction_reason": "nextjs_params_access",
+                "file": "src/app/api/users/[id]/route.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 6
+              }
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "authMiddleware": []
+          }
+        ],
+        "x-charte.rs-confidence": "exact",
+        "x-charte.rs-handler": "GET",
+        "x-charte.rs-middleware": [
+          {
+            "name": "authMiddleware",
+            "order": 0,
+            "router": "",
+            "x-charte.rs-confidence": "exact",
+            "x-charte.rs-provenance": [
+              {
+                "byte_end": 351,
+                "byte_start": 126,
+                "end_column": 2,
+                "end_line": 10,
+                "extraction_reason": "nextjs_middleware",
+                "file": "src/middleware.ts",
+                "node_kind": "function_declaration",
+                "start_column": 8,
+                "start_line": 4
+              }
+            ]
+          }
+        ],
+        "x-charte.rs-provenance": [
+          {
+            "byte_end": 314,
+            "byte_start": 156,
+            "end_column": 2,
+            "end_line": 9,
+            "extraction_reason": "nextjs_route_export",
+            "file": "src/app/api/users/[id]/route.ts",
+            "node_kind": "export_statement",
+            "start_column": 1,
+            "start_line": 6
+          }
+        ]
+      }
+    }
+  },
+  "x-charte.rs-diagnostics": [
+    {
+      "adapter_id": "typescript/nextjs",
+      "affects_output_validity": false,
+      "code": "CHARTE_RS_NEXTJS_PARALLEL_SEGMENT",
+      "message": "`@fragile` parallel segment cannot be addressed as an API route; skipped",
+      "schema_version": 1,
+      "severity": "warning",
+      "source_span": {
+        "byte_end": 150,
+        "byte_start": 0,
+        "end_column": 1,
+        "end_line": 5,
+        "extraction_reason": "nextjs_parallel_segment",
+        "file": "src/app/api/@fragile/route.ts",
+        "node_kind": "program",
+        "start_column": 1,
+        "start_line": 1
+      }
+    }
+  ]
+}

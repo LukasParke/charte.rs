@@ -142,6 +142,24 @@ const SPECS: &[ParitySpec] = &[
         min_diagnostics: 2,
     },
     ParitySpec {
+        adapter: "typescript/nextjs",
+        fixture: "test-data/typescript/nextjs/basic-service",
+        min_facts: &[
+            ("route", 1),
+            ("parameter", 1),
+            ("request_body", 1),
+            ("response", 1),
+            ("description", 1),
+            ("middleware", 1),
+            ("security", 1),
+        ],
+        // Deliberately absent: component schemas (handlers carry no payload
+        // types at the boundary) and tags (no source-level tag syntax).
+        extra_facts: &[],
+        min_components: 0,
+        min_diagnostics: 1,
+    },
+    ParitySpec {
         adapter: "python/fastapi",
         fixture: "test-data/python/fastapi/basic-service",
         min_facts: &[

@@ -1,0 +1,21 @@
+[
+  {
+    "schema_version": 1,
+    "code": "CHARTE_RS_NEXTJS_PARALLEL_SEGMENT",
+    "severity": "warning",
+    "message": "`@fragile` parallel segment cannot be addressed as an API route; skipped",
+    "adapter_id": "typescript/nextjs",
+    "source_span": {
+      "file": "src/app/api/@fragile/route.ts",
+      "byte_start": 0,
+      "byte_end": 150,
+      "start_line": 1,
+      "start_column": 1,
+      "end_line": 5,
+      "end_column": 1,
+      "node_kind": "program",
+      "extraction_reason": "nextjs_parallel_segment"
+    },
+    "affects_output_validity": false
+  }
+]

@@ -1,0 +1,1133 @@
+[
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0001",
+    "adapter_id": "typescript/nextjs",
+    "method": "PUT",
+    "path": "/api/settings",
+    "handler": "PUT",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/(dashboard)/api/settings/route.ts",
+      "byte_start": 103,
+      "byte_end": 179,
+      "start_line": 4,
+      "start_column": 1,
+      "end_line": 6,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0006",
+    "adapter_id": "typescript/nextjs",
+    "method": "POST",
+    "path": "/api/admin",
+    "handler": "POST",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/api/admin/route.ts",
+      "byte_start": 331,
+      "byte_end": 671,
+      "start_line": 15,
+      "start_column": 1,
+      "end_line": 26,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0013",
+    "adapter_id": "typescript/nextjs",
+    "method": "POST",
+    "path": "/api/files/{path}",
+    "handler": "POST",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/api/files/[...path]/route.ts",
+      "byte_start": 91,
+      "byte_end": 319,
+      "start_line": 4,
+      "start_column": 1,
+      "end_line": 7,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0019",
+    "adapter_id": "typescript/nextjs",
+    "method": "GET",
+    "path": "/api/legacy/{segments}",
+    "handler": "GET",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/api/legacy/[[...segments]]/route.ts",
+      "byte_start": 46,
+      "byte_end": 123,
+      "start_line": 2,
+      "start_column": 1,
+      "end_line": 4,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0024",
+    "adapter_id": "typescript/nextjs",
+    "method": "GET",
+    "path": "/api/users/{id}",
+    "handler": "GET",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/api/users/[id]/route.ts",
+      "byte_start": 156,
+      "byte_end": 314,
+      "start_line": 6,
+      "start_column": 1,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0030",
+    "adapter_id": "typescript/nextjs",
+    "method": "GET",
+    "path": "/api/users",
+    "handler": "GET",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 116,
+      "byte_end": 341,
+      "start_line": 4,
+      "start_column": 1,
+      "end_line": 8,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0037",
+    "adapter_id": "typescript/nextjs",
+    "method": "POST",
+    "path": "/api/users",
+    "handler": "POST",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 343,
+      "byte_end": 496,
+      "start_line": 10,
+      "start_column": 1,
+      "end_line": 13,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "route",
+    "schema_version": 1,
+    "id": "route-0042",
+    "adapter_id": "typescript/nextjs",
+    "method": "GET",
+    "path": "/",
+    "handler": "GET",
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/app/route.ts",
+      "byte_start": 31,
+      "byte_end": 104,
+      "start_line": 2,
+      "start_column": 1,
+      "end_line": 4,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_route_export"
+    },
+    "extraction_reason": "nextjs_route_export"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0004",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0001",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0009",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0006",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0016",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0013",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0022",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0019",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0027",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0024",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0033",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0030",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0039",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0037",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "security",
+    "schema_version": 1,
+    "id": "security-0045",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0042",
+    "scheme_name": "authMiddleware",
+    "scheme": {
+      "type": "http",
+      "scheme": "bearer",
+      "bearer_format": null
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_middleware_auth_hint"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0003",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0001",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0008",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0006",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0015",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0013",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0021",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0019",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0026",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0024",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0032",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0030",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0038",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0037",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "middleware",
+    "schema_version": 1,
+    "id": "middleware-0044",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0042",
+    "router": "",
+    "middleware": "authMiddleware",
+    "order": 0,
+    "confidence": "exact",
+    "source_span": {
+      "file": "src/middleware.ts",
+      "byte_start": 126,
+      "byte_end": 351,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 10,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_middleware"
+    },
+    "extraction_reason": "nextjs_root_middleware"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0010",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0006",
+    "handler": "POST",
+    "name": "admin",
+    "location": "cookie",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/admin/route.ts",
+      "byte_start": 338,
+      "byte_end": 671,
+      "start_line": 15,
+      "start_column": 8,
+      "end_line": 26,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_cookies_access"
+    },
+    "extraction_reason": "nextjs_cookies_access"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0017",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0013",
+    "handler": "POST",
+    "name": "path",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/files/[...path]/route.ts",
+      "byte_start": 98,
+      "byte_end": 319,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 7,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_params_access"
+    },
+    "extraction_reason": "nextjs_params_access"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0028",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0024",
+    "handler": "GET",
+    "name": "id",
+    "location": "path",
+    "required": true,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/[id]/route.ts",
+      "byte_start": 163,
+      "byte_end": 314,
+      "start_line": 6,
+      "start_column": 8,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_params_access"
+    },
+    "extraction_reason": "nextjs_params_access"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0034",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0030",
+    "handler": "GET",
+    "name": "search",
+    "location": "query",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 123,
+      "byte_end": 341,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 8,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_search_params"
+    },
+    "extraction_reason": "nextjs_search_params"
+  },
+  {
+    "kind": "parameter",
+    "schema_version": 1,
+    "id": "parameter-0035",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0030",
+    "handler": "GET",
+    "name": "x-trace-id",
+    "location": "header",
+    "required": false,
+    "schema": {
+      "inline": {
+        "schema": {
+          "type": "primitive",
+          "name": "string",
+          "format": null
+        }
+      }
+    },
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 123,
+      "byte_end": 341,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 8,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_headers_access"
+    },
+    "extraction_reason": "nextjs_headers_access"
+  },
+  {
+    "kind": "request_body",
+    "schema_version": 1,
+    "id": "request-body-0040",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0037",
+    "handler": "POST",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "required": true,
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 350,
+      "byte_end": 496,
+      "start_line": 10,
+      "start_column": 8,
+      "end_line": 13,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_request_json"
+    },
+    "extraction_reason": "nextjs_request_json"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0005",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0001",
+    "handler": "PUT",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/(dashboard)/api/settings/route.ts",
+      "byte_start": 110,
+      "byte_end": 179,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 6,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0011",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0006",
+    "handler": "POST",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/admin/route.ts",
+      "byte_start": 338,
+      "byte_end": 671,
+      "start_line": 15,
+      "start_column": 8,
+      "end_line": 26,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0012",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0006",
+    "handler": "POST",
+    "status": "403",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/admin/route.ts",
+      "byte_start": 338,
+      "byte_end": 671,
+      "start_line": 15,
+      "start_column": 8,
+      "end_line": 26,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0018",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0013",
+    "handler": "POST",
+    "status": "204",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/files/[...path]/route.ts",
+      "byte_start": 98,
+      "byte_end": 319,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 7,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0023",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0019",
+    "handler": "GET",
+    "status": "410",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/legacy/[[...segments]]/route.ts",
+      "byte_start": 53,
+      "byte_end": 123,
+      "start_line": 2,
+      "start_column": 8,
+      "end_line": 4,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0029",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0024",
+    "handler": "GET",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/[id]/route.ts",
+      "byte_start": 163,
+      "byte_end": 314,
+      "start_line": 6,
+      "start_column": 8,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0036",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0030",
+    "handler": "GET",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 123,
+      "byte_end": 341,
+      "start_line": 4,
+      "start_column": 8,
+      "end_line": 8,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0041",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0037",
+    "handler": "POST",
+    "status": "201",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 350,
+      "byte_end": 496,
+      "start_line": 10,
+      "start_column": 8,
+      "end_line": 13,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "response",
+    "schema_version": 1,
+    "id": "response-0046",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0042",
+    "handler": "GET",
+    "status": "200",
+    "description": "",
+    "media_type": "application/json",
+    "schema": "unknown",
+    "headers": [],
+    "confidence": "inferred",
+    "source_span": {
+      "file": "src/app/route.ts",
+      "byte_start": 38,
+      "byte_end": 104,
+      "start_line": 2,
+      "start_column": 8,
+      "end_line": 4,
+      "end_column": 2,
+      "node_kind": "function_declaration",
+      "extraction_reason": "nextjs_response_call"
+    },
+    "extraction_reason": "nextjs_response_call"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0002",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0001",
+    "text": "Persist dashboard settings for the signed-in user. */",
+    "source_span": {
+      "file": "src/app/(dashboard)/api/settings/route.ts",
+      "byte_start": 103,
+      "byte_end": 179,
+      "start_line": 4,
+      "start_column": 1,
+      "end_line": 6,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0007",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0006",
+    "text": "Rotate the admin API key set. */",
+    "source_span": {
+      "file": "src/app/api/admin/route.ts",
+      "byte_start": 331,
+      "byte_end": 671,
+      "start_line": 15,
+      "start_column": 1,
+      "end_line": 26,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0014",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0013",
+    "text": "Proxy binary blobs from object storage. */",
+    "source_span": {
+      "file": "src/app/api/files/[...path]/route.ts",
+      "byte_start": 91,
+      "byte_end": 319,
+      "start_line": 4,
+      "start_column": 1,
+      "end_line": 7,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0020",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0019",
+    "text": "Legacy catch-all kept for old clients. */",
+    "source_span": {
+      "file": "src/app/api/legacy/[[...segments]]/route.ts",
+      "byte_start": 46,
+      "byte_end": 123,
+      "start_line": 2,
+      "start_column": 1,
+      "end_line": 4,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0025",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0024",
+    "text": "Fetch a single user by identifier. */",
+    "source_span": {
+      "file": "src/app/api/users/[id]/route.ts",
+      "byte_start": 156,
+      "byte_end": 314,
+      "start_line": 6,
+      "start_column": 1,
+      "end_line": 9,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0031",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0030",
+    "text": "List known users, optionally filtered by `search`. */",
+    "source_span": {
+      "file": "src/app/api/users/route.ts",
+      "byte_start": 116,
+      "byte_end": 341,
+      "start_line": 4,
+      "start_column": 1,
+      "end_line": 8,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  },
+  {
+    "kind": "description",
+    "schema_version": 1,
+    "id": "description-0043",
+    "adapter_id": "typescript/nextjs",
+    "route_id": "route-0042",
+    "text": "Service liveness probe. */",
+    "source_span": {
+      "file": "src/app/route.ts",
+      "byte_start": 31,
+      "byte_end": 104,
+      "start_line": 2,
+      "start_column": 1,
+      "end_line": 4,
+      "end_column": 2,
+      "node_kind": "export_statement",
+      "extraction_reason": "nextjs_doc_comment"
+    },
+    "extraction_reason": "nextjs_doc_comment"
+  }
+]

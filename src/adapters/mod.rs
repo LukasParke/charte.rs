@@ -76,6 +76,7 @@ pub fn framework_adapters() -> Vec<Box<dyn FrameworkAdapter>> {
         Box::new(typescript::fastify::FastifyAdapter),
         Box::new(typescript::hono::HonoAdapter),
         Box::new(typescript::nestjs::NestjsAdapter),
+        Box::new(typescript::nextjs::NextjsAdapter),
         Box::new(typescript::sveltekit::SveltekitAdapter),
         Box::new(python::fastapi::FastapiAdapter),
         Box::new(python::flask::FlaskAdapter),
